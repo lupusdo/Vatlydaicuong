@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chương 23 (Phần 2): Bài tập &amp; Lời giải Chi tiết — Cảm ứng Điện từ &amp; Định luật Faraday</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlClass: 'tex2jax_ignore',
+        processHtmlClass: 'tex2jax_process'
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --primary: #1a365d;
+      --secondary: #2b6cb0;
+      --accent: #dd6b20;
+      --green: #2f855a;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --sol-bg: #f0fdf4;
+      --sol-border: #38a169;
+      --concept-bg: #ebf8ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.72;
+      color: var(--text);
+      background-color: var(--bg);
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2b6cb0);
+      color: #fff;
+      padding: 2.1rem 1.5rem;
+      border-bottom: 4px solid var(--accent);
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 1.2rem 1.2rem 3rem;
+    }
+    header .container { padding: 0; }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.6rem;
+    }
+    h1 {
+      margin: 0.2rem 0 0.6rem;
+      font-size: 1.9rem;
+      line-height: 1.3;
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 1.02rem;
+      opacity: 0.92;
+    }
+    nav.toc {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.4rem;
+      margin: 1.4rem 0 2rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    nav.toc h2 {
+      margin: 0 0 0.6rem;
+      font-size: 1.08rem;
+      color: var(--primary);
+      border: none;
+      padding: 0;
+    }
+    nav.toc ul {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+    nav.toc li { margin-bottom: 0.35rem; }
+    nav.toc a {
+      color: var(--secondary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav.toc a:hover { text-decoration: underline; }
+    section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.6rem 1.8rem;
+      margin-bottom: 1.6rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    h2 {
+      color: var(--primary);
+      font-size: 1.4rem;
+      margin-top: 0;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    .problem-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 1.25rem 1.4rem;
+      margin: 1.3rem 0;
+      background: #ffffff;
+    }
+    .problem-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.7rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+    .problem-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--primary);
+    }
+    .tag {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      background: var(--concept-bg);
+      color: var(--secondary);
+    }
+    .tag-adv {
+      background: #fffaf0;
+      color: #c05621;
+    }
+    details.solution {
+      margin-top: 0.9rem;
+      background: var(--sol-bg);
+      border-left: 4px solid var(--sol-border);
+      border-radius: 0 8px 8px 0;
+      padding: 0.85rem 1.15rem;
+    }
+    details.solution summary {
+      font-weight: 700;
+      color: #22543d;
+      cursor: pointer;
+      user-select: none;
+      padding: 0.2rem 0;
+    }
+    details.solution[open] summary {
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid #bbf7d0;
+    }
+    .formula-inline-box {
+      background: #ffffff;
+      border: 1px solid #bbf7d0;
+      border-radius: 6px;
+      padding: 0.65rem 0.95rem;
+      margin: 0.7rem 0;
+      overflow-x: auto;
+    }
+    figure {
+      margin: 1.2rem 0;
+      padding: 0.9rem;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-align: center;
+    }
+    figcaption {
+      margin-top: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: left;
+    }
+    svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 1.5rem 1rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+    @media (max-width: 680px) {
+      section { padding: 1.2rem 1.1rem; }
+      .problem-card { padding: 1rem 1.05rem; }
+      h1 { font-size: 1.52rem; }
+    }
+  </style>
+</head>
+<body class="tex2jax_process">
+
+<header>
+  <div class="container">
+    <span class="badge">PHẦN III: ĐIỆN HỌC &amp; TỪ HỌC • CHƯƠNG 23 (BÀI TẬP &amp; LỜI GIẢI)</span>
+    <h1>Bài tập &amp; Lời giải Chi tiết: Cảm ứng Điện từ &amp; Định luật Faraday</h1>
+    <p class="subtitle">Hệ thống câu hỏi định tính và 6 bài toán phân hóa từ cơ bản đến nâng cao về quy tắc Lenz, định luật Faraday cho khung dây quay – từ trường biến thiên, thanh dẫn trượt trên thanh ray nghiêng trong từ trường, điện trường xoáy cảm ứng, độ tự cảm ống dây solenoid, năng lượng từ trường và mạch quá độ $RL$.</p>
+  </div>
+</header>
+
+<div class="container">
+
+  <nav class="toc">
+    <h2>Mục lục Hệ thống Bài tập Chương 23</h2>
+    <ul>
+      <li><a href="#phan-a">Phần A: Câu hỏi Định tính &amp; Kiểm tra Bản chất Cảm ứng Điện từ (4 câu)</a></li>
+      <li><a href="#phan-b">Phần B: Bài tập Cơ bản &amp; Trung bình (Bài 23.1 – 23.4)</a></li>
+      <li><a href="#phan-c">Phần C: Bài tập Nâng cao &amp; Tích hợp Cơ – Điện – Từ (Bài 23.5 – 23.6)</a></li>
+    </ul>
+  </nav>
+
+  <!-- PHẦN A -->
+  <section id="phan-a">
+    <h2>Phần A: Câu hỏi Định tính &amp; Kiểm tra Bản chất Cảm ứng Điện từ</h2>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 23.1: Xác Định Chiều Dòng Điện Cảm Ứng Theo Quy Tắc Lenz</span>
+        <span class="tag">Quy tắc Lenz</span>
+      </div>
+      <p>Một nam châm thẳng được giữ thẳng đứng với cực Bắc ($N$) hướng xuống dưới, ngay phía trên tâm của một vòng dây dẫn tròn nằm ngang. Khi thả cho nam châm rơi thẳng đứng tiến lại gần vòng dây, nhìn từ trên xuống dưới, dòng điện cảm ứng xuất hiện trong vòng dây chạy theo chiều nào? Vòng dây và nam châm hút hay đẩy nhau?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Đáp án: Dòng điện cảm ứng chạy ngược chiều kim đồng hồ (nhìn từ trên xuống) và vòng dây đẩy nam châm lên trên.</strong></p>
+        <p><strong>Giải thích:</strong> Từ trường của cực Bắc ($N$) hướng thẳng đứng xuống dưới xuyên qua vòng dây. Khi nam châm rơi lại gần, từ thông hướng xuống tăng lên. Theo quy tắc Lenz, dòng điện cảm ứng phải sinh ra từ trường cảm ứng $\vec{B}_{\text{cđ}}$ hướng <strong>lên trên</strong> để chống lại sự tăng từ thông này. Áp dụng quy tắc nắm tay phải, nhìn từ trên xuống, dòng điện chạy <strong>ngược chiều kim đồng hồ</strong> (tạo mặt trên vòng dây là cực Bắc $N$, đẩy cực Bắc của nam châm rơi xuống).</p>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 23.2: Sự Khác Biệt Giữa Điện Trường Tĩnh Điện và Điện Trường Xoáy Cảm Ứng</span>
+        <span class="tag">Điện trường Xoáy</span>
+      </div>
+      <p>Một vùng hình trụ bán kính $R$ có từ trường đều $\vec{B}(t)$ hướng dọc theo trục và đang tăng đều theo thời gian ($\frac{dB}{dt} > 0$). So sánh tính chất đường sức và công của lực điện khi dịch chuyển một điện tích thử $q$ đi hết một vòng tròn kín đồng tâm quanh trục hình trụ trong điện trường cảm ứng $\vec{E}_i$ với trong một điện trường tĩnh điện $\vec{E}_{\text{tĩnh}}$.</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <ul>
+          <li><strong>Điện trường tĩnh điện ($\vec{E}_{\text{tĩnh}}$):</strong> Là trường thế bảo toàn, đường sức xuất phát từ điện tích dương và kết thúc ở điện tích âm (không khép kín); công dịch chuyển quanh vòng kín bất kỳ luôn bằng không ($\oint \vec{E}_{\text{tĩnh}}\cdot d\vec{\ell} = 0$).</li>
+          <li><strong>Điện trường cảm ứng ($\vec{E}_i$):</strong> Là trường xoáy không bảo toàn, các đường sức là những đường tròn đồng tâm khép kín; công dịch chuyển điện tích $q$ đi hết một vòng kín khác không: $W = q \oint \vec{E}_i \cdot d\vec{\ell} = -q \frac{d\Phi_B}{dt} \neq 0$ (không thể định nghĩa hàm thế vô hướng đơn trị cho $\vec{E}_i$).</li>
+        </ul>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 23.3: Thí Nghiệm Rơi Nam Châm Trong Ống Đồng Dày vs. Ống Nhựa</span>
+        <span class="tag">Dòng điện Xoáy Foucault</span>
+      </div>
+      <p>Thả đồng thời hai viên nam châm đất hiếm giống hệt nhau từ cùng độ cao rơi thẳng đứng qua lòng hai ống thẳng đứng có cùng kích thước: một ống làm bằng nhựa PVC cách điện và một ống làm bằng đồng nguyên chất thành dày (không có từ tính). Viên nam châm nào rơi chạm đất trước? Giải thích cơ chế vật lý.</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Đáp án: Viên nam châm trong ống nhựa rơi chạm đất trước; viên trong ống đồng rơi chậm hơn rất nhiều.</strong></p>
+        <p><strong>Giải thích:</strong> Khi nam châm rơi trong ống đồng dẫn điện, từ thông biến thiên sinh ra các <strong>dòng điện xoáy (Foucault)</strong> khép kín chạy quanh thành ống đồng. Theo quy tắc Lenz, các dòng điện xoáy này tạo ra lực từ hướng lên trên chống lại chuyển động rơi của nam châm (hãm phanh điện từ), chuyển hóa thế năng hấp dẫn thành nhiệt Joule trong ống đồng. Trong ống nhựa cách điện không có dòng điện cảm ứng nên nam châm rơi tự do với gia tốc $g$.</p>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 23.4: Dòng Điện Tức Thời Trong Mạch $RL$ Ngay Khi Đóng Khóa vs. Khi Xác Lập</span>
+        <span class="tag">Mạch $RL$</span>
+      </div>
+      <p>Trong một mạch nối tiếp gồm nguồn điện một chiều lý tưởng $\mathcal{E}$, điện trở $R$ và cuộn cảm thuần độ tự cảm $L$, đóng khóa $K$ tại thời điểm $t = 0$. Hãy nêu giá trị dòng điện $i(t)$ và hiệu điện thế hai đầu cuộn cảm $v_L(t)$ ngay sau khi đóng khóa ($t = 0^+$) và sau thời gian rất dài ($t \to \infty$).</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <ul>
+          <li><strong>Ngay sau khi đóng khóa ($t = 0^+$):</strong> Cuộn cảm chống lại sự tăng đột ngột của dòng điện nên $i(0^+) = 0$ (cuộn cảm đóng vai trò như mạch hở tức thời); toàn bộ suất điện động của nguồn đặt lên cuộn cảm nên $v_L(0^+) = \mathcal{E}$.</li>
+          <li><strong>Ở trạng thái xác lập ($t \to \infty$):</strong> Dòng điện đạt giá trị không đổi $i(\infty) = \frac{\mathcal{E}}{R}$, tốc độ biến thiên $\frac{di}{dt} = 0$ nên $v_L(\infty) = L\frac{di}{dt} = 0$ (cuộn cảm thuần đóng vai trò như một dây dẫn nối tắt lý tưởng).</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <!-- PHẦN B -->
+  <section id="phan-b">
+    <h2>Phần B: Bài tập Cơ bản &amp; Trung bình</h2>
+
+    <!-- BÀI 23.1 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 23.1: Suất Điện Động Cảm Ứng Trong Khung Dây Khi Từ Trường Biến Thiên</span>
+        <span class="tag">Định luật Faraday</span>
+      </div>
+      <p>Một cuộn dây phẳng hình vuông gồm $N = 150$ vòng dây cạnh $a = 12.0\text{ cm}$ ($0.120\text{ m}$), có tổng điện trở $R = 6.00\ \Omega$, đặt cố định sao cho mặt phẳng cuộn dây hợp với vectơ cảm ứng từ $\vec{B}$ một góc $30.0^\circ$ (tức vectơ pháp tuyến $\vec{n}$ hợp với $\vec{B}$ góc $\theta = 60.0^\circ$). Cảm ứng từ giảm đều từ $B_1 = 0.850\text{ T}$ xuống $B_2 = 0.150\text{ T}$ trong khoảng thời gian $\Delta t = 0.250\text{ s}$.</p>
+      <ol>
+        <li>Tính độ lớn suất điện động cảm ứng trung bình $\mathcal{E}_{\text{tb}}$ xuất hiện trong cuộn dây.</li>
+        <li>Tính cường độ dòng điện cảm ứng trung bình $I_{\text{tb}}$ và tổng điện lượng $\Delta Q$ chạy qua tiết diện dây dẫn trong khoảng thời gian trên.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 23.1</summary>
+        <p><strong>1. Suất điện động cảm ứng trung bình $\mathcal{E}_{\text{tb}}$:</strong></p>
+        <p>Diện tích mỗi vòng dây $A = a^2 = (0.120)^2 = 1.44 \times 10^{-2}\text{ m}^2$. Độ biến thiên từ thông qua một vòng dây là $\Delta \Phi_B = (B_2 - B_1) A \cos 60.0^\circ$:</p>
+        <div class="formula-inline-box">
+          $$\mathcal{E}_{\text{tb}} = N \left|\frac{\Delta \Phi_B}{\Delta t}\right| = (150) \frac{|0.150 - 0.850| (1.44 \times 10^{-2}) (0.500)}{0.250} = (150) \frac{(0.700)(7.20 \times 10^{-3})}{0.250} = 3.024\text{ V} \approx 3.02\text{ V}$$
+        </div>
+        <p><strong>2. Cường độ dòng điện cảm ứng trung bình và điện lượng chuyển dịch:</strong></p>
+        <div class="formula-inline-box">
+          $$I_{\text{tb}} = \frac{\mathcal{E}_{\text{tb}}}{R} = \frac{3.024\text{ V}}{6.00\ \Omega} = 0.504\text{ A}$$
+          $$\Delta Q = I_{\text{tb}} \Delta t = (0.504\text{ A})(0.250\text{ s}) = 0.126\text{ C}$$
+        </div>
+      </details>
+    </div>
+
+    <!-- BÀI 23.2 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 23.2: Thanh Dẫn Trượt Trên Khung Ray Trong Từ Trường Đều &amp; Cân Bằng Năng Lượng</span>
+        <span class="tag">Suất điện động Chuyển động</span>
+      </div>
+      <p>Một thanh dẫn thẳng trượt không ma sát trên hai thanh ray dẫn điện song song nằm ngang cách nhau $\ell = 0.500\text{ m}$ trong một từ trường đều thẳng đứng $B = 0.800\text{ T}$. Hai đầu bên trái của thanh ray được nối với một điện trở cố định $R = 4.00\ \Omega$ (bỏ qua điện trở của thanh trượt và hai thanh ray). Một ngoại lực kéo thanh dẫn chuyển động thẳng đều sang phải với tốc độ $v = 6.00\text{ m/s}$.</p>
+      <ol>
+        <li>Tính suất điện động cảm ứng $\mathcal{E}_{\text{cđ}}$ trên thanh và cường độ dòng điện cảm ứng $I$ chạy qua điện trở $R$.</li>
+        <li>Tính độ lớn lực kéo ngoại lực $\vec{F}_{\text{kéo}}$ cần thiết để duy trì chuyển động đều và kiểm chứng rằng công suất cơ học của ngoại lực bằng đúng công suất tỏa nhiệt Joule trên điện trở $R$.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 23.2</summary>
+        <p><strong>1. Suất điện động cảm ứng và dòng điện cảm ứng:</strong></p>
+        <div class="formula-inline-box">
+          $$\mathcal{E}_{\text{cđ}} = B \ell v = (0.800)(0.500)(6.00) = 2.40\text{ V}$$
+          $$I = \frac{\mathcal{E}_{\text{cđ}}}{R} = \frac{2.40\text{ V}}{4.00\ \Omega} = 0.600\text{ A}$$
+        </div>
+        <p><strong>2. Lực kéo ngoại lực và kiểm chứng bảo toàn năng lượng:</strong></p>
+        <p>Để thanh chuyển động thẳng đều, ngoại lực kéo sang phải phải cân bằng với lực từ hãm hướng sang trái $F_B = I \ell B$:</p>
+        <div class="formula-inline-box">
+          $$F_{\text{kéo}} = F_B = I \ell B = (0.600)(0.500)(0.800) = 0.240\text{ N}$$
+          $$\mathcal{P}_{\text{cơ}} = F_{\text{kéo}} v = (0.240)(6.00) = 1.44\text{ W}, \qquad \mathcal{P}_{\text{nhiệt}} = I^2 R = (0.600)^2 (4.00) = 1.44\text{ W}$$
+        </div>
+        <p><em>Kiểm chứng:</em> $\mathcal{P}_{\text{cơ}} = \mathcal{P}_{\text{nhiệt}} = 1.44\text{ W}$, bảo toàn năng lượng được thỏa mãn.</p>
+      </details>
+    </div>
+
+    <!-- BÀI 23.3 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 23.3: Điện Trường Xoáy Cảm Ứng Bên Trong &amp; Bên Ngoài Vùng Từ Trường Biến Thiên</span>
+        <span class="tag">Điện trường Xoáy</span>
+      </div>
+      <p>Một vùng hình trụ bán kính $R = 10.0\text{ cm}$ ($0.100\text{ m}$) có từ trường đều hướng dọc theo trục hình trụ với độ lớn tăng đều theo thời gian theo quy luật $\frac{dB}{dt} = 0.400\text{ T/s}$.</p>
+      <ol>
+        <li>Tính độ lớn cường độ điện trường cảm ứng $E_i$ tại điểm $P_1$ nằm <strong>bên trong</strong> vùng từ trường, cách trục một khoảng $r_1 = 6.00\text{ cm}$ ($0.0600\text{ m}$).</li>
+        <li>Tính độ lớn cường độ điện trường cảm ứng $E_i$ tại điểm $P_2$ nằm <strong>bên ngoài</strong> vùng từ trường, cách trục một khoảng $r_2 = 15.0\text{ cm}$ ($0.150\text{ m}$).</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 23.3</summary>
+        <p>Áp dụng dạng tích phân định luật Faraday $\oint \vec{E}_i \cdot d\vec{\ell} = E_i (2\pi r) = \left|\frac{d\Phi_B}{dt}\right|$ cho đường tròn đồng tâm bán kính $r$:</p>
+        <p><strong>1. Tại điểm bên trong vùng từ trường ($r_1 = 0.0600\text{ m} < R$):</strong></p>
+        <div class="formula-inline-box">
+          $$E_i(2\pi r_1) = \pi r_1^2 \frac{dB}{dt} \implies E_i = \frac{r_1}{2}\frac{dB}{dt} = \frac{0.0600}{2}(0.400) = 1.20 \times 10^{-2}\text{ V/m}$$
+        </div>
+        <p><strong>2. Tại điểm bên ngoài vùng từ trường ($r_2 = 0.150\text{ m} > R$):</strong></p>
+        <p>Từ thông biến thiên chỉ giới hạn trong tiết diện hình trụ bán kính $R$, nên $\frac{d\Phi_B}{dt} = \pi R^2 \frac{dB}{dt}$:</p>
+        <div class="formula-inline-box">
+          $$E_i(2\pi r_2) = \pi R^2 \frac{dB}{dt} \implies E_i = \frac{R^2}{2 r_2}\frac{dB}{dt} = \frac{(0.100)^2}{2(0.150)}(0.400) \approx 1.33 \times 10^{-2}\text{ V/m}$$
+        </div>
+      </details>
+    </div>
+
+    <!-- BÀI 23.4 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 23.4: Độ Tự Cảm Ống Dây Solenoid, Năng Lượng Từ Trường &amp; Quá Độ Mạch $RL$</span>
+        <span class="tag">Tự cảm &amp; Mạch $RL$</span>
+      </div>
+      <p>Một ống dây thẳng dài (solenoid) lõi không khí dài $\ell = 0.400\text{ m}$, tiết diện ngang $A = 2.50 \times 10^{-3}\text{ m}^2$, gồm $N = 800$ vòng dây có tổng điện trở thuần $R = 8.00\ \Omega$. Nối ống dây với nguồn điện một chiều lý tưởng $\mathcal{E} = 16.0\text{ V}$ tại thời điểm $t = 0$ (lấy $\mu_0 = 4\pi \times 10^{-7}\text{ T}\cdot\text{m/A}$).</p>
+      <ol>
+        <li>Tính độ tự cảm $L$ của ống dây và hằng số thời gian cảm ứng $\tau_L = L/R$ của mạch.</li>
+        <li>Tính năng lượng từ trường cực đại $U_{B,\max}$ tích lũy trong ống dây khi dòng điện đạt trạng thái xác lập và thời gian cần thiết để dòng điện trong mạch đạt $90\%$ giá trị cực đại (cho $\ln 10 \approx 2.303$).</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 23.4</summary>
+        <p><strong>1. Độ tự cảm $L$ và hằng số thời gian $\tau_L$:</strong></p>
+        <div class="formula-inline-box">
+          $$L = \frac{\mu_0 N^2 A}{\ell} = \frac{(4\pi \times 10^{-7})(800)^2 (2.50 \times 10^{-3})}{0.400} \approx 5.03 \times 10^{-3}\text{ H} = 5.03\text{ mH}$$
+          $$\tau_L = \frac{L}{R} = \frac{5.027 \times 10^{-3}\text{ H}}{8.00\ \Omega} \approx 6.28 \times 10^{-4}\text{ s} = 0.628\text{ ms}$$
+        </div>
+        <p><strong>2. Năng lượng từ trường cực đại và thời gian đạt $90\%$ dòng xác lập:</strong></p>
+        <p>Dòng điện xác lập $I_{\max} = \frac{\mathcal{E}}{R} = \frac{16.0}{8.00} = 2.00\text{ A}$:</p>
+        <div class="formula-inline-box">
+          $$U_{B,\max} = \frac{1}{2} L I_{\max}^2 = \frac{1}{2}(5.027 \times 10^{-3})(2.00)^2 \approx 1.01 \times 10^{-2}\text{ J} = 10.1\text{ mJ}$$
+          $$0.90 I_{\max} = I_{\max}\left(1 - e^{-t/\tau_L}\right) \implies e^{-t/\tau_L} = 0.10 \implies t = \tau_L \ln 10 = (0.628\text{ ms})(2.303) \approx 1.45\text{ ms}$$
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- PHẦN C -->
+  <section id="phan-c">
+    <h2>Phần C: Bài tập Nâng cao &amp; Tích hợp Cơ – Điện – Từ</h2>
+
+    <!-- BÀI 23.5 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 23.5: Thanh Dẫn Trượt Không Ma Sát Trên Hai Thanh Ray Nghiêng Trong Từ Trường Thẳng Đứng</span>
+        <span class="tag tag-adv">Nâng cao • Động lực học Cảm ứng Điện từ</span>
+      </div>
+      <p>Hai thanh ray dẫn điện song song cách nhau một khoảng $\ell$, đặt nghiêng một góc $\theta$ so với mặt phẳng nằm ngang và nối với nhau ở đỉnh bằng một điện trở $R$ như Hình 23.5. Toàn bộ hệ thống đặt trong một từ trường đều $\vec{B}$ hướng <strong>thẳng đứng lên trên</strong>. Một thanh dẫn khối lượng $m$ đặt nằm ngang vuông góc trên hai thanh ray, thả cho trượt không ma sát từ trạng thái nghỉ dưới tác dụng của trọng lực (gia tốc trọng trường $g$).</p>
+
+      <figure>
+        <svg viewBox="0 0 560 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Thanh dẫn khối lượng m trượt trên hai thanh ray nghiêng góc theta trong từ trường B thẳng đứng lên trên">
+          <!-- Inclined rails -->
+          <line x1="95" y1="45" x2="310" y2="152" stroke="#1e293b" stroke-width="3"/>
+          <line x1="95" y1="152" x2="310" y2="152" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,4"/>
+          <path d="M 265,152 A 45,45 0 0,1 271,132" fill="none" stroke="#1e3a8a" stroke-width="1.8"/>
+          <text x="252" y="143" font-size="11.5" font-weight="bold" fill="#1e3a8a">θ</text>
+
+          <!-- Resistor R at top -->
+          <rect x="75" y="36" width="38" height="16" fill="#ebf8ff" stroke="#2b6cb0" stroke-width="2" transform="rotate(26.5 95 45)"/>
+          <text x="72" y="28" font-size="11.5" font-weight="bold" fill="#1e3a8a">R</text>
+
+          <!-- Sliding bar -->
+          <circle cx="195" cy="95" r="7" fill="#dd6b20" stroke="#9c4221" stroke-width="2"/>
+          <text x="210" y="90" font-size="11.5" font-weight="bold" fill="#c05621">Thanh (m, ℓ)</text>
+
+          <!-- B field vertical arrows -->
+          <line x1="145" y1="135" x2="145" y2="35" stroke="#2b6cb0" stroke-width="1.8" stroke-dasharray="4,3"/>
+          <polygon points="145,35 141,44 149,44" fill="#2b6cb0"/>
+          <line x1="245" y1="135" x2="245" y2="35" stroke="#2b6cb0" stroke-width="1.8" stroke-dasharray="4,3"/>
+          <polygon points="245,35 241,44 249,44" fill="#2b6cb0"/>
+          <text x="256" y="46" font-size="12" font-weight="bold" fill="#2b6cb0">B⃗ (thẳng đứng)</text>
+
+          <!-- Terminal velocity formula -->
+          <text x="345" y="75" font-size="12" font-weight="bold" fill="#1a365d">Vận tốc giới hạn v_t:</text>
+          <text x="345" y="100" font-size="11.5" fill="#334155">• ℰ_cđ = B ℓ v cos θ</text>
+          <text x="345" y="122" font-size="11.5" fill="#334155">• F_B = I ℓ B (nằm ngang)</text>
+          <text x="345" y="144" font-size="11.5" font-weight="bold" fill="#22543d">• v_t = (m g R sin θ) / (B² ℓ² cos² θ)</text>
+        </svg>
+        <figcaption><strong>Hình 23.5:</strong> Thanh dẫn trượt xuống mặt phẳng nghiêng góc $\theta$ trong từ trường thẳng đứng $\vec{B}$: thành phần từ thông biến thiên tỉ lệ với $\cos\theta$ và lực từ $F_B$ hướng ngang sang trái.</figcaption>
+      </figure>
+
+      <ol>
+        <li>Thiết lập biểu thức suất điện động cảm ứng $\mathcal{E}_{\text{cđ}}(v)$ và dòng điện cảm ứng $I(v)$ khi thanh trượt đạt tốc độ $v$ dọc theo mặt phẳng nghiêng.</li>
+        <li>Xác định <strong>tốc độ giới hạn (terminal speed — $v_t$)</strong> mà thanh dẫn đạt tới khi gia tốc bằng không, và chứng minh rằng ở tốc độ giới hạn này, công suất tỏa nhiệt Joule $I^2 R$ bằng đúng công suất của trọng lực $m g v_t \sin\theta$.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 23.5</summary>
+        <p><strong>1. Suất điện động và dòng điện cảm ứng theo tốc độ $v$:</strong></p>
+        <p>Khi thanh trượt đi được quãng đường $x$ dọc theo mặt nghiêng, diện tích hình chiếu khung dây vuông góc với từ trường thẳng đứng $\vec{B}$ là $A_\perp = \ell x \cos\theta$, nên từ thông là $\Phi_B = B \ell x \cos\theta$. Lấy đạo hàm theo thời gian ($v = dx/dt$):</p>
+        <div class="formula-inline-box">
+          $$\mathcal{E}_{\text{cđ}}(v) = \frac{d\Phi_B}{dt} = B \ell v \cos\theta, \qquad I(v) = \frac{\mathcal{E}_{\text{cđ}}(v)}{R} = \frac{B \ell v \cos\theta}{R}$$
+        </div>
+        <p><strong>2. Tốc độ giới hạn $v_t$ và kiểm chứng cân bằng công suất:</strong></p>
+        <p>Lực từ Laplace $\vec{F}_B = I(\vec{L} \times \vec{B})$ tác dụng lên thanh nằm ngang vuông góc với $\vec{B}$ và $\vec{L}$ có độ lớn $F_B = I \ell B$ hướng sang trái; thành phần của $\vec{F}_B$ hướng ngược lên dọc theo mặt nghiêng là $F_{B,\text{nghiêng}} = F_B \cos\theta = I \ell B \cos\theta = \frac{B^2 \ell^2 \cos^2\theta}{R} v$. Khi thanh đạt tốc độ giới hạn $v_t$ ($a = 0$):</p>
+        <div class="formula-inline-box">
+          $$m g \sin\theta = \frac{B^2 \ell^2 \cos^2\theta}{R} v_t \implies v_t = \frac{m g R \sin\theta}{B^2 \ell^2 \cos^2\theta}$$
+        </div>
+        <p>Thay $v_t$ vào công suất tỏa nhiệt Joule:</p>
+        <div class="formula-inline-box">
+          $$\mathcal{P}_{\text{nhiệt}} = I^2 R = \frac{B^2 \ell^2 \cos^2\theta}{R} v_t^2 = \left(\frac{B^2 \ell^2 \cos^2\theta}{R} v_t\right) v_t = (m g \sin\theta) v_t = \mathcal{P}_{\text{trọng lực}}$$
+        </div>
+      </details>
+    </div>
+
+    <!-- BÀI 23.6 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 23.6: Từ Thông Của Dây Dẫn Thẳng Dài Gửi Qua Khung Dây Chữ Nhật &amp; Suất Điện Động Cảm Ứng</span>
+        <span class="tag tag-adv">Nâng cao • Tích phân Từ thông Biến thiên</span>
+      </div>
+      <p>Một dây dẫn thẳng dài vô hạn mang dòng điện biến thiên theo thời gian $i(t) = I_0 + k t$ (với $I_0, k > 0$ là các hằng số) đặt đồng phẳng với một khung dây dẫn chữ nhật cứng gồm $N$ vòng dây, chiều rộng $w$ và chiều dài $L$. Hai cạnh dài $L$ song song với dây thẳng, trong đó cạnh gần cách dây thẳng một khoảng cố định $c$. Lấy $\mu_0 = 4\pi \times 10^{-7}\text{ T}\cdot\text{m/A}$.</p>
+      <ol>
+        <li>Bằng phép tính tích phân từ thông trên dải diện tích vi phân $dA = L\,dr$ ở khoảng cách $r$ tính từ dây thẳng, chứng minh rằng từ thông gửi qua một vòng khung dây tại thời điểm $t$ là:
+        $$\Phi_B(t) = \frac{\mu_0 L\,i(t)}{2\pi} \ln\left(1 + \frac{w}{c}\right)$$</li>
+        <li>Tính độ lớn suất điện động cảm ứng $\mathcal{E}$ xuất hiện trong khung dây $N$ vòng, và áp dụng bằng số với $N = 20$ vòng, $L = 0.400\text{ m}$, $w = 0.100\text{ m}$, $c = 0.0200\text{ m}$ (cho $\ln 6 \approx 1.792$) và tốc độ tăng dòng $k = \frac{di}{dt} = 50.0\text{ A/s}$.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 23.6</summary>
+        <p><strong>1. Tích phân từ thông $\Phi_B(t)$ qua một vòng khung dây:</strong></p>
+        <p>Tại khoảng cách $r$ tính từ dây dẫn thẳng, cảm ứng từ vuông góc với mặt phẳng khung dây có độ lớn $B(r, t) = \frac{\mu_0 i(t)}{2\pi r}$. Từ thông gửi qua dải hình chữ nhật hẹp bề rộng $dr$, chiều dài $L$ là $d\Phi_B = B(r,t) L\,dr$. Tích phân từ $r = c$ đến $r = c + w$:</p>
+        <div class="formula-inline-box">
+          $$\Phi_B(t) = \int_c^{c+w} \frac{\mu_0 L\,i(t)}{2\pi r}\,dr = \frac{\mu_0 L\,i(t)}{2\pi} \ln\left(\frac{c + w}{c}\right) = \frac{\mu_0 L\,i(t)}{2\pi} \ln\left(1 + \frac{w}{c}\right)$$
+        </div>
+        <p><strong>2. Suất điện động cảm ứng $\mathcal{E}$ và tính số:</strong></p>
+        <div class="formula-inline-box">
+          $$\mathcal{E} = N \left|\frac{d\Phi_B}{dt}\right| = \frac{\mu_0 N L}{2\pi} \ln\left(1 + \frac{w}{c}\right) \frac{di}{dt} = \frac{(4\pi \times 10^{-7})(20)(0.400)}{2\pi} \ln\left(1 + \frac{0.100}{0.0200}\right) (50.0)$$
+          $$\mathcal{E} = (1.60 \times 10^{-6})(\ln 6)(50.0) = (8.00 \times 10^{-5})(1.792) \approx 1.43 \times 10^{-4}\text{ V} = 0.143\text{ mV}$$
+        </div>
+      </details>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Phần III, Chương 23 (Bài tập &amp; Lời giải)
+</footer>
+
+</body>
+</html>

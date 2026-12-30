@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chương 21 (Phần 2): Bài tập &amp; Lời giải Chi tiết — Từ trường &amp; Lực từ</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlClass: 'tex2jax_ignore',
+        processHtmlClass: 'tex2jax_process'
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --primary: #1a365d;
+      --secondary: #2b6cb0;
+      --accent: #dd6b20;
+      --green: #2f855a;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --sol-bg: #f0fdf4;
+      --sol-border: #38a169;
+      --concept-bg: #ebf8ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.72;
+      color: var(--text);
+      background-color: var(--bg);
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2b6cb0);
+      color: #fff;
+      padding: 2.1rem 1.5rem;
+      border-bottom: 4px solid var(--accent);
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 1.2rem 1.2rem 3rem;
+    }
+    header .container { padding: 0; }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.6rem;
+    }
+    h1 {
+      margin: 0.2rem 0 0.6rem;
+      font-size: 1.9rem;
+      line-height: 1.3;
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 1.02rem;
+      opacity: 0.92;
+    }
+    nav.toc {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.4rem;
+      margin: 1.4rem 0 2rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    nav.toc h2 {
+      margin: 0 0 0.6rem;
+      font-size: 1.08rem;
+      color: var(--primary);
+      border: none;
+      padding: 0;
+    }
+    nav.toc ul {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+    nav.toc li { margin-bottom: 0.35rem; }
+    nav.toc a {
+      color: var(--secondary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav.toc a:hover { text-decoration: underline; }
+    section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.6rem 1.8rem;
+      margin-bottom: 1.6rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    h2 {
+      color: var(--primary);
+      font-size: 1.4rem;
+      margin-top: 0;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    .problem-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 1.25rem 1.4rem;
+      margin: 1.3rem 0;
+      background: #ffffff;
+    }
+    .problem-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.7rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+    .problem-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--primary);
+    }
+    .tag {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      background: var(--concept-bg);
+      color: var(--secondary);
+    }
+    .tag-adv {
+      background: #fffaf0;
+      color: #c05621;
+    }
+    details.solution {
+      margin-top: 0.9rem;
+      background: var(--sol-bg);
+      border-left: 4px solid var(--sol-border);
+      border-radius: 0 8px 8px 0;
+      padding: 0.85rem 1.15rem;
+    }
+    details.solution summary {
+      font-weight: 700;
+      color: #22543d;
+      cursor: pointer;
+      user-select: none;
+      padding: 0.2rem 0;
+    }
+    details.solution[open] summary {
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid #bbf7d0;
+    }
+    .formula-inline-box {
+      background: #ffffff;
+      border: 1px solid #bbf7d0;
+      border-radius: 6px;
+      padding: 0.65rem 0.95rem;
+      margin: 0.7rem 0;
+      overflow-x: auto;
+    }
+    figure {
+      margin: 1.2rem 0;
+      padding: 0.9rem;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-align: center;
+    }
+    figcaption {
+      margin-top: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: left;
+    }
+    svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 1.5rem 1rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+    @media (max-width: 680px) {
+      section { padding: 1.2rem 1.1rem; }
+      .problem-card { padding: 1rem 1.05rem; }
+      h1 { font-size: 1.52rem; }
+    }
+  </style>
+</head>
+<body class="tex2jax_process">
+
+<header>
+  <div class="container">
+    <span class="badge">PHẦN III: ĐIỆN HỌC &amp; TỪ HỌC • CHƯƠNG 21 (BÀI TẬP &amp; LỜI GIẢI)</span>
+    <h1>Bài tập &amp; Lời giải Chi tiết: Từ trường &amp; Lực từ</h1>
+    <p class="subtitle">Hệ thống câu hỏi định tính và 6 bài toán phân hóa từ cơ bản đến nâng cao về lực Lorentz, bán kính quỹ đạo cyclotron và khối phổ kế, chuyển động xoắn ốc, hiệu ứng Hall, lực Laplace trên dây dẫn treo trong từ trường, mômen ngẫu lực từ và tích phân lực từ trên dây dẫn cong.</p>
+  </div>
+</header>
+
+<div class="container">
+
+  <nav class="toc">
+    <h2>Mục lục Hệ thống Bài tập Chương 21</h2>
+    <ul>
+      <li><a href="#phan-a">Phần A: Câu hỏi Định tính &amp; Kiểm tra Bản chất Từ trường (4 câu)</a></li>
+      <li><a href="#phan-b">Phần B: Bài tập Cơ bản &amp; Trung bình (Bài 21.1 – 21.4)</a></li>
+      <li><a href="#phan-c">Phần C: Bài tập Nâng cao &amp; Tích hợp Phổ khối – Tích phân Lực từ (Bài 21.5 – 21.6)</a></li>
+    </ul>
+  </nav>
+
+  <!-- PHẦN A -->
+  <section id="phan-a">
+    <h2>Phần A: Câu hỏi Định tính &amp; Kiểm tra Bản chất Từ trường</h2>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 21.1: Công Của Lực Từ &amp; Động Năng Hạt Tích Điện</span>
+        <span class="tag">Lực Lorentz</span>
+      </div>
+      <p>Một hạt proton chuyển động trong vùng chỉ có từ trường thuần túy (có thể đều hoặc không đều theo không gian, nhưng không biến thiên theo thời gian). Tốc độ (độ lớn vận tốc) của hạt có thể tăng lên dưới tác dụng của từ trường này không? Tại sao?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Đáp án: Không. Tốc độ và động năng của hạt hoàn toàn không đổi.</strong></p>
+        <p><strong>Giải thích:</strong> Lực từ Lorentz $\vec{F}_B = q(\vec{v} \times \vec{B})$ luôn vuông góc với vectơ vận tốc tức thời $\vec{v}$ của hạt. Do đó công suất tức thời của lực từ luôn bằng không:</p>
+        <div class="formula-inline-box">
+          $$\mathcal{P}_B = \vec{F}_B \cdot \vec{v} = q(\vec{v} \times \vec{B}) \cdot \vec{v} = 0 \implies \Delta K = W_B = 0$$
+        </div>
+        <p>Từ trường tĩnh chỉ làm đổi <em>hướng</em> chuyển động của hạt mà không bao giờ làm thay đổi <em>độ lớn</em> vận tốc của nó.</p>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 21.2: So Sánh Bán Kính Quỹ Đạo Proton và Hạt Alpha ($\alpha$)</span>
+        <span class="tag">Quỹ đạo Cyclotron</span>
+      </div>
+      <p>Một hạt proton ($q_p = +e, m_p$) và một hạt alpha ($q_\alpha = +2e, m_\alpha \approx 4m_p$) được tăng tốc từ trạng thái nghỉ qua cùng một hiệu điện thế $\Delta V$, sau đó bay vuông góc vào cùng một từ trường đều $\vec{B}$. Hãy tính tỉ số bán kính quỹ đạo tròn $r_\alpha / r_p$ của chúng.</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Đáp án: $\frac{r_\alpha}{r_p} = \sqrt{2} \approx 1.41$.</strong></p>
+        <p><strong>Giải thích:</strong> Khi tăng tốc qua cùng hiệu điện thế $\Delta V$, động năng của hạt là $K = \frac{1}{2}mv^2 = |q|\Delta V \implies mv = \sqrt{2 m |q| \Delta V}$. Thay vào công thức bán kính cyclotron $r = \frac{mv}{|q|B}$:</p>
+        <div class="formula-inline-box">
+          $$r = \frac{\sqrt{2 m |q| \Delta V}}{|q| B} = \frac{1}{B}\sqrt{\frac{2 m \Delta V}{|q|}} \implies \frac{r_\alpha}{r_p} = \sqrt{\frac{m_\alpha}{m_p}\cdot\frac{q_p}{q_\alpha}} = \sqrt{\frac{4}{1}\cdot\frac{1}{2}} = \sqrt{2}$$
+        </div>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 21.3: Xác Định Dấu Hạt Tải Điện Bằng Hiệu Ứng Hall</span>
+        <span class="tag">Hiệu ứng Hall</span>
+      </div>
+      <p>Một dải vật dẫn dẹt nằm trong mặt phẳng trang giấy mang dòng điện quy ước $I$ hướng từ trái sang phải. Từ trường đều $\vec{B}$ hướng vuông góc từ ngoài đâm thẳng vào mặt trang giấy ($\otimes$). Nếu hạt tải điện tự do trong vật dẫn là <strong>electron mang điện âm</strong> ($q = -e$), cạnh trên hay cạnh dưới của dải dẫn sẽ có điện thế cao hơn?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Đáp án: Cạnh dưới có điện thế cao hơn cạnh trên.</strong></p>
+        <p><strong>Giải thích:</strong> Dòng điện quy ước hướng sang phải nghĩa là các electron ($q < 0$) trôi từ phải sang trái ($\vec{v}_d$ hướng sang trái). Áp dụng quy tắc bàn tay phải cho $\vec{v}_d \times \vec{B}$ (sang trái $\times$ đâm vào trang giấy $\to$ hướng xuống dưới), nhưng vì $q = -e < 0$ nên lực từ $\vec{F}_B = (-e)(\vec{v}_d \times \vec{B})$ hướng <strong>lên trên</strong>. Electron bị dồn về cạnh trên làm cạnh trên tích điện âm (điện thế thấp), để lại cạnh dưới thiếu electron tích điện dương (điện thế cao hơn).</p>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 21.4: Tổng Lực Từ &amp; Mômen Lực Lên Khung Dây Kín Trong Từ Trường Đều</span>
+        <span class="tag">Lực Laplace &amp; Mômen từ</span>
+      </div>
+      <p>Một khung dây phẳng kín hình dạng bất kỳ mang dòng điện không đổi $I$ đặt hoàn toàn trong một từ trường đều $\vec{B}$. Tổng hợp lực từ $\vec{F}_{\text{tổng}}$ tác dụng lên toàn bộ khung dây bằng bao nhiêu? Mômen ngẫu lực từ $\vec{\tau}$ tác dụng lên khung có nhất thiết bằng không không?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <ul>
+          <li><strong>Tổng lực từ bằng không ($\vec{F}_{\text{tổng}} = \vec{0}$):</strong> Với từ trường đều $\vec{B}$ (hằng số), tích phân lực từ dọc theo đường cong kín bất kỳ là $\vec{F}_{\text{tổng}} = \oint I (d\vec{\ell} \times \vec{B}) = I \left(\oint d\vec{\ell}\right) \times \vec{B} = \vec{0}$ vì tổng vectơ độ dời quanh vòng kín bằng không.</li>
+          <li><strong>Mômen ngẫu lực từ không nhất thiết bằng không:</strong> Dù hợp lực triệt tiêu, các lực thành phần trên các cạnh đối diện không cùng giá tác dụng nên tạo ra ngẫu lực $\vec{\tau} = \vec{\mu} \times \vec{B} \neq \vec{0}$ (trừ khi $\vec{\mu}$ song song hoặc đối song với $\vec{B}$).</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <!-- PHẦN B -->
+  <section id="phan-b">
+    <h2>Phần B: Bài tập Cơ bản &amp; Trung bình</h2>
+
+    <!-- BÀI 21.1 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 21.1: Chuyển Động Tròn &amp; Quỹ Đạo Xoắn Ốc Của Electron Trong Từ Trường Đều</span>
+        <span class="tag">Chuyển động Hạt Tích điện</span>
+      </div>
+      <p>Một electron ($m_e = 9.11 \times 10^{-31}\text{ kg}$, $|q| = e = 1.60 \times 10^{-19}\text{ C}$) bay vào vùng từ trường đều $B = 2.50 \times 10^{-3}\text{ T}$ với tốc độ $v = 4.00 \times 10^6\text{ m/s}$ theo phương hợp với vectơ cảm ứng từ $\vec{B}$ một góc $\theta = 60.0^\circ$.</p>
+      <ol>
+        <li>Tính thành phần vận tốc vuông góc $v_\perp$, thành phần song song $v_\parallel$ và bán kính quỹ đạo xoắn ốc $r$.</li>
+        <li>Tính chu kỳ quay cyclotron $T_c$ và bước xoắn $p$ (quãng đường hạt tiến dọc theo $\vec{B}$ sau mỗi vòng quay).</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 21.1</summary>
+        <p><strong>1. Các thành phần vận tốc và bán kính quỹ đạo $r$:</strong></p>
+        <div class="formula-inline-box">
+          $$v_\perp = v\sin 60.0^\circ = (4.00 \times 10^6)\frac{\sqrt{3}}{2} \approx 3.46 \times 10^6\text{ m/s}$$
+          $$v_\parallel = v\cos 60.0^\circ = (4.00 \times 10^6)(0.500) = 2.00 \times 10^6\text{ m/s}$$
+          $$r = \frac{m_e v_\perp}{e B} = \frac{(9.11 \times 10^{-31})(3.464 \times 10^6)}{(1.60 \times 10^{-19})(2.50 \times 10^{-3})} \approx 7.89 \times 10^{-3}\text{ m} = 7.89\text{ mm}$$
+        </div>
+        <p><strong>2. Chu kỳ quay $T_c$ và bước xoắn $p$:</strong></p>
+        <div class="formula-inline-box">
+          $$T_c = \frac{2\pi m_e}{e B} = \frac{2\pi (9.11 \times 10^{-31})}{(1.60 \times 10^{-19})(2.50 \times 10^{-3})} \approx 1.43 \times 10^{-8}\text{ s} = 14.3\text{ ns}$$
+          $$p = v_\parallel T_c = (2.00 \times 10^6)(1.431 \times 10^{-8}) \approx 2.86 \times 10^{-2}\text{ m} = 2.86\text{ cm}$$
+        </div>
+      </details>
+    </div>
+
+    <!-- BÀI 21.2 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 21.2: Cân Bằng Thanh Dẫn Treo Trong Từ Trường Đều (Cân Dòng Điện)</span>
+        <span class="tag">Lực Laplace</span>
+      </div>
+      <p>Một thanh đồng thẳng nằm ngang có khối lượng $m = 45.0\text{ g}$ ($0.0450\text{ kg}$) và chiều dài $\ell = 0.600\text{ m}$ được treo bằng hai sợi dây dẫn mềm nhẹ thẳng đứng tại hai đầu trong một từ trường đều $\vec{B}$ nằm ngang, vuông góc với thanh đồng, có độ lớn $B = 0.250\text{ T}$ (lấy $g = 9.80\text{ m/s}^2$).</p>
+      <ol>
+        <li>Tính cường độ dòng điện tối thiểu $I$ chạy qua thanh đồng để lực căng của hai dây treo giảm về đúng bằng không.</li>
+        <li>Nếu giữ nguyên độ lớn dòng điện ở câu (1) nhưng đảo ngược chiều dòng điện qua thanh, tính lực căng của mỗi sợi dây treo.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 21.2</summary>
+        <p><strong>1. Dòng điện $I$ để triệt tiêu lực căng dây:</strong></p>
+        <p>Để lực căng dây $T = 0$, lực từ Laplace phải hướng thẳng đứng lên trên và cân bằng với trọng lực $mg$:</p>
+        <div class="formula-inline-box">
+          $$F_B = I \ell B \sin 90^\circ = m g \implies I = \frac{m g}{\ell B} = \frac{(0.0450)(9.80)}{(0.600)(0.250)} = \frac{0.441}{0.150} = 2.94\text{ A}$$
+        </div>
+        <p><strong>2. Lực căng mỗi dây khi đảo chiều dòng điện:</strong></p>
+        <p>Khi đảo chiều dòng điện, lực từ hướng thẳng đứng xuống dưới cùng chiều trọng lực, nên tổng lực căng hai dây là $2T = mg + F_B = 2mg$:</p>
+        <div class="formula-inline-box">
+          $$2T = 2 m g \implies T = m g = (0.0450)(9.80) = 0.441\text{ N}$$
+        </div>
+      </details>
+    </div>
+
+    <!-- BÀI 21.3 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 21.3: Mômen Ngẫu Lực Từ &amp; Công Quay Khung Dây Trong Từ Trường Đều</span>
+        <span class="tag">Mômen &amp; Thế năng Từ</span>
+      </div>
+      <p>Một khung dây hình chữ nhật gồm $N = 80$ vòng dây, kích thước $10.0\text{ cm} \times 15.0\text{ cm}$, mang dòng điện $I = 0.500\text{ A}$ đặt trong từ trường đều $B = 0.400\text{ T}$.</p>
+      <ol>
+        <li>Tính độ lớn mômen lưỡng cực từ $\mu$ của khung dây và độ lớn mômen ngẫu lực từ cực đại $\tau_{\max}$ tác dụng lên khung.</li>
+        <li>Tính công của ngoại lực cần thực hiện để quay chậm khung dây từ vị trí cân bằng bền ($\theta_1 = 0^\circ$) đến vị trí góc lệch $\theta_2 = 120^\circ$.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 21.3</summary>
+        <p><strong>1. Mômen lưỡng cực từ $\mu$ và mômen ngẫu lực cực đại $\tau_{\max}$:</strong></p>
+        <p>Diện tích một vòng dây $A = (0.100\text{ m})(0.150\text{ m}) = 1.50 \times 10^{-2}\text{ m}^2$:</p>
+        <div class="formula-inline-box">
+          $$\mu = N I A = (80)(0.500)(1.50 \times 10^{-2}) = 0.600\text{ A}\cdot\text{m}^2$$
+          $$\tau_{\max} = \mu B \sin 90^\circ = (0.600)(0.400) = 0.240\text{ N}\cdot\text{m}$$
+        </div>
+        <p><strong>2. Công của ngoại lực quay khung từ $\theta_1 = 0^\circ$ đến $\theta_2 = 120^\circ$:</strong></p>
+        <div class="formula-inline-box">
+          $$W_{\text{ngoại}} = \Delta U_B = U_B(\theta_2) - U_B(\theta_1) = -\mu B \cos 120^\circ - (-\mu B \cos 0^\circ) = \mu B (1 - \cos 120^\circ) = (0.240)\big[1 - (-0.500)\big] = 0.360\text{ J}$$
+        </div>
+      </details>
+    </div>
+
+    <!-- BÀI 21.4 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 21.4: Cảm Biến Từ Trường Dựa Trên Hiệu Ứng Hall</span>
+        <span class="tag">Hiệu ứng Hall</span>
+      </div>
+      <p>Một đầu dò Hall làm bằng dải đồng mỏng có bề dày $t_{\text{dày}} = 0.150\text{ mm}$ ($1.50 \times 10^{-4}\text{ m}$), mật độ electron tự do $n = 8.49 \times 10^{28}\text{ m}^{-3}$, mang dòng điện $I = 12.0\text{ A}$ đặt vuông góc với một từ trường đều chưa biết $B$. Người ta đo được hiệu điện thế Hall ngang qua bề rộng dải dẫn là $\Delta V_H = 1.25\ \mu\text{V}$ ($1.25 \times 10^{-6}\text{ V}$). Tính độ lớn cảm ứng từ $B$.</p>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 21.4</summary>
+        <p>Từ công thức hiệu điện thế Hall $\Delta V_H = \frac{I B}{n e t_{\text{dày}}}$, suy ra cảm ứng từ $B$:</p>
+        <div class="formula-inline-box">
+          $$B = \frac{n e t_{\text{dày}} \Delta V_H}{I} = \frac{(8.49 \times 10^{28})(1.60 \times 10^{-19})(1.50 \times 10^{-4})(1.25 \times 10^{-6})}{12.0} \approx 0.212\text{ T}$$
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- PHẦN C -->
+  <section id="phan-c">
+    <h2>Phần C: Bài tập Nâng cao &amp; Tích hợp Phổ khối – Tích phân Lực từ</h2>
+
+    <!-- BÀI 21.5 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 21.5: Bộ Lọc Vận Tốc &amp; Khối Phổ Kế Tách Đồng Vị Ion</span>
+        <span class="tag tag-adv">Nâng cao • Điện – Từ Trường Kết Hợp</span>
+      </div>
+      <p>Một chùm ion mang điện tích $q = +e = 1.60 \times 10^{-19}\text{ C}$ gồm hai đồng vị khác nhau về khối lượng đi qua <strong>bộ lọc vận tốc (velocity selector)</strong> có điện trường đều $E = 2.40 \times 10^4\text{ V/m}$ vuông góc với từ trường đều $B_1 = 0.300\text{ T}$, sau đó đi vuông góc vào buồng phân tách từ trường đều $B_2 = 0.600\text{ T}$ như Hình 21.5.</p>
+
+      <figure>
+        <svg viewBox="0 0 580 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ nguyên lý bộ lọc vận tốc và khối phổ kế bán nguyệt">
+          <!-- Velocity selector plates -->
+          <rect x="45" y="45" width="130" height="8" fill="#2b6cb0"/>
+          <text x="110" y="37" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e3a8a">+ + + Bản dương</text>
+          <rect x="45" y="135" width="130" height="8" fill="#c53030"/>
+          <text x="110" y="158" text-anchor="middle" font-size="11" font-weight="bold" fill="#9b2c2c">- - - Bản âm</text>
+
+          <!-- E field arrows -->
+          <line x1="80" y1="58" x2="80" y2="128" stroke="#3182ce" stroke-width="1.4" stroke-dasharray="4,3"/>
+          <polygon points="80,128 76,120 84,120" fill="#3182ce"/>
+          <text x="92" y="75" font-size="11" font-weight="bold" fill="#2b6cb0">E⃗, B₁</text>
+
+          <!-- Incoming ion beam -->
+          <line x1="15" y1="94" x2="210" y2="94" stroke="#2f855a" stroke-width="2.4"/>
+          <polygon points="210,94 201,89 201,99" fill="#2f855a"/>
+          <text x="135" y="88" font-size="11" font-weight="bold" fill="#22543d">v = E/B₁</text>
+
+          <!-- Slit wall -->
+          <line x1="215" y1="20" x2="215" y2="86" stroke="#1e293b" stroke-width="4"/>
+          <line x1="215" y1="102" x2="215" y2="175" stroke="#1e293b" stroke-width="4"/>
+
+          <!-- Mass spec region B2 -->
+          <rect x="218" y="20" width="320" height="155" fill="#ebf8ff" opacity="0.55"/>
+          <text x="465" y="42" font-size="12" font-weight="bold" fill="#1e3a8a">Buồng B₂ (⊙)</text>
+
+          <!-- Semicircle paths -->
+          <path d="M 215,94 A 30,30 0 0,0 215,154" fill="none" stroke="#dd6b20" stroke-width="2.2"/>
+          <circle cx="215" cy="154" r="3.5" fill="#dd6b20"/>
+          <text x="262" y="138" font-size="11" font-weight="bold" fill="#c05621">m₁ (2r₁)</text>
+
+          <path d="M 215,94 A 38,38 0 0,0 215,170" fill="none" stroke="#9b2c2c" stroke-width="2.2" stroke-dasharray="5,3"/>
+          <circle cx="215" cy="170" r="3.5" fill="#9b2c2c"/>
+          <text x="268" y="166" font-size="11" font-weight="bold" fill="#9b2c2c">m₂ (2r₂)</text>
+        </svg>
+        <figcaption><strong>Hình 21.5:</strong> Các ion có vận tốc $v = E/B_1$ đi thẳng qua khe hẹp vào từ trường đều $B_2$, vẽ quỹ đạo nửa đường tròn đập vào tấm dò tại khoảng cách $d = 2r$ tỉ lệ thuận với khối lượng $m$.</figcaption>
+      </figure>
+
+      <ol>
+        <li>Tính tốc độ $v$ của các ion truyền thẳng không lệch qua bộ lọc vận tốc.</li>
+        <li>Trên tấm phim dò đặt dọc theo tường khe hẹp, vệt của đồng vị thứ nhất có khối lượng $m_1 = 3.32 \times 10^{-26}\text{ kg}$ xuất hiện cách khe hẹp một khoảng $d_1 = 2r_1$, còn vệt của đồng vị thứ hai cách khe một khoảng $d_2 = d_1 + 1.11\text{ cm}$. Tính $d_1$ và khối lượng $m_2$ của đồng vị thứ hai.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 21.5</summary>
+        <p><strong>1. Tốc độ chọn lọc qua bộ lọc vận tốc:</strong></p>
+        <p>Để ion bay thẳng không lệch, lực điện và lực từ trong bộ lọc vận tốc phải cân bằng ($q E = q v B_1$):</p>
+        <div class="formula-inline-box">
+          $$v = \frac{E}{B_1} = \frac{2.40 \times 10^4\text{ V/m}}{0.300\text{ T}} = 8.00 \times 10^4\text{ m/s}$$
+        </div>
+        <p><strong>2. Khoảng cách $d_1$ và khối lượng đồng vị $m_2$:</strong></p>
+        <p>Trong buồng từ trường $B_2$, đường kính quỹ đạo nửa đường tròn là $d = 2r = \frac{2 m v}{q B_2}$:</p>
+        <div class="formula-inline-box">
+          $$d_1 = \frac{2 m_1 v}{e B_2} = \frac{2 (3.32 \times 10^{-26})(8.00 \times 10^4)}{(1.60 \times 10^{-19})(0.600)} \approx 0.0553\text{ m} = 5.53\text{ cm}$$
+          $$\Delta d = d_2 - d_1 = \frac{2 (m_2 - m_1) v}{e B_2} \implies m_2 - m_1 = \frac{e B_2 \Delta d}{2 v} = \frac{(1.60 \times 10^{-19})(0.600)(0.0111)}{2 (8.00 \times 10^4)} \approx 0.666 \times 10^{-26}\text{ kg}$$
+          $$m_2 = 3.32 \times 10^{-26} + 0.666 \times 10^{-26} \approx 3.99 \times 10^{-26}\text{ kg}$$
+        </div>
+      </details>
+    </div>
+
+    <!-- BÀI 21.6 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 21.6: Tích Phân Lực Từ Tác Dụng Lên Vòng Dây Bán Nguyệt Trong Từ Trường Đều</span>
+        <span class="tag tag-adv">Nâng cao • Tích phân Lực Laplace</span>
+      </div>
+      <p>Một sợi dây dẫn cứng uốn thành nửa đường tròn bán kính $R$ nằm trong mặt phẳng $xy$ (từ góc $\theta = 0$ tại điểm $(R, 0)$ đến $\theta = \pi$ tại điểm $(-R, 0)$), mang dòng điện $I$ chạy ngược chiều kim đồng hồ. Đặt dây trong từ trường đều $\vec{B} = B_0 \hat{k}$ hướng dọc theo trục $+z$.</p>
+      <ol>
+        <li>Thiết lập biểu thức vi phân lực từ $d\vec{F}_B = I(d\vec{\ell} \times \vec{B})$ tác dụng lên một phần tử cung $d\ell = R\,d\theta$ tại vị trí góc $\theta$.</li>
+        <li>Tính tích phân theo $\theta$ từ $0$ đến $\pi$ để tìm vectơ hợp lực từ $\vec{F}_B$ tác dụng lên nửa vòng dây, và kiểm chứng rằng kết quả này trùng khớp với lực từ tác dụng lên một đoạn dây thẳng nối trực tiếp hai đầu mút của cung dây.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 21.6</summary>
+        <p><strong>1. Vi phân lực từ $d\vec{F}_B$:</strong></p>
+        <p>Tại góc $\theta$, vectơ tiếp tuyến đơn vị theo chiều ngược chiều kim đồng hồ là $\hat{t} = -\sin\theta\,\hat{i} + \cos\theta\,\hat{j}$, nên $d\vec{\ell} = R\,d\theta(-\sin\theta\,\hat{i} + \cos\theta\,\hat{j})$. Tính tích có hướng với $\vec{B} = B_0 \hat{k}$ (lưu ý $\hat{i} \times \hat{k} = -\hat{j}$ và $\hat{j} \times \hat{k} = \hat{i}$):</p>
+        <div class="formula-inline-box">
+          $$d\vec{F}_B = I (d\vec{\ell} \times B_0\hat{k}) = I B_0 R\,d\theta \big(\cos\theta\,\hat{i} + \sin\theta\,\hat{j}\big)$$
+        </div>
+        <p><strong>2. Tích phân hợp lực từ $\vec{F}_B$:</strong></p>
+        <div class="formula-inline-box">
+          $$\vec{F}_B = I B_0 R \left[ \left(\int_0^\pi \cos\theta\,d\theta\right)\hat{i} + \left(\int_0^\pi \sin\theta\,d\theta\right)\hat{j} \right] = I B_0 R \Big[ \big[\sin\theta\big]_0^\pi \hat{i} + \big[-\cos\theta\big]_0^\pi \hat{j} \Big] = 2 I R B_0\,\hat{j}$$
+        </div>
+        <p><em>Kiểm chứng:</em> Vectơ nối trực tiếp từ điểm đầu $(R, 0)$ đến điểm cuối $(-R, 0)$ là $\vec{L}_{\text{hiệu dụng}} = -2R\,\hat{i}$, cho lực từ $\vec{F}_B = I(\vec{L}_{\text{hiệu dụng}} \times B_0\hat{k}) = I(-2R\,\hat{i} \times B_0\hat{k}) = 2 I R B_0\,\hat{j}$ — hoàn toàn trùng khớp!</p>
+      </details>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Phần III, Chương 21 (Bài tập &amp; Lời giải)
+</footer>
+
+</body>
+</html>

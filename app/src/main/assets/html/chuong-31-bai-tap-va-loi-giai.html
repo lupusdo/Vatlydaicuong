@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chương 31 (Phần 2): Bài tập &amp; Lời giải Chi tiết — Cơ Học Lượng Tử Một Chiều</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlClass: 'tex2jax_ignore',
+        processHtmlClass: 'tex2jax_process'
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --primary: #1a365d;
+      --secondary: #2b6cb0;
+      --accent: #dd6b20;
+      --green: #2f855a;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --sol-bg: #f0fdf4;
+      --sol-border: #38a169;
+      --concept-bg: #ebf8ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.72;
+      color: var(--text);
+      background-color: var(--bg);
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2b6cb0);
+      color: #fff;
+      padding: 2.1rem 1.5rem;
+      border-bottom: 4px solid var(--accent);
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 1.2rem 1.2rem 3rem;
+    }
+    header .container { padding: 0; }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.6rem;
+    }
+    h1 {
+      margin: 0.2rem 0 0.6rem;
+      font-size: 1.9rem;
+      line-height: 1.3;
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 1.02rem;
+      opacity: 0.92;
+    }
+    nav.toc {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.4rem;
+      margin: 1.4rem 0 2rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    nav.toc h2 {
+      margin: 0 0 0.6rem;
+      font-size: 1.08rem;
+      color: var(--primary);
+      border: none;
+      padding: 0;
+    }
+    nav.toc ul {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+    nav.toc li { margin-bottom: 0.35rem; }
+    nav.toc a {
+      color: var(--secondary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav.toc a:hover { text-decoration: underline; }
+    section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.6rem 1.8rem;
+      margin-bottom: 1.6rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    h2 {
+      color: var(--primary);
+      font-size: 1.4rem;
+      margin-top: 0;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    .problem-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 1.25rem 1.4rem;
+      margin: 1.3rem 0;
+      background: #ffffff;
+    }
+    .problem-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.7rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+    .problem-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--primary);
+    }
+    .tag {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      background: var(--concept-bg);
+      color: var(--secondary);
+    }
+    .tag-adv {
+      background: #fffaf0;
+      color: #c05621;
+    }
+    details.solution {
+      margin-top: 0.9rem;
+      background: var(--sol-bg);
+      border-left: 4px solid var(--sol-border);
+      border-radius: 0 8px 8px 0;
+      padding: 0.85rem 1.15rem;
+    }
+    details.solution summary {
+      font-weight: 700;
+      color: #22543d;
+      cursor: pointer;
+      user-select: none;
+      padding: 0.2rem 0;
+    }
+    details.solution[open] summary {
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid #bbf7d0;
+    }
+    .formula-inline-box {
+      background: #ffffff;
+      border: 1px solid #bbf7d0;
+      border-radius: 6px;
+      padding: 0.65rem 0.95rem;
+      margin: 0.7rem 0;
+      overflow-x: auto;
+    }
+    figure {
+      margin: 1.2rem 0;
+      padding: 0.9rem;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-align: center;
+    }
+    figcaption {
+      margin-top: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: left;
+    }
+    svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 1.5rem 1rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+    @media (max-width: 680px) {
+      section { padding: 1.2rem 1.1rem; }
+      .problem-card { padding: 1rem 1.05rem; }
+      h1 { font-size: 1.52rem; }
+    }
+  </style>
+</head>
+<body class="tex2jax_process">
+
+<header>
+  <div class="container">
+    <span class="badge">PHẦN IV: QUANG HỌC &amp; VẬT LÝ HIỆN ĐẠI • CHƯƠNG 31 (BÀI TẬP &amp; LỜI GIẢI)</span>
+    <h1>Bài tập &amp; Lời giải Chi tiết: Cơ Học Lượng Tử Một Chiều</h1>
+    <p class="subtitle">Hệ thống câu hỏi định tính và 6 bài toán phân hóa từ cơ bản đến nâng cao về chuẩn hóa hàm sóng và quy tắc xác suất Born, giá trị kỳ vọng $\langle x \rangle$, phổ năng lượng và chuyển dời bức xạ trong giếng thế vô hạn 1D, dao động tử điều hòa lượng tử, trạng thái chồng chập không dừng và hiệu ứng xuyên hầm lượng tử qua rào thế hữu hạn.</p>
+  </div>
+</header>
+
+<div class="container">
+
+  <nav class="toc">
+    <h2>Mục lục Hệ thống Bài tập Chương 31</h2>
+    <ul>
+      <li><a href="#phan-a">Phần A: Câu hỏi Định tính &amp; Kiểm tra Bản chất Cơ học Lượng tử (4 câu)</a></li>
+      <li><a href="#phan-b">Phần B: Bài tập Cơ bản &amp; Trung bình (Bài 31.1 – 31.4)</a></li>
+      <li><a href="#phan-c">Phần C: Bài tập Nâng cao &amp; Chồng Chập Trạng Thái – Xuyên Hầm (Bài 31.5 – 31.6)</a></li>
+    </ul>
+  </nav>
+
+  <!-- PHẦN A -->
+  <section id="phan-a">
+    <h2>Phần A: Câu hỏi Định tính &amp; Kiểm tra Bản chất Cơ học Lượng tử</h2>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 31.1: Ý Nghĩa Vật Lý Của Các Nút Sóng Trong Giếng Thế Vô Hạn</span>
+        <span class="tag">Giếng thế vô hạn 1D</span>
+      </div>
+      <p>Ở trạng thái kích thích thứ nhất ($n = 2$) của hạt trong giếng thế vô hạn bề rộng $L$, mật độ xác suất $|\psi_2(x)|^2 = \frac{2}{L}\sin^2\left(\frac{2\pi x}{L}\right)$ triệt tiêu tại điểm chính giữa giếng $x = L/2$. Làm thế nào hạt có thể đi từ nửa trái ($0 < x < L/2$) sang nửa phải ($L/2 < x < L$) mà không bao giờ được tìm thấy tại đúng điểm $x = L/2$?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Đáp án: Hạt lượng tử không chuyển động theo một quỹ đạo cổ điển liên tục $x(t)$ đi qua điểm $x = L/2$; hàm sóng $\psi_2(x)$ trải rộng đồng thời trên toàn bộ giếng từ $0$ đến $L$.</strong></p>
+        <p><strong>Giải thích:</strong> Phép đo vị trí trên một tập hợp lớn các hạt chuẩn bị ở trạng thái $\psi_2$ cho xác suất tìm thấy hạt ở nửa trái là $50\%$, ở nửa phải là $50\%$, và xác suất tìm thấy trong một khoảng vô cùng nhỏ $dx$ quanh $x = L/2$ bằng $0$ (tương tự nút sóng dừng trên sợi dây đàn hồi). Câu hỏi "hạt đi xuyên qua nút bằng cách nào" áp đặt khái niệm quỹ đạo cổ điển vốn không tồn tại trong cơ học lượng tử.</p>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 31.2: Tại Sao Năng Lượng Điểm Không ($E_1 > 0$) Lại Tồn Tại Ở Nhiệt Độ Không Tuyệt Đối ($0\text{ K}$)?</span>
+        <span class="tag">Năng lượng điểm không</span>
+      </div>
+      <p>Cả hạt trong giếng thế vô hạn ($E_1 = \frac{h^2}{8mL^2}$) lẫn dao động tử điều hòa lượng tử ($E_0 = \frac{1}{2}\hbar\omega$) đều có mức năng lượng cơ bản dương nghiêm ngặt ngay cả ở nhiệt độ $T = 0\text{ K}$. Giải thích tại sao trạng thái có năng lượng bằng $0$ bị cấm.</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Đáp án: Nếu $E = 0$ trong giếng thế có $U = 0$ (hoặc tại đáy hố thế điều hòa), hạt sẽ đứng yên tuyệt đối ($p = 0 \implies \Delta p = 0$) tại một vùng không gian hữu hạn ($\Delta x$ hữu hạn), vi phạm trực tiếp nguyên lý bất định Heisenberg $\Delta x\,\Delta p \ge \hbar/2$.</strong></p>
+        <p><strong>Giải thích:</strong> Về mặt toán học của phương trình Schrödinger, $E = 0$ trong giếng thế vô hạn cho nghiệm $\psi(x) = Ax + B$; áp đặt điều kiện biên $\psi(0) = \psi(L) = 0$ dẫn tới $A = B = 0 \implies \psi(x) \equiv 0$, nghĩa là không tồn tại hạt nào trong giếng.</p>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 31.3: Sự Khác Biệt Giữa Trạng Thái Riêng Năng Lượng Và Trạng Thái Chồng Chập</span>
+        <span class="tag">Phương trình Schrödinger</span>
+      </div>
+      <p>Cho một hạt ở trạng thái chồng chập tuyến tính $\Psi(x, t) = \frac{1}{\sqrt{2}}\psi_1(x)e^{-iE_1 t/\hbar} + \frac{1}{\sqrt{2}}\psi_2(x)e^{-iE_2 t/\hbar}$ của hai trạng thái dừng khác năng lượng ($E_1 \ne E_2$). Mật độ xác suất $|\Psi(x, t)|^2$ có còn đứng yên theo thời gian nữa không? Nếu không, nó dao động với tần số góc bằng bao nhiêu?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Đáp án: Không; mật độ xác suất $|\Psi(x, t)|^2$ dao động tuần hoàn theo thời gian với tần số góc phách lượng tử $\omega_{21} = \frac{E_2 - E_1}{\hbar}$.</strong></p>
+        <p><strong>Giải thích:</strong> Khai triển bình phương môđun:
+        $$|\Psi(x, t)|^2 = \frac{1}{2}|\psi_1(x)|^2 + \frac{1}{2}|\psi_2(x)|^2 + \psi_1(x)\psi_2(x)\cos\!\left(\frac{E_2 - E_1}{\hbar}t\right)$$
+        Số hạng giao thoa $\cos(\omega_{21} t)$ làm phân bố xác suất lắc lư qua lại trong giếng, tạo ra mômen lưỡng cực điện dao động phát xạ photon có tần số $f = \frac{E_2 - E_1}{h}$.</p>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 31.4: Tính Nhạy Cảm Hàm Mũ Của Xuyên Hầm Lượng Tử Trong Kính Hiển Vi STM</span>
+        <span class="tag">Xuyên hầm lượng tử</span>
+      </div>
+      <p>Trong kính hiển vi quét chui hầm (STM), giả sử tham số suy giảm của hàm sóng electron trong khe chân không giữa đầu mũi kim và bề mặt mẫu là $\alpha = 10.0\text{ nm}^{-1}$. Khi đầu mũi kim dịch chuyển lại gần bề mặt thêm một khoảng cực nhỏ $\Delta a = -0.10\text{ nm}$ (đường kính của một nguyên tử nhỏ), dòng điện xuyên hầm $I \propto T \approx e^{-2\alpha a}$ thay đổi bao nhiêu lần?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Đáp án: Dòng điện xuyên hầm tăng lên $e^2 \approx 7.39$ lần ($+639\%$).</strong></p>
+        <p><strong>Giải thích:</strong> Tỉ số dòng điện lúc sau và lúc đầu là $\frac{I'}{I} = \frac{e^{-2\alpha(a - 0.10)}}{e^{-2\alpha a}} = e^{2(10.0)(0.10)} = e^{2.0} \approx 7.39$. Chính độ nhạy khổng lồ này cho phép STM phân giải từng nguyên tử riêng lẻ trên bề mặt vật rắn.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- PHẦN B -->
+  <section id="phan-b">
+    <h2>Phần B: Bài tập Cơ bản &amp; Trung bình</h2>
+
+    <!-- BÀI 31.1 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 31.1: Chuẩn Hóa Hàm Sóng &amp; Tính Xác Suất Tìm Thấy Hạt</span>
+        <span class="tag">Chuẩn hóa &amp; Quy tắc Born</span>
+      </div>
+      <p>Tại thời điểm $t = 0$, một hạt chuyển động dọc theo trục $x$ được mô tả bởi hàm sóng dừng $\psi(x) = A\,e^{-|x|/b}$, trong đó $b > 0$ là một hằng số độ dài đã biết và $A$ là hằng số thực dương.</p>
+      <ol>
+        <li>Xác định hằng số chuẩn hóa $A$ theo $b$.</li>
+        <li>Tính xác suất tìm thấy hạt nằm trong khoảng $-b \le x \le +b$.</li>
+        <li>Tìm giá trị kỳ vọng của vị trí $\langle x \rangle$ và giá trị kỳ vọng của bình phương vị trí $\langle x^2 \rangle$.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 31.1</summary>
+        <p><strong>1. Xác định hằng số chuẩn hóa $A$:</strong></p>
+        <p>Áp dụng điều kiện chuẩn hóa $\int_{-\infty}^{+\infty} |\psi(x)|^2\,dx = 1$ (vì $|\psi(x)|^2 = A^2 e^{-2|x|/b}$ là hàm chẵn):</p>
+        <div class="formula-inline-box">
+          $$2\int_0^\infty A^2 e^{-2x/b}\,dx = 2A^2 \left[-\frac{b}{2}e^{-2x/b}\right]_0^\infty = A^2 b = 1 \implies A = \frac{1}{\sqrt{b}}$$
+        </div>
+        <p><strong>2. Xác suất tìm thấy hạt trong khoảng $[-b, +b]$:</strong></p>
+        <div class="formula-inline-box">
+          $$P(-b \le x \le b) = 2\int_0^b \frac{1}{b}e^{-2x/b}\,dx = \left[-e^{-2x/b}\right]_0^b = 1 - e^{-2} \approx 1 - 0.1353 = 0.8647 \quad (86.5\%)$$
+        </div>
+        <p><strong>3. Giá trị kỳ vọng $\langle x \rangle$ và $\langle x^2 \rangle$:</strong></p>
+        <div class="formula-inline-box">
+          $$\langle x \rangle = \int_{-\infty}^{+\infty} x\,\frac{1}{b}e^{-2|x|/b}\,dx = 0 \quad (\text{tích phân hàm lẻ trên miền đối xứng})$$
+          $$\langle x^2 \rangle = 2\int_0^\infty x^2\,\frac{1}{b}e^{-2x/b}\,dx = \frac{2}{b}\cdot 2!\left(\frac{b}{2}\right)^3 = \frac{b^2}{2}$$
+        </div>
+      </details>
+    </div>
+
+    <!-- BÀI 31.2 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 31.2: Phổ Năng Lượng &amp; Bước Sóng Phát Xạ Của Electron Trong Giếng Thế Vô Hạn</span>
+        <span class="tag">Giếng thế vô hạn 1D</span>
+      </div>
+      <p>Một electron ($m_e = 9.109 \times 10^{-31}\text{ kg}$) bị giam trong một giếng thế vô hạn một chiều (mô hình chấm lượng tử 1D) có bề rộng $L = 0.500\text{ nm}$ ($5.00 \times 10^{-10}\text{ m}$). Cho $h = 6.626 \times 10^{-34}\text{ J}\cdot\text{s}$, $c = 3.00 \times 10^8\text{ m/s}$ và $1\text{ eV} = 1.602 \times 10^{-19}\text{ J}$.</p>
+      <ol>
+        <li>Tính năng lượng trạng thái cơ bản $E_1$ và hai mức kích thích đầu tiên $E_2$, $E_3$ của electron (theo đơn vị $\text{eV}$).</li>
+        <li>Tính bước sóng $\lambda_{3\to 1}$ của photon phát ra khi electron chuyển trực tiếp từ mức $n = 3$ về mức cơ bản $n = 1$.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 31.2</summary>
+        <p><strong>1. Các mức năng lượng $E_1$, $E_2$, $E_3$:</strong></p>
+        <div class="formula-inline-box">
+          $$E_1 = \frac{h^2}{8m_e L^2} = \frac{(6.626 \times 10^{-34}\text{ J}\cdot\text{s})^2}{8(9.109 \times 10^{-31}\text{ kg})(5.00 \times 10^{-10}\text{ m})^2} = 2.410 \times 10^{-19}\text{ J} \approx 1.504\text{ eV}$$
+          $$E_2 = 4E_1 \approx 6.02\text{ eV}, \qquad E_3 = 9E_1 \approx 13.54\text{ eV}$$
+        </div>
+        <p><strong>2. Bước sóng photon phát xạ trong chuyển dời $n = 3 \to n = 1$:</strong></p>
+        <div class="formula-inline-box">
+          $$\Delta E = E_3 - E_1 = 8E_1 = 8(1.504\text{ eV}) = 12.03\text{ eV} \implies \lambda_{3\to 1} = \frac{hc}{\Delta E} = \frac{1240\text{ eV}\cdot\text{nm}}{12.03\text{ eV}} \approx 103\text{ nm}\ (\text{tử ngoại xa})$$
+        </div>
+      </details>
+    </div>
+
+    <!-- BÀI 31.3 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 31.3: Dao Động Tử Điều Hòa Lượng Tử — Phân Tử Carbon Monoxide ($\text{CO}$)</span>
+        <span class="tag">Dao động tử điều hòa lượng tử</span>
+      </div>
+      <p>Dao động kéo giãn dọc trục liên kết của phân tử carbon monoxide ($\text{CO}$) được mô hình hóa như một dao động tử điều hòa lượng tử một chiều có khối lượng rút gọn $\mu = 1.139 \times 10^{-26}\text{ kg}$ và hằng số lực liên kết hóa học $k = 1902\text{ N/m}$. Cho $\hbar = 1.055 \times 10^{-34}\text{ J}\cdot\text{s}$ và $c = 3.00 \times 10^8\text{ m/s}$.</p>
+      <ol>
+        <li>Tính tần số góc dao động riêng $\omega$ và năng lượng điểm không $E_0 = \frac{1}{2}\hbar\omega$ (theo $\text{eV}$) của phân tử $\text{CO}$.</li>
+        <li>Tính bước sóng $\lambda$ (theo $\mu\text{m}$) của bức xạ hồng ngoại bị phân tử hấp thụ khi chuyển từ trạng thái cơ bản ($n = 0$) lên trạng thái kích thích thứ nhất ($n = 1$).</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 31.3</summary>
+        <p><strong>1. Tần số góc $\omega$ và năng lượng điểm không $E_0$:</strong></p>
+        <div class="formula-inline-box">
+          $$\omega = \sqrt{\frac{k}{\mu}} = \sqrt{\frac{1902\text{ N/m}}{1.139 \times 10^{-26}\text{ kg}}} \approx 4.086 \times 10^{14}\text{ rad/s}$$
+          $$E_0 = \frac{1}{2}\hbar\omega = \frac{1}{2}(1.055 \times 10^{-34}\text{ J}\cdot\text{s})(4.086 \times 10^{14}\text{ rad/s}) = 2.155 \times 10^{-20}\text{ J} \approx 0.1345\text{ eV}$$
+        </div>
+        <p><strong>2. Bước sóng hồng ngoại hấp thụ ($n = 0 \to n = 1$):</strong></p>
+        <div class="formula-inline-box">
+          $$\Delta E = E_1 - E_0 = \hbar\omega = 2E_0 = 0.2691\text{ eV} \implies \lambda = \frac{hc}{\Delta E} = \frac{1.240\text{ eV}\cdot\mu\text{m}}{0.2691\text{ eV}} \approx 4.61\ \mu\text{m}$$
+        </div>
+      </details>
+    </div>
+
+    <!-- BÀI 31.4 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 31.4: Tính Hệ Số Xuyên Hầm Lượng Tử Của Electron Qua Rào Thế</span>
+        <span class="tag">Xuyên hầm lượng tử</span>
+      </div>
+      <p>Một chùm electron có động năng $E = 4.00\text{ eV}$ truyền tới một rào thế vuông góc có chiều cao $U_0 = 9.00\text{ eV}$ và bề rộng $a = 0.250\text{ nm}$ ($2.50 \times 10^{-10}\text{ m}$). Cho $m_e = 9.109 \times 10^{-31}\text{ kg}$, $\hbar = 1.055 \times 10^{-34}\text{ J}\cdot\text{s}$ và $1\text{ eV} = 1.602 \times 10^{-19}\text{ J}$.</p>
+      <ol>
+        <li>Tính hệ số suy giảm không gian $\alpha = \frac{\sqrt{2m_e(U_0 - E)}}{\hbar}$ (theo đơn vị $\text{nm}^{-1}$) bên trong rào thế.</li>
+        <li>Ước lượng xác suất xuyên hầm $T \approx e^{-2\alpha a}$ của electron qua rào thế này.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 31.4</summary>
+        <p><strong>1. Hệ số suy giảm không gian $\alpha$:</strong></p>
+        <p>Chênh lệch năng lượng là $U_0 - E = 9.00 - 4.00 = 5.00\text{ eV} = 8.01 \times 10^{-19}\text{ J}$:</p>
+        <div class="formula-inline-box">
+          $$\alpha = \frac{\sqrt{2(9.109 \times 10^{-31}\text{ kg})(8.01 \times 10^{-19}\text{ J})}}{1.055 \times 10^{-34}\text{ J}\cdot\text{s}} = \frac{1.208 \times 10^{-24}}{1.055 \times 10^{-34}} \approx 1.145 \times 10^{10}\text{ m}^{-1} = 11.45\text{ nm}^{-1}$$
+        </div>
+        <p><strong>2. Xác suất xuyên hầm $T$:</strong></p>
+        <div class="formula-inline-box">
+          $$2\alpha a = 2(11.45\text{ nm}^{-1})(0.250\text{ nm}) = 5.725 \implies T \approx e^{-5.725} \approx 3.26 \times 10^{-3} \quad (0.326\%)$$
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- PHẦN C -->
+  <section id="phan-c">
+    <h2>Phần C: Bài tập Nâng cao &amp; Chồng Chập Trạng Thái – Xuyên Hầm</h2>
+
+    <!-- BÀI 31.5 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 31.5: Xác Suất Trong Vùng Không Đối Xứng &amp; Bất Định Vị Trí Trong Giếng Thế Vô Hạn</span>
+        <span class="tag tag-adv">Nâng cao • Phân tích Hàm sóng &amp; Bất định</span>
+      </div>
+      <p>Một hạt khối lượng $m$ ở trạng thái kích thích thứ nhất ($n = 2$) trong giếng thế vô hạn một chiều $0 < x < L$, có hàm sóng dừng $\psi_2(x) = \sqrt{\frac{2}{L}}\sin\left(\frac{2\pi x}{L}\right)$.</p>
+
+      <figure>
+        <svg viewBox="0 0 580 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Đồ thị mật độ xác suất |psi_2(x)|^2 trong giếng thế vô hạn 1D từ x = 0 đến x = L và miền tích phân từ 0 đến L/4">
+          <!-- Axes -->
+          <line x1="65" y1="138" x2="525" y2="138" stroke="#334155" stroke-width="1.5"/>
+          <line x1="80" y1="145" x2="80" y2="22" stroke="#334155" stroke-width="1.5"/>
+          <line x1="500" y1="145" x2="500" y2="22" stroke="#334155" stroke-width="1.5"/>
+
+          <!-- Shaded region from x = 0 (80) to x = L/4 (185) -->
+          <path d="M 80,138 C 120,138 145,35 185,35 L 185,138 Z" fill="#bfdbfe" opacity="0.8"/>
+
+          <!-- Probability density |psi_2(x)|^2 = (2/L) sin^2(2*pi*x/L) -->
+          <path d="M 80,138 C 120,138 145,35 185,35 C 225,35 250,138 290,138 C 330,138 355,35 395,35 C 435,35 460,138 500,138" fill="none" stroke="#1e3a8a" stroke-width="2.4"/>
+
+          <!-- Labels -->
+          <line x1="185" y1="35" x2="185" y2="138" stroke="#2b6cb0" stroke-width="1.2" stroke-dasharray="4,3"/>
+          <text x="80" y="155" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#334155">0</text>
+          <text x="185" y="155" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1e3a8a">L/4</text>
+          <text x="290" y="155" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#334155">L/2</text>
+          <text x="395" y="155" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#334155">3L/4</text>
+          <text x="500" y="155" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#334155">L</text>
+          <text x="415" y="28" font-size="10.5" font-weight="bold" fill="#1e3a8a">|ψ₂(x)|² = (2/L) sin²(2πx/L)</text>
+          <text x="145" y="102" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e40af">P = 1/4</text>
+        </svg>
+        <figcaption><strong>Hình 31.5:</strong> Mật độ xác suất $|\psi_2(x)|^2$ đạt cực đại tại $x = L/4$ và $x = 3L/4$; diện tích phần tô đậm trên $[0, L/4]$ bằng đúng $1/4$ tổng diện tích dưới đường cong.</figcaption>
+      </figure>
+
+      <ol>
+        <li>Tính xác suất tìm thấy hạt nằm trong một phần tư đầu tiên của giếng, tức $0 \le x \le \frac{L}{4}$.</li>
+        <li>Tính giá trị kỳ vọng $\langle x \rangle$, $\langle x^2 \rangle$ và độ bất định vị trí $\Delta x = \sqrt{\langle x^2 \rangle - \langle x \rangle^2}$ của hạt ở trạng thái $n = 2$.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 31.5</summary>
+        <p><strong>1. Xác suất tìm thấy hạt trong khoảng $0 \le x \le L/4$:</strong></p>
+        <p>Sử dụng công thức hạ bậc $\sin^2\theta = \frac{1 - \cos 2\theta}{2}$:</p>
+        <div class="formula-inline-box">
+          $$P\!\left(0 \le x \le \frac{L}{4}\right) = \int_0^{L/4} \frac{2}{L}\sin^2\!\left(\frac{2\pi x}{L}\right)dx = \frac{1}{L}\int_0^{L/4} \left[1 - \cos\!\left(\frac{4\pi x}{L}\right)\right]dx = \frac{1}{L}\left[x - \frac{L}{4\pi}\sin\!\left(\frac{4\pi x}{L}\right)\right]_0^{L/4} = \frac{1}{4} = 0.25$$
+        </div>
+        <p><strong>2. Giá trị kỳ vọng và độ bất định vị trí $\Delta x$:</strong></p>
+        <p>Do tính đối xứng của $|\psi_2(x)|^2$ quanh tâm giếng $x = L/2$, ta có ngay $\langle x \rangle = \frac{L}{2}$. Tính $\langle x^2 \rangle$ bằng tích phân từng phần:</p>
+        <div class="formula-inline-box">
+          $$\langle x^2 \rangle = \frac{2}{L}\int_0^L x^2\sin^2\!\left(\frac{2\pi x}{L}\right)dx = \frac{1}{L}\int_0^L x^2\left[1 - \cos\!\left(\frac{4\pi x}{L}\right)\right]dx = L^2\left(\frac{1}{3} - \frac{1}{8\pi^2}\right)$$
+          $$\Delta x = \sqrt{\langle x^2 \rangle - \langle x \rangle^2} = L\sqrt{\frac{1}{3} - \frac{1}{8\pi^2} - \frac{1}{4}} = L\sqrt{\frac{1}{12} - \frac{1}{8\pi^2}} \approx 0.266\,L$$
+        </div>
+      </details>
+    </div>
+
+    <!-- BÀI 31.6 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 31.6: Trạng Thái Chồng Chập Không Dừng &amp; Xác Suất Đo Năng Lượng</span>
+        <span class="tag tag-adv">Nâng cao • Tiên đề Đo lường Lượng tử</span>
+      </div>
+      <p>Tại thời điểm $t = 0$, một hạt khối lượng $m$ trong giếng thế vô hạn bề rộng $L$ được chuẩn bị ở trạng thái hàm sóng $\Psi(x, 0) = A\left[3\psi_1(x) + 4i\,\psi_2(x)\right]$, trong đó $\psi_1(x)$ và $\psi_2(x)$ là hai hàm riêng đã chuẩn hóa và trực giao ứng với hai mức năng lượng $E_1$ và $E_2 = 4E_1$.</p>
+      <ol>
+        <li>Xác định hằng số chuẩn hóa thực dương $A$ và viết biểu thức hàm sóng $\Psi(x, t)$ tại thời điểm $t > 0$ bất kỳ.</li>
+        <li>Nếu thực hiện phép đo năng lượng của hạt tại thời điểm $t$, những giá trị năng lượng nào có thể thu được và xác suất tương ứng là bao nhiêu? Tính giá trị kỳ vọng năng lượng $\langle E \rangle$ theo $E_1$.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 31.6</summary>
+        <p><strong>1. Hằng số chuẩn hóa $A$ và hàm sóng phụ thuộc thời gian $\Psi(x, t)$:</strong></p>
+        <p>Nhờ tính trực chuẩn $\int_0^L \psi_m^*(x)\psi_n(x)\,dx = \delta_{mn}$, điều kiện chuẩn hóa cho:</p>
+        <div class="formula-inline-box">
+          $$\int_0^L |\Psi(x, 0)|^2\,dx = A^2\left(|3|^2 + |4i|^2\right) = A^2(9 + 16) = 25A^2 = 1 \implies A = \frac{1}{5} = 0.20$$
+          $$\Psi(x, t) = \frac{3}{5}\psi_1(x)e^{-iE_1 t/\hbar} + \frac{4i}{5}\psi_2(x)e^{-i(4E_1)t/\hbar}$$
+        </div>
+        <p><strong>2. Kết quả đo năng lượng, xác suất và giá trị kỳ vọng $\langle E \rangle$:</strong></p>
+        <div class="formula-inline-box">
+          $$P(E_1) = \left|\frac{3}{5}\right|^2 = \frac{9}{25} = 0.36\ (36\%), \qquad P(E_2 = 4E_1) = \left|\frac{4i}{5}\right|^2 = \frac{16}{25} = 0.64\ (64\%)$$
+          $$\langle E \rangle = P(E_1)E_1 + P(E_2)E_2 = \frac{9}{25}E_1 + \frac{16}{25}(4E_1) = \frac{73}{25}E_1 = 2.92\,E_1$$
+        </div>
+      </details>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Phần IV, Chương 31 (Bài tập &amp; Lời giải)
+</footer>
+
+</body>
+</html>

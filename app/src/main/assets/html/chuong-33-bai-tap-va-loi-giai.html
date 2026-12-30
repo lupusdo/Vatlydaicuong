@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chương 33 (Phần 2): Bài tập &amp; Lời giải Chi tiết — Phân Tử, Chất Rắn &amp; Vật Lý Bán Dẫn</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlClass: 'tex2jax_ignore',
+        processHtmlClass: 'tex2jax_process'
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --primary: #1a365d;
+      --secondary: #2b6cb0;
+      --accent: #dd6b20;
+      --green: #2f855a;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --sol-bg: #f0fdf4;
+      --sol-border: #38a169;
+      --concept-bg: #ebf8ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.72;
+      color: var(--text);
+      background-color: var(--bg);
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2b6cb0);
+      color: #fff;
+      padding: 2.1rem 1.5rem;
+      border-bottom: 4px solid var(--accent);
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 1.2rem 1.2rem 3rem;
+    }
+    header .container { padding: 0; }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.6rem;
+    }
+    h1 {
+      margin: 0.2rem 0 0.6rem;
+      font-size: 1.9rem;
+      line-height: 1.3;
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 1.02rem;
+      opacity: 0.92;
+    }
+    nav.toc {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.4rem;
+      margin: 1.4rem 0 2rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    nav.toc h2 {
+      margin: 0 0 0.6rem;
+      font-size: 1.08rem;
+      color: var(--primary);
+      border: none;
+      padding: 0;
+    }
+    nav.toc ul {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+    nav.toc li { margin-bottom: 0.35rem; }
+    nav.toc a {
+      color: var(--secondary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav.toc a:hover { text-decoration: underline; }
+    section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.6rem 1.8rem;
+      margin-bottom: 1.6rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    h2 {
+      color: var(--primary);
+      font-size: 1.4rem;
+      margin-top: 0;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    .problem-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 1.25rem 1.4rem;
+      margin: 1.3rem 0;
+      background: #ffffff;
+    }
+    .problem-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.7rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+    .problem-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--primary);
+    }
+    .tag {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      background: var(--concept-bg);
+      color: var(--secondary);
+    }
+    .tag-adv {
+      background: #fffaf0;
+      color: #c05621;
+    }
+    details.solution {
+      margin-top: 0.9rem;
+      background: var(--sol-bg);
+      border-left: 4px solid var(--sol-border);
+      border-radius: 0 8px 8px 0;
+      padding: 0.85rem 1.15rem;
+    }
+    details.solution summary {
+      font-weight: 700;
+      color: #22543d;
+      cursor: pointer;
+      user-select: none;
+      padding: 0.2rem 0;
+    }
+    details.solution[open] summary {
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid #bbf7d0;
+    }
+    .formula-inline-box {
+      background: #ffffff;
+      border: 1px solid #bbf7d0;
+      border-radius: 6px;
+      padding: 0.65rem 0.95rem;
+      margin: 0.7rem 0;
+      overflow-x: auto;
+    }
+    figure {
+      margin: 1.2rem 0;
+      padding: 0.9rem;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-align: center;
+    }
+    figcaption {
+      margin-top: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: left;
+    }
+    svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 1.5rem 1rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+    @media (max-width: 680px) {
+      section { padding: 1.2rem 1.1rem; }
+      .problem-card { padding: 1rem 1.05rem; }
+      h1 { font-size: 1.52rem; }
+    }
+  </style>
+</head>
+<body class="tex2jax_process">
+
+<header>
+  <div class="container">
+    <span class="badge">PHẦN IV: QUANG HỌC &amp; VẬT LÝ HIỆN ĐẠI • CHƯƠNG 33 (BÀI TẬP &amp; LỜI GIẢI)</span>
+    <h1>Bài tập &amp; Lời giải Chi tiết: Phân Tử, Chất Rắn &amp; Vật Lý Bán Dẫn</h1>
+    <p class="subtitle">Hệ thống câu hỏi định tính và 6 bài toán phân hóa từ cơ bản đến nâng cao về phổ quay – dao động phân tử hai nguyên tử, năng lượng Fermi và vận tốc Fermi trong kim loại, hàm phân bố Fermi–Dirac, ngưỡng bước sóng quang dẫn của chất bán dẫn, đặc tuyến chỉnh lưu Shockley của chuyển tiếp $p\text{–}n$ và dòng điện tới hạn siêu dẫn (quy tắc Silsbee).</p>
+  </div>
+</header>
+
+<div class="container">
+
+  <nav class="toc">
+    <h2>Mục lục Hệ thống Bài tập Chương 33</h2>
+    <ul>
+      <li><a href="#phan-a">Phần A: Câu hỏi Định tính &amp; Kiểm tra Bản chất Vật lý Chất rắn (4 câu)</a></li>
+      <li><a href="#phan-b">Phần B: Bài tập Cơ bản &amp; Trung bình (Bài 33.1 – 33.4)</a></li>
+      <li><a href="#phan-c">Phần C: Bài tập Nâng cao &amp; Thống Kê Fermi–Dirac – Siêu Dẫn (Bài 33.5 – 33.6)</a></li>
+    </ul>
+  </nav>
+
+  <!-- PHẦN A -->
+  <section id="phan-a">
+    <h2>Phần A: Câu hỏi Định tính &amp; Kiểm tra Bản chất Vật lý Chất rắn</h2>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 33.1: Hệ Số Nhiệt Độ Điện Trở Trái Dấu Giữa Kim Loại và Chất Bán Dẫn</span>
+        <span class="tag">Lý thuyết vùng năng lượng</span>
+      </div>
+      <p>Khi tăng nhiệt độ của một thanh đồng ($\text{Cu}$) và một tinh thể silic tinh khiết ($\text{Si}$) từ $300\text{ K}$ lên $400\text{ K}$, điện trở suất của đồng tăng lên, trong khi điện trở suất của silic lại giảm mạnh. Giải thích sự khác biệt trái ngược này dựa trên lý thuyết vùng năng lượng.</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Đáp án: Trong kim loại, mật độ hạt tải $n$ hầu như không đổi theo nhiệt độ nhưng thời gian va chạm trung bình $\tau$ giảm do tán xạ phonon tăng; còn trong chất bán dẫn, mật độ cặp electron – lỗ trống $n_i \propto e^{-E_g/(2k_B T)}$ tăng theo hàm mũ nhanh hơn rất nhiều so với sự giảm của độ linh động.</strong></p>
+        <p><strong>Giải thích:</strong> Độ dẫn điện $\sigma = n e \mu$ phụ thuộc vào cả mật độ hạt tải $n$ và độ linh động $\mu = e\tau/m^*$. Với đồng, vùng dẫn vốn đã có sẵn mật độ electron tự do rất lớn ($\sim 8.5 \times 10^{28}\text{ m}^{-3}$), tăng nhiệt độ chỉ làm mạng ion dao động mạnh hơn khiến electron tán xạ nhiều hơn ($\mu$ giảm $\implies \rho = 1/\sigma$ tăng). Với silic tinh khiết ($E_g = 1.12\text{ eV}$), tăng nhiệt độ cung cấp thêm năng lượng nhiệt kích thích nhiều electron vượt qua vùng cấm $E_g$ lên vùng dẫn, làm $n$ tăng vọt và $\rho$ giảm mạnh.</p>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 33.2: Tại Sao Kim Cương Trong Suốt Với Ánh Sáng Nhìn Thấy Còn Silic Lại Đục?</span>
+        <span class="tag">Hấp thụ quang học &amp; Vùng cấm</span>
+      </div>
+      <p>Cả kim cương ($\text{C}$) và silic ($\text{Si}$) đều có cùng cấu trúc tinh thể lập phương tâm mặt kiểu kim cương với liên kết cộng hóa trị tứ diện, nhưng kim cương trong suốt với ánh sáng khả kiến ($\lambda \in [400\text{ nm}, 700\text{ nm}]$), còn silic có ánh kim mờ đục. Giải thích hiện tượng này.</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Đáp án: Photon ánh sáng nhìn thấy có năng lượng trong khoảng $1.77\text{ eV}$ đến $3.10\text{ eV}$ — lớn hơn vùng cấm của silic ($E_g = 1.12\text{ eV}$) nên bị silic hấp thụ hoàn toàn, nhưng nhỏ hơn vùng cấm của kim cương ($E_g = 5.47\text{ eV}$) nên truyền thẳng qua kim cương mà không bị hấp thụ.</strong></p>
+        <p><strong>Giải thích:</strong> Một chất rắn chỉ hấp thụ photon qua chuyển dời vùng-vùng khi năng lượng photon $hf \ge E_g$. Với kim cương, $E_g = 5.47\text{ eV}$ tương ứng ngưỡng tử ngoại $\lambda_g = \frac{1240}{5.47} \approx 227\text{ nm}$, do đó toàn bộ dải phổ khả kiến đi xuyên qua tinh thể kim cương tinh khiết.</p>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 33.3: Ý Nghĩa Vật Lý Của Giá Trị $f(E_F) = \frac{1}{2}$ Ở Mọi Nhiệt Độ $T > 0\text{ K}$</span>
+        <span class="tag">Thống kê Fermi–Dirac</span>
+      </div>
+      <p>Xét hàm phân bố Fermi–Dirac $f(E) = \frac{1}{e^{(E - E_F)/(k_B T)} + 1}$ tại mọi nhiệt độ tuyệt đối hữu hạn $T > 0\text{ K}$. Xác suất chiếm giữ trạng thái tại đúng mức năng lượng Fermi $E = E_F$ bằng bao nhiêu, và mức Fermi nằm ở đâu trong chất bán dẫn tinh khiết ở $0\text{ K}$?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Đáp án: Tại $E = E_F$, $f(E_F) = \frac{1}{e^0 + 1} = \frac{1}{2} = 0.50$ (50%) ở mọi nhiệt độ $T > 0\text{ K}$; trong chất bán dẫn tinh khiết, mức Fermi $E_F$ nằm gần chính giữa vùng cấm ($E_F \approx E_v + \frac{1}{2}E_g$).</strong></p>
+        <p><strong>Giải thích:</strong> Do tính đối xứng của hàm $f(E)$ quanh $E_F$, xác suất một trạng thái ở mức $E_F + \Delta E$ bị chiếm bằng đúng xác suất một trạng thái ở mức $E_F - \Delta E$ bị bỏ trống: $f(E_F + \Delta E) = 1 - f(E_F - \Delta E)$. Trong bán dẫn tinh khiết, số electron nhảy lên đáy vùng dẫn $E_c$ bằng số lỗ trống để lại ở đỉnh vùng hóa trị $E_v$, nên $E_F$ nằm ngay trung điểm vùng cấm.</p>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 33.4: Phân Biệt Chất Siêu Dẫn Với "Chất Dẫn Điện Hoàn Hảo" Cổ Điển</span>
+        <span class="tag">Siêu dẫn &amp; Hiệu ứng Meissner</span>
+      </div>
+      <p>Giả sử có một vật liệu giả định chỉ có điện trở bằng không ($\rho = 0$) theo định luật Ohm cổ điển mà không có hiệu ứng Meissner. Nếu đặt vật liệu này trong từ trường đều $\vec{B}_0$ ở nhiệt độ phòng rồi làm lạnh xuống dưới $T_c$, từ trường bên trong nó sẽ như thế nào so với một chất siêu dẫn thực sự?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Đáp án: Vật liệu dẫn điện hoàn hảo cổ điển chỉ giữ nguyên từ thông ban đầu bị "đóng băng" bên trong ($\frac{\partial \vec{B}}{\partial t} = 0 \implies \vec{B}_{\text{trong}} = \vec{B}_0$), trong khi chất siêu dẫn thực sự chủ động đẩy toàn bộ từ trường ra ngoài ($\vec{B}_{\text{trong}} = 0$) bất kể lịch sử làm lạnh hay đặt từ trường trước hay sau.</strong></p>
+        <p><strong>Giải thích:</strong> Từ phương trình Maxwell $\nabla \times \vec{E} = -\frac{\partial \vec{B}}{\partial t}$ và $\vec{E} = \rho\vec{J} = 0$, tính chất $\rho = 0$ chỉ suy ra $\frac{\partial \vec{B}}{\partial t} = 0$ (bảo toàn từ thông sẵn có). Hiệu ứng Meissner ($\vec{B}_{\text{trong}} = 0$) là một tính chất nhiệt động lực học độc lập của trạng thái siêu dẫn, chứng tỏ trạng thái siêu dẫn là một pha nhiệt động cân bằng thuận nghịch.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- PHẦN B -->
+  <section id="phan-b">
+    <h2>Phần B: Bài tập Cơ bản &amp; Trung bình</h2>
+
+    <!-- BÀI 33.1 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 33.1: Phổ Dao Động Hồng Ngoại &amp; Độ Cứng Liên Kết Của Phân Tử $\text{CO}$</span>
+        <span class="tag">Phổ phân tử hai nguyên tử</span>
+      </div>
+      <p>Phân tử carbon monoxide ($\text{CO}$, gồm đồng vị $^{12}\text{C}$ khối lượng $12.00\text{ u}$ và $^{16}\text{O}$ khối lượng $15.99\text{ u}$) hấp thụ mạnh bức xạ hồng ngoại ở số sóng $\tilde{\nu} = \frac{1}{\lambda} = 2143\text{ cm}^{-1}$, ứng với chuyển dời dao động từ trạng thái cơ bản $v = 0$ lên trạng thái kích thích $v = 1$. Cho $1\text{ u} = 1.6605 \times 10^{-27}\text{ kg}$ và $c = 3.00 \times 10^8\text{ m/s}$.</p>
+      <ol>
+        <li>Tính khối lượng rút gọn $\mu$ của phân tử $\text{CO}$ (theo $\text{kg}$) và tần số góc dao động riêng $\omega$ (theo $\text{rad/s}$).</li>
+        <li>Tính hằng số lực (độ cứng) $k$ của liên kết cộng hóa trị giữa nguyên tử $\text{C}$ và $\text{O}$ (theo $\text{N/m}$).</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 33.1</summary>
+        <p><strong>1. Khối lượng rút gọn $\mu$ và tần số góc dao động $\omega$:</strong></p>
+        <div class="formula-inline-box">
+          $$\mu = \frac{m_{\text{C}}\,m_{\text{O}}}{m_{\text{C}} + m_{\text{O}}} = \frac{12.00 \times 15.99}{12.00 + 15.99}\text{ u} = 6.855\text{ u} = 6.855(1.6605 \times 10^{-27}\text{ kg}) = 1.138 \times 10^{-26}\text{ kg}$$
+          $$\Delta E = \hbar\omega = hf = hc\tilde{\nu} \implies \omega = 2\pi c\tilde{\nu} = 2\pi(3.00 \times 10^8\text{ m/s})(2.143 \times 10^5\text{ m}^{-1}) = 4.040 \times 10^{14}\text{ rad/s}$$
+        </div>
+        <p><strong>2. Hằng số lực liên kết $k$:</strong></p>
+        <div class="formula-inline-box">
+          $$k = \mu\omega^2 = (1.138 \times 10^{-26}\text{ kg})(4.040 \times 10^{14}\text{ rad/s})^2 \approx 1857\text{ N/m}$$
+        </div>
+        <p><em>Nhận xét:</em> Liên kết ba trong $\text{CO}$ có độ cứng $k \approx 1860\text{ N/m}$, lớn hơn nhiều so với liên kết đơn trong $\text{HCl}$ ($k \approx 480\text{ N/m}$).</p>
+      </details>
+    </div>
+
+    <!-- BÀI 33.2 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 33.2: Năng Lượng Fermi, Nhiệt Độ Fermi &amp; Vận Tốc Fermi Của Bạc ($\text{Ag}$)</span>
+        <span class="tag">Khí electron tự do trong kim loại</span>
+      </div>
+      <p>Bạc ($\text{Ag}$) có khối lượng riêng $\rho_m = 10.50\text{ g/cm}^3 = 1.050 \times 10^4\text{ kg/m}^3$, khối lượng mol $M = 107.87\text{ g/mol} = 0.10787\text{ kg/mol}$, và mỗi nguyên tử bạc đóng góp $1$ electron tự do vào vùng dẫn. Cho $N_A = 6.022 \times 10^{23}\text{ mol}^{-1}$, $m_e = 9.109 \times 10^{-31}\text{ kg}$, $\hbar = 1.055 \times 10^{-34}\text{ J}\cdot\text{s}$ và $k_B = 1.381 \times 10^{-23}\text{ J/K}$.</p>
+      <ol>
+        <li>Tính mật độ số electron dẫn $n$ (theo $\text{m}^{-3}$) của kim loại bạc.</li>
+        <li>Tính năng lượng Fermi $E_F$ (theo $\text{eV}$), nhiệt độ Fermi $T_F$ (theo $\text{K}$) và vận tốc Fermi $v_F$ của electron ở mặt Fermi.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 33.2</summary>
+        <p><strong>1. Mật độ số electron dẫn $n$:</strong></p>
+        <div class="formula-inline-box">
+          $$n = \frac{\rho_m N_A}{M} = \frac{(1.050 \times 10^4\text{ kg/m}^3)(6.022 \times 10^{23}\text{ mol}^{-1})}{0.10787\text{ kg/mol}} = 5.862 \times 10^{28}\text{ m}^{-3}$$
+        </div>
+        <p><strong>2. Năng lượng Fermi $E_F$, nhiệt độ Fermi $T_F$ và vận tốc Fermi $v_F$:</strong></p>
+        <div class="formula-inline-box">
+          $$E_F = \frac{\hbar^2}{2m_e}(3\pi^2 n)^{2/3} = \frac{(1.055 \times 10^{-34})^2}{2(9.109 \times 10^{-31})}\left(3\pi^2 \times 5.862 \times 10^{28}\right)^{2/3} = 8.81 \times 10^{-19}\text{ J} = 5.50\text{ eV}$$
+          $$T_F = \frac{E_F}{k_B} = \frac{8.81 \times 10^{-19}\text{ J}}{1.381 \times 10^{-23}\text{ J/K}} \approx 6.38 \times 10^4\text{ K}$$
+          $$v_F = \sqrt{\frac{2E_F}{m_e}} = \sqrt{\frac{2(8.81 \times 10^{-19}\text{ J})}{9.109 \times 10^{-31}\text{ kg}}} \approx 1.39 \times 10^6\text{ m/s}$$
+        </div>
+      </details>
+    </div>
+
+    <!-- BÀI 33.3 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 33.3: Ngưỡng Bước Sóng Quang Dẫn Của Các Chất Bán Dẫn $\text{Si}$, $\text{Ge}$ và $\text{GaAs}$</span>
+        <span class="tag">Vùng cấm &amp; Quang điện tử</span>
+      </div>
+      <p>Một cảm biến quang điện sử dụng cơ chế kích thích electron từ vùng hóa trị lên vùng dẫn khi hấp thụ photon có năng lượng $hf \ge E_g$. Cho $hc = 1240\text{ eV}\cdot\text{nm}$.</p>
+      <ol>
+        <li>Tính bước sóng cắt dài nhất $\lambda_{\max}$ mà các cảm biến làm bằng Silic ($\text{Si}$, $E_g = 1.12\text{ eV}$), Germani ($\text{Ge}$, $E_g = 0.67\text{ eV}$) và Gali Arsenua ($\text{GaAs}$, $E_g = 1.42\text{ eV}$) có thể phát hiện được.</li>
+        <li>Xác định chất bán dẫn nào trong ba chất trên phù hợp nhất để chế tạo đầu thu quang học cho mạng cáp quang viễn thông hoạt động ở cửa sổ hồng ngoại $\lambda = 1550\text{ nm}$.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 33.3</summary>
+        <p><strong>1. Bước sóng ngưỡng $\lambda_{\max} = \frac{hc}{E_g}$ của từng vật liệu:</strong></p>
+        <div class="formula-inline-box">
+          $$\lambda_{\max}(\text{Si}) = \frac{1240\text{ eV}\cdot\text{nm}}{1.12\text{ eV}} \approx 1107\text{ nm}\ (\text{hồng ngoại gần})$$
+          $$\lambda_{\max}(\text{Ge}) = \frac{1240\text{ eV}\cdot\text{nm}}{0.67\text{ eV}} \approx 1851\text{ nm}\ (\text{hồng ngoại sóng ngắn})$$
+          $$\lambda_{\max}(\text{GaAs}) = \frac{1240\text{ eV}\cdot\text{nm}}{1.42\text{ eV}} \approx 873\text{ nm}\ (\text{hồng ngoại gần})$$
+        </div>
+        <p><strong>2. Lựa chọn đầu thu cho bước sóng viễn thông $\lambda = 1550\text{ nm}$:</strong></p>
+        <p>Vì điều kiện hấp thụ là $\lambda \le \lambda_{\max}$, chỉ có <strong>Germani ($\text{Ge}$)</strong> (với $\lambda_{\max} = 1851\text{ nm} > 1550\text{ nm}$) có thể hấp thụ photon $1550\text{ nm}$ ($E_{\text{photon}} = 0.800\text{ eV} > 0.67\text{ eV}$); cả $\text{Si}$ và $\text{GaAs}$ đều trong suốt với bước sóng $1550\text{ nm}$.</p>
+      </details>
+    </div>
+
+    <!-- BÀI 33.4 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 33.4: Đặc Tuyến Chỉnh Lưu Shockley Của Điốt Chuyển Tiếp $p\text{–}n$</span>
+        <span class="tag">Chuyển tiếp p-n</span>
+      </div>
+      <p>Một điốt bán dẫn silic lý tưởng ở nhiệt độ phòng $T = 300\text{ K}$ ($k_B T = 0.02585\text{ eV}$) có dòng bão hòa ngược $I_0 = 2.00 \times 10^{-11}\text{ A}$ và tuân theo phương trình Shockley $I = I_0\left(e^{eV/(k_B T)} - 1\right)$.</p>
+      <ol>
+        <li>Tính cường độ dòng điện chạy qua điốt khi đặt điện áp phân cực thuận $V = +0.600\text{ V}$.</li>
+        <li>Tính cường độ dòng điện rò và tỉ số chỉnh lưu $|I_{\text{thuận}}/I_{\text{ngược}}|$ khi đặt điện áp phân cực ngược $V = -0.600\text{ V}$.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 33.4</summary>
+        <p><strong>1. Dòng điện phân cực thuận tại $V = +0.600\text{ V}$:</strong></p>
+        <div class="formula-inline-box">
+          $$\frac{eV}{k_B T} = \frac{0.600\text{ eV}}{0.02585\text{ eV}} = 23.211$$
+          $$I_{\text{thuận}} = (2.00 \times 10^{-11}\text{ A})\left(e^{23.211} - 1\right) = (2.00 \times 10^{-11})(1.203 \times 10^{10}) \approx 0.241\text{ A} = 241\text{ mA}$$
+        </div>
+        <p><strong>2. Dòng điện phân cực ngược tại $V = -0.600\text{ V}$ và tỉ số chỉnh lưu:</strong></p>
+        <div class="formula-inline-box">
+          $$I_{\text{ngược}} = (2.00 \times 10^{-11}\text{ A})\left(e^{-23.211} - 1\right) \approx -2.00 \times 10^{-11}\text{ A} = -20.0\text{ pA}$$
+          $$\left|\frac{I_{\text{thuận}}}{I_{\text{ngược}}}\right| = \frac{0.241\text{ A}}{2.00 \times 10^{-11}\text{ A}} \approx 1.20 \times 10^{10}$$
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- PHẦN C -->
+  <section id="phan-c">
+    <h2>Phần C: Bài tập Nâng cao &amp; Thống Kê Fermi–Dirac – Siêu Dẫn</h2>
+
+    <!-- BÀI 33.5 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 33.5: Phân Bố Fermi–Dirac Tại Nhiệt Độ Hữu Hạn &amp; Độ Nhòe Nhiệt Quanh Mức Fermi</span>
+        <span class="tag tag-adv">Nâng cao • Thống kê lượng tử</span>
+      </div>
+      <p>Trong một kim loại có năng lượng Fermi $E_F = 5.50\text{ eV}$ được giữ ở nhiệt độ $T = 1000\text{ K}$ ($k_B T = 0.08617\text{ eV}$).</p>
+
+      <figure>
+        <svg viewBox="0 0 580 175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Đồ thị hàm phân bố Fermi-Dirac f(E) tại T = 0 K và T > 0 K quanh mức Fermi E_F">
+          <!-- Axes -->
+          <line x1="65" y1="145" x2="530" y2="145" stroke="#334155" stroke-width="1.5"/>
+          <line x1="65" y1="145" x2="65" y2="20" stroke="#334155" stroke-width="1.5"/>
+
+          <!-- T = 0 K step function -->
+          <polyline points="65,35 290,35 290,145 515,145" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5,4"/>
+
+          <!-- T > 0 K smooth curve passing through (290, 90) where f = 0.5 -->
+          <path d="M 65,35 L 185,36 C 235,38 265,58 290,90 C 315,122 345,142 395,144 L 515,145" fill="none" stroke="#1e3a8a" stroke-width="2.5"/>
+
+          <!-- Half-occupation marker -->
+          <line x1="65" y1="90" x2="290" y2="90" stroke="#dd6b20" stroke-width="1.2" stroke-dasharray="3,3"/>
+          <circle cx="290" cy="90" r="4" fill="#dd6b20"/>
+
+          <!-- Labels -->
+          <text x="56" y="39" text-anchor="end" font-size="10" font-weight="bold" fill="#334155">1.0</text>
+          <text x="56" y="94" text-anchor="end" font-size="10" font-weight="bold" fill="#c05621">0.5</text>
+          <text x="56" y="148" text-anchor="end" font-size="10" font-weight="bold" fill="#334155">0</text>
+          <text x="290" y="162" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1e3a8a">E = E_F</text>
+          <text x="155" y="27" font-size="9.5" font-weight="bold" fill="#64748b">T = 0 K (bậc thang sắc nét)</text>
+          <text x="345" y="72" font-size="9.5" font-weight="bold" fill="#1e3a8a">T &gt; 0 K (vùng nhòe ~ 4 k_B T)</text>
+        </svg>
+        <figcaption><strong>Hình 33.5:</strong> Hàm phân bố Fermi–Dirac $f(E)$ tại $T = 0\text{ K}$ (nét đứt) và $T > 0\text{ K}$ (nét liền): kích thích nhiệt chỉ làm thay đổi xác suất chiếm giữ trong dải năng lượng hẹp cỡ vài $k_B T$ quanh $E_F$.</figcaption>
+      </figure>
+
+      <ol>
+        <li>Tính xác suất chiếm giữ $f(E)$ của một trạng thái lượng tử nằm cao hơn mức Fermi một lượng $\Delta E = E - E_F = +0.200\text{ eV}$, và xác suất bỏ trống $1 - f(E)$ của một trạng thái nằm thấp hơn mức Fermi một lượng $-0.200\text{ eV}$.</li>
+        <li>Xác định độ rộng vùng chuyển tiếp năng lượng $\Delta E_{90\to 10} = E_{10\%} - E_{90\%}$ (tính theo $k_B T$ và theo $\text{eV}$ tại $T = 1000\text{ K}$) mà trong đó xác suất chiếm giữ $f(E)$ giảm từ $0.90$ xuống $0.10$.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 33.5</summary>
+        <p><strong>1. Xác suất chiếm giữ tại $E = E_F + 0.200\text{ eV}$ và xác suất bỏ trống tại $E = E_F - 0.200\text{ eV}$:</strong></p>
+        <div class="formula-inline-box">
+          $$\frac{E - E_F}{k_B T} = \frac{+0.200\text{ eV}}{0.08617\text{ eV}} = 2.321$$
+          $$f(E_F + 0.200\text{ eV}) = \frac{1}{e^{2.321} + 1} = \frac{1}{10.186 + 1} \approx 0.0894 \quad (8.94\%)$$
+          $$1 - f(E_F - 0.200\text{ eV}) = 1 - \frac{1}{e^{-2.321} + 1} = \frac{1}{e^{2.321} + 1} \approx 0.0894 \quad (8.94\%)$$
+        </div>
+        <p><strong>2. Độ rộng vùng nhòe nhiệt từ $f = 0.90$ đến $f = 0.10$:</strong></p>
+        <div class="formula-inline-box">
+          $$f(E_{10\%}) = \frac{1}{e^{(E_{10\%} - E_F)/(k_B T)} + 1} = 0.10 \implies e^{(E_{10\%} - E_F)/(k_B T)} = 9 \implies E_{10\%} - E_F = +k_B T \ln 9$$
+          $$\text{Tương tự: } E_{90\%} - E_F = -k_B T \ln 9$$
+          $$\Delta E_{90\to 10} = E_{10\%} - E_{90\%} = 2(\ln 9)\,k_B T \approx 4.394\,k_B T = 4.394(0.08617\text{ eV}) \approx 0.379\text{ eV}$$
+        </div>
+      </details>
+    </div>
+
+    <!-- BÀI 33.6 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 33.6: Từ Trường Tới Hạn &amp; Dòng Điện Tới Hạn Trong Dây Siêu Dẫn (Quy Tắc Silsbee)</span>
+        <span class="tag tag-adv">Nâng cao • Vật lý Siêu dẫn</span>
+      </div>
+      <p>Một sợi dây siêu dẫn loại I làm bằng chì ($\text{Pb}$, nhiệt độ tới hạn $T_c = 7.19\text{ K}$, từ trường tới hạn tại $0\text{ K}$ là $B_c(0) = 0.0803\text{ T}$) có tiết diện tròn bán kính $R = 1.50\text{ mm}$ ($1.50 \times 10^{-3}\text{ m}$), được làm lạnh bằng heli lỏng xuống nhiệt độ làm việc $T = 4.20\text{ K}$ và đặt trong vùng không có từ trường ngoài. Sự phụ thuộc theo nhiệt độ của từ trường tới hạn tuân theo định luật thực nghiệm Tuyn:
+      $$B_c(T) = B_c(0)\left[1 - \left(\frac{T}{T_c}\right)^2\right]$$
+      Cho độ từ thẩm chân không $\mu_0 = 4\pi \times 10^{-7}\text{ T}\cdot\text{m/A}$.</p>
+      <ol>
+        <li>Tính từ trường tới hạn $B_c(T)$ của dây chì tại nhiệt độ làm việc $T = 4.20\text{ K}$.</li>
+        <li>Theo <strong>quy tắc Silsbee</strong>, trạng thái siêu dẫn bị phá hủy khi từ trường do chính dòng điện $I$ chạy trong dây tạo ra ngay tại bề mặt dây đạt giá trị $B_c(T)$. Tính dòng điện tới hạn $I_c$ lớn nhất và mật độ dòng điện tới hạn trung bình $J_c = \frac{I_c}{\pi R^2}$ mà dây siêu dẫn này tải được mà không mất tính siêu dẫn.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 33.6</summary>
+        <p><strong>1. Từ trường tới hạn $B_c(T)$ tại $T = 4.20\text{ K}$:</strong></p>
+        <div class="formula-inline-box">
+          $$B_c(4.20\text{ K}) = (0.0803\text{ T})\left[1 - \left(\frac{4.20}{7.19}\right)^2\right] = 0.0803(1 - 0.3412) = 0.0529\text{ T} = 52.9\text{ mT}$$
+        </div>
+        <p><strong>2. Dòng điện tới hạn $I_c$ và mật độ dòng tới hạn $J_c$:</strong></p>
+        <p>Áp dụng định luật Ampère tại mặt ngoài dây dẫn hình trụ bán kính $R$, từ trường do dòng điện $I_c$ gây ra là $B_{\text{bề mặt}} = \frac{\mu_0 I_c}{2\pi R} = B_c(T)$:</p>
+        <div class="formula-inline-box">
+          $$I_c = \frac{2\pi R\,B_c(T)}{\mu_0} = \frac{2\pi(1.50 \times 10^{-3}\text{ m})(0.0529\text{ T})}{4\pi \times 10^{-7}\text{ T}\cdot\text{m/A}} \approx 397\text{ A}$$
+          $$J_c = \frac{I_c}{\pi R^2} = \frac{397\text{ A}}{\pi(1.50 \times 10^{-3}\text{ m})^2} \approx 5.61 \times 10^7\text{ A/m}^2 = 56.1\text{ A/mm}^2$$
+        </div>
+      </details>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Phần IV, Chương 33 (Bài tập &amp; Lời giải)
+</footer>
+
+</body>
+</html>

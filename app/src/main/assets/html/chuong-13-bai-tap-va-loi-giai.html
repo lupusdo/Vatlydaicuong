@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chương 13 (Phần 2): Bài tập &amp; Lời giải Chi tiết — Nguyên lý Thứ hai Nhiệt động lực học &amp; Entropy</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlClass: 'tex2jax_ignore',
+        processHtmlClass: 'tex2jax_process'
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --primary: #1a365d;
+      --secondary: #2b6cb0;
+      --accent: #dd6b20;
+      --green: #2f855a;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --sol-bg: #f0fdf4;
+      --sol-border: #38a169;
+      --concept-bg: #ebf8ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.72;
+      color: var(--text);
+      background-color: var(--bg);
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2b6cb0);
+      color: #fff;
+      padding: 2.1rem 1.5rem;
+      border-bottom: 4px solid var(--accent);
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 1.2rem 1.2rem 3rem;
+    }
+    header .container { padding: 0; }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.6rem;
+    }
+    h1 {
+      margin: 0.2rem 0 0.6rem;
+      font-size: 1.9rem;
+      line-height: 1.3;
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 1.02rem;
+      opacity: 0.92;
+    }
+    nav.toc {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.4rem;
+      margin: 1.4rem 0 2rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    nav.toc h2 {
+      margin: 0 0 0.6rem;
+      font-size: 1.08rem;
+      color: var(--primary);
+      border: none;
+      padding: 0;
+    }
+    nav.toc ul {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+    nav.toc li { margin-bottom: 0.35rem; }
+    nav.toc a {
+      color: var(--secondary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav.toc a:hover { text-decoration: underline; }
+    section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.6rem 1.8rem;
+      margin-bottom: 1.6rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    h2 {
+      color: var(--primary);
+      font-size: 1.4rem;
+      margin-top: 0;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    .problem-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 1.25rem 1.4rem;
+      margin: 1.3rem 0;
+      background: #ffffff;
+    }
+    .problem-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.7rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+    .problem-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--primary);
+    }
+    .tag {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      background: var(--concept-bg);
+      color: var(--secondary);
+    }
+    .tag-adv {
+      background: #fffaf0;
+      color: #c05621;
+    }
+    details.solution {
+      margin-top: 0.9rem;
+      background: var(--sol-bg);
+      border-left: 4px solid var(--sol-border);
+      border-radius: 0 8px 8px 0;
+      padding: 0.85rem 1.15rem;
+    }
+    details.solution summary {
+      font-weight: 700;
+      color: #22543d;
+      cursor: pointer;
+      user-select: none;
+      padding: 0.2rem 0;
+    }
+    details.solution[open] summary {
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid #bbf7d0;
+    }
+    .formula-inline-box {
+      background: #ffffff;
+      border: 1px solid #bbf7d0;
+      border-radius: 6px;
+      padding: 0.65rem 0.95rem;
+      margin: 0.7rem 0;
+      overflow-x: auto;
+    }
+    figure {
+      margin: 1.2rem 0;
+      padding: 0.9rem;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-align: center;
+    }
+    figcaption {
+      margin-top: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: left;
+    }
+    svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 1.5rem 1rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+    @media (max-width: 680px) {
+      section { padding: 1.2rem 1.1rem; }
+      .problem-card { padding: 1rem 1.05rem; }
+      h1 { font-size: 1.52rem; }
+    }
+  </style>
+</head>
+<body class="tex2jax_process">
+
+<header>
+  <div class="container">
+    <span class="badge">PHẦN II: DAO ĐỘNG, SÓNG &amp; NHIỆT HỌC • CHƯƠNG 13 (BÀI TẬP &amp; LỜI GIẢI)</span>
+    <h1>Bài tập &amp; Lời giải Chi tiết: Nguyên lý Thứ hai Nhiệt động lực học &amp; Entropy</h1>
+    <p class="subtitle">Hệ thống câu hỏi định tính và 6 bài toán phân hóa từ cơ bản đến nâng cao về phát biểu Kelvin – Planck &amp; Clausius, động cơ nhiệt, máy lạnh và bơm nhiệt (COP), chu trình Carnot, biến thiên entropy của hệ cô lập và diễn giải thống kê Boltzmann.</p>
+  </div>
+</header>
+
+<div class="container">
+
+  <nav class="toc">
+    <h2>Mục lục Hệ thống Bài tập Chương 13</h2>
+    <ul>
+      <li><a href="#phan-a">Phần A: Câu hỏi Định tính &amp; Kiểm tra Bản chất Nguyên lý II (4 câu)</a></li>
+      <li><a href="#phan-b">Phần B: Bài tập Cơ bản &amp; Trung bình (Bài 13.1 – 13.4)</a></li>
+      <li><a href="#phan-c">Phần C: Bài tập Nâng cao &amp; Tích hợp Nhiệt động – Thống kê (Bài 13.5 – 13.6)</a></li>
+    </ul>
+  </nav>
+
+  <!-- PHẦN A -->
+  <section id="phan-a">
+    <h2>Phần A: Câu hỏi Định tính &amp; Kiểm tra Bản chất Nguyên lý II</h2>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 13.1: Động cơ Nhiệt Hoạt động Giữa Hai Nguồn Bằng Nhiệt độ</span>
+        <span class="tag">Kelvin – Planck &amp; Carnot</span>
+      </div>
+      <p>Một kỹ sư tuyên bố chế tạo thành công một động cơ nhiệt hoạt động theo chu trình giữa nguồn nóng ở $t_H = 100.0^\circ\text{C}$ và nguồn lạnh ở $t_C = 100.0^\circ\text{C}$ với hiệu suất $\eta = 35\%$. Nhận định này có hợp lý về mặt vật lý không? Giải thích.</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Hoàn toàn không hợp lý — vi phạm Nguyên lý Thứ hai Nhiệt động lực học (cả phát biểu Kelvin – Planck và định lý Carnot).</strong></p>
+        <p><strong>Giải thích:</strong> Khi $T_H = T_C = 373.15\text{ K}$, hiệu suất cực đại Carnot là $\eta_{\text{Carnot}} = 1 - \frac{T_C}{T_H} = 0$. Một thiết bị chỉ trao đổi nhiệt với một nguồn nhiệt duy nhất ở nhiệt độ $T_H$ mà sinh ra công ròng trong một chu trình là động cơ vĩnh cửu loại hai, bị phát biểu Kelvin – Planck bác bỏ.</p>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 13.2: Bơm nhiệt So với Điện trở Sưởi Trực tiếp</span>
+        <span class="tag">Máy lạnh &amp; Bơm nhiệt</span>
+      </div>
+      <p>Tại sao một bơm nhiệt lý tưởng (hoặc thực tế tốt) sưởi ấm căn phòng ở $22^\circ\text{C}$ bằng cách lấy nhiệt từ không khí bên ngoài ở $5^\circ\text{C}$ có thể đạt hệ số $\text{COP}_{\text{sưởi}} > 1$ (tức nhiệt lượng đưa vào phòng lớn hơn công điện tiêu thụ $W_{\text{in}}$), mà không hề vi phạm định luật bảo toàn năng lượng?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Vì phần nhiệt lượng dư thêm ngoài công điện $W_{\text{in}}$ được bơm hút từ nguồn lạnh bên ngoài ($|Q_C| > 0$).</strong></p>
+        <p><strong>Giải thích:</strong> Theo Nguyên lý Thứ nhất cho chu trình bơm nhiệt, nhiệt lượng tỏa vào phòng là $|Q_H| = |Q_C| + W_{\text{in}}$. Do đó $\text{COP}_{\text{sưởi}} = \frac{|Q_H|}{W_{\text{in}}} = 1 + \frac{|Q_C|}{W_{\text{in}}} > 1$. Năng lượng không được tạo ra từ hư không mà được "bơm" từ môi trường lạnh sang môi trường ấm nhờ công $W_{\text{in}}$.</p>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 13.3: Entropy của Một Hệ Con Có Thể Giảm Khi Hệ Cô lập Tăng Entropy?</span>
+        <span class="tag">Entropy &amp; Hệ cô lập</span>
+      </div>
+      <p>Khi nước đông đặc thành nước đá ở $0^\circ\text{C}$ trong tủ lạnh, entropy của bản thân lượng nước đó <strong>giảm đi</strong> ($\Delta S_{\text{nước}} = -\frac{m L_f}{273.15\text{ K}} < 0$). Điều này có mâu thuẫn với Nguyên lý Tăng Entropy ($\Delta S_{\text{cô lập}} \ge 0$) không?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Không mâu thuẫn.</strong></p>
+        <p><strong>Giải thích:</strong> Lượng nước đang đông đặc <em>không phải là hệ cô lập</em> vì nó nhả nhiệt lượng $|Q| = m L_f$ ra môi trường xung quanh (dàn lạnh và không khí phòng qua chu trình máy lạnh). Khi xét <em>toàn bộ hệ cô lập</em> (bao gồm nước, tủ lạnh và môi trường nhận nhiệt), tổng biến thiên entropy của hệ cô lập vẫn thỏa mãn $\Delta S_{\text{cô lập}} > 0$.</p>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 13.4: Ý nghĩa Thống kê của Hệ thức Boltzmann $S = k_B \ln \Omega$</span>
+        <span class="tag">Cơ học Thống kê</span>
+      </div>
+      <p>Một bình kín chứa khí lý tưởng được mở van nối sang một buồng chân không có thể tích gấp đôi. Khi khí giãn nở tự do đạt cân bằng mới, số vi trạng thái khả dĩ $\Omega$ của hệ phân tử tăng lên hay giảm đi, và $\Delta S$ mang dấu gì?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Số vi trạng thái $\Omega$ tăng lên rất nhiều và $\Delta S > 0$.</strong></p>
+        <p><strong>Giải thích:</strong> Thể tích khả dĩ của mỗi phân tử tăng gấp đôi, nên số cách sắp xếp vị trí vi mô của $N$ phân tử tăng lên theo thừa số $2^N$. Do đó $\Delta S = k_B \ln(\Omega_f / \Omega_i) = N k_B \ln 2 = n R \ln 2 > 0$.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- PHẦN B -->
+  <section id="phan-b">
+    <h2>Phần B: Bài tập Cơ bản &amp; Trung bình</h2>
+
+    <!-- BÀI 13.1 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 13.1: Động cơ Nhiệt Thực tế &amp; Hiệu suất Carnot Lý tưởng</span>
+        <span class="tag">Động cơ Nhiệt &amp; Carnot</span>
+      </div>
+      <p>Một động cơ nhiệt hoạt động giữa nguồn nóng ở nhiệt độ $t_H = 527^\circ\text{C}$ ($800\text{ K}$) và nguồn lạnh ở $t_C = 27^\circ\text{C}$ ($300\text{ K}$). Trong mỗi chu trình, động cơ hấp thụ nhiệt lượng $Q_H = 4.00 \times 10^4\text{ J}$ từ nguồn nóng và sinh ra công ròng hữu ích $W_{\text{eng}} = 1.80 \times 10^4\text{ J}$.</p>
+      <ol>
+        <li>Tính hiệu suất nhiệt thực tế $\eta$ của động cơ và nhiệt lượng $|Q_C|$ nhả cho nguồn lạnh trong mỗi chu trình.</li>
+        <li>Tính hiệu suất cực đại Carnot $\eta_{\text{Carnot}}$ ứng với hai nhiệt độ nguồn trên và công cực đại $W_{\text{max}}$ có thể thu được từ cùng nhiệt lượng $Q_H$.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 13.1</summary>
+        <p><strong>1. Hiệu suất thực tế $\eta$ và nhiệt lượng $|Q_C|$:</strong></p>
+        <div class="formula-inline-box">
+          $$\eta = \frac{W_{\text{eng}}}{Q_H} = \frac{1.80 \times 10^4}{4.00 \times 10^4} = 0.450 = 45.0\%$$
+          $$|Q_C| = Q_H - W_{\text{eng}} = 4.00 \times 10^4 - 1.80 \times 10^4 = 2.20 \times 10^4\text{ J} = 22.0\text{ kJ}$$
+        </div>
+        <p><strong>2. Hiệu suất Carnot và công cực đại $W_{\text{max}}$:</strong></p>
+        <p>Với $T_H = 527 + 273.15 = 800.15\text{ K}$ và $T_C = 27 + 273.15 = 300.15\text{ K}$:</p>
+        <div class="formula-inline-box">
+          $$\eta_{\text{Carnot}} = 1 - \frac{T_C}{T_H} = 1 - \frac{300.15}{800.15} \approx 0.6249 = 62.5\%$$
+          $$W_{\text{max}} = \eta_{\text{Carnot}} Q_H \approx 0.6249 \times 4.00 \times 10^4 \approx 2.50 \times 10^4\text{ J} = 25.0\text{ kJ}$$
+        </div>
+      </details>
+    </div>
+
+    <!-- BÀI 13.2 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 13.2: Máy lạnh Carnot &amp; Công Suất Điện Tiêu thụ</span>
+        <span class="tag">Máy lạnh &amp; $\text{COP}$</span>
+      </div>
+      <p>Một tủ lạnh lý tưởng hoạt động theo chu trình Carnot ngược, duy trì ngăn làm lạnh ở nhiệt độ $t_C = -13.0^\circ\text{C}$ trong phòng có nhiệt độ $t_H = 27.0^\circ\text{C}$. Tủ lạnh cần rút đi nhiệt lượng $|Q_C| = 1.50 \times 10^5\text{ J}$ khỏi ngăn lạnh trong mỗi phút ($\Delta t = 60.0\text{ s}$).</p>
+      <ol>
+        <li>Tính hệ số hiệu quả làm lạnh cực đại $\text{COP}_{\text{lạnh, max}}$ của máy lạnh Carnot này.</li>
+        <li>Tính công cơ học tối thiểu $W_{\text{in}}$ cần cung cấp sau mỗi phút và công suất điện tối thiểu $P_{\text{in}}$ (tính bằng $\text{W}$).</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 13.2</summary>
+        <p><strong>1. Hệ số hiệu quả $\text{COP}_{\text{lạnh, max}}$:</strong></p>
+        <p>Đổi sang Kelvin: $T_C = -13.0 + 273.15 = 260.15\text{ K}$ và $T_H = 27.0 + 273.15 = 300.15\text{ K}$ ($T_H - T_C = 40.0\text{ K}$):</p>
+        <div class="formula-inline-box">
+          $$\text{COP}_{\text{lạnh, max}} = \frac{T_C}{T_H - T_C} = \frac{260.15}{40.0} \approx 6.50$$
+        </div>
+        <p><strong>2. Công tối thiểu mỗi phút và công suất tối thiểu:</strong></p>
+        <div class="formula-inline-box">
+          $$W_{\text{in, min}} = \frac{|Q_C|}{\text{COP}_{\text{lạnh, max}}} = \frac{1.50 \times 10^5}{6.504} \approx 2.31 \times 10^4\text{ J} = 23.1\text{ kJ}$$
+          $$P_{\text{in, min}} = \frac{W_{\text{in, min}}}{\Delta t} = \frac{23063\text{ J}}{60.0\text{ s}} \approx 384\text{ W}$$
+        </div>
+      </details>
+    </div>
+
+    <!-- BÀI 13.3 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 13.3: Biến thiên Entropy Khi Nung Nóng Đẳng áp Khí Lý tưởng</span>
+        <span class="tag">Tính Entropy ($\Delta S$)</span>
+      </div>
+      <p>Một khối khí lý tưởng lưỡng nguyên tử gồm $n = 2.00\text{ mol}$ ($C_P = \frac{7}{2}R$) được nung nóng chậm đẳng áp từ nhiệt độ ban đầu $T_i = 300\text{ K}$ lên $T_f = 600\text{ K}$. Lấy $R = 8.314\text{ J/(mol}\cdot\text{K)}$.</p>
+      <ol>
+        <li>Thiết lập biểu thức tính biến thiên entropy $\Delta S = \int_{T_i}^{T_f} \frac{n C_P\,dT}{T}$ và tính giá trị số của $\Delta S$ (theo $\text{J/K}$).</li>
+        <li>Tìm tỉ số $\Omega_f / \Omega_i$ của số vi trạng thái tương ứng giữa trạng thái cuối và trạng thái đầu theo định nghĩa thống kê Boltzmann.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 13.3</summary>
+        <p><strong>1. Biến thiên entropy $\Delta S$:</strong></p>
+        <p>Vì $C_P$ hằng số trong khoảng nhiệt độ xét, ta có $\Delta S = n C_P \ln\left(\frac{T_f}{T_i}\right)$ với $n C_P = 2.00 \times \frac{7}{2} \times 8.314 = 58.198\text{ J/K}$:</p>
+        <div class="formula-inline-box">
+          $$\Delta S = 58.198 \times \ln\left(\frac{600}{300}\right) = 58.198 \times \ln 2 \approx 40.34\text{ J/K}$$
+        </div>
+        <p><strong>2. Tỉ số số vi trạng thái $\Omega_f / \Omega_i$:</strong></p>
+        <p>Từ $\Delta S = k_B \ln(\Omega_f / \Omega_i)$, suy ra:</p>
+        <div class="formula-inline-box">
+          $$\frac{\Omega_f}{\Omega_i} = \exp\left(\frac{\Delta S}{k_B}\right) = \exp\left(\frac{n C_P \ln 2}{R / N_A}\right) = 2^{n C_P / R} = 2^{7.00} = 128$$
+        </div>
+      </details>
+    </div>
+
+    <!-- BÀI 13.4 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 13.4: Biến thiên Entropy Khi Nóng Chảy Nước đá ở $0^\circ\text{C}$</span>
+        <span class="tag">Entropy &amp; Chuyển pha</span>
+      </div>
+      <p>Một khối nước đá khối lượng $m = 1.20\text{ kg}$ ở nhiệt độ $0.0^\circ\text{C}$ ($273.15\text{ K}$) nóng chảy hoàn toàn thành nước lỏng ở cùng nhiệt độ $0.0^\circ\text{C}$ nhờ nhận nhiệt thuận nghịch từ bể điều nhiệt lớn ở $0.0^\circ\text{C}$. Cho nhiệt ẩn nóng chảy của nước đá $L_f = 3.34 \times 10^5\text{ J/kg}$.</p>
+      <ol>
+        <li>Tính biến thiên entropy $\Delta S_{\text{đá}}$ của khối nước đá khi nóng chảy.</li>
+        <li>Tính biến thiên entropy $\Delta S_{\text{bể}}$ của bể điều nhiệt và tổng biến thiên entropy $\Delta S_{\text{tổng}}$ của hệ cô lập (nước đá + bể điều nhiệt).</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 13.4</summary>
+        <p><strong>1. Biến thiên entropy của khối nước đá:</strong></p>
+        <p>Quá trình chuyển pha thuận nghịch đẳng nhiệt ở $T = 273.15\text{ K}$ với $Q_{\text{rev}} = +m L_f = 1.20 \times 3.34 \times 10^5 = 4.008 \times 10^5\text{ J}$:</p>
+        <div class="formula-inline-box">
+          $$\Delta S_{\text{đá}} = \frac{+m L_f}{T} = \frac{4.008 \times 10^5}{273.15} \approx +1467\text{ J/K}$$
+        </div>
+        <p><strong>2. Biến thiên entropy của bể điều nhiệt và hệ cô lập:</strong></p>
+        <p>Bể điều nhiệt nhả cùng nhiệt lượng $|Q| = 4.008 \times 10^5\text{ J}$ ở $273.15\text{ K}$, nên $\Delta S_{\text{bể}} = -1467\text{ J/K}$ và tổng biến thiên entropy của hệ cô lập là:</p>
+        <div class="formula-inline-box">
+          $$\Delta S_{\text{tổng}} = \Delta S_{\text{đá}} + \Delta S_{\text{bể}} = +1467 - 1467 = 0\text{ J/K}$$
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- PHẦN C -->
+  <section id="phan-c">
+    <h2>Phần C: Bài tập Nâng cao &amp; Tích hợp Nhiệt động – Thống kê</h2>
+
+    <!-- BÀI 13.5 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 13.5: Dẫn nhiệt Bất thuận nghịch Giữa Hai Nguồn Nhiệt &amp; Biến thiên Entropy</span>
+        <span class="tag tag-adv">Nâng cao • Quá trình Bất thuận nghịch</span>
+      </div>
+      <p>Một thanh dẫn nhiệt bằng đồng có hai đầu giữ cố định ở hai nguồn nhiệt lớn: đầu nóng ở $T_H = 500\text{ K}$ và đầu lạnh ở $T_C = 300\text{ K}$. Sau khi đạt trạng thái dẫn nhiệt ổn định, có một nhiệt lượng $Q = 6000\text{ J}$ truyền từ nguồn nóng sang nguồn lạnh qua thanh đồng (bản thân thanh đồng ở trạng thái dừng nên nội năng và entropy của thanh không đổi).</p>
+
+      <figure>
+        <svg viewBox="0 0 600 175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Truyền nhiệt Q từ nguồn nóng T_H sang nguồn lạnh T_C qua thanh dẫn nhiệt">
+          <!-- Hot reservoir -->
+          <rect x="35" y="32" width="130" height="105" rx="8" fill="#fed7d7" stroke="#c53030" stroke-width="2"/>
+          <text x="100" y="68" text-anchor="middle" font-size="13" font-weight="bold" fill="#9b2c2c">Nguồn nóng</text>
+          <text x="100" y="92" text-anchor="middle" font-size="13" font-weight="bold" fill="#9b2c2c">T_H = 500 K</text>
+          <text x="100" y="114" text-anchor="middle" font-size="11.5" fill="#742a2a">ΔS_H = -Q / T_H</text>
+
+          <!-- Conducting bar -->
+          <rect x="215" y="62" width="170" height="45" rx="4" fill="#edf2f7" stroke="#2b6cb0" stroke-width="2"/>
+          <text x="300" y="89" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1a365d">Thanh dẫn nhiệt</text>
+          <line x1="168" y1="84" x2="212" y2="84" stroke="#dd6b20" stroke-width="2.5"/>
+          <line x1="388" y1="84" x2="432" y2="84" stroke="#dd6b20" stroke-width="2.5"/>
+          <text x="300" y="45" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#c05621">Dòng nhiệt Q = 6000 J</text>
+
+          <!-- Cold reservoir -->
+          <rect x="435" y="32" width="130" height="105" rx="8" fill="#bee3f8" stroke="#2b6cb0" stroke-width="2"/>
+          <text x="500" y="68" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">Nguồn lạnh</text>
+          <text x="500" y="92" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">T_C = 300 K</text>
+          <text x="500" y="114" text-anchor="middle" font-size="11.5" fill="#1a365d">ΔS_C = +Q / T_C</text>
+        </svg>
+        <figcaption><strong>Hình 13.5:</strong> Truyền nhiệt tự phát qua chênh lệch nhiệt độ hữu hạn $T_H > T_C$ là quá trình bất thuận nghịch làm entropy toàn hệ cô lập tăng lên.</figcaption>
+      </figure>
+
+      <ol>
+        <li>Tính biến thiên entropy $\Delta S_H$ của nguồn nóng, $\Delta S_C$ của nguồn lạnh và tổng biến thiên entropy $\Delta S_{\text{cô lập}}$ của hệ cô lập.</li>
+        <li>Nêu rõ dấu hiệu cho thấy đây là quá trình bất thuận nghịch và cho biết lượng công cực đại có thể sinh ra nếu dùng nguồn nhiệt này chạy một động cơ Carnot thay vì truyền nhiệt trực tiếp là bao nhiêu.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 13.5</summary>
+        <p><strong>1. Biến thiên entropy của từng nguồn và của hệ cô lập:</strong></p>
+        <div class="formula-inline-box">
+          $$\Delta S_H = -\frac{Q}{T_H} = -\frac{6000}{500} = -12.0\text{ J/K}$$
+          $$\Delta S_C = +\frac{Q}{T_C} = +\frac{6000}{300} = +20.0\text{ J/K}$$
+          $$\Delta S_{\text{cô lập}} = \Delta S_H + \Delta S_C = -12.0 + 20.0 = +8.0\text{ J/K} > 0$$
+        </div>
+        <p><strong>2. Tính bất thuận nghịch và công cơ học bị "mất cơ hội" chuyển hóa:</strong></p>
+        <p>Vì $\Delta S_{\text{cô lập}} = +8.0\text{ J/K} > 0$, quá trình truyền nhiệt trực tiếp qua chênh lệch nhiệt độ hữu hạn là <strong>bất thuận nghịch</strong>. Nếu $Q = 6000\text{ J}$ đi qua một động cơ Carnot giữa $500\text{ K}$ và $300\text{ K}$, công cực đại có thể thu được là:</p>
+        <div class="formula-inline-box">
+          $$W_{\text{max}} = \left(1 - \frac{300}{500}\right)(6000) = 0.40 \times 6000 = 2400\text{ J} = T_C \Delta S_{\text{cô lập}} = 300 \times 8.0$$
+        </div>
+      </details>
+    </div>
+
+    <!-- BÀI 13.6 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 13.6: Cân bằng Nhiệt Giữa Hai Khối Đồng Khác Nhiệt độ &amp; Tổng Entropy</span>
+        <span class="tag tag-adv">Nâng cao • Cân bằng Nhiệt &amp; Entropy</span>
+      </div>
+      <p>Hai khối đồng có cùng khối lượng $m = 1.00\text{ kg}$ và nhiệt dung riêng không đổi $c = 385\text{ J/(kg}\cdot\text{K)}$: khối (1) ở nhiệt độ ban đầu $T_{1i} = 400\text{ K}$ và khối (2) ở nhiệt độ ban đầu $T_{2i} = 250\text{ K}$. Hai khối được đặt tiếp xúc nhiệt với nhau trong một vỏ bọc cách nhiệt hoàn toàn với bên ngoài cho đến khi đạt nhiệt độ cân bằng chung $T_f$.</p>
+      <ol>
+        <li>Tính nhiệt độ cân bằng cuối cùng $T_f$ của hai khối đồng.</li>
+        <li>Tính biến thiên entropy $\Delta S_1$, $\Delta S_2$ của từng khối và tổng biến thiên entropy $\Delta S_{\text{tổng}} = \Delta S_1 + \Delta S_2$ (theo $\text{J/K}$).</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 13.6</summary>
+        <p><strong>1. Nhiệt độ cân bằng $T_f$:</strong></p>
+        <p>Hệ hai khối cách nhiệt với bên ngoài nên tổng nhiệt lượng trao đổi bằng không: $m c (T_f - T_{1i}) + m c (T_f - T_{2i}) = 0$:</p>
+        <div class="formula-inline-box">
+          $$T_f = \frac{T_{1i} + T_{2i}}{2} = \frac{400 + 250}{2} = 325\text{ K}$$
+        </div>
+        <p><strong>2. Biến thiên entropy của từng khối và toàn hệ:</strong></p>
+        <p>Với $m c = 1.00 \times 385 = 385\text{ J/K}$:</p>
+        <div class="formula-inline-box">
+          $$\Delta S_1 = m c \ln\left(\frac{T_f}{T_{1i}}\right) = 385 \ln\left(\frac{325}{400}\right) = 385 \ln(0.8125) \approx -80.0\text{ J/K}$$
+          $$\Delta S_2 = m c \ln\left(\frac{T_f}{T_{2i}}\right) = 385 \ln\left(\frac{325}{250}\right) = 385 \ln(1.300) \approx +101.0\text{ J/K}$$
+          $$\Delta S_{\text{tổng}} = \Delta S_1 + \Delta S_2 \approx -80.0 + 101.0 = +21.0\text{ J/K} > 0$$
+        </div>
+        <p>Kết quả $\Delta S_{\text{tổng}} \approx +21.0\text{ J/K} > 0$ phù hợp với Nguyên lý Tăng Entropy đối với quá trình cân bằng nhiệt tự diễn biến trong hệ cô lập.</p>
+      </details>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Phần II, Chương 13 (Bài tập &amp; Lời giải)
+</footer>
+
+</body>
+</html>

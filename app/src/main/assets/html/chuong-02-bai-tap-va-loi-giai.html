@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chương 02 (Phần 2): Bài tập &amp; Lời giải Chi tiết — Định luật Newton &amp; Lực</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlClass: 'tex2jax_ignore',
+        processHtmlClass: 'tex2jax_process'
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --primary: #1a365d;
+      --secondary: #2b6cb0;
+      --accent: #dd6b20;
+      --green: #2f855a;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --sol-bg: #f0fdf4;
+      --sol-border: #38a169;
+      --concept-bg: #ebf8ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.72;
+      color: var(--text);
+      background-color: var(--bg);
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2b6cb0);
+      color: #fff;
+      padding: 2.1rem 1.5rem;
+      border-bottom: 4px solid var(--accent);
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 1.2rem 1.2rem 3rem;
+    }
+    header .container { padding: 0; }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.6rem;
+    }
+    h1 {
+      margin: 0.2rem 0 0.6rem;
+      font-size: 1.9rem;
+      line-height: 1.3;
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 1.02rem;
+      opacity: 0.92;
+    }
+    nav.toc {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.4rem;
+      margin: 1.4rem 0 2rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    nav.toc h2 {
+      margin: 0 0 0.6rem;
+      font-size: 1.08rem;
+      color: var(--primary);
+      border: none;
+      padding: 0;
+    }
+    nav.toc ul {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+    nav.toc li { margin-bottom: 0.35rem; }
+    nav.toc a {
+      color: var(--secondary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav.toc a:hover { text-decoration: underline; }
+    section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.6rem 1.8rem;
+      margin-bottom: 1.6rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    h2 {
+      color: var(--primary);
+      font-size: 1.4rem;
+      margin-top: 0;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    .problem-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 1.25rem 1.4rem;
+      margin: 1.3rem 0;
+      background: #ffffff;
+    }
+    .problem-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.7rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+    .problem-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--primary);
+    }
+    .tag {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      background: var(--concept-bg);
+      color: var(--secondary);
+    }
+    .tag-adv {
+      background: #fffaf0;
+      color: #c05621;
+    }
+    details.solution {
+      margin-top: 0.9rem;
+      background: var(--sol-bg);
+      border-left: 4px solid var(--sol-border);
+      border-radius: 0 8px 8px 0;
+      padding: 0.85rem 1.15rem;
+    }
+    details.solution summary {
+      font-weight: 700;
+      color: #22543d;
+      cursor: pointer;
+      user-select: none;
+      padding: 0.2rem 0;
+    }
+    details.solution[open] summary {
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid #bbf7d0;
+    }
+    .formula-inline-box {
+      background: #ffffff;
+      border: 1px solid #bbf7d0;
+      border-radius: 6px;
+      padding: 0.65rem 0.95rem;
+      margin: 0.7rem 0;
+      overflow-x: auto;
+    }
+    figure {
+      margin: 1.2rem 0;
+      padding: 0.9rem;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-align: center;
+    }
+    figcaption {
+      margin-top: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: left;
+    }
+    svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 1.5rem 1rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+    @media (max-width: 680px) {
+      section { padding: 1.2rem 1.1rem; }
+      .problem-card { padding: 1rem 1.05rem; }
+      h1 { font-size: 1.52rem; }
+    }
+  </style>
+</head>
+<body class="tex2jax_process">
+
+<header>
+  <div class="container">
+    <span class="badge">PHẦN I: CƠ HỌC CỔ ĐIỂN &amp; VẬT RẮN • CHƯƠNG 02 (BÀI TẬP &amp; LỜI GIẢI)</span>
+    <h1>Bài tập &amp; Lời giải Chi tiết: Định luật Newton &amp; Lực</h1>
+    <p class="subtitle">Hệ thống câu hỏi kiểm tra bản chất lực – quán tính và 6 bài toán động lực học phân hóa từ cơ bản đến nâng cao (có khung mở/đóng lời giải từng bước để tự luyện trên máy tính bảng).</p>
+  </div>
+</header>
+
+<div class="container">
+
+  <nav class="toc">
+    <h2>Mục lục Hệ thống Bài tập Chương 02</h2>
+    <ul>
+      <li><a href="#phan-a">Phần A: Câu hỏi Định tính &amp; Kiểm tra Bản chất Lực (4 câu)</a></li>
+      <li><a href="#phan-b">Phần B: Bài tập Động lực học Cơ bản &amp; Trung bình (Bài 2.1 – 2.4)</a></li>
+      <li><a href="#phan-c">Phần C: Bài tập Nâng cao &amp; Tích hợp Giải tích (Bài 2.5 – 2.6)</a></li>
+    </ul>
+  </nav>
+
+  <!-- PHẦN A -->
+  <section id="phan-a">
+    <h2>Phần A: Câu hỏi Định tính &amp; Kiểm tra Bản chất Lực</h2>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 2.1: Định luật III Newton trong va chạm xe tải và xe con</span>
+        <span class="tag">Định luật III Newton</span>
+      </div>
+      <p>Một chiếc xe tải hạng nặng va chạm trực diện với một chiếc xe con nhỏ đang dừng yên. Trong khoảnh khắc va chạm, lực do xe tải tác dụng lên xe con có lớn hơn lực do xe con tác dụng ngược lại lên xe tải không? Tại sao xe con bị biến dạng và văng đi mạnh hơn hẳn?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Kết luận: Độ lớn hai lực bằng nhau tuyệt đối ($F_{\text{tải}\to\text{con}} = F_{\text{con}\to\text{tải}}$).</strong></p>
+        <p><strong>Giải thích:</strong> Theo Định luật III Newton, tương tác giữa hai vật luôn sinh ra cặp lực trực đối có cùng độ lớn, ngược chiều ($\vec{F}_{AB} = -\vec{F}_{BA}$) bất kể sự chênh lệch khối lượng. Tuy nhiên, theo Định luật II Newton ($a = F/m$), vì khối lượng của xe con $m_{\text{con}} \ll m_{\text{tải}}$ nên dưới cùng một độ lớn lực va chạm $F$, gia tốc giật ngược $a_{\text{con}} = F/m_{\text{con}}$ của xe con lớn hơn gấp nhiều lần so với gia tốc của xe tải, dẫn tới biến dạng và biến thiên vận tốc lớn hơn.</p>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 2.2: Phân biệt Trọng lực và Phản lực pháp tuyến</span>
+        <span class="tag">Cân bằng &amp; Cặp lực</span>
+      </div>
+      <p>Một cuốn sách nằm yên trên mặt bàn nằm ngang. Trọng lực $\vec{P}$ của Trái Đất hút cuốn sách xuống và phản lực pháp tuyến $\vec{N}$ của mặt bàn đẩy cuốn sách lên có cùng độ lớn, ngược chiều và triệt tiêu nhau. Cặp lực $(\vec{P}, \vec{N})$ này có phải là cặp lực tác dụng – phản tác dụng của Định luật III Newton không? Nếu không, đâu là phản lực của từng lực?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Kết luận: Không phải.</strong> Cặp lực $(\vec{P}, \vec{N})$ cùng đặt lên <em>một vật duy nhất</em> (cuốn sách) nên chúng là hai lực cân bằng (hệ quả của Định luật I Newton), không phải cặp lực trực đối của Định luật III Newton.</p>
+        <ul>
+          <li>Phản lực của trọng lực $\vec{P}$ (Trái Đất hút sách xuống) là <strong>lực hấp dẫn do cuốn sách hút Trái Đất hướng lên</strong>.</li>
+          <li>Phản lực của phản lực pháp tuyến $\vec{N}$ (mặt bàn đẩy sách lên) là <strong>áp lực do cuốn sách nén mặt bàn hướng xuống</strong>.</li>
+        </ul>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 2.3: Lực ma sát nghỉ khi đẩy tủ nặng không nhúc nhích</span>
+        <span class="tag">Lực Ma sát</span>
+      </div>
+      <p>Một chiếc tủ khối lượng $m = 50\text{ kg}$ đặt trên sàn nhà ngang có hệ số ma sát nghỉ $\mu_s = 0.40$ (lấy $g = 10\text{ m/s}^2$). Một người đẩy tủ theo phương ngang với lực $F = 120\text{ N}$ nhưng tủ vẫn đứng yên. Độ lớn lực ma sát nghỉ $f_s$ tác dụng lên tủ lúc này bằng $200\text{ N}$ hay $120\text{ N}$?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Kết luận: $f_s = 120\text{ N}$ (không phải $200\text{ N}$).</strong></p>
+        <p><strong>Giải thích:</strong> Giá trị $f_{s,\max} = \mu_s N = \mu_s mg = 0.40 \times 50 \times 10 = 200\text{ N}$ chỉ là <em>ngưỡng cực đại</em> mà ma sát nghỉ có thể đạt tới ngay trước khi trượt. Khi ngoại lực ngang $F = 120\text{ N} < f_{s,\max}$, tủ đứng yên ($a_x = 0$), nên theo Định luật I Newton: $\sum F_x = F - f_s = 0 \implies f_s = F = 120\text{ N}$. Nếu $f_s$ bằng $200\text{ N}$ thì tủ sẽ tự chạy ngược về phía người đẩy!</p>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 2.4: Trọng lượng biểu kiến trong thang máy</span>
+        <span class="tag">Hệ quy chiếu &amp; Thang máy</span>
+      </div>
+      <p>Một người đứng trên một chiếc cân sức khỏe đặt trên sàn thang máy. Số chỉ của cân sẽ lớn hơn, nhỏ hơn hay bằng trọng lượng thực $mg$ của người đó khi thang máy: (a) đang đi lên nhưng <strong>chậm dần</strong> để dừng ở tầng trên; (b) đang đi xuống và <strong>nhanh dần</strong>?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p>Chọn chiều dương trục $Oy$ thẳng đứng hướng lên. Số chỉ của cân chính là độ lớn phản lực pháp tuyến $N$ tác dụng lên người: $N - mg = m a_y \implies N = m(g + a_y)$.</p>
+        <ul>
+          <li><strong>(a) Đi lên chậm dần:</strong> Vận tốc $v_y > 0$ nhưng tốc độ giảm nên vectơ gia tốc hướng xuống ($a_y < 0$). Do đó $N = m(g - |a_y|) < mg$: số chỉ của cân <strong>nhỏ hơn</strong> trọng lượng thực.</li>
+          <li><strong>(b) Đi xuống nhanh dần:</strong> Vận tốc $v_y < 0$ và tốc độ tăng nên vectơ gia tốc cũng hướng xuống ($a_y < 0$). Do đó $N = m(g - |a_y|) < mg$: số chỉ của cân cũng <strong>nhỏ hơn</strong> trọng lượng thực.</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <!-- PHẦN B -->
+  <section id="phan-b">
+    <h2>Phần B: Bài tập Động lực học Cơ bản &amp; Trung bình</h2>
+
+    <!-- BÀI 2.1 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 2.1: Tổng hợp lực 2D &amp; Gia tốc tức thời của Chất điểm</span>
+        <span class="tag">Định luật II Newton</span>
+      </div>
+      <p>Một vật khối lượng $m = 4.0\text{ kg}$ trượt trên mặt băng nằm ngang không ma sát dưới tác dụng đồng thời của hai lực nằm ngang: $\vec{F}_1$ có độ lớn $20.0\text{ N}$ hướng dọc theo chiều dương trục $Ox$, và $\vec{F}_2$ có độ lớn $15.0\text{ N}$ hợp với chiều dương trục $Ox$ một góc $\theta = 60^\circ$ (nằm trong góc phần tư thứ nhất $Oxy$).</p>
+      <ol>
+        <li>Tìm các thành phần $(F_{\text{hl},x}, F_{\text{hl},y})$ và độ lớn của hợp lực $\vec{F}_{\text{hl}}$.</li>
+        <li>Xác định độ lớn gia tốc $a$ và góc $\alpha$ hợp bởi vectơ gia tốc $\vec{a}$ với trục $+Ox$.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 2.1</summary>
+        <p><strong>1. Phân tích lực lên các trục tọa độ $Ox, Oy$:</strong></p>
+        <ul>
+          <li>$F_{1x} = 20.0\text{ N}$, $\quad F_{1y} = 0$</li>
+          <li>$F_{2x} = 15.0\cos 60^\circ = 7.50\text{ N}$, $\quad F_{2y} = 15.0\sin 60^\circ \approx 12.99\text{ N}$</li>
+        </ul>
+        <p>Các thành phần hợp lực:</p>
+        <div class="formula-inline-box">
+          $$F_{\text{hl},x} = 20.0 + 7.50 = 27.50\text{ N}, \qquad F_{\text{hl},y} = 0 + 12.99 = 12.99\text{ N}$$
+          $$F_{\text{hl}} = \sqrt{27.50^2 + 12.99^2} = \sqrt{756.25 + 168.75} = \sqrt{925} \approx 30.41\text{ N}$$
+        </div>
+        <p><strong>2. Độ lớn và hướng của gia tốc $\vec{a}$:</strong></p>
+        <ul>
+          <li>Độ lớn: $a = \frac{F_{\text{hl}}}{m} = \frac{30.41}{4.0} \approx 7.60\text{ m/s}^2$.</li>
+          <li>Góc lệch so với $+Ox$: $\alpha = \arctan\left(\frac{F_{\text{hl},y}}{F_{\text{hl},x}}\right) = \arctan\left(\frac{12.99}{27.50}\right) = \arctan(0.4724) \approx 25.3^\circ$.</li>
+        </ul>
+      </details>
+    </div>
+
+    <!-- BÀI 2.2 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 2.2: Hệ hai vật nối dây qua Ròng rọc trên Mặt phẳng nghiêng</span>
+        <span class="tag">Hệ vật &amp; FBD</span>
+      </div>
+      <p>Vật $m_1 = 6.0\text{ kg}$ đặt trên mặt phẳng nghiêng góc $\theta = 30^\circ$ so với phương ngang (hệ số ma sát trượt $\mu_k = 0.20$), được nối bằng một sợi dây nhẹ không dãn vắt qua một ròng rọc lý tưởng ở đỉnh mặt nghiêng với vật $m_2 = 5.0\text{ kg}$ treo thẳng đứng ở đầu kia. Lấy $g = 9.80\text{ m/s}^2$.</p>
+      <ol>
+        <li>Xác định chiều chuyển động của hệ và tính độ lớn gia tốc $a$ của mỗi vật.</li>
+        <li>Tính độ lớn lực căng dây $T$.</li>
+      </ol>
+
+      <figure>
+        <svg viewBox="0 0 640 235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hệ vật trên mặt phẳng nghiêng nối với vật treo qua ròng rọc">
+          <defs>
+            <marker id="p-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#dd6b20"/>
+            </marker>
+          </defs>
+          <!-- Inclined plane -->
+          <polygon points="70,205 430,205 430,45" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+          <path d="M 122 205 A 52 52 0 0 0 113 185" fill="none" stroke="#1a365d" stroke-width="1.6"/>
+          <text x="128" y="198" font-size="13" font-weight="bold" fill="#1a365d">θ = 30°</text>
+
+          <!-- Pulley at top (438, 38) -->
+          <line x1="430" y1="45" x2="438" y2="38" stroke="#334155" stroke-width="3"/>
+          <circle cx="438" cy="38" r="14" fill="#cbd5e1" stroke="#1e293b" stroke-width="2"/>
+          <circle cx="438" cy="38" r="3" fill="#1e293b"/>
+
+          <!-- Block m1 on slope (angle = -23.96 deg) -->
+          <g transform="translate(245, 127) rotate(-23.96)">
+            <rect x="-26" y="-26" width="52" height="26" fill="#bfdbfe" stroke="#1e3a8a" stroke-width="2"/>
+            <text x="-10" y="-8" font-size="13" font-weight="bold" fill="#1a365d">m₁</text>
+          </g>
+
+          <!-- Rope from m1 to pulley and down to m2 -->
+          <line x1="268" y1="103" x2="432" y2="25" stroke="#1e293b" stroke-width="2"/>
+          <line x1="452" y1="38" x2="452" y2="128" stroke="#1e293b" stroke-width="2"/>
+
+          <!-- Hanging block m2 -->
+          <rect x="432" y="128" width="40" height="42" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/>
+          <text x="442" y="154" font-size="13" font-weight="bold" fill="#7c2d12">m₂</text>
+
+          <!-- Acceleration arrows -->
+          <line x1="210" y1="95" x2="275" y2="66" stroke="#dd6b20" stroke-width="2.4" marker-end="url(#p-arr)"/>
+          <text x="228" y="68" font-size="13" font-weight="bold" fill="#c05621">a</text>
+          <line x1="486" y1="125" x2="486" y2="178" stroke="#dd6b20" stroke-width="2.4" marker-end="url(#p-arr)"/>
+          <text x="494" y="158" font-size="13" font-weight="bold" fill="#c05621">a</text>
+        </svg>
+        <figcaption><strong>Hình 2.2:</strong> Sơ đồ hệ cơ học gồm vật $m_1$ trượt lên dọc mặt phẳng nghiêng và vật $m_2$ đi xuống theo phương thẳng đứng, cùng gia tốc độ lớn $a$ và lực căng dây $T$.</figcaption>
+      </figure>
+
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 2.2</summary>
+        <p><strong>1. Xác định chiều chuyển động và gia tốc $a$:</strong></p>
+        <p>So sánh trọng lực vật treo $m_2 g = 5.0 \times 9.80 = 49.0\text{ N}$ với thành phần trọng lực kéo $m_1$ xuống dốc: $m_1 g\sin 30^\circ = 6.0 \times 9.80 \times 0.5 = 29.4\text{ N}$. Vì $49.0\text{ N} > 29.4\text{ N}$ (và lớn hơn cả $m_1 g\sin 30^\circ + \mu_k m_1 g\cos 30^\circ$), vật $m_2$ đi xuống và $m_1$ trượt lên dốc.</p>
+        <p>Chọn chiều dương cho từng vật theo đúng chiều chuyển động của nó (với $m_1$: $+x_1$ hướng lên dốc, $+y_1$ vuông góc mặt nghiêng hướng lên; với $m_2$: $+y_2$ thẳng đứng hướng xuống):</p>
+        <ul>
+          <li>Xét vật $m_1$ theo phương vuông góc mặt nghiêng: $N_1 - m_1 g\cos\theta = 0 \implies N_1 = m_1 g\cos\theta$.<br>
+          Lực ma sát trượt: $f_k = \mu_k N_1 = \mu_k m_1 g\cos\theta$.</li>
+          <li>Phương trình Định luật II Newton dọc dốc cho $m_1$:
+            $$T - m_1 g\sin\theta - \mu_k m_1 g\cos\theta = m_1 a \quad (1)$$</li>
+          <li>Phương trình Định luật II Newton thẳng đứng cho $m_2$:
+            $$m_2 g - T = m_2 a \quad (2)$$</li>
+        </ul>
+        <p>Cộng vế theo vế $(1)$ và $(2)$ để khử nội lực $T$:</p>
+        <div class="formula-inline-box">
+          $$a = \frac{m_2 - m_1(\sin\theta + \mu_k\cos\theta)}{m_1 + m_2}\,g = \frac{5.0 - 6.0(0.5 + 0.20 \times 0.8660)}{6.0 + 5.0} \times 9.80 = \frac{5.0 - 4.039}{11.0} \times 9.80 \approx 0.856\text{ m/s}^2$$
+        </div>
+        <p><strong>2. Lực căng dây $T$:</strong></p>
+        <p>Thay $a$ vào phương trình $(2)$:</p>
+        <p>$$T = m_2(g - a) = 5.0 \times (9.80 - 0.856) = 44.7\text{ N}$$</p>
+      </details>
+    </div>
+
+    <!-- BÀI 2.3 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 2.3: Tốc độ An toàn Tối đa khi Ô tô vào Khúc cua Phẳng</span>
+        <span class="tag">Động lực học Tròn</span>
+      </div>
+      <p>Một ô tô khối lượng $m = 1200\text{ kg}$ chạy vào một khúc cua nằm ngang có bán kính cong $R = 80.0\text{ m}$. Hệ số ma sát nghỉ giữa lốp xe và mặt đường nhựa khô là $\mu_s = 0.75$ (lấy $g = 9.80\text{ m/s}^2$).</p>
+      <ol>
+        <li>Lực nào đóng vai trò là lực hướng tâm giữ cho ô tô chuyển động theo quỹ đạo tròn?</li>
+        <li>Tính tốc độ tối đa $v_{\max}$ (theo $\text{m/s}$ và $\text{km/h}$) mà ô tô có thể chạy qua khúc cua mà không bị trượt văng ra ngoài.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 2.3</summary>
+        <p><strong>1. Vai trò lực hướng tâm:</strong> Trên mặt đường phẳng nằm ngang, trọng lực $\vec{P}$ và phản lực pháp tuyến $\vec{N}$ cân bằng nhau theo phương thẳng đứng ($N = mg$). Chính <strong>lực ma sát nghỉ hướng ngang</strong> $f_s$ hướng vào tâm khúc cua đóng vai trò là lực hướng tâm.</p>
+        <p><strong>2. Tốc độ tối đa $v_{\max}$:</strong></p>
+        <p>Áp dụng Định luật II Newton theo phương hướng tâm: $f_s = m\frac{v^2}{R}$. Để xe không trượt ngang, $f_s \le f_{s,\max} = \mu_s N = \mu_s mg$:</p>
+        <div class="formula-inline-box">
+          $$m\frac{v_{\max}^2}{R} = \mu_s m g \implies v_{\max} = \sqrt{\mu_s g R} = \sqrt{0.75 \times 9.80 \times 80.0} = \sqrt{588} \approx 24.25\text{ m/s} \approx 87.3\text{ km/h}$$
+        </div>
+        <p><em>Nhận xét vật lý:</em> Tốc độ giới hạn vào cua phẳng $v_{\max} = \sqrt{\mu_s g R}$ không phụ thuộc vào khối lượng $m$ của xe (miễn là cùng hệ số bám $\mu_s$ và không bị lật).</p>
+      </details>
+    </div>
+
+    <!-- BÀI 2.4 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 2.4: Con lắc Nón (Conical Pendulum)</span>
+        <span class="tag">Chuyển động Tròn 3D</span>
+      </div>
+      <p>Một quả cầu nhỏ khối lượng $m = 0.25\text{ kg}$ treo vào đầu một sợi dây nhẹ không dãn dài $L = 1.20\text{ m}$, đầu trên cố định. Quả cầu chuyển động tròn đều trong mặt phẳng nằm ngang sao cho sợi dây luôn hợp với phương thẳng đứng một góc không đổi $\theta = 37^\circ$ (lấy $\sin 37^\circ = 0.60$, $\cos 37^\circ = 0.80$, $g = 9.80\text{ m/s}^2$).</p>
+      <ol>
+        <li>Tính độ lớn lực căng dây $T$.</li>
+        <li>Tính tốc độ dài $v$ và chu kỳ quay $T_{\text{quay}}$ của quả cầu.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 2.4</summary>
+        <p>Bán kính quỹ đạo tròn nằm ngang của quả cầu là $R = L\sin\theta = 1.20 \times 0.60 = 0.72\text{ m}$.</p>
+        <p>Phân tích lực căng dây $\vec{T}$ thành hai thành phần: thẳng đứng $T\cos\theta$ và hướng vào tâm quỹ đạo tròn $T\sin\theta$.</p>
+        <p><strong>1. Lực căng dây $T$:</strong></p>
+        <p>Theo phương thẳng đứng quả cầu không gia tốc ($\sum F_y = 0$):</p>
+        <p>$$T\cos\theta - mg = 0 \implies T = \frac{mg}{\cos\theta} = \frac{0.25 \times 9.80}{0.80} = 3.06\text{ N}$$</p>
+        <p><strong>2. Tốc độ dài $v$ và chu kỳ quay $T_{\text{quay}}$:</strong></p>
+        <p>Theo phương hướng tâm ($\sum F_{\text{tâm}} = m\frac{v^2}{R}$): $T\sin\theta = m\frac{v^2}{R}$. Chia vế cho phương trình thẳng đứng ta được $\tan\theta = \frac{v^2}{gR}$:</p>
+        <div class="formula-inline-box">
+          $$v = \sqrt{g R \tan\theta} = \sqrt{g L \sin\theta \tan\theta} = \sqrt{9.80 \times 0.72 \times \frac{0.60}{0.80}} = \sqrt{5.292} \approx 2.30\text{ m/s}$$
+          $$T_{\text{quay}} = \frac{2\pi R}{v} = \frac{2\pi \times 0.72}{2.30} \approx 1.97\text{ s}$$
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- PHẦN C -->
+  <section id="phan-c">
+    <h2>Phần C: Bài tập Nâng cao &amp; Tích hợp Giải tích</h2>
+
+    <!-- BÀI 2.5 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 2.5: Bài toán Hai vật Chồng lên nhau &amp; Ngưỡng Trượt Tương đối</span>
+        <span class="tag tag-adv">Nâng cao • Ma sát nghỉ giới hạn</span>
+      </div>
+      <p>Tấm ván dưới có khối lượng $M = 8.0\text{ kg}$ đặt trên mặt sàn nằm ngang nhẵn (không ma sát). Trên mặt tấm ván đặt một khối hộp nhỏ khối lượng $m = 2.0\text{ kg}$. Hệ số ma sát nghỉ và ma sát trượt giữa khối hộp $m$ và tấm ván $M$ lần lượt là $\mu_s = 0.45$ và $\mu_k = 0.35$. Tác dụng một lực kéo nằm ngang $F$ vào tấm ván dưới $M$ (lấy $g = 10\text{ m/s}^2$).</p>
+      <ol>
+        <li>Tìm độ lớn lực kéo tối đa $F_{\max}$ để khối hộp $m$ không bị trượt trên tấm ván $M$ (cả hai chuyển động như một khối thống nhất).</li>
+        <li>Nếu lực kéo đặt vào tấm ván $M$ có độ lớn $F = 60\text{ N}$, hãy tính gia tốc riêng $a_m$ của khối hộp trên và gia tốc $a_M$ của tấm ván dưới.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 2.5</summary>
+        <p><strong>1. Tìm lực kéo tối đa $F_{\max}$ để không trượt tương đối:</strong></p>
+        <p>Lực duy nhất kéo khối hộp $m$ tăng tốc về phía trước chính là <strong>lực ma sát nghỉ $f_s$</strong> do tấm ván $M$ tác dụng lên $m$. Gia tốc tối đa mà ma sát nghỉ có thể cung cấp cho khối hộp $m$ là:</p>
+        <div class="formula-inline-box">
+          $$f_{s,\max} = \mu_s m g = m a_{\max} \implies a_{\max} = \mu_s g = 0.45 \times 10 = 4.50\text{ m/s}^2$$
+        </div>
+        <p>Khi cả hai vật chuyển động chung không trượt với gia tốc tối đa $a_{\max}$, xét toàn hệ $(M + m)$ trên sàn nhẵn:</p>
+        <p>$$F_{\max} = (M + m)a_{\max} = (8.0 + 2.0) \times 4.50 = 45.0\text{ N}$$</p>
+        <p><strong>2. Khi $F = 60\text{ N} > F_{\max}$ (xảy ra trượt tương đối):</strong></p>
+        <p>Lúc này lực tiếp xúc giữa hai vật là <strong>ma sát trượt</strong> $f_k = \mu_k m g = 0.35 \times 2.0 \times 10 = 7.0\text{ N}$ (hướng tới trước trên $m$, và hướng giật lùi trên $M$):</p>
+        <ul>
+          <li>Gia tốc khối hộp trên $m$: $a_m = \frac{f_k}{m} = \mu_k g = 0.35 \times 10 = 3.50\text{ m/s}^2$.</li>
+          <li>Gia tốc tấm ván dưới $M$: $a_M = \frac{F - f_k}{M} = \frac{60 - 7.0}{8.0} = \frac{53.0}{8.0} = 6.625\text{ m/s}^2 \approx 6.63\text{ m/s}^2$.</li>
+        </ul>
+      </details>
+    </div>
+
+    <!-- BÀI 2.6 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 2.6: Rơi thẳng đứng có Lực cản Tuyến tính $F_c = bv$ (Giải tích Vi phân)</span>
+        <span class="tag tag-adv">Nâng cao • Phương trình vi phân</span>
+      </div>
+      <p>Một hạt mưa nhỏ khối lượng $m$ bắt đầu rơi không vận tốc đầu ($v(0) = 0$) từ đám mây ở độ cao lớn. Trong quá trình rơi thẳng đứng (chọn chiều dương $+y$ hướng xuống dưới), hạt chịu trọng lực $mg$ và lực cản không khí tỉ lệ thuận với vận tốc $F_c = bv$ ($b > 0$ là hằng số cản).</p>
+      <ol>
+        <li>Viết phương trình Định luật II Newton dạng vi phân và tìm biểu thức tốc độ giới hạn $v_t$.</li>
+        <li>Giải phương trình vi phân bằng phép tách biến để tìm hàm vận tốc $v(t)$ theo thời gian $t$.</li>
+        <li>Chứng minh rằng tại thời điểm đặc trưng $\tau = \frac{m}{b}$ (hằng số thời gian), hạt đạt được $63.2\%$ tốc độ giới hạn $v_t$.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 2.6</summary>
+        <p><strong>1. Phương trình vi phân &amp; Tốc độ giới hạn $v_t$:</strong></p>
+        <p>Chọn chiều $+y$ hướng xuống: $mg - bv = m\frac{dv}{dt} \implies \frac{dv}{dt} = g - \frac{b}{m}v$.</p>
+        <p>Khi đạt tốc độ giới hạn $v = v_t$, gia tốc triệt tiêu ($\frac{dv}{dt} = 0$): $mg - b v_t = 0 \implies v_t = \frac{mg}{b}$.</p>
+        <p><strong>2. Giải phương trình vi phân tìm $v(t)$:</strong></p>
+        <p>Thay $g = \frac{b}{m}v_t$, phương trình trở thành $\frac{dv}{dt} = -\frac{b}{m}(v - v_t)$. Tách biến và lấy tích phân từ $(0, 0)$ đến $(t, v)$:</p>
+        <div class="formula-inline-box">
+          $$\int_{0}^{v} \frac{dv'}{v' - v_t} = -\int_{0}^{t} \frac{b}{m}\,dt' \implies \ln\left(\frac{v_t - v}{v_t}\right) = -\frac{b}{m}t \implies v(t) = v_t\left(1 - e^{-(b/m)t}\right) = \frac{mg}{b}\left(1 - e^{-t/\tau}\right)$$
+        </div>
+        <p><strong>3. Giá trị tại $t = \tau = \frac{m}{b}$:</strong></p>
+        <p>$$v(\tau) = v_t\left(1 - e^{-1}\right) \approx v_t(1 - 0.3679) = 0.6321\,v_t \quad (63.2\%\text{ tốc độ giới hạn}).$$</p>
+      </details>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Phần I, Chương 02 (Bài tập &amp; Lời giải)
+</footer>
+
+</body>
+</html>

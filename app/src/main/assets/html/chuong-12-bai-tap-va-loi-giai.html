@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chương 12 (Phần 2): Bài tập &amp; Lời giải Chi tiết — Nguyên lý Thứ nhất Nhiệt động lực học &amp; Truyền nhiệt</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlClass: 'tex2jax_ignore',
+        processHtmlClass: 'tex2jax_process'
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --primary: #1a365d;
+      --secondary: #2b6cb0;
+      --accent: #dd6b20;
+      --green: #2f855a;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --sol-bg: #f0fdf4;
+      --sol-border: #38a169;
+      --concept-bg: #ebf8ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.72;
+      color: var(--text);
+      background-color: var(--bg);
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2b6cb0);
+      color: #fff;
+      padding: 2.1rem 1.5rem;
+      border-bottom: 4px solid var(--accent);
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 1.2rem 1.2rem 3rem;
+    }
+    header .container { padding: 0; }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.6rem;
+    }
+    h1 {
+      margin: 0.2rem 0 0.6rem;
+      font-size: 1.9rem;
+      line-height: 1.3;
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 1.02rem;
+      opacity: 0.92;
+    }
+    nav.toc {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.4rem;
+      margin: 1.4rem 0 2rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    nav.toc h2 {
+      margin: 0 0 0.6rem;
+      font-size: 1.08rem;
+      color: var(--primary);
+      border: none;
+      padding: 0;
+    }
+    nav.toc ul {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+    nav.toc li { margin-bottom: 0.35rem; }
+    nav.toc a {
+      color: var(--secondary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav.toc a:hover { text-decoration: underline; }
+    section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.6rem 1.8rem;
+      margin-bottom: 1.6rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    h2 {
+      color: var(--primary);
+      font-size: 1.4rem;
+      margin-top: 0;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    .problem-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 1.25rem 1.4rem;
+      margin: 1.3rem 0;
+      background: #ffffff;
+    }
+    .problem-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.7rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+    .problem-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--primary);
+    }
+    .tag {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      background: var(--concept-bg);
+      color: var(--secondary);
+    }
+    .tag-adv {
+      background: #fffaf0;
+      color: #c05621;
+    }
+    details.solution {
+      margin-top: 0.9rem;
+      background: var(--sol-bg);
+      border-left: 4px solid var(--sol-border);
+      border-radius: 0 8px 8px 0;
+      padding: 0.85rem 1.15rem;
+    }
+    details.solution summary {
+      font-weight: 700;
+      color: #22543d;
+      cursor: pointer;
+      user-select: none;
+      padding: 0.2rem 0;
+    }
+    details.solution[open] summary {
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid #bbf7d0;
+    }
+    .formula-inline-box {
+      background: #ffffff;
+      border: 1px solid #bbf7d0;
+      border-radius: 6px;
+      padding: 0.65rem 0.95rem;
+      margin: 0.7rem 0;
+      overflow-x: auto;
+    }
+    figure {
+      margin: 1.2rem 0;
+      padding: 0.9rem;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-align: center;
+    }
+    figcaption {
+      margin-top: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: left;
+    }
+    svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 1.5rem 1rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+    @media (max-width: 680px) {
+      section { padding: 1.2rem 1.1rem; }
+      .problem-card { padding: 1rem 1.05rem; }
+      h1 { font-size: 1.52rem; }
+    }
+  </style>
+</head>
+<body class="tex2jax_process">
+
+<header>
+  <div class="container">
+    <span class="badge">PHẦN II: DAO ĐỘNG, SÓNG &amp; NHIỆT HỌC • CHƯƠNG 12 (BÀI TẬP &amp; LỜI GIẢI)</span>
+    <h1>Bài tập &amp; Lời giải Chi tiết: Nguyên lý Thứ nhất Nhiệt động lực học &amp; Truyền nhiệt</h1>
+    <p class="subtitle">Hệ thống câu hỏi định tính và 6 bài toán phân hóa từ cơ bản đến nâng cao về nhiệt lượng – chuyển pha, công và biến thiên nội năng, các quá trình chuẩn tĩnh và đoạn nhiệt của khí lý tưởng, chu trình trên giản đồ $P\text{–}V$, dẫn nhiệt nhiều lớp và bức xạ Stefan – Boltzmann.</p>
+  </div>
+</header>
+
+<div class="container">
+
+  <nav class="toc">
+    <h2>Mục lục Hệ thống Bài tập Chương 12</h2>
+    <ul>
+      <li><a href="#phan-a">Phần A: Câu hỏi Định tính &amp; Kiểm tra Bản chất Nhiệt động lực học (4 câu)</a></li>
+      <li><a href="#phan-b">Phần B: Bài tập Cơ bản &amp; Trung bình (Bài 12.1 – 12.4)</a></li>
+      <li><a href="#phan-c">Phần C: Bài tập Nâng cao &amp; Tích hợp Chu trình – Truyền nhiệt (Bài 12.5 – 12.6)</a></li>
+    </ul>
+  </nav>
+
+  <!-- PHẦN A -->
+  <section id="phan-a">
+    <h2>Phần A: Câu hỏi Định tính &amp; Kiểm tra Bản chất Nhiệt động lực học</h2>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 12.1: Giãn nở Tự do Đoạn nhiệt của Khí Lý tưởng vào Chân không</span>
+        <span class="tag">Nguyên lý Thứ nhất</span>
+      </div>
+      <p>Một bình cứng cách nhiệt được chia làm hai ngăn bằng một vách ngăn mỏng: ngăn trái chứa $n$ mol khí lý tưởng ở nhiệt độ $T_0$, ngăn phải là chân không hoàn toàn. Đột ngột làm vỡ vách ngăn để khí giãn nở tự do chiếm toàn bộ thể tích bình. Xác định dấu ($>0$, $<0$, hay $=0$) của nhiệt lượng $Q$, công lên hệ $W$, độ biến thiên nội năng $\Delta U_{\text{int}}$ và nhiệt độ cuối cùng $T_f$ của khí lý tưởng.</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <ul>
+          <li><strong>$Q = 0$:</strong> Bình cách nhiệt hoàn toàn nên không có trao đổi nhiệt với môi trường.</li>
+          <li><strong>$W = 0$:</strong> Khí giãn nở vào chân không (không đẩy pittông hay thắng ngoại lực nào), nên công trao đổi với môi trường bằng không.</li>
+          <li><strong>$\Delta U_{\text{int}} = Q + W = 0$ và $T_f = T_0$:</strong> Vì nội năng của khí lý tưởng chỉ phụ thuộc vào nhiệt độ ($U_{\text{int}} = n C_V T$), việc $\Delta U_{\text{int}} = 0$ kéo theo nhiệt độ cuối cùng của khí lý tưởng sau khi ổn định vẫn bằng $T_0$.</li>
+        </ul>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 12.2: Tại sao $C_P$ Luôn Lớn Hơn $C_V$?</span>
+        <span class="tag">Quan hệ Mayer</span>
+      </div>
+      <p>Khi nung nóng $1\text{ mol}$ khí lý tưởng tăng thêm $\Delta T = 1\text{ K}$, tại sao nhiệt lượng cần cung cấp trong quá trình đẳng áp ($C_P$) luôn lớn hơn trong quá trình đẳng tích ($C_V$) đúng một lượng bằng $R$?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Vì trong quá trình đẳng áp, khí vừa tăng nội năng vừa giãn nở sinh công đẩy môi trường ra ngoài.</strong></p>
+        <p><strong>Giải thích:</strong> Ở cả hai quá trình, độ tăng nội năng của $1\text{ mol}$ khí đều là $\Delta U_{\text{int}} = C_V \Delta T$. Trong quá trình đẳng tích ($W = 0$), toàn bộ nhiệt lượng $Q_V = C_V \Delta T$ dùng để làm tăng nội năng. Trong quá trình đẳng áp, khí giãn nở một lượng $\Delta V = \frac{R\Delta T}{P}$ và thực hiện công ra ngoài bằng $P\Delta V = R\Delta T$, nên nhiệt lượng phải cung cấp thêm đúng phần năng lượng sinh công này: $C_P = C_V + R$.</p>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 12.3: Biến thiên Nhiệt độ Khi Nén Đoạn nhiệt</span>
+        <span class="tag">Quá trình Đoạn nhiệt</span>
+      </div>
+      <p>Khi nén nhanh một khối khí lý tưởng trong ống bơm xe đạp (có thể coi gần đúng là quá trình nén đoạn nhiệt, $Q = 0$), nhiệt độ của khối khí tăng lên, giảm đi hay giữ nguyên? Giải thích bằng Nguyên lý Thứ nhất Nhiệt động lực học.</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Nhiệt độ của khối khí tăng lên rõ rệt.</strong></p>
+        <p><strong>Giải thích:</strong> Khi nén khí ($dV < 0$), môi trường thực hiện công dương lên khối khí ($W = -\int P\,dV > 0$). Vì quá trình xảy ra nhanh nên nhiệt lượng không kịp truyền ra ngoài ($Q \approx 0$), theo Nguyên lý Thứ nhất ta có $\Delta U_{\text{int}} = Q + W = W > 0$. Nội năng tăng làm động năng tịnh tiến trung bình của các phân tử tăng, tức nhiệt độ khí tăng lên.</p>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 12.4: Bức xạ Nhiệt Khi Tăng Gấp Đôi Nhiệt độ Tuyệt đối</span>
+        <span class="tag">Bức xạ Stefan – Boltzmann</span>
+      </div>
+      <p>Một vật đen lý tưởng ($\varepsilon = 1$) đặt trong buồng chân không có thành buồng ở gần $0\text{ K}$. Nếu tăng nhiệt độ tuyệt đối của vật từ $T_1 = 300\text{ K}$ lên $T_2 = 600\text{ K}$, công suất bức xạ điện từ do vật phát ra tăng lên bao nhiêu lần?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Công suất bức xạ tăng lên $16$ lần.</strong></p>
+        <p><strong>Giải thích:</strong> Theo định luật Stefan – Boltzmann, $P_{\text{bức xạ}} = \varepsilon\sigma A_\perp T_K^4 \propto T_K^4$. Khi nhiệt độ tuyệt đối tăng gấp $2$ lần ($T_2/T_1 = 2$), công suất bức xạ tăng theo lũy thừa bậc bốn: $\frac{P_2}{P_1} = \left(\frac{600}{300}\right)^4 = 2^4 = 16$ lần.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- PHẦN B -->
+  <section id="phan-b">
+    <h2>Phần B: Bài tập Cơ bản &amp; Trung bình</h2>
+
+    <!-- BÀI 12.1 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 12.1: Nhiệt lượng Chuyển pha từ Nước đá thành Hơi nước</span>
+        <span class="tag">Nhiệt dung &amp; Chuyển pha</span>
+      </div>
+      <p>Tính tổng nhiệt lượng $Q_{\text{tổng}}$ cần cung cấp để biến đổi hoàn toàn $m = 0.500\text{ kg}$ nước đá ở nhiệt độ ban đầu $t_1 = -10.0^\circ\text{C}$ thành hơi nước ở $t_2 = 100.0^\circ\text{C}$ ở áp suất chuẩn $1\text{ atm}$. Cho nhiệt dung riêng của nước đá $c_{\text{đá}} = 2100\text{ J/(kg}\cdot\text{K)}$, nhiệt dung riêng của nước lỏng $c_{\text{nước}} = 4186\text{ J/(kg}\cdot\text{K)}$, nhiệt ẩn nóng chảy $L_f = 3.34 \times 10^5\text{ J/kg}$ và nhiệt ẩn hóa hơi $L_V = 2.26 \times 10^6\text{ J/kg}$.</p>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 12.1</summary>
+        <p>Quá trình nhận nhiệt gồm $4$ giai đoạn nối tiếp nhau:</p>
+        <ol>
+          <li><strong>Nung nóng nước đá từ $-10.0^\circ\text{C}$ lên $0.0^\circ\text{C}$:</strong>
+          $$Q_1 = m c_{\text{đá}} \Delta T_1 = (0.500)(2100)(10.0) = 10500\text{ J} = 10.5\text{ kJ}$$</li>
+          <li><strong>Làm nóng chảy hoàn toàn nước đá ở $0.0^\circ\text{C}$:</strong>
+          $$Q_2 = m L_f = (0.500)(3.34 \times 10^5) = 167000\text{ J} = 167.0\text{ kJ}$$</li>
+          <li><strong>Đun nóng nước lỏng từ $0.0^\circ\text{C}$ lên $100.0^\circ\text{C}$:</strong>
+          $$Q_3 = m c_{\text{nước}} \Delta T_3 = (0.500)(4186)(100.0) = 209300\text{ J} = 209.3\text{ kJ}$$</li>
+          <li><strong>Hóa hơi hoàn toàn nước ở $100.0^\circ\text{C}$:</strong>
+          $$Q_4 = m L_V = (0.500)(2.26 \times 10^6) = 1130000\text{ J} = 1130.0\text{ kJ}$$</li>
+        </ol>
+        <div class="formula-inline-box">
+          $$Q_{\text{tổng}} = Q_1 + Q_2 + Q_3 + Q_4 = 10.5 + 167.0 + 209.3 + 1130.0 = 1516.8\text{ kJ} \approx 1.52\text{ MJ}$$
+        </div>
+      </details>
+    </div>
+
+    <!-- BÀI 12.2 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 12.2: Quá trình Đẳng áp của Khí Lưỡng nguyên tử</span>
+        <span class="tag">Nguyên lý I • Đẳng áp</span>
+      </div>
+      <p>Một xi-lanh chứa $n = 2.00\text{ mol}$ khí Nitơ ($\text{N}_2$, khí lý tưởng lưỡng nguyên tử có $C_V = \frac{5}{2}R$ và $C_P = \frac{7}{2}R$) ở áp suất không đổi $P = 2.00 \times 10^5\text{ Pa}$. Người ta nung nóng đẳng áp để nhiệt độ của khí tăng từ $T_i = 300\text{ K}$ lên $T_f = 450\text{ K}$. Lấy $R = 8.314\text{ J/(mol}\cdot\text{K)}$.</p>
+      <ol>
+        <li>Tính độ biến thiên nội năng $\Delta U_{\text{int}}$ của khối khí.</li>
+        <li>Tính công $W$ mà môi trường thực hiện lên khối khí (và công $W_{\text{khí}} = -W$ mà khí sinh ra) cùng nhiệt lượng $Q$ khí đã hấp thụ.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 12.2</summary>
+        <p><strong>1. Độ biến thiên nội năng $\Delta U_{\text{int}}$:</strong></p>
+        <p>Với $\Delta T = 450 - 300 = 150\text{ K}$:</p>
+        <div class="formula-inline-box">
+          $$\Delta U_{\text{int}} = n C_V \Delta T = (2.00)\left(\frac{5}{2} \times 8.314\right)(150) = 6235.5\text{ J} \approx 6.24\text{ kJ}$$
+        </div>
+        <p><strong>2. Công $W$ và nhiệt lượng $Q$:</strong></p>
+        <div class="formula-inline-box">
+          $$W = -n R \Delta T = -(2.00)(8.314)(150) = -2494.2\text{ J} \approx -2.49\text{ kJ} \quad (\text{khí sinh công } W_{\text{khí}} = +2.49\text{ kJ})$$
+          $$Q = n C_P \Delta T = (2.00)\left(\frac{7}{2} \times 8.314\right)(150) = 8729.7\text{ J} \approx 8.73\text{ kJ}$$
+        </div>
+        <p><em>Kiểm tra Nguyên lý I:</em> $Q + W = 8729.7 - 2494.2 = 6235.5\text{ J} = \Delta U_{\text{int}}$.</p>
+      </details>
+    </div>
+
+    <!-- BÀI 12.3 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 12.3: Giãn nở Đoạn nhiệt của Khí Đơn nguyên tử</span>
+        <span class="tag">Quá trình Đoạn nhiệt</span>
+      </div>
+      <p>Một lượng khí Heli ($\text{He}$, khí đơn nguyên tử có $\gamma = \frac{5}{3}$) gồm $n = 1.50\text{ mol}$ ở trạng thái ban đầu có $P_i = 4.00 \times 10^5\text{ Pa}$ và $T_i = 400\text{ K}$ thực hiện quá trình giãn nở đoạn nhiệt chuẩn tĩnh cho đến khi thể tích tăng gấp đôi ($V_f = 2V_i$). Lấy $R = 8.314\text{ J/(mol}\cdot\text{K)}$.</p>
+      <ol>
+        <li>Tính nhiệt độ cuối cùng $T_f$ và áp suất cuối cùng $P_f$ của khối khí.</li>
+        <li>Tính độ biến thiên nội năng $\Delta U_{\text{int}}$ và công $W$ tác dụng lên khí trong quá trình này.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 12.3</summary>
+        <p><strong>1. Nhiệt độ $T_f$ và áp suất $P_f$:</strong></p>
+        <p>Từ phương trình đoạn nhiệt $T_i V_i^{\gamma - 1} = T_f V_f^{\gamma - 1}$ và $P_i V_i^\gamma = P_f V_f^\gamma$ với $\gamma = 5/3$ ($\gamma - 1 = 2/3$):</p>
+        <div class="formula-inline-box">
+          $$T_f = T_i \left(\frac{V_i}{V_f}\right)^{\gamma - 1} = 400 \times \left(\frac{1}{2}\right)^{2/3} \approx 400 \times 0.6300 = 252.0\text{ K}$$
+          $$P_f = P_i \left(\frac{V_i}{V_f}\right)^{\gamma} = (4.00 \times 10^5) \times \left(\frac{1}{2}\right)^{5/3} \approx (4.00 \times 10^5) \times 0.3150 = 1.26 \times 10^5\text{ Pa}$$
+        </div>
+        <p><strong>2. Biến thiên nội năng và công:</strong></p>
+        <p>Vì $Q = 0$, ta có $W = \Delta U_{\text{int}} = n C_V (T_f - T_i)$ với $C_V = \frac{3}{2}R$:</p>
+        <div class="formula-inline-box">
+          $$\Delta U_{\text{int}} = W = (1.50)\left(\frac{3}{2} \times 8.314\right)(252.0 - 400) \approx -2769\text{ J} \approx -2.77\text{ kJ}$$
+        </div>
+      </details>
+    </div>
+
+    <!-- BÀI 12.4 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 12.4: Dẫn nhiệt Ổn định Qua Tường Kính Cách nhiệt Hai Lớp</span>
+        <span class="tag">Dẫn nhiệt • Định luật Fourier</span>
+      </div>
+      <p>Một cửa sổ kính cách nhiệt hai lớp có diện tích $A_\perp = 2.00\text{ m}^2$ gồm hai tấm kính mỗi tấm dày $L_1 = 4.00\text{ mm}$ ($k_1 = 0.80\text{ W/(m}\cdot\text{K)}$) kẹp ở giữa một lớp khí Argon tĩnh dày $L_2 = 12.0\text{ mm}$ ($k_2 = 0.016\text{ W/(m}\cdot\text{K)}$). Nhiệt độ mặt kính trong phòng là $t_{\text{trong}} = 22.0^\circ\text{C}$ và mặt kính ngoài trời là $t_{\text{ngoài}} = 2.0^\circ\text{C}$.</p>
+      <ol>
+        <li>Tính tổng nhiệt trở dẫn nhiệt $R_{\text{th}} = \sum \frac{L_j}{k_j A_\perp}$ và tốc độ truyền nhiệt $H_{\text{dẫn}}$ (tính bằng $\text{W}$) thoát qua cửa sổ.</li>
+        <li>So sánh dòng nhiệt này với trường hợp chỉ dùng một tấm kính đơn dày $8.00\text{ mm}$ cùng diện tích và chênh lệch nhiệt độ.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 12.4</summary>
+        <p><strong>1. Nhiệt trở tổng và dòng nhiệt qua cửa sổ hai lớp:</strong></p>
+        <p>Với $\Delta T = 22.0 - 2.0 = 20.0\text{ K}$:</p>
+        <div class="formula-inline-box">
+          $$\sum \frac{L_j}{k_j} = 2 \times \frac{0.00400}{0.80} + \frac{0.0120}{0.016} = 0.0100 + 0.7500 = 0.7600\text{ m}^2\cdot\text{K/W}$$
+          $$R_{\text{th}} = \frac{0.7600}{2.00} = 0.380\text{ K/W}, \qquad H_{\text{dẫn}} = \frac{\Delta T}{R_{\text{th}}} = \frac{20.0}{0.380} \approx 52.6\text{ W}$$
+        </div>
+        <p><strong>2. So sánh với tấm kính đơn dày $8.00\text{ mm}$:</strong></p>
+        <p>Với kính đơn dày $L_{\text{đơn}} = 0.00800\text{ m}$: $H_{\text{đơn}} = k_1 A_\perp \frac{\Delta T}{L_{\text{đơn}}} = 0.80 \times 2.00 \times \frac{20.0}{0.00800} = 4000\text{ W}$. Như vậy lớp khí Argon tĩnh giúp giảm thất thoát nhiệt tới $\frac{4000}{52.6} \approx 76$ lần!</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- PHẦN C -->
+  <section id="phan-c">
+    <h2>Phần C: Bài tập Nâng cao &amp; Tích hợp Chu trình – Truyền nhiệt</h2>
+
+    <!-- BÀI 12.5 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 12.5: Phân tích Chu trình Ba Quá trình của Khí Đơn nguyên tử trên Giản đồ $P\text{–}V$</span>
+        <span class="tag tag-adv">Nâng cao • Chu trình Nhiệt động</span>
+      </div>
+      <p>Một mẫu khí đơn nguyên tử lý tưởng ($C_V = \frac{3}{2}R, C_P = \frac{5}{2}R$) thực hiện một chu trình thuận chiều kim đồng hồ $A \to B \to C \to A$ trên giản đồ $P\text{–}V$: trạng thái $A(P_0, V_0)$, trạng thái $B(3P_0, V_0)$ (đẳng tích), trạng thái $C(3P_0, 4V_0)$ (đẳng áp), và từ $C$ trở về $A$ theo một đoạn thẳng trên giản đồ $P\text{–}V$. Biết $P_0 = 1.00 \times 10^5\text{ Pa}$ và $V_0 = 2.00 \times 10^{-3}\text{ m}^3$.</p>
+
+      <figure>
+        <svg viewBox="0 0 560 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Chu trình tam giác ABC trên giản đồ P-V">
+          <line x1="80" y1="180" x2="500" y2="180" stroke="#1e293b" stroke-width="2"/>
+          <line x1="80" y1="180" x2="80" y2="25" stroke="#1e293b" stroke-width="2"/>
+          <text x="465" y="202" font-size="13" font-weight="bold" fill="#1a365d">Thể tích V</text>
+          <text x="24" y="38" font-size="13" font-weight="bold" fill="#1a365d">Áp suất P</text>
+
+          <!-- Dashed projections -->
+          <line x1="80" y1="145" x2="150" y2="145" stroke="#94a3b8" stroke-dasharray="4,3"/>
+          <line x1="80" y1="50" x2="150" y2="50" stroke="#94a3b8" stroke-dasharray="4,3"/>
+          <line x1="150" y1="145" x2="150" y2="180" stroke="#94a3b8" stroke-dasharray="4,3"/>
+          <line x1="410" y1="50" x2="410" y2="180" stroke="#94a3b8" stroke-dasharray="4,3"/>
+
+          <!-- Axis ticks -->
+          <text x="52" y="149" font-size="12" fill="#334155">P₀</text>
+          <text x="46" y="54" font-size="12" fill="#334155">3P₀</text>
+          <text x="142" y="197" font-size="12" fill="#334155">V₀</text>
+          <text x="400" y="197" font-size="12" fill="#334155">4V₀</text>
+
+          <!-- Cycle triangle A -> B -> C -> A -->
+          <polygon points="150,145 150,50 410,50" fill="rgba(43, 108, 176, 0.14)" stroke="#1e3a8a" stroke-width="2.5"/>
+          <circle cx="150" cy="145" r="4.5" fill="#1e3a8a"/>
+          <circle cx="150" cy="50" r="4.5" fill="#1e3a8a"/>
+          <circle cx="410" cy="50" r="4.5" fill="#1e3a8a"/>
+          <text x="128" y="156" font-size="13" font-weight="bold" fill="#1a365d">A</text>
+          <text x="128" y="45" font-size="13" font-weight="bold" fill="#1a365d">B</text>
+          <text x="418" y="48" font-size="13" font-weight="bold" fill="#1a365d">C</text>
+          <text x="215" y="92" font-size="12" font-weight="bold" fill="#2b6cb0">Diện tích = W_khí, chu trình</text>
+        </svg>
+        <figcaption><strong>Hình 12.5:</strong> Chu trình tam giác $A \to B \to C \to A$ trên giản đồ $P\text{–}V$; công hữu ích mà khí sinh ra trong một chu trình bằng diện tích hình tam giác $ABC$.</figcaption>
+      </figure>
+
+      <ol>
+        <li>Tính công $W_{AB}, W_{BC}, W_{CA}$ tác dụng lên khí trên từng đoạn và tổng công hữu ích $W_{\text{khí, chu trình}} = -W_{\text{chu trình}}$ mà khí sinh ra sau một chu trình.</li>
+        <li>Tính nhiệt lượng $Q_{AB}$ và $Q_{BC}$ mà khí hấp thụ trên hai đoạn đầu, từ đó suy ra hiệu suất nhiệt $\eta = \frac{W_{\text{khí, chu trình}}}{Q_{\text{nhận}}}$ của chu trình.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 12.5</summary>
+        <p><strong>1. Công trên từng đoạn và công hữu ích toàn chu trình:</strong></p>
+        <p>Ta có $P_0 V_0 = (1.00 \times 10^5)(2.00 \times 10^{-3}) = 200\text{ J}$:</p>
+        <ul>
+          <li>Đoạn đẳng tích $A \to B$: $W_{AB} = 0$.</li>
+          <li>Đoạn đẳng áp $B \to C$: $W_{BC} = -3P_0(4V_0 - V_0) = -9 P_0 V_0 = -1800\text{ J}$.</li>
+          <li>Đoạn nén tuyến tính $C \to A$ (diện tích hình thang dưới đoạn $CA$):
+          $$W_{CA} = +\frac{1}{2}(3P_0 + P_0)(4V_0 - V_0) = +6 P_0 V_0 = +1200\text{ J}$$</li>
+          <li>Tổng công lên khí trong chu trình: $W_{\text{chu trình}} = 0 - 1800 + 1200 = -600\text{ J}$, tức <strong>công hữu ích khí sinh ra</strong> là $W_{\text{khí, chu trình}} = 600\text{ J}$ (bằng diện tích tam giác $\frac{1}{2}(2P_0)(3V_0) = 3P_0 V_0 = 600\text{ J}$).</li>
+        </ul>
+        <p><strong>2. Nhiệt lượng hấp thụ và hiệu suất chu trình:</strong></p>
+        <div class="formula-inline-box">
+          $$Q_{AB} = \Delta U_{AB} = \frac{3}{2}(P_B V_B - P_A V_A) = \frac{3}{2}(3P_0 V_0 - P_0 V_0) = 3 P_0 V_0 = 600\text{ J}$$
+          $$Q_{BC} = n C_P \Delta T_{BC} = \frac{5}{2}(P_C V_C - P_B V_B) = \frac{5}{2}(12P_0 V_0 - 3P_0 V_0) = \frac{45}{2} P_0 V_0 = 4500\text{ J}$$
+        </div>
+        <p>(Trên đoạn $CA$, cả $P$ và $V$ đều giảm nên khí tỏa nhiệt $Q_{CA} < 0$). Tổng nhiệt lượng khí nhận vào là $Q_{\text{nhận}} = Q_{AB} + Q_{BC} = 600 + 4500 = 5100\text{ J}$:</p>
+        <p>$$\eta = \frac{W_{\text{khí, chu trình}}}{Q_{\text{nhận}}} = \frac{600}{5100} = \frac{2}{17} \approx 11.8\%$$</p>
+      </details>
+    </div>
+
+    <!-- BÀI 12.6 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 12.6: Cân bằng Bức xạ Nhiệt của Dây tóc Bóng đèn Sợi đốt</span>
+        <span class="tag tag-adv">Nâng cao • Bức xạ Stefan – Boltzmann</span>
+      </div>
+      <p>Dây tóc vonfram của một bóng đèn sợi đốt chân không có diện tích bề mặt phát xạ $A_\perp = 0.650\text{ cm}^2 = 6.50 \times 10^{-5}\text{ m}^2$ và độ phát xạ trung bình $\varepsilon = 0.350$. Khi đèn hoạt động ổn định trong phòng có nhiệt độ $T_{\text{mt}} = 300\text{ K}$, dây tóc tiêu thụ công suất điện $P_{\text{điện}} = 60.0\text{ W}$ và toàn bộ công suất này tỏa ra môi trường dưới dạng bức xạ nhiệt. Cho hằng số Stefan – Boltzmann $\sigma = 5.670 \times 10^{-8}\text{ W/(m}^2\cdot\text{K}^4)$.</p>
+      <ol>
+        <li>Tính nhiệt độ hoạt động ổn định $T_K$ (theo Kelvin) của dây tóc vonfram.</li>
+        <li>Chứng minh rằng ở nhiệt độ hoạt động này, số hạng bức xạ ngược từ môi trường ($T_{\text{mt}}^4$) nhỏ hơn $0.02\%$ so với $T_K^4$ nên có thể bỏ qua hoàn toàn.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 12.6</summary>
+        <p><strong>1. Nhiệt độ hoạt động ổn định $T_K$:</strong></p>
+        <p>Ở trạng thái cân bằng năng lượng, $P_{\text{điện}} = P_{\text{ròng}} = \varepsilon\sigma A_\perp (T_K^4 - T_{\text{mt}}^4)$:</p>
+        <div class="formula-inline-box">
+          $$T_K^4 = T_{\text{mt}}^4 + \frac{P_{\text{điện}}}{\varepsilon\sigma A_\perp} = (300)^4 + \frac{60.0}{(0.350)(5.670 \times 10^{-8})(6.50 \times 10^{-5})}$$
+          $$T_K^4 = 8.10 \times 10^9 + 4.651 \times 10^{13} \approx 4.652 \times 10^{13}\text{ K}^4 \implies T_K = (4.652 \times 10^{13})^{1/4} \approx 2612\text{ K}$$
+        </div>
+        <p><strong>2. Tỉ số đóng góp của môi trường $T_{\text{mt}}^4 / T_K^4$:</strong></p>
+        <p>$$\frac{T_{\text{mt}}^4}{T_K^4} = \left(\frac{300}{2612}\right)^4 \approx (0.1149)^4 \approx 1.74 \times 10^{-4} = 0.0174\% < 0.02\%$$</p>
+      </details>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Phần II, Chương 12 (Bài tập &amp; Lời giải)
+</footer>
+
+</body>
+</html>

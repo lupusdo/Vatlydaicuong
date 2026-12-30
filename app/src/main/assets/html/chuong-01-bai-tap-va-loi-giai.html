@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chương 01 (Phần 2): Bài tập &amp; Lời giải Chi tiết — Động học Chất điểm</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlClass: 'tex2jax_ignore',
+        processHtmlClass: 'tex2jax_process'
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --primary: #1a365d;
+      --secondary: #2b6cb0;
+      --accent: #dd6b20;
+      --green: #2f855a;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --sol-bg: #f0fdf4;
+      --sol-border: #38a169;
+      --concept-bg: #ebf8ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.72;
+      color: var(--text);
+      background-color: var(--bg);
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2b6cb0);
+      color: #fff;
+      padding: 2.1rem 1.5rem;
+      border-bottom: 4px solid var(--accent);
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 1.2rem 1.2rem 3rem;
+    }
+    header .container { padding: 0; }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.6rem;
+    }
+    h1 {
+      margin: 0.2rem 0 0.6rem;
+      font-size: 1.9rem;
+      line-height: 1.3;
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 1.02rem;
+      opacity: 0.92;
+    }
+    nav.toc {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.4rem;
+      margin: 1.4rem 0 2rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    nav.toc h2 {
+      margin: 0 0 0.6rem;
+      font-size: 1.08rem;
+      color: var(--primary);
+      border: none;
+      padding: 0;
+    }
+    nav.toc ul {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+    nav.toc li { margin-bottom: 0.35rem; }
+    nav.toc a {
+      color: var(--secondary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav.toc a:hover { text-decoration: underline; }
+    section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.6rem 1.8rem;
+      margin-bottom: 1.6rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    h2 {
+      color: var(--primary);
+      font-size: 1.4rem;
+      margin-top: 0;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    .problem-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 1.25rem 1.4rem;
+      margin: 1.3rem 0;
+      background: #ffffff;
+    }
+    .problem-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.7rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+    .problem-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--primary);
+    }
+    .tag {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      background: var(--concept-bg);
+      color: var(--secondary);
+    }
+    .tag-adv {
+      background: #fffaf0;
+      color: #c05621;
+    }
+    details.solution {
+      margin-top: 0.9rem;
+      background: var(--sol-bg);
+      border-left: 4px solid var(--sol-border);
+      border-radius: 0 8px 8px 0;
+      padding: 0.85rem 1.15rem;
+    }
+    details.solution summary {
+      font-weight: 700;
+      color: #22543d;
+      cursor: pointer;
+      user-select: none;
+      padding: 0.2rem 0;
+    }
+    details.solution[open] summary {
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid #bbf7d0;
+    }
+    .formula-inline-box {
+      background: #ffffff;
+      border: 1px solid #bbf7d0;
+      border-radius: 6px;
+      padding: 0.65rem 0.95rem;
+      margin: 0.7rem 0;
+      overflow-x: auto;
+    }
+    figure {
+      margin: 1.2rem 0;
+      padding: 0.9rem;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-align: center;
+    }
+    figcaption {
+      margin-top: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: left;
+    }
+    svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 1.5rem 1rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+    @media (max-width: 680px) {
+      section { padding: 1.2rem 1.1rem; }
+      .problem-card { padding: 1rem 1.05rem; }
+      h1 { font-size: 1.52rem; }
+    }
+  </style>
+</head>
+<body class="tex2jax_process">
+
+<header>
+  <div class="container">
+    <span class="badge">PHẦN I: CƠ HỌC CỔ ĐIỂN &amp; VẬT RẮN • CHƯƠNG 01 (BÀI TẬP &amp; LỜI GIẢI)</span>
+    <h1>Bài tập &amp; Lời giải Chi tiết: Động học Chất điểm</h1>
+    <p class="subtitle">Hệ thống câu hỏi kiểm tra bản chất vật lý và 6 bài toán tự luận giải tích phân hóa từ cơ bản đến nâng cao (có nút mở/đóng lời giải từng bước để tự luyện trên máy tính bảng).</p>
+  </div>
+</header>
+
+<div class="container">
+
+  <nav class="toc">
+    <h2>Mục lục Hệ thống Bài tập Chương 01</h2>
+    <ul>
+      <li><a href="#phan-a">Phần A: Câu hỏi Định tính &amp; Kiểm tra Bản chất Vật lý (4 câu)</a></li>
+      <li><a href="#phan-b">Phần B: Bài tập Giải tích Cơ bản &amp; Trung bình (Bài 1.1 – 1.4)</a></li>
+      <li><a href="#phan-c">Phần C: Bài tập Nâng cao &amp; Tích hợp Giải tích (Bài 1.5 – 1.6)</a></li>
+    </ul>
+  </nav>
+
+  <!-- PHẦN A -->
+  <section id="phan-a">
+    <h2>Phần A: Câu hỏi Định tính &amp; Kiểm tra Bản chất Vật lý</h2>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 1.1: Gia tốc khi tốc độ không đổi</span>
+        <span class="tag">Bản chất Vectơ</span>
+      </div>
+      <p>Một chất điểm chuyển động trên quỹ đạo cong phẳng với <strong>tốc độ tức thời không đổi</strong> $v = 15\text{ m/s}$. Khẳng định "Gia tốc của chất điểm bằng không" là đúng hay sai? Giải thích rõ bằng biểu thức giải tích.</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Kết luận: Sai.</strong> Gia tốc của chất điểm khác không ($\vec{a} \ne \vec{0}$).</p>
+        <p><strong>Giải thích:</strong> Vận tốc $\vec{v} = v\,\hat{e}_t$ là một đại lượng <em>vectơ</em> có cả độ lớn $v$ và hướng $\hat{e}_t$. Khi lấy đạo hàm theo thời gian:</p>
+        <div class="formula-inline-box">
+          $$\vec{a} = \frac{d\vec{v}}{dt} = \frac{dv}{dt}\,\hat{e}_t + v\,\frac{d\hat{e}_t}{dt} = a_t\,\hat{e}_t + \frac{v^2}{R}\,\hat{e}_n$$
+        </div>
+        <p>Dù tốc độ không đổi làm gia tốc tiếp tuyến $a_t = \frac{dv}{dt} = 0$, nhưng vì quỹ đạo cong ($R < \infty$) nên hướng vectơ vận tốc liên tục thay đổi, tạo ra <strong>gia tốc pháp tuyến (hướng tâm)</strong> $a_n = \frac{v^2}{R} > 0$ luôn hướng vào tâm cong của quỹ đạo.</p>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 1.2: Dấu của vận tốc và gia tốc trong chuyển động nhanh dần</span>
+        <span class="tag">Động học 1D</span>
+      </div>
+      <p>Một chất điểm chuyển động dọc theo trục $Ox$ có gia tốc âm ($a_x < 0$). Liệu chất điểm có bắt buộc đang chuyển động chậm dần không? Nêu điều kiện chính xác để chất điểm chuyển động nhanh dần.</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Kết luận: Không bắt buộc.</strong> Dấu của $a_x$ chỉ cho biết chiều của vectơ gia tốc so với chiều dương trục $Ox$, không tự nó quyết định vật nhanh lên hay chậm đi.</p>
+        <p><strong>Điều kiện chính xác:</strong> Tốc độ $v = |v_x|$ tăng lên (chuyển động nhanh dần) khi và chỉ khi vectơ vận tốc và vectơ gia tốc <strong>cùng chiều</strong>, tức là tích đại số $v_x \cdot a_x > 0$:</p>
+        <ul>
+          <li>Nếu $v_x < 0$ (vật đang đi theo chiều âm $Ox$) và $a_x < 0$, thì $v_x \cdot a_x > 0$: vật đang chuyển động <strong>nhanh dần</strong> về phía âm trục $Ox$.</li>
+          <li>Chỉ khi $v_x > 0$ và $a_x < 0$ ($v_x \cdot a_x < 0$) vật mới chuyển động chậm dần.</li>
+        </ul>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 1.3: Vận tốc và gia tốc tại đỉnh quỹ đạo ném xiên</span>
+        <span class="tag">Chuyển động 2D</span>
+      </div>
+      <p>Một quả bóng được ném xiên góc $\theta_0 = 60^\circ$ so với phương ngang với tốc độ đầu $v_0 = 20\text{ m/s}$ (bỏ qua sức cản không khí). Tại điểm cao nhất (đỉnh quỹ đạo), tốc độ và gia tốc của quả bóng bằng bao nhiêu?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <ul>
+          <li><strong>Tốc độ tại đỉnh quỹ đạo:</strong> Thành phần vận tốc thẳng đứng triệt tiêu ($v_y = 0$), nhưng thành phần ngang vẫn bảo toàn:
+            $$v_{\text{đỉnh}} = v_x = v_0\cos 60^\circ = 20 \times 0.5 = 10\text{ m/s} \ne 0$$
+          </li>
+          <li><strong>Gia tốc tại đỉnh quỹ đạo:</strong> Trong suốt quá trình bay tự do, quả bóng luôn chịu gia tốc trọng trường hướng thẳng đứng xuống dưới: $\vec{a} = \vec{g}$ với độ lớn $a = g \approx 9.81\text{ m/s}^2$.</li>
+        </ul>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 1.4: Hai góc ném bù nhau có cùng tầm xa</span>
+        <span class="tag">Đối xứng Quỹ đạo</span>
+      </div>
+      <p>Trên mặt đất nằm ngang, hai viên bi được bắn đi từ cùng một vị trí với cùng tốc độ đầu $v_0$ ở hai góc bắn $\theta_1 = 30^\circ$ và $\theta_2 = 60^\circ$. So sánh tầm xa $R$, độ cao cực đại $H_{\max}$ và thời gian bay $t_{\text{bay}}$ của hai viên bi.</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <ul>
+          <li><strong>Tầm xa $R$:</strong> Vì $\sin(2 \times 30^\circ) = \sin 60^\circ = \frac{\sqrt{3}}{2}$ và $\sin(2 \times 60^\circ) = \sin 120^\circ = \frac{\sqrt{3}}{2}$, hai viên bi có <strong>cùng tầm xa</strong> ($R_1 = R_2$).</li>
+          <li><strong>Độ cao cực đại $H_{\max}$:</strong> Vì $H_{\max} \propto \sin^2\theta_0$, tỉ số độ cao là $\frac{H_2}{H_1} = \frac{\sin^2 60^\circ}{\sin^2 30^\circ} = \frac{3/4}{1/4} = 3$ (viên bi bắn góc $60^\circ$ bay cao gấp $3$ lần).</li>
+          <li><strong>Thời gian bay $t_{\text{bay}}$:</strong> Vì $t_{\text{bay}} \propto \sin\theta_0$, tỉ số thời gian là $\frac{t_2}{t_1} = \frac{\sin 60^\circ}{\sin 30^\circ} = \sqrt{3} \approx 1.73$ lần.</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <!-- PHẦN B -->
+  <section id="phan-b">
+    <h2>Phần B: Bài tập Giải tích Cơ bản &amp; Trung bình</h2>
+
+    <!-- BÀI 1.1 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 1.1: Vi phân &amp; Tích phân quỹ đạo trong không gian 3D</span>
+        <span class="tag">Giải tích 3D</span>
+      </div>
+      <p>Vị trí của một chất điểm chuyển động trong không gian $Oxyz$ biến thiên theo thời gian $t$ (tính bằng giây) theo quy luật (đơn vị mét):</p>
+      <p>$$\vec{r}(t) = (3.0\,t^2 - 2.0\,t)\,\hat{i} + (4.0\,t^3)\,\hat{j} + (5.0 - 1.5\,t^2)\,\hat{k}$$</p>
+      <ol>
+        <li>Xác định biểu thức vectơ vận tốc tức thời $\vec{v}(t)$ và vectơ gia tốc tức thời $\vec{a}(t)$.</li>
+        <li>Tính độ lớn vận tốc (tốc độ) và độ lớn gia tốc của chất điểm tại thời điểm $t = 2.0\text{ s}$.</li>
+        <li>Tính vận tốc trung bình $\vec{v}_{\text{tb}}$ của chất điểm trong khoảng thời gian từ $t_1 = 0$ đến $t_2 = 2.0\text{ s}$.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 1.1</summary>
+        <p><strong>1. Biểu thức $\vec{v}(t)$ và $\vec{a}(t)$:</strong></p>
+        <div class="formula-inline-box">
+          $$\vec{v}(t) = \frac{d\vec{r}}{dt} = (6.0\,t - 2.0)\,\hat{i} + (12.0\,t^2)\,\hat{j} - (3.0\,t)\,\hat{k}\quad (\text{m/s})$$
+          $$\vec{a}(t) = \frac{d\vec{v}}{dt} = 6.0\,\hat{i} + (24.0\,t)\,\hat{j} - 3.0\,\hat{k}\quad (\text{m/s}^2)$$
+        </div>
+        <p><strong>2. Tại thời điểm $t = 2.0\text{ s}$:</strong></p>
+        <ul>
+          <li>$\vec{v}(2.0) = (6.0 \times 2 - 2)\,\hat{i} + 12.0(2)^2\,\hat{j} - 3.0(2)\,\hat{k} = 10.0\,\hat{i} + 48.0\,\hat{j} - 6.0\,\hat{k}\text{ (m/s)}$.</li>
+          <li>Tốc độ: $v(2.0) = \sqrt{10.0^2 + 48.0^2 + (-6.0)^2} = \sqrt{100 + 2304 + 36} = \sqrt{2440} \approx 49.4\text{ m/s}$.</li>
+          <li>$\vec{a}(2.0) = 6.0\,\hat{i} + 48.0\,\hat{j} - 3.0\,\hat{k}\text{ (m/s}^2)$.</li>
+          <li>Độ lớn gia tốc: $a(2.0) = \sqrt{6.0^2 + 48.0^2 + (-3.0)^2} = \sqrt{36 + 2304 + 9} = \sqrt{2349} \approx 48.5\text{ m/s}^2$.</li>
+        </ul>
+        <p><strong>3. Vận tốc trung bình từ $t_1 = 0$ đến $t_2 = 2.0\text{ s}$:</strong></p>
+        <ul>
+          <li>$\vec{r}(0) = 5.0\,\hat{k}\text{ (m)}$; $\vec{r}(2.0) = (12 - 4)\,\hat{i} + 32\,\hat{j} + (5 - 6)\,\hat{k} = 8.0\,\hat{i} + 32.0\,\hat{j} - 1.0\,\hat{k}\text{ (m)}$.</li>
+          <li>$\vec{v}_{\text{tb}} = \frac{\vec{r}(2.0) - \vec{r}(0)}{2.0 - 0} = \frac{8.0\,\hat{i} + 32.0\,\hat{j} - 6.0\,\hat{k}}{2.0} = 4.0\,\hat{i} + 16.0\,\hat{j} - 3.0\,\hat{k}\text{ (m/s)}$.</li>
+        </ul>
+      </details>
+    </div>
+
+    <!-- BÀI 1.2 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 1.2: Phân biệt Độ dịch chuyển và Quãng đường khi đổi chiều</span>
+        <span class="tag">Động học 1D</span>
+      </div>
+      <p>Một chất điểm chuyển động thẳng dọc theo trục $Ox$ có tọa độ biến thiên theo thời gian: $x(t) = t^3 - 6t^2 + 9t + 2$ ($x$ tính bằng mét, $t$ tính bằng giây).</p>
+      <ol>
+        <li>Tìm các thời điểm chất điểm dừng lại tức thời để đổi chiều chuyển động.</li>
+        <li>Tính độ dịch chuyển $\Delta x$ và tổng quãng đường $s$ chất điểm đi được trong khoảng thời gian từ $t = 0$ đến $t = 4.0\text{ s}$.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 1.2</summary>
+        <p><strong>1. Thời điểm đổi chiều chuyển động:</strong></p>
+        <p>Vận tốc tức thời: $v_x(t) = \frac{dx}{dt} = 3t^2 - 12t + 9 = 3(t - 1)(t - 3)\text{ (m/s)}$.</p>
+        <p>Giải $v_x(t) = 0 \implies t_1 = 1.0\text{ s}$ và $t_2 = 3.0\text{ s}$. Bảng xét dấu $v_x(t)$ cho thấy: trên $(0, 1)$ vật đi theo chiều dương ($v_x > 0$); trên $(1, 3)$ vật đi ngược chiều âm ($v_x < 0$); trên $(3, 4)$ vật đi theo chiều dương ($v_x > 0$).</p>
+        <p><strong>2. Độ dịch chuyển và Quãng đường trên $[0, 4.0\text{ s}]$:</strong></p>
+        <p>Tính tọa độ tại các mốc thời gian then chốt:</p>
+        <ul>
+          <li>$x(0) = 2\text{ m}$</li>
+          <li>$x(1) = 1 - 6 + 9 + 2 = 6\text{ m}$</li>
+          <li>$x(3) = 27 - 54 + 27 + 2 = 2\text{ m}$</li>
+          <li>$x(4) = 64 - 96 + 36 + 2 = 6\text{ m}$</li>
+        </ul>
+        <div class="formula-inline-box">
+          $$\text{Độ dịch chuyển: } \Delta x = x(4) - x(0) = 6 - 2 = +4.0\text{ m}$$
+          $$\text{Quãng đường: } s = |x(1) - x(0)| + |x(3) - x(1)| + |x(4) - x(3)| = |6 - 2| + |2 - 6| + |6 - 2| = 4 + 4 + 4 = 12.0\text{ m}$$
+        </div>
+      </details>
+    </div>
+
+    <!-- BÀI 1.3 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 1.3: Ném xiên từ vách đá cao xuống mặt biển</span>
+        <span class="tag">Chuyển động Ném 2D</span>
+      </div>
+      <p>Từ đỉnh một vách đá cao $h_0 = 45.0\text{ m}$ so với mặt biển, một người bắn một viên đạn pháo hiệu với vận tốc đầu $v_0 = 30.0\text{ m/s}$ hướng lên hợp với phương ngang một góc $\theta_0 = 30^\circ$. Lấy $g = 9.81\text{ m/s}^2$, bỏ qua sức cản không khí.</p>
+      <ol>
+        <li>Tính thời gian bay của viên đạn kể từ lúc bắn cho đến khi chạm mặt biển.</li>
+        <li>Tính tầm bay xa theo phương ngang từ chân vách đá đến điểm chạm mặt biển.</li>
+        <li>Xác định độ lớn và hướng vectơ vận tốc của viên đạn ngay trước khi chạm mặt biển.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 1.3</summary>
+        <p>Chọn hệ trục tọa độ $Oxy$ với gốc $O$ tại chân vách đá trên mặt biển ($y_{\text{biển}} = 0$), trục $Ox$ hướng ngang ra biển, trục $Oy$ hướng thẳng đứng lên trên ($y_0 = +45.0\text{ m}$).</p>
+        <p>Các thành phần vận tốc ban đầu: $v_{0x} = 30.0\cos 30^\circ \approx 25.98\text{ m/s}$; $v_{0y} = 30.0\sin 30^\circ = 15.0\text{ m/s}$.</p>
+        <p><strong>1. Thời gian bay $t_{\text{chạm}}$:</strong></p>
+        <p>Phương trình tọa độ đứng: $y(t) = y_0 + v_{0y}t - \frac{1}{2}gt^2 = 45.0 + 15.0\,t - 4.905\,t^2$.</p>
+        <p>Khi chạm mặt biển $y(t) = 0 \implies 4.905\,t^2 - 15.0\,t - 45.0 = 0$. Nghiệm dương của phương trình bậc hai:</p>
+        <div class="formula-inline-box">
+          $$t_{\text{chạm}} = \frac{15.0 + \sqrt{(-15.0)^2 - 4(4.905)(-45.0)}}{2 \times 4.905} = \frac{15.0 + \sqrt{225 + 882.9}}{9.81} = \frac{15.0 + 33.29}{9.81} \approx 4.92\text{ s}$$
+        </div>
+        <p><strong>2. Tầm xa theo phương ngang:</strong></p>
+        <p>$$R = v_{0x} \cdot t_{\text{chạm}} = 25.98 \times 4.922 \approx 127.9\text{ m}$$</p>
+        <p><strong>3. Vận tốc ngay trước khi chạm mặt biển:</strong></p>
+        <ul>
+          <li>$v_x = v_{0x} = 25.98\text{ m/s}$</li>
+          <li>$v_y = v_{0y} - g t_{\text{chạm}} = 15.0 - 9.81 \times 4.922 \approx -33.29\text{ m/s}$</li>
+          <li>Độ lớn tốc độ: $v = \sqrt{v_x^2 + v_y^2} = \sqrt{25.98^2 + (-33.29)^2} = \sqrt{675.0 + 1108.2} \approx 42.2\text{ m/s}$.</li>
+          <li>Góc hợp bởi vectơ vận tốc với phương ngang: $\alpha = \arctan\left(\frac{v_y}{v_x}\right) = \arctan\left(\frac{-33.29}{25.98}\right) \approx -52.0^\circ$ (hướng chếch xuống dưới phương ngang $52.0^\circ$).</li>
+        </ul>
+      </details>
+    </div>
+
+    <!-- BÀI 1.4 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 1.4: Chuyển động tròn biến đổi đều &amp; Gia tốc toàn phần</span>
+        <span class="tag">Chuyển động Tròn</span>
+      </div>
+      <p>Một ô tô bắt đầu khởi hành từ trạng thái nghỉ trên một đường chạy thử hình tròn có bán kính $R = 200\text{ m}$ và tăng tốc với gia tốc tiếp tuyến không đổi $a_t = 1.50\text{ m/s}^2$.</p>
+      <ol>
+        <li>Sau thời gian bao lâu kể từ lúc xuất phát thì độ lớn gia tốc hướng tâm (pháp tuyến) $a_n$ bằng độ lớn gia tốc tiếp tuyến $a_t$?</li>
+        <li>Tính độ lớn gia tốc toàn phần $a$ và góc hợp bởi vectơ gia tốc toàn phần $\vec{a}$ với vectơ vận tốc $\vec{v}$ tại thời điểm đó.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 1.4</summary>
+        <p><strong>1. Thời điểm $a_n = a_t$:</strong></p>
+        <p>Vì ô tô xuất phát từ nghỉ ($v_0 = 0$) với $a_t = \text{const}$, tốc độ tại thời điểm $t$ là $v(t) = a_t t$.</p>
+        <p>Gia tốc pháp tuyến tại thời điểm $t$: $a_n(t) = \frac{v^2(t)}{R} = \frac{a_t^2 t^2}{R}$.</p>
+        <p>Đặt $a_n(t) = a_t \implies \frac{a_t^2 t^2}{R} = a_t \implies t = \sqrt{\frac{R}{a_t}} = \sqrt{\frac{200}{1.50}} = \sqrt{133.33} \approx 11.55\text{ s}$.</p>
+        <p><strong>2. Gia tốc toàn phần và góc lệch so với vận tốc:</strong></p>
+        <p>Tại $t = 11.55\text{ s}$, ta có $a_n = a_t = 1.50\text{ m/s}^2$:</p>
+        <div class="formula-inline-box">
+          $$a = \sqrt{a_t^2 + a_n^2} = a_t\sqrt{2} = 1.50\sqrt{2} \approx 2.12\text{ m/s}^2$$
+          $$\tan\phi = \frac{a_n}{a_t} = 1 \implies \phi = 45^\circ\text{ (lệch về phía tâm quỹ đạo so với vectơ vận tốc }\vec{v}\text{)}$$
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- PHẦN C -->
+  <section id="phan-c">
+    <h2>Phần C: Bài tập Nâng cao &amp; Tích hợp Giải tích</h2>
+
+    <!-- BÀI 1.5 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 1.5: Gia tốc phụ thuộc vận tốc — Quy luật giảm tốc lực cản nhớt</span>
+        <span class="tag tag-adv">Nâng cao • Vi phân tách biến</span>
+      </div>
+      <p>Một tàu thăm dò dưới nước đang chạy với tốc độ ban đầu $v_0$ thì tắt động cơ tại $t = 0$. Do lực cản của nước, tàu chuyển động thẳng chậm dần với gia tốc tỉ lệ nghịch với vận tốc nhưng trái dấu: $a_x(v) = -k v$ (trong đó $k > 0$ là hằng số tắt dần, đơn vị $\text{s}^{-1}$).</p>
+      <ol>
+        <li>Thiết lập biểu thức vận tốc $v(t)$ và tọa độ $x(t)$ theo thời gian $t$ (chọn $x(0) = 0$).</li>
+        <li>Tìm tổng quãng đường tối đa $s_{\max}$ mà tàu lướt thêm được cho đến khi dừng hẳn ($t \to \infty$).</li>
+        <li>Chứng minh mối liên hệ trực tiếp giữa vận tốc và tọa độ $v(x)$ bằng cách khử thời gian $t$.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 1.5</summary>
+        <p><strong>1. Tìm $v(t)$ và $x(t)$:</strong></p>
+        <p>Từ định nghĩa gia tốc $\frac{dv}{dt} = -k v$, tách biến và lấy tích phân từ $(0, v_0)$ đến $(t, v)$:</p>
+        <div class="formula-inline-box">
+          $$\int_{v_0}^{v} \frac{dv'}{v'} = -\int_0^t k\,dt' \implies \ln\left(\frac{v}{v_0}\right) = -kt \implies v(t) = v_0 e^{-kt}$$
+        </div>
+        <p>Tiếp tục tích phân $v(t) = \frac{dx}{dt}$ từ $0$ đến $t$ với $x(0) = 0$:</p>
+        <div class="formula-inline-box">
+          $$x(t) = \int_0^t v_0 e^{-kt'}\,dt' = \frac{v_0}{k}\left(1 - e^{-kt}\right)$$
+        </div>
+        <p><strong>2. Tổng quãng đường lướt tối đa $s_{\max}$:</strong></p>
+        <p>Khi $t \to \infty$, $e^{-kt} \to 0$, nên quãng đường lướt thêm tiến tới giá trị hữu hạn:</p>
+        <p>$$s_{\max} = \lim_{t \to \infty} x(t) = \frac{v_0}{k}$$</p>
+        <p><strong>3. Liên hệ $v(x)$ bằng quy tắc đạo hàm hàm hợp:</strong></p>
+        <p>Sử dụng $a_x = \frac{dv}{dt} = \frac{dv}{dx}\frac{dx}{dt} = v\frac{dv}{dx} = -kv$. Với $v > 0$, rút gọn $v$ hai vế được $\frac{dv}{dx} = -k$. Tích phân từ $(0, v_0)$ đến $(x, v)$ cho quy luật tuyến tính theo quãng đường:</p>
+        <div class="formula-inline-box">
+          $$v(x) = v_0 - kx$$
+        </div>
+      </details>
+    </div>
+
+    <!-- BÀI 1.6 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 1.6: Bài toán Dẫn đường Tương đối &amp; Biến đổi Galilei 2D</span>
+        <span class="tag tag-adv">Nâng cao • Vectơ Tương đối</span>
+      </div>
+      <p>Một dòng sông rộng $d = 240\text{ m}$ có nước chảy đều song song với hai bờ với tốc độ $v_{\text{nước/bờ}} = 3.0\text{ m/s}$. Một ca nô có tốc độ riêng so với mặt nước đứng yên là $v_{\text{cano/nước}} = 5.0\text{ m/s}$.</p>
+      <ol>
+        <li><strong>Trường hợp A (Qua sông vuông góc bờ):</strong> Người lái phải hướng mũi ca nô lệch một góc $\alpha$ bao nhiêu độ về phía thượng lưu so với đường vuông góc với bờ để quỹ đạo thực tế của ca nô vuông góc với bờ? Tính thời gian qua sông $t_A$ trong trường hợp này.</li>
+        <li><strong>Trường hợp B (Qua sông nhanh nhất):</strong> Nếu người lái hướng mũi ca nô vuông góc trực tiếp với bờ để sang sông trong thời gian ngắn nhất $t_B$, hãy tính $t_B$ và độ trôi dạt $L_{\text{trôi}}$ về phía hạ lưu khi ca nô cập bờ bên kia.</li>
+      </ol>
+
+      <figure>
+        <svg viewBox="0 0 660 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ cộng vận tốc Galilei qua sông">
+          <defs>
+            <marker id="r-arr1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#2b6cb0"/>
+            </marker>
+            <marker id="r-arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#dd6b20"/>
+            </marker>
+            <marker id="r-arr3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#2f855a"/>
+            </marker>
+          </defs>
+          <!-- Banks -->
+          <rect x="20" y="25" width="620" height="8" fill="#64748b"/>
+          <rect x="20" y="195" width="620" height="8" fill="#64748b"/>
+          <text x="25" y="18" font-size="13" font-weight="bold" fill="#334155">Bờ bên kia (y = d = 240 m)</text>
+          <text x="25" y="220" font-size="13" font-weight="bold" fill="#334155">Bờ xuất phát (y = 0) • Dòng chảy →</text>
+
+          <!-- Case A (Left side) -->
+          <text x="65" y="50" font-size="13" font-weight="bold" fill="#1a365d">Trường hợp A: Vuông góc bờ</text>
+          <line x1="185" y1="195" x2="185" y2="75" stroke="#2f855a" stroke-width="2.6" marker-end="url(#r-arr3)"/>
+          <line x1="185" y1="195" x2="105" y2="75" stroke="#2b6cb0" stroke-width="2.4" marker-end="url(#r-arr1)"/>
+          <line x1="105" y1="75" x2="185" y2="75" stroke="#dd6b20" stroke-width="2.3" marker-end="url(#r-arr2)"/>
+          <text x="65" y="142" font-size="12" font-weight="bold" fill="#2b6cb0">v_cn (5 m/s)</text>
+          <text x="122" y="66" font-size="12" font-weight="bold" fill="#dd6b20">v_nb (3 m/s)</text>
+          <text x="193" y="142" font-size="12" font-weight="bold" fill="#22543d">v_cb (4 m/s)</text>
+          <text x="163" y="155" font-size="12" font-weight="bold" fill="#1a365d">α</text>
+
+          <!-- Divider -->
+          <line x1="335" y1="40" x2="335" y2="188" stroke="#cbd5e1" stroke-dasharray="4,4"/>
+
+          <!-- Case B (Right side) -->
+          <text x="380" y="50" font-size="13" font-weight="bold" fill="#1a365d">Trường hợp B: Thời gian ngắn nhất</text>
+          <line x1="415" y1="195" x2="415" y2="75" stroke="#2b6cb0" stroke-width="2.4" marker-end="url(#r-arr1)"/>
+          <line x1="415" y1="75" x2="495" y2="75" stroke="#dd6b20" stroke-width="2.3" marker-end="url(#r-arr2)"/>
+          <line x1="415" y1="195" x2="495" y2="75" stroke="#2f855a" stroke-width="2.6" marker-end="url(#r-arr3)"/>
+          <text x="352" y="142" font-size="12" font-weight="bold" fill="#2b6cb0">v_cn (5 m/s)</text>
+          <text x="432" y="66" font-size="12" font-weight="bold" fill="#dd6b20">v_nb (3 m/s)</text>
+          <text x="472" y="145" font-size="12" font-weight="bold" fill="#22543d">v_cb (5.83 m/s)</text>
+        </svg>
+        <figcaption><strong>Hình 1.4:</strong> Tam giác cộng vận tốc Galilei $\vec{v}_{\text{cano/bờ}} = \vec{v}_{\text{cano/nước}} + \vec{v}_{\text{nước/bờ}}$ cho hai chiến thuật qua sông.</figcaption>
+      </figure>
+
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 1.6</summary>
+        <p>Áp dụng định lý cộng vận tốc Galilei: $\vec{v}_{\text{cb}} = \vec{v}_{\text{cn}} + \vec{v}_{\text{nb}}$.</p>
+        <p><strong>1. Trường hợp A (Quỹ đạo vuông góc bờ):</strong></p>
+        <p>Để vectơ vận tốc thực tế $\vec{v}_{\text{cb}}$ vuông góc với bờ, thành phần ngược dòng của $\vec{v}_{\text{cn}}$ phải triệt tiêu vận tốc dòng nước:</p>
+        <div class="formula-inline-box">
+          $$v_{\text{cn}}\sin\alpha = v_{\text{nb}} \implies \sin\alpha = \frac{3.0}{5.0} = 0.60 \implies \alpha = \arcsin(0.60) \approx 36.87^\circ\text{ (về phía thượng lưu)}$$
+        </div>
+        <p>Tốc độ thực tế qua sông: $v_{\text{cb}} = \sqrt{v_{\text{cn}}^2 - v_{\text{nb}}^2} = \sqrt{5.0^2 - 3.0^2} = 4.0\text{ m/s}$.</p>
+        <p>Thời gian qua sông: $t_A = \frac{d}{v_{\text{cb}}} = \frac{240}{4.0} = 60.0\text{ s}$.</p>
+        <p><strong>2. Trường hợp B (Thời gian qua sông ngắn nhất):</strong></p>
+        <p>Khi hướng mũi ca nô vuông góc trực tiếp với bờ ($\alpha = 0^\circ$), toàn bộ tốc độ riêng $v_{\text{cn}} = 5.0\text{ m/s}$ dùng để vượt bề rộng $d$:</p>
+        <div class="formula-inline-box">
+          $$t_B = \frac{d}{v_{\text{cn}}} = \frac{240}{5.0} = 48.0\text{ s}$$
+          $$\text{Độ trôi dạt về hạ lưu: } L_{\text{trôi}} = v_{\text{nb}} \cdot t_B = 3.0 \times 48.0 = 144.0\text{ m}$$
+        </div>
+      </details>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Phần I, Chương 01 (Bài tập &amp; Lời giải)
+</footer>
+
+</body>
+</html>

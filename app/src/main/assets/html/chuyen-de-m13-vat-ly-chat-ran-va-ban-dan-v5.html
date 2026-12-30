@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Chuyên Đề M13: Vật Lý Chất Rắn, Vùng Năng Lượng &amp; Bán Dẫn</title>
+ <script>
+ window.MathJax = {
+ tex: {
+ inlineMath: [['$', '$'], ['\\(', '\\)']],
+ displayMath: [['$$', '$$'], ['\\[', '\\]']],
+ processEscapes: true
+ },
+ options: {
+ skipHtmlClass: 'tex2jax_ignore',
+ processHtmlClass: 'tex2jax_process'
+ }
+ };
+ </script>
+ <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+ <style>
+ :root {
+ --primary: #0f294a;
+ --secondary: #1d4ed8;
+ --accent: #d97706;
+ --teal: #0f766e;
+ --bg: #f1f5f9;
+ --card-bg: #ffffff;
+ --text: #1e293b;
+ --muted: #475569;
+ --border: #cbd5e1;
+ --hook-bg: #eff6ff;
+ --proof-bg: #f0fdf4;
+ --proof-border: #16a34a;
+ --sim-bg: #f8fafc;
+ --app-bg: #fffbeb;
+ --code-bg: #0f172a;
+ --code-text: #e2e8f0;
+ --box-deep: #faf5ff;
+ --box-example: #fffbeb;
+ --box-discover: #ecfeff;
+ }
+ * { box-sizing: border-box; }
+ body {
+ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+ line-height: 1.75;
+ color: var(--text);
+ background-color: var(--bg);
+ margin: 0;
+ padding: 0;
+ }
+ header {
+ background: linear-gradient(135deg, #090d16, #0f766e 55%, #1d4ed8);
+ color: #fff;
+ padding: 2.5rem 1.5rem;
+ border-bottom: 5px solid var(--accent);
+ }
+ .container { max-width: 960px; margin: 0 auto; padding: 1.2rem 1.2rem 3.5rem; }
+ header .container { padding: 0; }
+ .badge {
+ display: inline-block; background: rgba(255,255,255,0.16);
+ border: 1px solid rgba(255,255,255,0.28); padding: 0.28rem 0.85rem;
+ border-radius: 999px; font-size: 0.84rem; font-weight: 600;
+ letter-spacing: 0.03em; margin-bottom: 0.7rem;
+ }
+ h1 { margin: 0.2rem 0 0.7rem; font-size: 1.94rem; line-height: 1.28; }
+ .subtitle { margin: 0; font-size: 1.04rem; opacity: 0.94; max-width: 860px; }
+ nav.toc {
+ background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px;
+ padding: 1.2rem 1.5rem; margin: 1.5rem 0 2rem;
+ box-shadow: 0 2px 8px rgba(15,23,42,0.05);
+ }
+ nav.toc h2 { margin: 0 0 0.65rem; font-size: 1.08rem; color: var(--primary); border: none; padding: 0; }
+ nav.toc ul { margin: 0; padding-left: 1.2rem; columns: 2; column-gap: 2rem; }
+ nav.toc li { margin-bottom: 0.4rem; }
+ nav.toc a { color: var(--secondary); text-decoration: none; font-weight: 500; }
+ nav.toc a:hover { text-decoration: underline; }
+ section {
+ background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px;
+ padding: 1.85rem 2rem; margin-bottom: 1.85rem;
+ box-shadow: 0 3px 10px rgba(15,23,42,0.04);
+ }
+ h2 { color: var(--primary); font-size: 1.48rem; margin-top: 0; padding-bottom: 0.5rem; border-bottom: 2px solid #e2e8f0; }
+ .hook-box { background: var(--hook-bg); border-left: 5px solid var(--secondary); border-radius: 0 10px 10px 0; padding: 1.05rem 1.25rem; margin: 1rem 0 1.3rem; }
+ .hook-title { font-weight: 700; color: #1e3a8a; font-size: 0.96rem; text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 0.35rem; }
+ .derivation-box { background: var(--proof-bg); border: 1px solid #bbf7d0; border-left: 5px solid var(--proof-border); border-radius: 0 10px 10px 0; padding: 1.1rem 1.3rem; margin: 1.2rem 0; }
+ .derivation-title { font-weight: 700; color: #166534; margin-bottom: 0.5rem; font-size: 1.02rem; }
+ .callout {
+ padding: 0.95rem 1.15rem;
+ border-radius: 8px;
+ margin: 1rem 0;
+ border-left: 4px solid;
+ }
+ .callout-deep { background: var(--box-deep); border-color: #805ad5; }
+ .callout-example { background: var(--box-example); border-color: #d69e0e; }
+ .callout-discover { background: var(--box-discover); border-color: #0891b2; }
+ .callout-title {
+ font-weight: 700;
+ margin-bottom: 0.35rem;
+ display: block;
+ color: var(--primary);
+ }
+ .callout-deep .callout-title { color: #553c9a; }
+ .callout-example .callout-title { color: #744210; }
+ .callout-discover .callout-title { color: #0e7490; }
+ .step-list { margin: 0.4rem 0 0; padding-left: 1.25rem; }
+ .step-list li { margin-bottom: 0.55rem; }
+ .figure-card {
+ background: #f8fafc;
+ border: 1px solid #cbd5e1;
+ border-radius: 12px;
+ padding: 1rem 1.2rem;
+ margin: 1.25rem 0;
+ }
+ .sim-lab { background: var(--sim-bg); border: 1px solid #94a3b8; border-radius: 12px; padding: 1.25rem 1.35rem; margin: 1.4rem 0; }
+ .sim-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.8rem; padding-bottom: 0.5rem; border-bottom: 1px solid #cbd5e1; }
+ .sim-title { font-weight: 700; color: var(--primary); font-size: 1.05rem; }
+ .sim-badge { background: #0f766e; color: #fff; font-size: 0.78rem; font-weight: 700; padding: 0.2rem 0.65rem; border-radius: 999px; }
+ .controls-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.9rem; margin-bottom: 0.9rem; }
+ .control-item { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 0.65rem 0.85rem; }
+ .control-item label { display: flex; justify-content: space-between; font-size: 0.88rem; font-weight: 600; color: var(--primary); margin-bottom: 0.35rem; }
+ .control-item input[type="range"] { width: 100%; accent-color: var(--teal); cursor: pointer; }
+ .btn-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.85rem; }
+ .sim-btn { background: #0f766e; color: #ffffff; border: none; border-radius: 6px; padding: 0.42rem 0.85rem; font-size: 0.84rem; font-weight: 600; cursor: pointer; }
+ .sim-btn:hover { background: #115e59; }
+ .sim-btn.secondary-btn { background: #e2e8f0; color: #1e293b; border: 1px solid #cbd5e1; }
+ .sim-btn.secondary-btn:hover { background: #cbd5e1; }
+ .sim-readout { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 0.75rem 1rem; margin-top: 0.85rem; font-size: 0.92rem; }
+ .app-anatomy { background: var(--app-bg); border: 1px solid #fde68a; border-left: 5px solid var(--accent); border-radius: 0 10px 10px 0; padding: 1.1rem 1.3rem; margin: 1.25rem 0; }
+ .app-title { font-weight: 700; color: #92400e; margin-bottom: 0.45rem; font-size: 1.02rem; }
+ pre { background: var(--code-bg); color: var(--code-text); padding: 1rem 1.2rem; border-radius: 10px; overflow-x: auto; font-size: 0.88rem; line-height: 1.55; }
+ code { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; }
+ table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.93rem; }
+ th, td { border: 1px solid var(--border); padding: 0.62rem 0.78rem; text-align: left; vertical-align: top; }
+ th { background: #e2e8f0; color: var(--primary); font-weight: 700; }
+ canvas { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+ figcaption {
+ margin-top: 0.65rem;
+ font-size: 0.9rem;
+ color: var(--muted);
+ text-align: left;
+ }
+ footer { text-align: center; color: var(--muted); font-size: 0.9rem; padding: 1.6rem 1rem; border-top: 1px solid var(--border); margin-top: 2rem; }
+ @media print {
+ body { background: #fff; }
+ section, .sim-lab, .callout, .derivation-box, .figure-card { break-inside: avoid; box-shadow: none; }
+ .controls-grid, .btn-row { display: none; }
+ }
+ @media (max-width: 680px) {
+ nav.toc ul { columns: 1; }
+ section { padding: 1.3rem 1.1rem; }
+ h1 { font-size: 1.56rem; }
+ }
+ </style>
+</head>
+<body class="tex2jax_process">
+<header>
+ <div class="container">
+ <span class="badge">CHUYÊN ĐỀ MỞ RỘNG • M13: VẬT LÝ CHẤT RẮN, VÙNG NĂNG LƯỢNG &amp; BÁN DẪN</span>
+ <h1>Chuyên Đề M13: Vật Lý Chất Rắn, Vùng Năng Lượng &amp; Bán Dẫn</h1>
+ <p class="subtitle">Khi khoảng $10^{23}$ nguyên tử sắp xếp tuần hoàn trong tinh thể: mạng tinh thể và định lý Bloch, cấu trúc vùng năng lượng, thống kê Fermi–Dirac, bán dẫn thuần/pha tạp và phòng thí nghiệm mật độ hạt tải tương tác.</p>
+ </div>
+</header>
+<div class="container">
+ <nav class="toc">
+ <h2>Mục lục Chuyên đề M13</h2>
+ <ul>
+ <li><a href="#sec1">1. Mạng Tinh Thể Tuần Hoàn &amp; Cấu Trúc Vùng Năng Lượng</a></li>
+ <li><a href="#sec2">2. Thống Kê Fermi–Dirac, Vùng Cấm $E_g$ &amp; Bán Dẫn</a></li>
+ <li><a href="#sec3">3. Phòng Thí Nghiệm Tương Tác M13.1: Xác Suất Chiếm Mức Fermi–Dirac</a></li>
+ <li><a href="#sec4">4. Pha Tạp $n$/$p$, Chuyển Tiếp $p$–$n$ &amp; Vật Liệu Lượng Tử</a></li>
+ <li><a href="#sec5">5. Liên Kết 36 Chương &amp; Mã Python Tính Phân Bố Fermi–Dirac &amp; Bán Dẫn</a></li>
+ </ul>
+ </nav>
+ <section id="sec1">
+ <h2>1. Mạng Tinh Thể Tuần Hoàn &amp; Cấu Trúc Vùng Năng Lượng</h2>
+ <div class="hook-box">
+ <div class="hook-title">Câu hỏi dẫn nhập</div>
+ <p>Trong một nguyên tử cô lập, electron chiếm các mức năng lượng rời rạc. Khi đưa khoảng $10^{23}$ nguyên tử lại gần nhau trong mạng tinh thể tuần hoàn, thế năng tuần hoàn $V(\mathbf{r} + \mathbf{a}) = V(\mathbf{r})$ làm các mức năng lượng tách và hòa quyện thành các <strong>vùng năng lượng (energy bands)</strong>, xen kẽ bởi các <strong>vùng cấm (band gaps)</strong>.</p>
+ </div>
+
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: vì sao lỗ trống trong vùng hóa trị lại mang điện tích hiệu dụng dương?</span>
+ <p>Khi một electron bị kích thích lên vùng dẫn, phần còn lại của vùng hóa trị gần như đầy có thể được mô tả gọn bằng sự vắng mặt của một hạt mang điện âm — tương đương với một chuẩn hạt (lỗ trống) chuyển động ngược chiều electron dưới điện trường như hạt mang điện tích $+e$.</p>
+ </div>
+
+ <table>
+ <thead><tr><th>Loại vật liệu</th><th>Độ rộng vùng cấm $E_g$</th><th>Đặc điểm dẫn điện &amp; vùng năng lượng</th></tr></thead>
+ <tbody>
+ <tr><td><strong>Kim loại</strong></td><td>$E_g = 0$ (vùng hóa trị &amp; vùng dẫn chồng lấn, hoặc vùng dẫn chỉ lấp đầy một phần)</td><td>Có sẵn mật độ lớn electron tự do gần mức Fermi; điện trở suất thấp ở nhiệt độ thường.</td></tr>
+ <tr><td><strong>Bán dẫn</strong></td><td>Cỡ $\sim 0.1\text{–}3\text{ eV}$ (ví dụ $\text{Si}$: $\approx 1.12\text{ eV}$, $\text{Ge}$: $\approx 0.66\text{ eV}$, $\text{GaAs}$: $\approx 1.42\text{ eV}$)</td><td>Ở $T = 0\text{ K}$ vùng hóa trị đầy và vùng dẫn trống; nhiệt độ hoặc pha tạp tạo cặp electron–lỗ trống dẫn điện.</td></tr>
+ <tr><td><strong>Điện môi / Cách điện</strong></td><td>Lớn, thường $> 4\text{–}5\text{ eV}$</td><td>Kích thích nhiệt thông thường khó đưa electron vượt qua vùng cấm lớn vào vùng dẫn.</td></tr>
+ </tbody>
+ </table>
+ </section>
+ <section id="sec2">
+ <h2>2. Thống Kê Fermi–Dirac, Vùng Cấm $E_g$ &amp; Bán Dẫn</h2>
+
+ <div class="figure-card">
+ <svg viewBox="0 0 720 225" role="img" aria-label="Sơ đồ vùng năng lượng của kim loại, bán dẫn và chất cách điện">
+ <rect x="0" y="0" width="720" height="225" rx="10" fill="#ffffff"/>
+ <text x="24" y="28" fill="#0f294a" font-size="13" font-weight="700">So sánh vùng năng lượng &amp; độ rộng vùng cấm $E_g$</text>
+
+ <!-- Metal -->
+ <rect x="55" y="55" width="165" height="65" rx="6" fill="#bae6fd" stroke="#0284c7" stroke-width="1.6"/>
+ <rect x="55" y="105" width="165" height="65" rx="6" fill="#0f766e" fill-opacity="0.85" stroke="#0f766e" stroke-width="1.6"/>
+ <text x="137" y="84" text-anchor="middle" fill="#0c4a6e" font-size="11" font-weight="700">Vùng dẫn</text>
+ <text x="137" y="146" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">Vùng hóa trị (chồng lấn)</text>
+ <text x="137" y="198" text-anchor="middle" fill="#0f294a" font-size="11" font-weight="700">Kim loại ($E_g = 0$)</text>
+
+ <!-- Semiconductor -->
+ <rect x="277" y="52" width="165" height="50" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6"/>
+ <rect x="277" y="102" width="165" height="28" rx="4" fill="#fef3c7" stroke="#d97706" stroke-dasharray="4,3"/>
+ <rect x="277" y="130" width="165" height="45" rx="6" fill="#0f766e" stroke="#0f766e" stroke-width="1.6"/>
+ <text x="359" y="82" text-anchor="middle" fill="#0c4a6e" font-size="11" font-weight="700">Vùng dẫn</text>
+ <text x="359" y="120" text-anchor="middle" fill="#92400e" font-size="10.5" font-weight="700">Vùng cấm $E_g \sim 1.1\text{ eV}$</text>
+ <text x="359" y="157" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">Vùng hóa trị</text>
+ <text x="359" y="198" text-anchor="middle" fill="#0f294a" font-size="11" font-weight="700">Bán dẫn (Si)</text>
+
+ <!-- Insulator -->
+ <rect x="499" y="48" width="165" height="42" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6"/>
+ <rect x="499" y="90" width="165" height="48" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-dasharray="4,3"/>
+ <rect x="499" y="138" width="165" height="38" rx="6" fill="#0f766e" stroke="#0f766e" stroke-width="1.6"/>
+ <text x="581" y="73" text-anchor="middle" fill="#0c4a6e" font-size="10.5" font-weight="700">Vùng dẫn</text>
+ <text x="581" y="118" text-anchor="middle" fill="#991b1b" font-size="10.5" font-weight="700">Vùng cấm lớn ($&gt;4\text{ eV}$)</text>
+ <text x="581" y="161" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="700">Vùng hóa trị</text>
+ <text x="581" y="198" text-anchor="middle" fill="#0f294a" font-size="11" font-weight="700">Cách điện</text>
+ </svg>
+ <figcaption><strong>Hình M13.0 (minh họa):</strong> Cấu trúc vùng năng lượng quyết định khả năng dẫn điện của kim loại, bán dẫn và chất cách điện.</figcaption>
+ </div>
+
+ <div class="derivation-box">
+ <div class="derivation-title">Phân bố Fermi–Dirac &amp; khối lượng hiệu dụng trong tinh thể</div>
+ <ol class="step-list">
+ <li>Vì electron là fermion (spin $1/2$) tuân theo nguyên lý loại trừ Pauli, xác suất một trạng thái lượng tử có năng lượng $E$ bị chiếm ở nhiệt độ tuyệt đối $T$ được cho bởi <strong>hàm phân bố Fermi–Dirac</strong>:
+ $$f(E) = \frac{1}{\exp\!\left(\dfrac{E - \mu}{k_B T}\right) + 1}$$
+ trong đó $\mu$ là thế hóa học (ở $T \to 0\text{ K}$, $\mu \to E_F$, năng lượng Fermi).</li>
+ <li>Trong thế tuần hoàn của tinh thể, động lượng tinh thể $\hbar \mathbf{k}$ và độ cong của quan hệ tán sắc $E(\mathbf{k})$ xác định <strong>khối lượng hiệu dụng</strong>:
+ $$\frac{1}{m^*} = \frac{1}{\hbar^2}\frac{d^2 E}{dk^2}$$
+ giúp mô tả chuyển động của hạt tải dưới tác dụng của ngoại lực bằng phương trình tựa Newton với khối lượng hiệu dụng $m^*$.</li>
+ </ol>
+ </div>
+
+ <div class="callout callout-example">
+ <span class="callout-title">Ví dụ minh họa: Năng lượng nhiệt đặc trưng $k_B T$ so với vùng cấm của Si</span>
+ <p><strong>Giả thiết:</strong> Ở nhiệt độ phòng $T = 300\text{ K}$, năng lượng nhiệt đặc trưng $k_B T \approx 0.0259\text{ eV}$, nhỏ hơn rất nhiều so với độ rộng vùng cấm của silic ($E_g \approx 1.12\text{ eV}$), giải thích vì sao bán dẫn tinh khiết cần pha tạp để kiểm soát độ dẫn ổn định.</p>
+ </div>
+ </section>
+ <section id="sec3">
+ <h2>3. Phòng Thí Nghiệm Tương Tác M13.1: Xác Suất Chiếm Mức Fermi–Dirac</h2>
+ <div class="sim-lab">
+ <div class="sim-header">
+ <span class="sim-title">Mô phỏng trực tiếp: Hàm phân bố Fermi–Dirac $f(E)$ theo năng lượng và nhiệt độ $T$</span>
+ <span class="sim-badge">Tương tác trực tiếp</span>
+ </div>
+ <p style="font-size:0.9rem; margin-top:0;">Kéo thanh trượt <strong>nhiệt độ $T$ (K)</strong> và <strong>mức năng lượng $E - E_F$ (eV)</strong> để thấy sự làm mềm "bậc thang" Fermi khi nhiệt độ tăng và xác suất chiếm mức tại điểm khảo sát.</p>
+ <div class="btn-row">
+ <button class="sim-btn" onclick="setFermiPreset(77, 0.05)">Nitơ lỏng (T = 77 K)</button>
+ <button class="sim-btn" onclick="setFermiPreset(300, 0.05)">Nhiệt độ phòng (T = 300 K)</button>
+ <button class="sim-btn secondary-btn" onclick="setFermiPreset(600, 0.05)">Nhiệt độ cao (T = 600 K)</button>
+ <button class="sim-btn secondary-btn" onclick="setFermiPreset(300, 0.00)">Tại đúng mức Fermi (E = E<sub>F</sub>)</button>
+ </div>
+ <div class="controls-grid">
+ <div class="control-item">
+ <label><span>Nhiệt độ $T$ (K):</span> <span id="lbl-tempK">300 K</span></label>
+ <input type="range" id="sl-tempK" min="20" max="1000" step="10" value="300" oninput="runFermiLab()">
+ </div>
+ <div class="control-item">
+ <label><span>Độ lệch $E - E_F$ (eV):</span> <span id="lbl-dE">+0.05 eV</span></label>
+ <input type="range" id="sl-dE" min="-0.30" max="0.30" step="0.01" value="0.05" oninput="runFermiLab()">
+ </div>
+ </div>
+ <canvas id="fermi-canvas" width="760" height="230" style="background:#ffffff; border:1px solid #cbd5e1; border-radius:8px;"></canvas>
+ <div class="sim-readout" id="fermi-output">Đang tính toán hàm phân bố Fermi–Dirac...</div>
+ <figcaption><strong>Hình M13.1 (tương tác):</strong> Đường cong phân bố Fermi–Dirac $f(E)$ quanh mức Fermi ($E - E_F = 0$). <em>Đang thấy gì:</em> khi tăng $T$, vùng chuyển tiếp từ $1$ xuống $0$ dãn rộng hơn quanh $E_F$, làm tăng xác suất chiếm các mức phía trên $E_F$. <em>Hãy thử:</em> so sánh <em>Nitơ lỏng ($77\text{ K}$)</em>, <em>Nhiệt độ phòng ($300\text{ K}$)</em> và <em>Nhiệt độ cao ($600\text{ K}$)</em> tại $E - E_F = +0.05\text{ eV}$. <em>Rút ra điều gì:</em> nhiệt độ kiểm soát trực tiếp "đuôi nhiệt" của hạt tải tham gia dẫn điện.</figcaption>
+ </div>
+ </section>
+ <section id="sec4">
+ <h2>4. Pha Tạp $n$/$p$, Chuyển Tiếp $p$–$n$ &amp; Vật Liệu Lượng Tử</h2>
+ <div class="app-anatomy">
+ <div class="app-title">Từ bán dẫn pha tạp đến linh kiện và vật liệu lượng tử hiện đại</div>
+ <ul>
+ <li><strong>Bán dẫn loại $n$ và loại $p$:</strong> Pha tạp nguyên tử cho điện tử (như $\text{P}$ vào $\text{Si}$) tạo mức cho sát vùng dẫn (loại $n$); pha tạp nguyên tử nhận điện tử (như $\text{B}$ vào $\text{Si}$) tạo lỗ trống làm hạt tải đa số (loại $p$).</li>
+ <li><strong>Chuyển tiếp $p$–$n$, diode, LED &amp; pin mặt trời:</strong> Vùng nghèo hạt tải tạo hàng rào thế nội tại, cho phép chỉnh lưu dòng điện, phát quang tái hợp (LED) hoặc chuyển đổi photon thành dòng điện quang điện (pin mặt trời).</li>
+ <li><strong>Vật liệu lượng tử &amp; bán dẫn dải rộng:</strong> Các hệ như $\text{GaN}$, $\text{SiC}$ (điện tử công suất), chấm lượng tử, giếng lượng tử và vật liệu tôpô mở rộng ứng dụng sang quang điện tử, cảm biến và thiết bị lượng tử.</li>
+ </ul>
+ </div>
+
+ <div class="callout callout-deep">
+ <span class="callout-title">Vì sao bán dẫn dải rộng ($\text{SiC}$, $\text{GaN}$) chịu được điện áp và nhiệt độ cao hơn $\text{Si}$?</span>
+ <p>Vùng cấm lớn hơn làm giảm mạnh dòng rò kích thích nhiệt và nâng ngưỡng đánh thủng điện môi, cho phép thiết kế bộ chuyển đổi công suất nhỏ gọn và hiệu suất cao hơn.</p>
+ </div>
+ </section>
+ <section id="sec5">
+ <h2>5. Liên Kết 36 Chương &amp; Mã Python Tính Phân Bố Fermi–Dirac &amp; Bán Dẫn</h2>
+ <p>Chuyên đề M13 kết nối trực tiếp <em>Cơ học lượng tử (hàm sóng, nguyên lý bất định, spin)</em>, <em>Vật lý thống kê</em> và <em>Điện từ học (dòng điện, điện trường, từ trường)</em> với vật lý vật liệu và linh kiện.</p>
+ <pre><code>import numpy as np
+
+k_B_eV = 8.617333262e-5 # eV/K
+
+def fermi_dirac(dE_eV, T_K):
+ x = dE_eV / (k_B_eV * T_K)
+ x_clip = np.clip(x, -100.0, 100.0)
+ return 1.0 / (np.exp(x_clip) + 1.0)
+
+for T in [77.0, 300.0, 600.0]:
+ f_val = fermi_dirac(0.05, T)
+ print(f"T = {T:5.1f} K | k_B*T = {k_B_eV*T:.4f} eV | f(E_F + 0.05 eV) = {f_val:.5f}")</code></pre>
+ </section>
+</div>
+<footer>Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Chuyên đề mở rộng M13 (Vật lý chất rắn, vùng năng lượng &amp; bán dẫn)</footer>
+<script>
+ function setFermiPreset(tempK, dE) {
+ document.getElementById('sl-tempK').value = tempK;
+ document.getElementById('sl-dE').value = dE;
+ runFermiLab();
+ }
+ function runFermiLab() {
+ const T = parseFloat(document.getElementById('sl-tempK').value);
+ const dE = parseFloat(document.getElementById('sl-dE').value);
+ document.getElementById('lbl-tempK').textContent = `${T.toFixed(0)} K`;
+ document.getElementById('lbl-dE').textContent = `${dE >= 0 ? '+' : ''}${dE.toFixed(2)} eV`;
+ const kB_eV = 8.617333262e-5;
+ const kBT = kB_eV * T;
+ const fd = delta => {
+ const arg = Math.max(-80, Math.min(80, delta / kBT));
+ return 1.0 / (Math.exp(arg) + 1.0);
+ };
+ const fCurr = fd(dE);
+ const canvas = document.getElementById('fermi-canvas');
+ const ctx = canvas.getContext('2d');
+ ctx.clearRect(0, 0, canvas.width, canvas.height);
+ const padL = 56, padR = 26, padT = 24, padB = 34;
+ const w = canvas.width - padL - padR;
+ const ch = canvas.height - padT - padB;
+ const minE = -0.30, maxE = 0.30;
+ const toX = e => padL + ((e - minE) / (maxE - minE)) * w;
+ const toY = f => padT + (1.0 - f) * ch;
+ ctx.strokeStyle = '#cbd5e1';
+ ctx.lineWidth = 1;
+ ctx.strokeRect(padL, padT, w, ch);
+ ctx.strokeStyle = '#94a3b8';
+ ctx.setLineDash([4, 4]);
+ ctx.beginPath();
+ ctx.moveTo(toX(0), padT);
+ ctx.lineTo(toX(0), padT + ch);
+ ctx.stroke();
+ ctx.setLineDash([]);
+ ctx.strokeStyle = '#0f766e';
+ ctx.lineWidth = 2.5;
+ ctx.beginPath();
+ for (let i = 0; i <= 240; i++) {
+ const ev = minE + (i / 240) * (maxE - minE);
+ const fv = fd(ev);
+ if (i === 0) ctx.moveTo(toX(ev), toY(fv));
+ else ctx.lineTo(toX(ev), toY(fv));
+ }
+ ctx.stroke();
+ ctx.fillStyle = '#d97706';
+ ctx.beginPath();
+ ctx.arc(toX(dE), toY(fCurr), 5.5, 0, 2 * Math.PI);
+ ctx.fill();
+ ctx.fillStyle = '#0f172a';
+ ctx.font = '11px sans-serif';
+ ctx.fillText('1.0', 22, padT + 6);
+ ctx.fillText('0.5', 22, padT + ch / 2 + 4);
+ ctx.fillText('0.0', 22, padT + ch + 2);
+ ctx.fillText('E - E_F (eV): -0.30 → 0.00 (E_F) → +0.30', padL + w / 2 - 118, canvas.height - 8);
+ ctx.fillStyle = '#0f766e';
+ ctx.fillText('f(E)', 14, padT - 7);
+ document.getElementById('fermi-output').innerHTML =
+ `<strong>Tại T = ${T.toFixed(0)} K (k<sub>B</sub>T ≈ ${(kBT * 1000).toFixed(1)} meV), E - E<sub>F</sub> = ${dE >= 0 ? '+' : ''}${dE.toFixed(2)} eV:</strong> ` +
+ `Xác suất chiếm mức <strong>f(E) = <span style="color:#0f766e">${fCurr.toFixed(4)}</span></strong>.`;
+ }
+ window.addEventListener('DOMContentLoaded', runFermiLab);
+</script>
+</body>
+</html>

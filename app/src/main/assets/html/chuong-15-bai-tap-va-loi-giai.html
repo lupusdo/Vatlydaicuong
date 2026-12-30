@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chương 15 (Phần 2): Bài tập &amp; Lời giải Chi tiết — Sóng Cơ học &amp; Sóng Âm</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlClass: 'tex2jax_ignore',
+        processHtmlClass: 'tex2jax_process'
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --primary: #1a365d;
+      --secondary: #2b6cb0;
+      --accent: #dd6b20;
+      --green: #2f855a;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --sol-bg: #f0fdf4;
+      --sol-border: #38a169;
+      --concept-bg: #ebf8ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.72;
+      color: var(--text);
+      background-color: var(--bg);
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2b6cb0);
+      color: #fff;
+      padding: 2.1rem 1.5rem;
+      border-bottom: 4px solid var(--accent);
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 1.2rem 1.2rem 3rem;
+    }
+    header .container { padding: 0; }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.6rem;
+    }
+    h1 {
+      margin: 0.2rem 0 0.6rem;
+      font-size: 1.9rem;
+      line-height: 1.3;
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 1.02rem;
+      opacity: 0.92;
+    }
+    nav.toc {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.4rem;
+      margin: 1.4rem 0 2rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    nav.toc h2 {
+      margin: 0 0 0.6rem;
+      font-size: 1.08rem;
+      color: var(--primary);
+      border: none;
+      padding: 0;
+    }
+    nav.toc ul {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+    nav.toc li { margin-bottom: 0.35rem; }
+    nav.toc a {
+      color: var(--secondary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav.toc a:hover { text-decoration: underline; }
+    section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.6rem 1.8rem;
+      margin-bottom: 1.6rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    h2 {
+      color: var(--primary);
+      font-size: 1.4rem;
+      margin-top: 0;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    .problem-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 1.25rem 1.4rem;
+      margin: 1.3rem 0;
+      background: #ffffff;
+    }
+    .problem-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.7rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+    .problem-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--primary);
+    }
+    .tag {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      background: var(--concept-bg);
+      color: var(--secondary);
+    }
+    .tag-adv {
+      background: #fffaf0;
+      color: #c05621;
+    }
+    details.solution {
+      margin-top: 0.9rem;
+      background: var(--sol-bg);
+      border-left: 4px solid var(--sol-border);
+      border-radius: 0 8px 8px 0;
+      padding: 0.85rem 1.15rem;
+    }
+    details.solution summary {
+      font-weight: 700;
+      color: #22543d;
+      cursor: pointer;
+      user-select: none;
+      padding: 0.2rem 0;
+    }
+    details.solution[open] summary {
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid #bbf7d0;
+    }
+    .formula-inline-box {
+      background: #ffffff;
+      border: 1px solid #bbf7d0;
+      border-radius: 6px;
+      padding: 0.65rem 0.95rem;
+      margin: 0.7rem 0;
+      overflow-x: auto;
+    }
+    figure {
+      margin: 1.2rem 0;
+      padding: 0.9rem;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-align: center;
+    }
+    figcaption {
+      margin-top: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: left;
+    }
+    svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 1.5rem 1rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+    @media (max-width: 680px) {
+      section { padding: 1.2rem 1.1rem; }
+      .problem-card { padding: 1rem 1.05rem; }
+      h1 { font-size: 1.52rem; }
+    }
+  </style>
+</head>
+<body class="tex2jax_process">
+
+<header>
+  <div class="container">
+    <span class="badge">PHẦN II: DAO ĐỘNG, SÓNG &amp; NHIỆT HỌC • CHƯƠNG 15 (BÀI TẬP &amp; LỜI GIẢI)</span>
+    <h1>Bài tập &amp; Lời giải Chi tiết: Sóng Cơ học &amp; Sóng Âm</h1>
+    <p class="subtitle">Hệ thống câu hỏi định tính và 6 bài toán phân hóa từ cơ bản đến nâng cao về hàm sóng điều hòa, tốc độ truyền sóng trên dây và trong chất khí, công suất truyền sóng, sóng dừng – họa âm cột khí, giao thoa hai nguồn kết hợp, mức cường độ âm decibel và hiệu ứng Doppler.</p>
+  </div>
+</header>
+
+<div class="container">
+
+  <nav class="toc">
+    <h2>Mục lục Hệ thống Bài tập Chương 15</h2>
+    <ul>
+      <li><a href="#phan-a">Phần A: Câu hỏi Định tính &amp; Kiểm tra Bản chất Sóng (4 câu)</a></li>
+      <li><a href="#phan-b">Phần B: Bài tập Cơ bản &amp; Trung bình (Bài 15.1 – 15.4)</a></li>
+      <li><a href="#phan-c">Phần C: Bài tập Nâng cao &amp; Tích hợp Giao thoa – Sóng Âm (Bài 15.5 – 15.6)</a></li>
+    </ul>
+  </nav>
+
+  <!-- PHẦN A -->
+  <section id="phan-a">
+    <h2>Phần A: Câu hỏi Định tính &amp; Kiểm tra Bản chất Sóng</h2>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 15.1: Tốc độ Truyền Sóng vs. Tốc độ Dao động của Phần tử Môi trường</span>
+        <span class="tag">Khái niệm Sóng Cơ</span>
+      </div>
+      <p>Khi một sóng ngang điều hòa $y(x,t) = A\cos(kx - \omega t)$ lan truyền dọc theo một sợi dây căng, hãy phân biệt <strong>tốc độ truyền pha của sóng</strong> $v$ và <strong>tốc độ dao động ngang</strong> $v_y(x,t) = \frac{\partial y}{\partial t}$ của một phần tử dây. Khi tăng gấp đôi biên độ $A$ của nguồn phát (giữ nguyên lực căng dây và tần số), hai đại lượng này thay đổi như thế nào?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <ul>
+          <li><strong>Tốc độ truyền pha $v = \sqrt{F_T/\mu}$ không đổi:</strong> Tốc độ lan truyền hình dạng sóng dọc dây chỉ phụ thuộc vào tính chất cơ học của dây (lực căng $F_T$ và mật độ dài $\mu$), hoàn toàn không phụ thuộc biên độ $A$.</li>
+          <li><strong>Tốc độ dao động ngang cực đại tăng gấp đôi:</strong> Vì $v_y(x,t) = \frac{\partial y}{\partial t} = \omega A\sin(kx - \omega t)$, biên độ vận tốc dao động ngang là $v_{y,\text{max}} = \omega A \propto A$, nên khi tăng gấp đôi biên độ $A$, tốc độ dao động cực đại của phần tử dây cũng tăng gấp $2$ lần.</li>
+        </ul>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 15.2: Ảnh hưởng của Nhiệt độ Không khí đến Tốc độ &amp; Tần số Sóng Âm</span>
+        <span class="tag">Sóng Âm &amp; Môi trường</span>
+      </div>
+      <p>Vào một ngày nắng nóng khi nhiệt độ không khí tăng lên đáng kể, tốc độ truyền âm $v$ trong không khí tăng lên, giảm đi hay giữ nguyên? Nếu một ống sáo mở hai đầu có chiều dài $L$ không đổi phát ra họa âm cơ bản, tần số âm phát ra sẽ thay đổi như thế nào khi trời nóng lên?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Tốc độ truyền âm $v$ tăng lên, kéo theo tần số cơ bản $f_1$ của ống sáo cũng tăng lên.</strong></p>
+        <p><strong>Giải thích:</strong> Trong không khí (xem như khí lý tưởng), $v = \sqrt{\frac{\gamma R T}{M}} \propto \sqrt{T}$ nên khi nhiệt độ tuyệt đối $T$ tăng thì $v$ tăng. Với ống sáo hở hai đầu chiều dài $L$ cố định, bước sóng cơ bản $\lambda_1 = 2L$ không đổi, nên tần số cơ bản $f_1 = \frac{v}{2L}$ tăng tỉ lệ với $v$ (vì vậy nhạc cụ hơi thường bị cao tông hơn khi phòng nóng lên).</p>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 15.3: Quy luật Cộng Mức Cường độ Âm (Decibel)</span>
+        <span class="tag">Cường độ Âm (dB)</span>
+      </div>
+      <p>Một chiếc máy đơn lẻ tạo ra mức cường độ âm $\beta_1 = 70\text{ dB}$ tại vị trí người quan sát. Nếu đặt thêm một chiếc máy giống hệt (không kết hợp, tổng cường độ bằng tổng các cường độ thành phần: $I_{\text{tổng}} = 2I_1$) ở cùng khoảng cách đó, mức cường độ âm tổng cộng bằng bao nhiêu decibel (có phải $140\text{ dB}$ không)?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Không phải $140\text{ dB}$, mà là $\beta_{\text{tổng}} \approx 73.0\text{ dB}$.</strong></p>
+        <p><strong>Giải thích:</strong> Thang decibel là thang logarit: khi cường độ âm tăng gấp $2$ lần ($I_{\text{tổng}} = 2I_1$), mức cường độ âm chỉ tăng thêm $\Delta\beta = 10\log_{10}(2) \approx 3.01\text{ dB}$, do đó $\beta_{\text{tổng}} = 70 + 3.01 \approx 73.0\text{ dB}$.</p>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 15.4: Lên dây Đàn bằng Hiện tượng Phách (Beats)</span>
+        <span class="tag">Hiện tượng Phách</span>
+      </div>
+      <p>Một người chỉnh dây đàn guitar gảy đồng thời dây đàn và một âm thoa chuẩn có tần số $440\text{ Hz}$, nghe thấy âm thanh to – nhỏ tuần hoàn với tần số $4\text{ phách/giây}$. Khi căng dây đàn thêm một chút (làm tăng lực căng $F_T$), tần số phách giảm xuống còn $1\text{ phách/giây}$. Hỏi tần số ban đầu của dây đàn là $436\text{ Hz}$ hay $444\text{ Hz}$?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Tần số ban đầu của dây đàn là $436\text{ Hz}$.</strong></p>
+        <p><strong>Giải thích:</strong> Ban đầu $|f_{\text{dây}} - 440| = 4\text{ Hz} \implies f_{\text{dây}}$ bằng $436\text{ Hz}$ hoặc $444\text{ Hz}$. Khi căng dây đàn thêm ($F_T$ tăng), tốc độ sóng $v = \sqrt{F_T/\mu}$ tăng nên tần số $f_{\text{dây}} = \frac{v}{2L}$ <em>tăng lên</em>. Vì tần số phách giảm từ $4\text{ Hz}$ xuống $1\text{ Hz}$ (tức $f_{\text{dây}}$ tiến lại gần $440\text{ Hz}$ khi tăng), tần số ban đầu phải thấp hơn $440\text{ Hz}$, tức $436\text{ Hz}$.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- PHẦN B -->
+  <section id="phan-b">
+    <h2>Phần B: Bài tập Cơ bản &amp; Trung bình</h2>
+
+    <!-- BÀI 15.1 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 15.1: Đọc Thông số Sóng &amp; Công suất Truyền trên Dây Căng</span>
+        <span class="tag">Hàm Sóng &amp; Năng lượng</span>
+      </div>
+      <p>Một sóng ngang điều hòa lan truyền dọc theo một sợi dây căng có mật độ khối lượng dài $\mu = 0.0200\text{ kg/m}$ được mô tả bởi phương trình li độ (với $x, y$ tính bằng mét và $t$ tính bằng giây):</p>
+      <p>$$y(x,t) = 0.040\cos(5.00\,x - 120\,t)$$</p>
+      <ol>
+        <li>Xác định chiều truyền sóng, bước sóng $\lambda$, tần số $f$ và tốc độ truyền pha $v$ của sóng.</li>
+        <li>Tính lực căng dây $F_T$ và công suất trung bình $P_{\text{avg}}$ mà nguồn sóng truyền dọc theo sợi dây.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 15.1</summary>
+        <p><strong>1. Chiều truyền sóng, bước sóng, tần số và tốc độ pha:</strong></p>
+        <p>So sánh với $y(x,t) = A\cos(kx - \omega t)$, dấu trừ trước $\omega t$ cho biết sóng truyền theo <strong>chiều dương trục $x$</strong>, với $A = 0.040\text{ m}$, $k = 5.00\text{ rad/m}$ và $\omega = 120\text{ rad/s}$:</p>
+        <div class="formula-inline-box">
+          $$\lambda = \frac{2\pi}{k} = \frac{2\pi}{5.00} \approx 1.257\text{ m}, \qquad f = \frac{\omega}{2\pi} = \frac{120}{2\pi} \approx 19.1\text{ Hz}$$
+          $$v = \frac{\omega}{k} = \frac{120}{5.00} = 24.0\text{ m/s}$$
+        </div>
+        <p><strong>2. Lực căng dây $F_T$ và công suất trung bình $P_{\text{avg}}$:</strong></p>
+        <div class="formula-inline-box">
+          $$F_T = \mu v^2 = (0.0200)(24.0)^2 = 11.52\text{ N}$$
+          $$P_{\text{avg}} = \frac{1}{2}\mu v \omega^2 A^2 = \frac{1}{2}(0.0200)(24.0)(120)^2(0.040)^2 \approx 5.53\text{ W}$$
+        </div>
+      </details>
+    </div>
+
+    <!-- BÀI 15.2 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 15.2: Sóng Dừng trên Dây Đàn &amp; Tần số các Họa âm</span>
+        <span class="tag">Sóng Dừng trên Dây</span>
+      </div>
+      <p>Một dây đàn bằng thép dài $L = 0.800\text{ m}$ có khối lượng $m = 4.00\text{ g}$ ($4.00 \times 10^{-3}\text{ kg}$) được cố định hai đầu và kéo căng với lực căng $F_T = 320\text{ N}$.</p>
+      <ol>
+        <li>Tính mật độ khối lượng dài $\mu$ và tốc độ truyền sóng ngang $v$ trên dây.</li>
+        <li>Tính bước sóng và tần số của họa âm cơ bản ($n = 1$) và họa âm bậc ba ($n = 3$) khi trên dây hình thành sóng dừng.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 15.2</summary>
+        <p><strong>1. Mật độ dài $\mu$ và tốc độ sóng $v$:</strong></p>
+        <div class="formula-inline-box">
+          $$\mu = \frac{m}{L} = \frac{4.00 \times 10^{-3}}{0.800} = 5.00 \times 10^{-3}\text{ kg/m}$$
+          $$v = \sqrt{\frac{F_T}{\mu}} = \sqrt{\frac{320}{5.00 \times 10^{-3}}} = \sqrt{64000} \approx 253.0\text{ m/s}$$
+        </div>
+        <p><strong>2. Bước sóng và tần số các họa âm $n = 1$ và $n = 3$:</strong></p>
+        <div class="formula-inline-box">
+          $$\lambda_1 = 2L = 1.60\text{ m}, \qquad f_1 = \frac{v}{2L} = \frac{253.0}{1.60} \approx 158.1\text{ Hz}$$
+          $$\lambda_3 = \frac{2L}{3} = \frac{1.60}{3} \approx 0.533\text{ m}, \qquad f_3 = 3 f_1 \approx 474.3\text{ Hz}$$
+        </div>
+      </details>
+    </div>
+
+    <!-- BÀI 15.3 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 15.3: Cộng hưởng Sóng Âm trong Ống Khí Một Đầu Kín</span>
+        <span class="tag">Cộng hưởng Cột khí</span>
+      </div>
+      <p>Một ống trụ thủy tinh thẳng đứng chứa nước có thể điều chỉnh mực nước để thay đổi chiều dài cột không khí phía trên (tạo thành ống khí một đầu kín ở mặt nước, một đầu hở ở miệng ống). Đặt một âm thoa dao động với tần số $f = 512\text{ Hz}$ ngay phía trên miệng ống. Biết tốc độ truyền âm trong không khí ở phòng thí nghiệm là $v = 343\text{ m/s}$.</p>
+      <ol>
+        <li>Tính bước sóng $\lambda$ của sóng âm do âm thoa phát ra.</li>
+        <li>Tìm hai chiều dài cột không khí ngắn nhất $L_1$ và $L_2$ tạo ra cộng hưởng âm thanh to nhất trong ống.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 15.3</summary>
+        <p><strong>1. Bước sóng của sóng âm:</strong></p>
+        <div class="formula-inline-box">
+          $$\lambda = \frac{v}{f} = \frac{343}{512} \approx 0.670\text{ m} = 67.0\text{ cm}$$
+        </div>
+        <p><strong>2. Hai chiều dài cộng hưởng ngắn nhất của ống một đầu kín:</strong></p>
+        <p>Với ống một đầu kín, điều kiện cộng hưởng ứng với các họa âm lẻ $L_n = n\frac{\lambda}{4}$ ($n = 1, 3, 5, \dots$):</p>
+        <div class="formula-inline-box">
+          $$L_1 = \frac{\lambda}{4} = \frac{0.670}{4} = 0.1675\text{ m} \approx 16.8\text{ cm}$$
+          $$L_2 = \frac{3\lambda}{4} = 3 L_1 = 0.5025\text{ m} \approx 50.3\text{ cm}$$
+        </div>
+      </details>
+    </div>
+
+    <!-- BÀI 15.4 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 15.4: Mức Cường độ Âm &amp; Định luật Nghịch đảo Bình phương</span>
+        <span class="tag">Mức Cường độ Âm (dB)</span>
+      </div>
+      <p>Một loa phát thanh ngoài trời (coi như nguồn điểm đẳng hướng, bỏ qua hấp thụ và phản xạ) phát ra sóng âm với công suất âm thanh trung bình $P_{\text{nguồn}} = 25.0\text{ W}$. Cho ngưỡng nghe chuẩn $I_0 = 1.00 \times 10^{-12}\text{ W/m}^2$.</p>
+      <ol>
+        <li>Tính cường độ âm $I_1$ và mức cường độ âm $\beta_1$ (theo $\text{dB}$) tại điểm $M_1$ cách loa $r_1 = 10.0\text{ m}$.</li>
+        <li>Tính mức cường độ âm $\beta_2$ tại điểm $M_2$ cách loa $r_2 = 100\text{ m}$.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 15.4</summary>
+        <p><strong>1. Cường độ âm và mức cường độ âm tại $r_1 = 10.0\text{ m}$:</strong></p>
+        <div class="formula-inline-box">
+          $$I_1 = \frac{P_{\text{nguồn}}}{4\pi r_1^2} = \frac{25.0}{4\pi (10.0)^2} \approx 1.989 \times 10^{-2}\text{ W/m}^2$$
+          $$\beta_1 = 10\log_{10}\left(\frac{1.989 \times 10^{-2}}{1.00 \times 10^{-12}}\right) = 10\log_{10}(1.989 \times 10^{10}) \approx 103.0\text{ dB}$$
+        </div>
+        <p><strong>2. Mức cường độ âm tại $r_2 = 100\text{ m}$:</strong></p>
+        <p>Khi khoảng cách tăng $10$ lần ($r_2 / r_1 = 10$), cường độ giảm $10^2 = 100$ lần, nên mức cường độ âm giảm đi $10\log_{10}(100) = 20.0\text{ dB}$:</p>
+        <div class="formula-inline-box">
+          $$\beta_2 = \beta_1 - 20.0 = 103.0 - 20.0 = 83.0\text{ dB}$$
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- PHẦN C -->
+  <section id="phan-c">
+    <h2>Phần C: Bài tập Nâng cao &amp; Tích hợp Giao thoa – Sóng Âm</h2>
+
+    <!-- BÀI 15.5 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 15.5: Giao thoa Hai Nguồn Âm Kết hợp Cùng Pha</span>
+        <span class="tag tag-adv">Nâng cao • Giao thoa Sóng</span>
+      </div>
+      <p>Hai loa nhỏ $S_1$ và $S_2$ đặt cách nhau $d = 2.00\text{ m}$ trên trục $y$ tại $S_1(0, +1.00\text{ m})$ và $S_2(0, -1.00\text{ m})$ phát ra sóng âm kết hợp cùng pha có tần số $f = 686\text{ Hz}$ trong không khí với tốc độ $v = 343\text{ m/s}$.</p>
+
+      <figure>
+        <svg viewBox="0 0 580 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ giao thoa hai nguồn âm S1 và S2 tại điểm P">
+          <!-- Sources S1, S2 -->
+          <circle cx="95" cy="52" r="6" fill="#c53030"/>
+          <circle cx="95" cy="158" r="6" fill="#c53030"/>
+          <text x="58" y="56" font-size="12.5" font-weight="bold" fill="#9b2c2c">S₁</text>
+          <text x="58" y="162" font-size="12.5" font-weight="bold" fill="#9b2c2c">S₂</text>
+          <line x1="95" y1="52" x2="95" y2="158" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <text x="42" y="109" font-size="12" fill="#475569">d = 2.0 m</text>
+
+          <!-- Center line -->
+          <line x1="95" y1="105" x2="520" y2="105" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="5,4"/>
+
+          <!-- Observation point P -->
+          <circle cx="465" cy="52" r="5.5" fill="#1e3a8a"/>
+          <text x="476" y="56" font-size="12.5" font-weight="bold" fill="#1a365d">P (x = 4.80 m)</text>
+
+          <!-- Paths r1 and r2 -->
+          <line x1="95" y1="52" x2="465" y2="52" stroke="#2b6cb0" stroke-width="2.2"/>
+          <line x1="95" y1="158" x2="465" y2="52" stroke="#dd6b20" stroke-width="2.2"/>
+          <text x="275" y="42" font-size="12" font-weight="bold" fill="#1e3a8a">r₁ = 4.80 m</text>
+          <text x="275" y="124" font-size="12" font-weight="bold" fill="#c05621">r₂ = √(4.80² + 2.00²)</text>
+        </svg>
+        <figcaption><strong>Hình 15.5:</strong> Giao thoa sóng âm từ hai loa đồng pha $S_1, S_2$: tính chất tăng cường hay triệt tiêu tại điểm $P$ phụ thuộc vào hiệu đường đi $\Delta r = r_2 - r_1$ so với bước sóng $\lambda$.</figcaption>
+      </figure>
+
+      <ol>
+        <li>Tính bước sóng $\lambda$ của sóng âm và hiệu đường đi $\Delta r = r_2 - r_1$ tại điểm nghe $P(4.80\text{ m}, +1.00\text{ m})$ nằm ngay trước mặt loa $S_1$.</li>
+        <li>Xác định xem tại $P$ xảy ra giao thoa cực đại (tăng cường) hay cực tiểu (triệt tiêu hoàn toàn), và nêu rõ bậc giao thoa tương ứng.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 15.5</summary>
+        <p><strong>1. Bước sóng $\lambda$ và hiệu đường đi $\Delta r$:</strong></p>
+        <div class="formula-inline-box">
+          $$\lambda = \frac{v}{f} = \frac{343}{686} = 0.500\text{ m}$$
+          $$r_1 = 4.80\text{ m}, \qquad r_2 = \sqrt{(4.80)^2 + (2.00)^2} = \sqrt{23.04 + 4.00} = \sqrt{27.04} = 5.20\text{ m}$$
+          $$\Delta r = r_2 - r_1 = 5.20 - 4.80 = 0.400\text{ m}$$
+        </div>
+        <p><strong>2. Kết luận giao thoa tại điểm $P$:</strong></p>
+        <p>Xét tỉ số hiệu đường đi trên bước sóng: $\frac{\Delta r}{\lambda} = \frac{0.400}{0.500} = 0.80$ (không phải số nguyên và cũng không phải số bán nguyên). Độ lệch pha tại $P$ là $\Delta\phi = \frac{2\pi}{\lambda}\Delta r = 2\pi(0.80) = 1.60\pi\text{ rad}$ ($288^\circ$), nên tại $P$ xảy ra <strong>giao thoa trung gian</strong> (không đạt cực đại hoàn toàn và cũng không triệt tiêu hoàn toàn; biên độ tổng hợp bằng $2A|\cos(0.80\pi)| \approx 1.618 A$).</p>
+        <p><em>Ghi chú mở rộng:</em> Nếu dịch điểm $P$ dọc đường thẳng trước $S_1$ sao cho $r_1 = 3.75\text{ m}$, thì $r_2 = \sqrt{3.75^2 + 2.00^2} = 4.25\text{ m} \implies \Delta r = 0.50\text{ m} = 1\lambda$, khi đó sẽ đạt <strong>cực đại giao thoa bậc $m = 1$</strong>.</p>
+      </details>
+    </div>
+
+    <!-- BÀI 15.6 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 15.6: Hiệu ứng Doppler Khi Xe Cứu thương Vượt qua Người Đi bộ</span>
+        <span class="tag tag-adv">Nâng cao • Hiệu ứng Doppler</span>
+      </div>
+      <p>Một xe cứu thương hú còi ở tần số chuẩn $f_S = 800\text{ Hz}$ chạy thẳng trên đường với tốc độ không đổi $v_S = 25.0\text{ m/s}$. Một người đi xe đạp chạy cùng chiều phía trước xe cứu thương với tốc độ $v_O = 5.00\text{ m/s}$. Cho tốc độ truyền âm trong không khí yên tĩnh là $v = 345\text{ m/s}$.</p>
+      <ol>
+        <li>Tính tần số âm thanh $f_{O1}$ mà người đi xe đạp nghe được khi xe cứu thương đang <strong>tiến lại gần từ phía sau</strong>.</li>
+        <li>Sau khi xe cứu thương đã vượt qua và đang <strong>chạy ra xa ở phía trước</strong> (cả hai vẫn giữ nguyên tốc độ và hướng chuyển động), tính tần số âm thanh $f_{O2}$ mà người đi xe đạp nghe được và độ giảm tần số $\Delta f = f_{O1} - f_{O2}$.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 15.6</summary>
+        <p><strong>1. Khi xe cứu thương tiến lại gần từ phía sau người đi xe đạp:</strong></p>
+        <p>Nguồn (xe cứu thương) tiến lại gần máy thu (dùng dấu $-$ ở mẫu số), trong khi máy thu (người đi xe đạp) chạy ra xa nguồn (dùng dấu $-$ ở tử số):</p>
+        <div class="formula-inline-box">
+          $$f_{O1} = f_S \left(\frac{v - v_O}{v - v_S}\right) = 800 \times \left(\frac{345 - 5.00}{345 - 25.0}\right) = 800 \times \frac{340}{320} = 850.0\text{ Hz}$$
+        </div>
+        <p><strong>2. Sau khi xe cứu thương vượt qua và chạy ra xa ở phía trước:</strong></p>
+        <p>Lúc này nguồn chạy ra xa máy thu (dùng dấu $+$ ở mẫu số), trong khi máy thu chạy đuổi theo tiến lại gần nguồn (dùng dấu $+$ ở tử số):</p>
+        <div class="formula-inline-box">
+          $$f_{O2} = f_S \left(\frac{v + v_O}{v + v_S}\right) = 800 \times \left(\frac{345 + 5.00}{345 + 25.0}\right) = 800 \times \frac{350}{370} \approx 756.8\text{ Hz}$$
+        </div>
+        <p>Độ sụt tần số (độ trầm xuống của tiếng còi) ngay khi xe vượt qua là $\Delta f = 850.0 - 756.8 = 93.2\text{ Hz}$.</p>
+      </details>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Phần II, Chương 15 (Bài tập &amp; Lời giải)
+</footer>
+
+</body>
+</html>

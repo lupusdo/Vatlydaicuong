@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Chương 10: Sóng Cơ học, Sóng Dừng &amp; Âm học | Giáo trình Vật lý Đại cương 36 Chương</title>
+ <script>
+ window.MathJax = {
+ tex: {
+ inlineMath: [['$', '$'], ['\\(', '\\)']],
+ displayMath: [['$$', '$$'], ['\\[', '\\]']],
+ processEscapes: true
+ },
+ options: {
+ skipHtmlClass: 'tex2jax_ignore',
+ processHtmlClass: 'tex2jax_process'
+ }
+ };
+ </script>
+ <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+ <style>
+ :root {
+ --primary: #1a365d;
+ --secondary: #2b6cb0;
+ --accent: #dd6b20;
+ --bg: #f8fafc;
+ --card-bg: #ffffff;
+ --text: #1e293b;
+ --muted: #475569;
+ --border: #cbd5e1;
+ --box-info: #ebf8ff;
+ --box-warn: #fffaf0;
+ --box-proof: #f0fdf4;
+ --box-deep: #faf5ff;
+ --box-example: #fffbeb;
+ --box-discover: #ecfeff;
+ }
+ * { box-sizing: border-box; }
+ body {
+ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+ line-height: 1.72;
+ color: var(--text);
+ background-color: var(--bg);
+ margin: 0;
+ padding: 0;
+ }
+ header {
+ background: linear-gradient(135deg, #1e3a8a, #2b6cb0);
+ color: #fff;
+ padding: 2.2rem 1.5rem;
+ border-bottom: 4px solid var(--accent);
+ }
+ .container {
+ max-width: 920px;
+ margin: 0 auto;
+ padding: 1.2rem 1.2rem 3rem;
+ }
+ header .container { padding: 0; }
+ .badge {
+ display: inline-block;
+ background: rgba(255,255,255,0.18);
+ padding: 0.25rem 0.75rem;
+ border-radius: 999px;
+ font-size: 0.85rem;
+ font-weight: 600;
+ letter-spacing: 0.03em;
+ margin-bottom: 0.6rem;
+ }
+ h1 {
+ margin: 0.2rem 0 0.6rem;
+ font-size: 1.92rem;
+ line-height: 1.3;
+ }
+ .subtitle {
+ margin: 0;
+ font-size: 1.02rem;
+ opacity: 0.92;
+ }
+ nav.toc {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 10px;
+ padding: 1.1rem 1.4rem;
+ margin: 1.4rem 0 2rem;
+ box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+ }
+ nav.toc h2 {
+ margin: 0 0 0.6rem;
+ font-size: 1.08rem;
+ color: var(--primary);
+ border: none;
+ padding: 0;
+ }
+ nav.toc ul {
+ margin: 0;
+ padding-left: 1.2rem;
+ columns: 2;
+ column-gap: 2rem;
+ }
+ nav.toc li { margin-bottom: 0.35rem; }
+ nav.toc a {
+ color: var(--secondary);
+ text-decoration: none;
+ font-weight: 500;
+ }
+ nav.toc a:hover { text-decoration: underline; }
+ section {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 12px;
+ padding: 1.6rem 1.8rem;
+ margin-bottom: 1.6rem;
+ box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+ }
+ h2 {
+ color: var(--primary);
+ font-size: 1.42rem;
+ margin-top: 0;
+ padding-bottom: 0.45rem;
+ border-bottom: 2px solid #e2e8f0;
+ }
+ h3 {
+ color: var(--secondary);
+ font-size: 1.16rem;
+ margin-top: 1.4rem;
+ margin-bottom: 0.5rem;
+ }
+ .formula-block {
+ background: #f1f5f9;
+ border-left: 4px solid var(--secondary);
+ padding: 0.85rem 1.1rem;
+ margin: 1rem 0;
+ border-radius: 0 8px 8px 0;
+ overflow-x: auto;
+ }
+ .callout {
+ padding: 1rem 1.2rem;
+ border-radius: 8px;
+ margin: 1.1rem 0;
+ border-left: 4px solid;
+ }
+ .callout-info { background: var(--box-info); border-color: #3182ce; }
+ .callout-warn { background: var(--box-warn); border-color: var(--accent); }
+ .callout-proof { background: var(--box-proof); border-color: #2f855a; }
+ .callout-deep { background: var(--box-deep); border-color: #805ad5; }
+ .callout-example { background: var(--box-example); border-color: #d69e0e; }
+ .callout-discover { background: var(--box-discover); border-color: #0891b2; }
+ .callout-title {
+ font-weight: 700;
+ margin-bottom: 0.35rem;
+ display: block;
+ color: var(--primary);
+ }
+ .callout-deep .callout-title { color: #553c9a; }
+ .callout-example .callout-title { color: #744210; }
+ .callout-discover .callout-title { color: #0e7490; }
+ .callout ol, .callout ul { margin: 0.4rem 0; padding-left: 1.3rem; }
+ .callout li { margin-bottom: 0.3rem; }
+ .callout p { margin: 0.5rem 0; }
+ .callout .formula-block { background: rgba(255,255,255,0.75); }
+ table {
+ width: 100%;
+ border-collapse: collapse;
+ margin: 1.1rem 0;
+ font-size: 0.95rem;
+ }
+ th, td {
+ border: 1px solid var(--border);
+ padding: 0.65rem 0.8rem;
+ text-align: left;
+ vertical-align: top;
+ }
+ th {
+ background: #edf2f7;
+ color: var(--primary);
+ font-weight: 700;
+ }
+ tr:nth-child(even) td { background: #f8fafc; }
+ figure {
+ margin: 1.4rem 0;
+ padding: 1rem;
+ background: #f8fafc;
+ border: 1px solid var(--border);
+ border-radius: 10px;
+ text-align: center;
+ }
+ figure.widget {
+ background: #f0f9ff;
+ border-color: #7dd3fc;
+ }
+ figcaption {
+ margin-top: 0.7rem;
+ font-size: 0.92rem;
+ color: var(--muted);
+ text-align: left;
+ }
+ .controls {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 0.6rem 1.3rem;
+ justify-content: center;
+ align-items: center;
+ margin: 0.8rem 0 0.4rem;
+ font-size: 0.92rem;
+ }
+ .controls label {
+ display: flex;
+ align-items: center;
+ gap: 0.4rem;
+ font-weight: 600;
+ color: var(--primary);
+ }
+ .controls input[type=range] { width: 150px; accent-color: #2b6cb0; }
+ .controls select { padding: 0.22rem 0.4rem; border: 1px solid var(--border); border-radius: 6px; background: #fff; }
+ .btn {
+ padding: 0.35rem 0.9rem;
+ border: 1px solid #2b6cb0;
+ background: #2b6cb0;
+ color: #fff;
+ border-radius: 6px;
+ cursor: pointer;
+ font-size: 0.92rem;
+ }
+ .btn:hover { background: #1e4e8c; }
+ .readout {
+ background: #fff;
+ border: 1px solid #bae6fd;
+ border-radius: 8px;
+ padding: 0.55rem 0.85rem;
+ margin: 0.45rem auto 0;
+ font-size: 0.93rem;
+ text-align: left;
+ line-height: 1.6;
+ }
+ canvas, svg {
+ max-width: 100%;
+ height: auto;
+ display: block;
+ margin: 0 auto;
+ }
+ svg text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+ .sr-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+ footer {
+ text-align: center;
+ color: var(--muted);
+ font-size: 0.9rem;
+ padding: 1.5rem 1rem;
+ border-top: 1px solid var(--border);
+ margin-top: 2rem;
+ }
+ @media print {
+ body { background: #fff; }
+ section, figure, .callout, table { break-inside: avoid; box-shadow: none; }
+ .controls { display: none; }
+ }
+ @media (max-width: 680px) {
+ nav.toc ul { columns: 1; }
+ section { padding: 1.2rem 1.1rem; }
+ h1 { font-size: 1.55rem; }
+ }
+ </style>
+</head>
+<body class="tex2jax_process">
+
+<svg class="sr-defs" aria-hidden="true" focusable="false">
+ <defs>
+ <marker id="m-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2b6cb0"/></marker>
+ <marker id="m-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2f855a"/></marker>
+ <marker id="m-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#dd6b20"/></marker>
+ <marker id="m-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1a365d"/></marker>
+ </defs>
+</svg>
+
+<header>
+ <div class="container">
+ <span class="badge">PHẦN II: DAO ĐỘNG, SÓNG &amp; NHIỆT HỌC • CHƯƠNG 10</span>
+ <h1>Chương 10: Sóng Cơ học, Sóng Dừng &amp; Âm học</h1>
+ <p class="subtitle">Sóng ngang và sóng dọc, phương trình sóng điều hòa, tốc độ truyền sóng trên dây căng và trong môi trường đàn hồi, năng lượng và cường độ sóng, nguyên lý chồng chất, giao thoa, sóng dừng và hiệu ứng Doppler.</p>
+ </div>
+</header>
+
+<div class="container">
+
+ <nav class="toc">
+ <h2>Mục lục nội dung Chương 10</h2>
+ <ul>
+ <li><a href="#sec1">1. Phân loại Sóng Cơ &amp; Phương trình Sóng Điều hòa</a></li>
+ <li><a href="#sec2">2. Tốc độ Truyền sóng Cơ học theo Tính chất Môi trường</a></li>
+ <li><a href="#sec3">3. Năng lượng Sóng, Cường độ &amp; Mức Cường độ Âm</a></li>
+ <li><a href="#sec4">4. Nguyên lý Chồng chất, Giao thoa &amp; Phách Âm</a></li>
+ <li><a href="#sec5">5. Sóng Dừng trên Dây &amp; Trong Ống Khí</a></li>
+ <li><a href="#sec6">6. Hiệu ứng Doppler trong Âm học &amp; Sóng Cơ</a></li>
+ </ul>
+ </nav>
+
+ <!-- MỤC 1 -->
+ <section id="sec1">
+ <h2>1. Phân loại Sóng Cơ &amp; Phương trình Sóng Điều hòa</h2>
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: vì sao phao nổi trên mặt hồ chỉ nhấp nhô mà gợn sóng vẫn tới bờ?</span>
+ <p>Ném một hòn đá xuống mặt hồ yên tĩnh, vòng tròn gợn nước mở rộng ra tận bờ, nhưng chiếc lá nổi trên mặt nước chỉ lên xuống quanh chỗ cũ. Điều này chứng tỏ <strong>sóng cơ học (mechanical wave)</strong> là sự lan truyền của trạng thái dao động, năng lượng và động lượng qua môi trường đàn hồi—chứ không phải sự dịch chuyển ròng của vật chất theo phương truyền sóng.</p>
+ </div>
+ <p>Tùy theo phương dao động của phần tử môi trường so với phương truyền sóng, ta phân biệt:</p>
+ <ul>
+ <li><strong>Sóng ngang (transverse wave):</strong> Các phần tử môi trường dao động <em>vuông góc</em> với phương truyền sóng (ví dụ: sóng trên dây căng).</li>
+ <li><strong>Sóng dọc (longitudinal wave):</strong> Các phần tử môi trường dao động <em>song song</em> với phương truyền sóng, tạo ra các vùng nén và giãn xen kẽ (ví dụ: sóng âm trong không khí, sóng dọc trên lò xo).</li>
+ </ul>
+
+ <figure>
+ <svg viewBox="0 0 660 175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="So sánh sóng ngang và sóng dọc">
+ <!-- Transverse wave -->
+ <rect x="16" y="10" width="302" height="155" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+ <text x="167" y="30" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1a365d">Sóng ngang (dao động ⊥ truyền sóng)</text>
+ <line x1="36" y1="88" x2="296" y2="88" stroke="#94a3b8" stroke-dasharray="4,3"/>
+ <path d="M 36 88 Q 68 42 100 88 T 164 88 T 228 88 T 292 88" fill="none" stroke="#2b6cb0" stroke-width="2.5"/>
+ <line x1="68" y1="88" x2="68" y2="52" stroke="#dd6b20" stroke-width="2" marker-end="url(#m-orange)"/>
+ <text x="76" y="64" font-size="10.5" font-weight="bold" fill="#c05621">v_y</text>
+ <line x1="120" y1="138" x2="220" y2="138" stroke="#2f855a" stroke-width="2" marker-end="url(#m-green)"/>
+ <text x="170" y="153" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#276749">Phương truyền sóng v</text>
+
+ <!-- Longitudinal wave -->
+ <rect x="342" y="10" width="302" height="155" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+ <text x="493" y="30" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1a365d">Sóng dọc (dao động ∥ truyền sóng)</text>
+ <g stroke="#2b6cb0" stroke-width="2">
+ <line x1="368" y1="62" x2="368" y2="112"/><line x1="376" y1="62" x2="376" y2="112"/><line x1="384" y1="62" x2="384" y2="112"/>
+ <line x1="414" y1="62" x2="414" y2="112"/><line x1="438" y1="62" x2="438" y2="112"/>
+ <line x1="468" y1="62" x2="468" y2="112"/><line x1="476" y1="62" x2="476" y2="112"/><line x1="484" y1="62" x2="484" y2="112"/>
+ <line x1="514" y1="62" x2="514" y2="112"/><line x1="538" y1="62" x2="538" y2="112"/>
+ <line x1="568" y1="62" x2="568" y2="112"/><line x1="576" y1="62" x2="576" y2="112"/><line x1="584" y1="62" x2="584" y2="112"/>
+ </g>
+ <text x="376" y="54" text-anchor="middle" font-size="10" fill="#c05621">Nén</text>
+ <text x="426" y="54" text-anchor="middle" font-size="10" fill="#475569">Giãn</text>
+ <text x="476" y="54" text-anchor="middle" font-size="10" fill="#c05621">Nén</text>
+ <text x="576" y="54" text-anchor="middle" font-size="10" fill="#c05621">Nén</text>
+ <line x1="440" y1="138" x2="540" y2="138" stroke="#2f855a" stroke-width="2" marker-end="url(#m-green)"/>
+ <text x="490" y="153" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#276749">Phương truyền sóng v</text>
+ </svg>
+ <figcaption><strong>Hình 10.1:</strong> So sánh sóng ngang (trái) và sóng dọc (phải). <em>Đang thấy gì:</em> ở sóng ngang, phần tử dao động vuông góc với hướng truyền; ở sóng dọc, các lớp môi trường nén – giãn song song với hướng truyền. <em>Hãy thử:</em> tìm khoảng cách giữa hai vùng nén liên tiếp trên hình. <em>Rút ra điều gì:</em> khoảng cách đó chính bằng một bước sóng $\lambda$.</figcaption>
+ </figure>
+
+ <p><strong>Lập luận xây dựng phương trình sóng:</strong> Nếu nguồn tại $x = 0$ dao động điều hòa $y(0, t) = A\cos(-\omega t + \varphi_0)$ và sóng truyền theo chiều $+x$ với tốc độ $v$, thì trạng thái tại vị trí $x$ ở thời điểm $t$ chính là trạng thái nguồn đã phát sớm hơn một khoảng thời gian $\Delta t = x/v$. Thay $t$ bởi $t - x/v$ và đặt số sóng (wavenumber) $k = \omega/v = 2\pi/\lambda$, ta thu được:</p>
+
+ <div class="formula-block">
+ $$y(x, t) = A\cos(kx - \omega t + \varphi_0) \quad (\text{truyền theo chiều }+x)$$
+ $$y(x, t) = A\cos(kx + \omega t + \varphi_0) \quad (\text{truyền theo chiều }-x)$$
+ </div>
+
+ <p>Tốc độ truyền pha của sóng (tốc độ sóng $v$) liên hệ với bước sóng (wavelength) $\lambda$ và tần số (frequency) $f$ (hoặc chu kỳ $T$) qua hệ thức cơ bản:</p>
+ <div class="formula-block">
+ $$v = \lambda f = \frac{\lambda}{T} = \frac{\omega}{k}$$
+ </div>
+
+ <div class="callout callout-warn">
+ <span class="callout-title">Phân biệt tốc độ truyền sóng và tốc độ dao động phần tử</span>
+ <strong>Tốc độ truyền sóng $v$</strong> ($\text{m/s}$) đặc trưng cho môi trường đồng nhất và không đổi theo thời gian. Ngược lại, <strong>tốc độ dao động tức thời của phần tử môi trường</strong> $v_y(x, t) = \frac{\partial y}{\partial t} = \omega A\sin(kx - \omega t + \varphi_0)$ biến thiên điều hòa theo cả $x$ và $t$, với giá trị cực đại $v_{y,\max} = \omega A$.
+ </div>
+
+ <figure class="widget" id="w1">
+ <div class="controls">
+ <label>Biên độ $A$ = <output id="w1Ao">1.0</output> <input type="range" id="w1A" min="0.4" max="1.6" step="0.1" value="1.0"></label>
+ <label>Bước sóng $\lambda$ = <output id="w1lo">4.0</output> m <input type="range" id="w1l" min="2.0" max="8.0" step="0.5" value="4.0"></label>
+ <button type="button" class="btn" id="w1btn">Tạm dừng / Chạy</button>
+ </div>
+ <canvas id="w1Canvas" width="660" height="195" aria-label="Mô phỏng sóng điều hòa và vectơ vận tốc dao động phần tử"></canvas>
+ <div class="readout" id="w1out"></div>
+ <figcaption><strong>Hình 10.2 (tương tác):</strong> Sóng điều hòa truyền sang phải kèm chấm đỏ biểu diễn một phần tử dây. <em>Đang thấy gì:</em> phần tử đỏ chỉ dao động theo phương đứng trong khi pha sóng tiến sang phải. <em>Hãy thử:</em> tăng $\lambda$ hoặc $A$ và quan sát $v_{y,\max} = \omega A$. <em>Rút ra điều gì:</em> tốc độ phần tử phụ thuộc vào biên độ và tần số, không đồng nhất với tốc độ truyền sóng $v$.</figcaption>
+ </figure>
+ </section>
+
+ <!-- MỤC 2 -->
+ <section id="sec2">
+ <h2>2. Tốc độ Truyền sóng Cơ học theo Tính chất Môi trường</h2>
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: vì sao người bản địa áp tai xuống đường ray có thể nghe tàu đến từ rất xa?</span>
+ <p>Âm thanh truyền trong thép nhanh gấp khoảng $15$ lần trong không khí. Mọi sóng cơ đều cần <em>độ cứng đàn hồi</em> (lực phục hồi kéo phần tử về cân bằng) và <em>quán tính</em> (khối lượng riêng làm trễ chuyển động); tỷ số giữa chúng quyết định tốc độ truyền sóng.</p>
+ </div>
+ <ul>
+ <li><strong>Sóng ngang trên dây căng:</strong> Có lực căng dây $T_c$ ($\text{N}$) và mật độ dài (linear mass density) $\mu = m/L$ ($\text{kg/m}$):
+ $$v = \sqrt{\frac{T_c}{\mu}}$$</li>
+ <li><strong>Sóng dọc trong thanh rắn mảnh:</strong> Phụ thuộc môđun đàn hồi Young (Young's modulus) $Y$ và khối lượng riêng $\rho$ ($\text{kg/m}^3$):
+ $$v = \sqrt{\frac{Y}{\rho}}$$</li>
+ <li><strong>Sóng dọc trong chất lưu (chất lỏng &amp; chất khí):</strong> Phụ thuộc môđun khối (bulk modulus) $B$ và khối lượng riêng $\rho$:
+ $$v = \sqrt{\frac{B}{\rho}}$$
+ Với chất khí lý tưởng có hệ số đoạn nhiệt $\gamma = C_P/C_V$, áp suất $P$, khối lượng mol $M$ và nhiệt độ tuyệt đối $T_K$ ($\text{K}$), tốc độ âm thanh là:
+ $$v_{\text{âm}} = \sqrt{\frac{\gamma P}{\rho}} = \sqrt{\frac{\gamma R T_K}{M}}$$</li>
+ </ul>
+
+ <div class="callout callout-deep">
+ <span class="callout-title">Phân tích sâu: điều kiện áp dụng, giới hạn và ứng dụng</span>
+ <ul>
+ <li><strong>Quá trình đoạn nhiệt vs. đẳng nhiệt:</strong> Trong không khí, dao động âm diễn ra quá nhanh để truyền nhiệt đáng kể nên dùng $\gamma P$ (với không khí $\gamma \approx 1.40$); mô hình đẳng nhiệt của Newton cho giá trị thấp hơn khoảng $16\%$.</li>
+ <li><strong>Ảnh hưởng nhiệt độ:</strong> Ở $20^\circ\text{C}$ ($T_K \approx 293.15\text{ K}$), $v_{\text{âm}} \approx 343\text{ m/s}$ và tăng khoảng $0.6\text{ m/s}$ cho mỗi $1^\circ\text{C}$ tăng lên.</li>
+ <li><strong>Ứng dụng địa chấn:</strong> Sự thay đổi $v$ của sóng dọc ($P$) và sóng ngang ($S$) theo độ sâu giúp xác định ranh giới lớp vỏ, manti và lõi Trái Đất.</li>
+ </ul>
+ </div>
+ </section>
+
+ <!-- MỤC 3 -->
+ <section id="sec3">
+ <h2>3. Năng lượng Sóng, Cường độ &amp; Mức Cường độ Âm</h2>
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: vì sao đứng cách loa gấp đôi không làm âm thanh nghe nhỏ đi bốn lần?</span>
+ <p>Năng lượng từ nguồn điểm lan tỏa trên mặt cầu diện tích $4\pi r^2$, nên cường độ sóng giảm theo $1/r^2$. Tuy nhiên, tai người phản ứng gần đúng theo thang lôgarit của cường độ, khiến độ to cảm nhận giảm nhẹ hơn nhiều so với giá trị vật lý $I$.</p>
+ </div>
+ <p><strong>Lập luận năng lượng:</strong> Mỗi phần tử khối lượng $dm = \mu\,dx$ trên dây căng dao động điều hòa với cùng tần số góc $\omega$ và biên độ $A$, nên cơ năng chứa trong đoạn dây $\Delta x$ là $\Delta E = \frac{1}{2}(\mu\,\Delta x)\omega^2 A^2$. Chia cho $\Delta t = \Delta x / v$ rồi cho $\Delta x \to 0$, <strong>công suất trung bình truyền đi theo sóng</strong> là:</p>
+
+ <div class="formula-block">
+ $$\overline{P}_{\text{sóng}} = \frac{dE}{dt} = \frac{1}{2}\mu\omega^2 A^2 v$$
+ </div>
+
+ <p><strong>Cường độ sóng (wave intensity, $I$)</strong> là công suất trung bình truyền qua một đơn vị diện tích vuông góc với phương truyền sóng ($\text{W/m}^2$). Đối với nguồn điểm phát sóng cầu đẳng hướng công suất $P_0$ (bỏ qua hấp thụ môi trường), diện tích mặt cầu bán kính $r$ là $4\pi r^2$, nên cường độ sóng tuân theo <strong>quy luật nghịch đảo bình phương khoảng cách</strong>:</p>
+
+ <div class="formula-block">
+ $$I = \frac{\overline{P}_{\text{sóng}}}{A_\perp}, \qquad I(r) = \frac{P_0}{4\pi r^2} \propto \frac{1}{r^2}$$
+ </div>
+
+ <figure>
+ <svg viewBox="0 0 660 165" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ suy giảm cường độ sóng cầu theo quy luật nghịch đảo bình phương">
+ <circle cx="90" cy="84" r="6" fill="#dd6b20"/>
+ <text x="90" y="106" text-anchor="middle" font-size="11" font-weight="bold" fill="#c05621">Nguồn P₀</text>
+ <!-- Rays -->
+ <line x1="90" y1="84" x2="540" y2="22" stroke="#94a3b8" stroke-dasharray="4,3"/>
+ <line x1="90" y1="84" x2="540" y2="146" stroke="#94a3b8" stroke-dasharray="4,3"/>
+ <!-- Area at r -->
+ <rect x="235" y="64" width="12" height="40" fill="#93c5fd" stroke="#2b6cb0" stroke-width="1.6"/>
+ <text x="241" y="54" text-anchor="middle" font-size="11" font-weight="bold" fill="#1a365d">A₁ (ở r)</text>
+ <text x="241" y="122" text-anchor="middle" font-size="10.5" fill="#2b6cb0">I₁ = I</text>
+ <!-- Area at 2r -->
+ <rect x="415" y="42" width="18" height="84" fill="#fed7aa" stroke="#dd6b20" stroke-width="1.6"/>
+ <text x="424" y="34" text-anchor="middle" font-size="11" font-weight="bold" fill="#1a365d">A₂ = 4A₁ (ở 2r)</text>
+ <text x="424" y="144" text-anchor="middle" font-size="10.5" fill="#c05621">I₂ = I / 4</text>
+ <text x="530" y="88" font-size="11.5" font-weight="bold" fill="#2f855a">Δβ ≈ −6 dB</text>
+ </svg>
+ <figcaption><strong>Hình 10.3:</strong> Quy luật nghịch đảo bình phương khoảng cách đối với sóng cầu. <em>Đang thấy gì:</em> cùng một chùm năng lượng khi đi tới khoảng cách $2r$ trải rộng ra diện tích gấp $4$ lần. <em>Hãy thử:</em> tính $\Delta\beta = 10\log_{10}(1/4)$. <em>Rút ra điều gì:</em> nhân đôi khoảng cách làm cường độ giảm $4$ lần, tương ứng mức cường độ âm giảm khoảng $6\text{ dB}$.</figcaption>
+ </figure>
+
+ <div class="callout callout-info">
+ <span class="callout-title">Mức Cường độ Âm ($\beta$, đo bằng đề-xi-ben — $\text{dB}$)</span>
+ Tai người cảm nhận độ to theo thang lôgarit của cường độ âm so với ngưỡng nghe chuẩn $I_0 = 1.0 \times 10^{-12}\text{ W/m}^2$ (tại $1\text{ kHz}$):
+ $$\beta = 10\log_{10}\left(\frac{I}{I_0}\right) \quad (\text{đơn vị: dB})$$
+ Cứ mỗi khi cường độ âm tăng gấp $10$ lần thì mức cường độ âm tăng thêm $10\text{ dB}$; khi $I$ tăng gấp $2$ lần thì $\beta$ tăng thêm $10\log_{10} 2 \approx 3.01\text{ dB}$.
+ </div>
+ </section>
+
+ <!-- MỤC 4 -->
+ <section id="sec4">
+ <h2>4. Nguyên lý Chồng chất, Giao thoa &amp; Phách Âm</h2>
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: vì sao nghệ sĩ guitar nghe được tiếng "rung nhịp" khi lên dây đàn?</span>
+ <p>Khi gảy đồng thời hai dây đàn có tần số rất gần nhau (ví dụ $440\text{ Hz}$ và $442\text{ Hz}$), âm tổng hợp phập phồng to – nhỏ $2$ lần mỗi giây. Đó là <strong>phách âm (beats)</strong>, hệ quả trực tiếp của nguyên lý chồng chất trong môi trường tuyến tính.</p>
+ </div>
+ <p>Theo <strong>Nguyên lý Chồng chất (superposition principle)</strong>, khi hai hay nhiều sóng cơ cùng truyền qua một môi trường tuyến tính, li độ tổng hợp tại mỗi điểm bằng tổng đại số li độ của từng sóng thành phần: $y(x, t) = y_1(x, t) + y_2(x, t)$.</p>
+ <p>Xét hai sóng điều hòa cùng biên độ $A$, cùng tần số $\omega$ và số sóng $k$, lệch pha nhau $\Delta\phi$: $y_1 = A\cos(kx - \omega t)$ và $y_2 = A\cos(kx - \omega t + \Delta\phi)$. Áp dụng đồng nhất thức lượng giác $\cos\alpha + \cos\beta = 2\cos\frac{\alpha-\beta}{2}\cos\frac{\alpha+\beta}{2}$, sóng tổng hợp là:</p>
+
+ <div class="formula-block">
+ $$y_{\text{th}}(x, t) = \left[2A\cos\left(\frac{\Delta\phi}{2}\right)\right]\cos\left(kx - \omega t + \frac{\Delta\phi}{2}\right)$$
+ </div>
+ <ul>
+ <li><strong>Giao thoa tăng cường (constructive interference):</strong> Khi $\Delta\phi = 2m\pi$ ($m = 0, \pm 1, \pm 2, \dots$), biên độ đạt cực đại $A_{\text{th}} = 2A$.</li>
+ <li><strong>Giao thoa triệt tiêu (destructive interference):</strong> Khi $\Delta\phi = (2m + 1)\pi$, biên độ triệt tiêu $A_{\text{th}} = 0$.</li>
+ <li><strong>Hiện tượng phách âm (beats):</strong> Khi hai sóng âm có biên độ bằng nhau nhưng <em>tần số gần nhau</em> ($f_1, f_2$) giao thoa tại một điểm, tần số phách là $f_{\text{phách}} = |f_1 - f_2|$.</li>
+ </ul>
+ <div class="callout callout-example">
+ <span class="callout-title">Ví dụ minh họa: phách âm &amp; thay đổi mức cường độ âm</span>
+ <p><strong>Giả thiết:</strong> Hai dây đàn có tần số $f_1 = 440\text{ Hz}$ và $f_2 = 442\text{ Hz}$ dao động cùng biên độ; một nguồn âm khác tăng cường độ gấp $2$ lần ($I_2 = 2I_1$).</p>
+ <ol>
+ <li><strong>Tần số phách:</strong> $f_{\text{phách}} = |f_2 - f_1| = |442 - 440| = 2\text{ Hz}$.</li>
+ <li><strong>Độ tăng mức cường độ âm:</strong> $\Delta\beta = 10\log_{10}(I_2/I_1) = 10\log_{10}(2) \approx 3.01\text{ dB}$.</li>
+ </ol>
+ <p><strong>Nhận xét:</strong> Thứ nguyên của $f_{\text{phách}}$ là $\text{Hz}$, còn $\Delta\beta$ không thứ nguyên vật lý (đơn vị quy ước $\text{dB}$).</p>
+ </div>
+
+ <figure class="widget" id="w4">
+ <div class="controls">
+ <label>Độ lệch pha $\Delta\phi$ = <output id="w4po">0.0</output> rad <input type="range" id="w4p" min="0" max="6.28" step="0.1" value="0"></label>
+ </div>
+ <canvas id="w4Canvas" width="660" height="185" aria-label="Mô phỏng giao thoa hai sóng cùng tần số"></canvas>
+ <div class="readout" id="w4out"></div>
+ <figcaption><strong>Hình 10.4 (tương tác):</strong> Giao thoa hai sóng điều hòa $y_1, y_2$ (nét đứt) tạo sóng tổng hợp $y_{\text{th}}$ (nét cam đậm). <em>Đang thấy gì:</em> biên độ tổng hợp thay đổi theo $\Delta\phi$. <em>Hãy thử:</em> kéo $\Delta\phi$ tới $\pi \approx 3.14\text{ rad}$ rồi tới $2\pi$. <em>Rút ra điều gì:</em> giao thoa triệt tiêu xảy ra khi $\Delta\phi = \pi$ và tăng cường khi $\Delta\phi = 0, 2\pi$.</figcaption>
+ </figure>
+ </section>
+
+ <!-- MỤC 5 -->
+ <section id="sec5">
+ <h2>5. Sóng Dừng trên Dây &amp; Trong Ống Khí</h2>
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: vì sao dây đàn violin chỉ phát ra những cao độ xác định?</span>
+ <p>Hai đầu dây được cố định nên sóng phản xạ liên tục giao thoa với sóng tới, chỉ cho phép các mô hình có số nguyên nửa bước sóng vừa khít chiều dài dây $L$. Những mô hình ổn định đó là <strong>sóng dừng (standing wave)</strong>.</p>
+ </div>
+ <p>Khi một sóng tới gặp vật cản cố định, sóng phản xạ ngược pha ($\Delta\phi_{\text{phản xạ}} = \pi$); khi gặp đầu tự do, sóng phản xạ cùng pha ($\Delta\phi_{\text{phản xạ}} = 0$). Cộng hai sóng ngược chiều $y_1 = A\cos(kx - \omega t)$ và $y_2 = A\cos(kx + \omega t)$ ta được $y = 2A\cos(kx)\cos(\omega t)$, với các <strong>nút sóng (nodes)</strong> dao động bằng $0$ và <strong>bụng sóng (antinodes)</strong> có biên độ cực đại $2A$.</p>
+
+ <figure class="widget" id="w5">
+ <div class="controls">
+ <label>Bậc họa âm $n$:
+ <select id="harmonicSelect">
+ <option value="1">n = 1 (Cơ bản)</option>
+ <option value="2">n = 2</option>
+ <option value="3" selected>n = 3</option>
+ <option value="4">n = 4</option>
+ </select>
+ </label>
+ <button type="button" class="btn" id="toggleAnimBtn">Tạm dừng / Chạy</button>
+ </div>
+ <canvas id="standingWaveCanvas" width="660" height="215" aria-label="Mô phỏng tương tác sóng dừng trên dây căng hai đầu cố định"></canvas>
+ <figcaption><strong>Hình 10.5 (tương tác):</strong> Sóng dừng trên dây căng chiều dài $L$ cố định hai đầu. <em>Đang thấy gì:</em> đường bao xanh là biên độ cực đại, đường cam là li độ tức thời, chấm tròn là các nút sóng. <em>Hãy thử:</em> chọn $n = 1, 2, 3, 4$ và tạm dừng để đếm nút/bụng. <em>Rút ra điều gì:</em> số bụng luôn bằng $n$, số nút bằng $n + 1$, và $L = n\frac{\lambda_n}{2}$.</figcaption>
+ </figure>
+
+ <table>
+ <thead>
+ <tr>
+ <th>Hệ dao động</th>
+ <th>Điều kiện cộng hưởng (chiều dài $L$)</th>
+ <th>Dãy tần số riêng / Họa âm ($n = 1, 2, 3, \dots$)</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td><strong>Dây căng hai đầu cố định</strong> (hoặc <strong>ống khí hai đầu hở</strong>)</td>
+ <td>$L = n\dfrac{\lambda_n}{2}$ &nbsp;($n = 1, 2, 3, \dots$)</td>
+ <td>$f_n = n\dfrac{v}{2L} = n f_1$ &nbsp;(đủ mọi họa âm bậc nguyên $n$)</td>
+ </tr>
+ <tr>
+ <td><strong>Ống khí một đầu kín, một đầu hở</strong></td>
+ <td>$L = (2m - 1)\dfrac{\lambda_m}{4}$ &nbsp;($m = 1, 2, 3, \dots$)</td>
+ <td>$f_m = (2m - 1)\dfrac{v}{4L} = (2m - 1)f_1$ &nbsp;(chỉ chứa các họa âm lẻ $1, 3, 5, \dots$)</td>
+ </tr>
+ </tbody>
+ </table>
+ </section>
+
+ <!-- MỤC 6 -->
+ <section id="sec6">
+ <h2>6. Hiệu ứng Doppler trong Âm học &amp; Sóng Cơ</h2>
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: vì sao tiếng còi xe cứu thương nghe cao hơn khi lại gần và trầm hơn khi đi xa?</span>
+ <p>Chuyển động tương đối giữa nguồn và máy thu làm thay đổi khoảng cách giữa các mặt sóng tới tai người nghe mỗi giây, tạo ra <strong>hiệu ứng Doppler (Doppler effect)</strong>.</p>
+ </div>
+ <p>Chọn chiều dương từ nguồn $S$ sang máy thu $O$, gọi $v$ là tốc độ truyền sóng trong môi trường, $v_O$ là tốc độ máy thu, $v_S$ là tốc độ nguồn:</p>
+
+ <div class="formula-block">
+ $$f_O = f_S\left(\frac{v + v_O}{v + v_S}\right)$$
+ </div>
+
+ <figure>
+ <svg viewBox="0 0 660 175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ mặt sóng nén lại phía trước và giãn ra phía sau nguồn chuyển động trong hiệu ứng Doppler">
+ <!-- Wavefronts shifted to the right -->
+ <circle cx="240" cy="88" r="78" fill="none" stroke="#93c5fd" stroke-width="1.6"/>
+ <circle cx="275" cy="88" r="56" fill="none" stroke="#60a5fa" stroke-width="1.8"/>
+ <circle cx="310" cy="88" r="34" fill="none" stroke="#2b6cb0" stroke-width="2"/>
+ <circle cx="338" cy="88" r="6" fill="#dd6b20"/>
+ <text x="338" y="108" text-anchor="middle" font-size="11" font-weight="bold" fill="#c05621">S</text>
+ <line x1="346" y1="88" x2="395" y2="88" stroke="#dd6b20" stroke-width="2.2" marker-end="url(#m-orange)"/>
+ <text x="372" y="79" text-anchor="middle" font-size="11" font-weight="bold" fill="#c05621">v_S</text>
+ <!-- Labels -->
+ <text x="115" y="42" text-anchor="middle" font-size="11" fill="#475569">λ' dài hơn (f_O &lt; f_S)</text>
+ <text x="485" y="42" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e3a8a">λ' ngắn hơn (f_O &gt; f_S)</text>
+ <circle cx="485" cy="88" r="6" fill="#2f855a"/>
+ <text x="485" y="108" text-anchor="middle" font-size="11" font-weight="bold" fill="#276749">Người nghe O</text>
+ </svg>
+ <figcaption><strong>Hình 10.6:</strong> Mặt sóng do nguồn chuyển động sang phải phát ra trong hiệu ứng Doppler. <em>Đang thấy gì:</em> phía trước nguồn các mặt sóng bị nén sát lại, còn phía sau bị giãn rộng ra. <em>Hãy thử:</em> so sánh với công thức $\lambda' = \lambda_0(v + v_S)/v$. <em>Rút ra điều gì:</em> nguồn lao tới gần người nghe làm giảm bước sóng và tăng tần số thu được.</figcaption>
+ </figure>
+
+ <p><em>Quy ước dấu trực quan:</em> Khi máy thu tiến lại gần nguồn ($v_O > 0$) hoặc nguồn tiến lại gần máy thu ($v_S < 0$), tử số tăng và mẫu số giảm nên $f_O > f_S$; khi tách xa nhau thì $f_O < f_S$. Lưu ý rằng trong sóng cơ, chuyển động của nguồn làm thay đổi <strong>bước sóng</strong> truyền trong môi trường ($\lambda' = \lambda_0\frac{v + v_S}{v}$), còn chuyển động của máy thu làm thay đổi tốc độ tương đối của sóng tới máy thu ($v_{\text{tđ}} = v + v_O$).</p>
+
+ <h3>6.1. Nguyên lý hoạt động của một số ứng dụng</h3>
+ <div class="callout callout-deep">
+ <span class="callout-title">(1) Siêu âm Doppler mạch máu &amp; radar giao thông</span>
+ Sóng siêu âm hoặc sóng vi ba phản xạ từ hồng cầu đang chuyển động hoặc phương tiện bị dịch tần số theo hiệu ứng Doppler; độ lệch $\Delta f$ cho phép tính trực tiếp vận tốc dòng máu hay tốc độ xe.
+ </div>
+ <div class="callout callout-deep">
+ <span class="callout-title">(2) Sonar hàng hải &amp; thiết kế chống ồn theo mức cường độ âm</span>
+ Sonar kết hợp tốc độ âm trong nước ($\approx 1500\text{ m/s}$) và quy luật suy giảm $1/r^2$ để ước lượng khoảng cách; kỹ sư âm học dùng thang $\text{dB}$ để cộng gộp nguồn ồn và đặt vách tiêu âm.
+ </div>
+ </section>
+
+</div>
+
+<footer>
+ Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Phần II, Chương 10 • Tài liệu học tập &amp; tra cứu chuẩn hóa
+</footer>
+
+<script>
+(function () {
+ /* W1: Sóng điều hòa */
+ (function () {
+ const c = document.getElementById('w1Canvas');
+ if (!c) return;
+ const ctx = c.getContext('2d');
+ const sA = document.getElementById('w1A'), sL = document.getElementById('w1l'), btn = document.getElementById('w1btn');
+ const oA = document.getElementById('w1Ao'), oL = document.getElementById('w1lo'), out = document.getElementById('w1out');
+ let running = true, t = 0;
+ btn.addEventListener('click', () => { running = !running; });
+ function draw() {
+ const A = parseFloat(sA.value), lam = parseFloat(sL.value);
+ oA.textContent = A.toFixed(1); oL.textContent = lam.toFixed(1);
+ const v = 343, f = v / lam, w = 2 * Math.PI * f;
+ const midY = 98, scaleX = 52, scaleY = 42, k = 2 * Math.PI / lam;
+ ctx.clearRect(0, 0, c.width, c.height);
+ ctx.strokeStyle = '#94a3b8'; ctx.setLineDash([4,4]);
+ ctx.beginPath(); ctx.moveTo(20, midY); ctx.lineTo(c.width - 20, midY); ctx.stroke(); ctx.setLineDash([]);
+ ctx.strokeStyle = '#2b6cb0'; ctx.lineWidth = 2.4; ctx.beginPath();
+ for (let px = 20; px <= c.width - 20; px += 2) {
+ const x = (px - 20) / scaleX;
+ const y = midY - A * scaleY * Math.cos(k * x - t * 3.5);
+ if (px === 20) ctx.moveTo(px, y); else ctx.lineTo(px, y);
+ }
+ ctx.stroke();
+ const xMark = 4.0, pxMark = 20 + xMark * scaleX;
+ const pyMark = midY - A * scaleY * Math.cos(k * xMark - t * 3.5);
+ ctx.fillStyle = '#dd6b20'; ctx.beginPath(); ctx.arc(pxMark, pyMark, 6.5, 0, Math.PI * 2); ctx.fill();
+ out.innerHTML = `f = v/λ = <b>${f.toFixed(1)} Hz</b> (v = 343 m/s) &nbsp;|&nbsp; k = <b>${k.toFixed(2)} rad/m</b> &nbsp;|&nbsp; v<sub>y,max</sub> = ωA tỉ lệ với A/λ`;
+ if (running) t += 0.04;
+ requestAnimationFrame(draw);
+ }
+ draw();
+ })();
+
+ /* W4: Giao thoa */
+ (function () {
+ const c = document.getElementById('w4Canvas');
+ if (!c) return;
+ const ctx = c.getContext('2d');
+ const sp = document.getElementById('w4p'), op = document.getElementById('w4po'), out = document.getElementById('w4out');
+ function draw() {
+ const dphi = parseFloat(sp.value);
+ op.textContent = dphi.toFixed(1);
+ const midY = 92, amp = 32, k = 0.045;
+ ctx.clearRect(0, 0, c.width, c.height);
+ ctx.strokeStyle = '#cbd5e1'; ctx.beginPath(); ctx.moveTo(20, midY); ctx.lineTo(c.width - 20, midY); ctx.stroke();
+ for (const [shift, color] of [[0, '#60a5fa'], [dphi, '#34d399']]) {
+ ctx.strokeStyle = color; ctx.setLineDash([5,4]); ctx.lineWidth = 1.6; ctx.beginPath();
+ for (let px = 20; px <= c.width - 20; px += 3) {
+ const y = midY - amp * Math.cos(k * px - shift);
+ if (px === 20) ctx.moveTo(px, y); else ctx.lineTo(px, y);
+ }
+ ctx.stroke();
+ }
+ ctx.setLineDash([]); ctx.strokeStyle = '#dd6b20'; ctx.lineWidth = 2.6; ctx.beginPath();
+ for (let px = 20; px <= c.width - 20; px += 2) {
+ const y = midY - (amp * Math.cos(k * px) + amp * Math.cos(k * px - dphi));
+ if (px === 20) ctx.moveTo(px, y); else ctx.lineTo(px, y);
+ }
+ ctx.stroke();
+ const Ath = Math.abs(2 * Math.cos(dphi / 2));
+ out.innerHTML = `Biên độ tổng hợp A<sub>th</sub>/A = 2|cos(Δφ/2)| = <b>${Ath.toFixed(2)}</b> &nbsp;|&nbsp; Trạng thái: <b>${Ath > 1.9 ? 'Giao thoa tăng cường' : (Ath < 0.15 ? 'Giao thoa triệt tiêu' : 'Trung gian')}</b>`;
+ }
+ sp.addEventListener('input', draw);
+ draw();
+ })();
+
+ /* W5: Sóng dừng */
+ (function () {
+ const canvas = document.getElementById('standingWaveCanvas');
+ if (!canvas) return;
+ const ctx = canvas.getContext('2d');
+ const select = document.getElementById('harmonicSelect');
+ const btn = document.getElementById('toggleAnimBtn');
+ let n = parseInt(select.value, 10) || 3;
+ let running = true, phase = 0;
+ select.addEventListener('change', () => { n = parseInt(select.value, 10) || 3; });
+ btn.addEventListener('click', () => { running = !running; });
+ function draw() {
+ const w = canvas.width, midY = 105, x0 = 70, x1 = w - 70, L = x1 - x0, amp = 54;
+ ctx.clearRect(0, 0, w, canvas.height);
+ ctx.save(); ctx.strokeStyle = '#94a3b8'; ctx.setLineDash([4,4]);
+ ctx.beginPath(); ctx.moveTo(x0 - 15, midY); ctx.lineTo(x1 + 15, midY); ctx.stroke(); ctx.restore();
+ ctx.fillStyle = '#cbd5e1'; ctx.strokeStyle = '#475569'; ctx.lineWidth = 1.5;
+ ctx.fillRect(x0 - 12, 48, 12, 114); ctx.strokeRect(x0 - 12, 48, 12, 114);
+ ctx.fillRect(x1, 48, 12, 114); ctx.strokeRect(x1, 48, 12, 114);
+ for (const sign of [1, -1]) {
+ ctx.beginPath(); ctx.strokeStyle = '#2b6cb0'; ctx.lineWidth = 2;
+ if (sign === -1) { ctx.save(); ctx.setLineDash([5,3]); }
+ for (let px = 0; px <= L; px += 2) {
+ const y = midY + sign * amp * Math.abs(Math.sin(n * Math.PI * px / L));
+ if (px === 0) ctx.moveTo(x0 + px, y); else ctx.lineTo(x0 + px, y);
+ }
+ ctx.stroke();
+ if (sign === -1) ctx.restore();
+ }
+ ctx.beginPath(); ctx.strokeStyle = '#dd6b20'; ctx.lineWidth = 2.4;
+ const cosT = Math.cos(phase);
+ for (let px = 0; px <= L; px += 2) {
+ const y = midY - amp * Math.sin(n * Math.PI * px / L) * cosT;
+ if (px === 0) ctx.moveTo(x0 + px, y); else ctx.lineTo(x0 + px, y);
+ }
+ ctx.stroke();
+ ctx.fillStyle = '#1e3a8a';
+ for (let i = 0; i <= n; i++) {
+ ctx.beginPath(); ctx.arc(x0 + (i * L) / n, midY, 4.5, 0, Math.PI * 2); ctx.fill();
+ }
+ ctx.fillStyle = '#22543d'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+ ctx.fillText(`Họa âm bậc ${n} (n = ${n}): ${n} bụng, ${n + 1} nút — L = ${n}(λ_${n} / 2)`, w / 2, 198);
+ if (running) phase += 0.06;
+ requestAnimationFrame(draw);
+ }
+ draw();
+ })();
+})();
+</script>
+
+</body>
+</html>

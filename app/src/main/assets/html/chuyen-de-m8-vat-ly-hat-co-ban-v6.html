@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Chuyên Đề M8: Vật Lý Hạt Cơ Bản, Mô Hình Chuẩn &amp; Vật Lý Năng Lượng Cao</title>
+ <script>
+ window.MathJax = {
+ tex: {
+ inlineMath: [['$', '$'], ['\\(', '\\)']],
+ displayMath: [['$$', '$$'], ['\\[', '\\]']],
+ processEscapes: true
+ },
+ options: {
+ skipHtmlClass: 'tex2jax_ignore',
+ processHtmlClass: 'tex2jax_process'
+ }
+ };
+ </script>
+ <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+ <style>
+ :root {
+ --primary: #0f294a;
+ --secondary: #1d4ed8;
+ --accent: #d97706;
+ --purple: #6d28d9;
+ --bg: #f1f5f9;
+ --card-bg: #ffffff;
+ --text: #1e293b;
+ --muted: #475569;
+ --border: #cbd5e1;
+ --hook-bg: #eff6ff;
+ --proof-bg: #f0fdf4;
+ --proof-border: #16a34a;
+ --sim-bg: #f8fafc;
+ --app-bg: #fffbeb;
+ --code-bg: #0f172a;
+ --code-text: #e2e8f0;
+ --box-deep: #faf5ff;
+ --box-example: #fffbeb;
+ --box-discover: #ecfeff;
+ }
+ * { box-sizing: border-box; }
+ body {
+ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+ line-height: 1.75;
+ color: var(--text);
+ background-color: var(--bg);
+ margin: 0;
+ padding: 0;
+ }
+ header {
+ background: linear-gradient(135deg, #090d16, #4c1d95 55%, #1d4ed8);
+ color: #fff;
+ padding: 2.5rem 1.5rem;
+ border-bottom: 5px solid var(--accent);
+ }
+ .container {
+ max-width: 960px;
+ margin: 0 auto;
+ padding: 1.2rem 1.2rem 3.5rem;
+ }
+ header .container { padding: 0; }
+ .badge {
+ display: inline-block;
+ background: rgba(255,255,255,0.16);
+ border: 1px solid rgba(255,255,255,0.28);
+ padding: 0.28rem 0.85rem;
+ border-radius: 999px;
+ font-size: 0.84rem;
+ font-weight: 600;
+ letter-spacing: 0.03em;
+ margin-bottom: 0.7rem;
+ }
+ h1 {
+ margin: 0.2rem 0 0.7rem;
+ font-size: 1.94rem;
+ line-height: 1.28;
+ }
+ .subtitle {
+ margin: 0;
+ font-size: 1.04rem;
+ opacity: 0.94;
+ max-width: 860px;
+ }
+ nav.toc {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 12px;
+ padding: 1.2rem 1.5rem;
+ margin: 1.5rem 0 2rem;
+ box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+ }
+ nav.toc h2 {
+ margin: 0 0 0.65rem;
+ font-size: 1.08rem;
+ color: var(--primary);
+ border: none;
+ padding: 0;
+ }
+ nav.toc ul {
+ margin: 0;
+ padding-left: 1.2rem;
+ columns: 2;
+ column-gap: 2rem;
+ }
+ nav.toc li { margin-bottom: 0.4rem; }
+ nav.toc a {
+ color: var(--secondary);
+ text-decoration: none;
+ font-weight: 500;
+ }
+ nav.toc a:hover { text-decoration: underline; }
+ section {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 14px;
+ padding: 1.85rem 2rem;
+ margin-bottom: 1.85rem;
+ box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+ }
+ h2 {
+ color: var(--primary);
+ font-size: 1.48rem;
+ margin-top: 0;
+ padding-bottom: 0.5rem;
+ border-bottom: 2px solid #e2e8f0;
+ }
+ .hook-box {
+ background: var(--hook-bg);
+ border-left: 5px solid var(--secondary);
+ border-radius: 0 10px 10px 0;
+ padding: 1.05rem 1.25rem;
+ margin: 1rem 0 1.3rem;
+ }
+ .hook-title {
+ font-weight: 700;
+ color: #1e3a8a;
+ font-size: 0.96rem;
+ text-transform: uppercase;
+ letter-spacing: 0.03em;
+ margin-bottom: 0.35rem;
+ }
+ .derivation-box {
+ background: var(--proof-bg);
+ border: 1px solid #bbf7d0;
+ border-left: 5px solid var(--proof-border);
+ border-radius: 0 10px 10px 0;
+ padding: 1.1rem 1.3rem;
+ margin: 1.2rem 0;
+ }
+ .derivation-title {
+ font-weight: 700;
+ color: #166534;
+ margin-bottom: 0.5rem;
+ font-size: 1.02rem;
+ }
+ .callout {
+ padding: 0.95rem 1.15rem;
+ border-radius: 8px;
+ margin: 1rem 0;
+ border-left: 4px solid;
+ }
+ .callout-deep { background: var(--box-deep); border-color: #805ad5; }
+ .callout-example { background: var(--box-example); border-color: #d69e0e; }
+ .callout-discover { background: var(--box-discover); border-color: #0891b2; }
+ .callout-title {
+ font-weight: 700;
+ margin-bottom: 0.35rem;
+ display: block;
+ color: var(--primary);
+ }
+ .callout-deep .callout-title { color: #553c9a; }
+ .callout-example .callout-title { color: #744210; }
+ .callout-discover .callout-title { color: #0e7490; }
+ .step-list {
+ margin: 0.4rem 0 0;
+ padding-left: 1.25rem;
+ }
+ .step-list li { margin-bottom: 0.55rem; }
+ .figure-card {
+ background: #f8fafc;
+ border: 1px solid #cbd5e1;
+ border-radius: 12px;
+ padding: 1rem 1.2rem;
+ margin: 1.25rem 0;
+ }
+ .sim-lab {
+ background: var(--sim-bg);
+ border: 1px solid #94a3b8;
+ border-radius: 12px;
+ padding: 1.25rem 1.35rem;
+ margin: 1.4rem 0;
+ }
+ .sim-header {
+ display: flex;
+ flex-wrap: wrap;
+ justify-content: space-between;
+ align-items: center;
+ gap: 0.5rem;
+ margin-bottom: 0.8rem;
+ padding-bottom: 0.5rem;
+ border-bottom: 1px solid #cbd5e1;
+ }
+ .sim-title {
+ font-weight: 700;
+ color: var(--primary);
+ font-size: 1.05rem;
+ }
+ .sim-badge {
+ background: #6d28d9;
+ color: #fff;
+ font-size: 0.78rem;
+ font-weight: 700;
+ padding: 0.2rem 0.65rem;
+ border-radius: 999px;
+ }
+ .controls-grid {
+ display: grid;
+ grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+ gap: 0.9rem;
+ margin-bottom: 0.9rem;
+ }
+ .control-item {
+ background: #fff;
+ border: 1px solid #cbd5e1;
+ border-radius: 8px;
+ padding: 0.65rem 0.85rem;
+ }
+ .control-item label {
+ display: flex;
+ justify-content: space-between;
+ font-size: 0.88rem;
+ font-weight: 600;
+ color: var(--primary);
+ margin-bottom: 0.35rem;
+ }
+ .control-item input[type="range"] {
+ width: 100%;
+ accent-color: var(--purple);
+ cursor: pointer;
+ }
+ .btn-row {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 0.5rem;
+ margin-bottom: 0.85rem;
+ }
+ .sim-btn {
+ background: #6d28d9;
+ color: #ffffff;
+ border: none;
+ border-radius: 6px;
+ padding: 0.42rem 0.85rem;
+ font-size: 0.84rem;
+ font-weight: 600;
+ cursor: pointer;
+ }
+ .sim-btn:hover { background: #5b21b6; }
+ .sim-btn.secondary-btn {
+ background: #e2e8f0;
+ color: #1e293b;
+ border: 1px solid #cbd5e1;
+ }
+ .sim-btn.secondary-btn:hover { background: #cbd5e1; }
+ .sim-readout {
+ background: #fff;
+ border: 1px solid #cbd5e1;
+ border-radius: 8px;
+ padding: 0.75rem 1rem;
+ margin-top: 0.85rem;
+ font-size: 0.92rem;
+ }
+ .app-anatomy {
+ background: var(--app-bg);
+ border: 1px solid #fde68a;
+ border-left: 5px solid var(--accent);
+ border-radius: 0 10px 10px 0;
+ padding: 1.1rem 1.3rem;
+ margin: 1.25rem 0;
+ }
+ .app-title {
+ font-weight: 700;
+ color: #92400e;
+ margin-bottom: 0.45rem;
+ font-size: 1.02rem;
+ }
+ pre {
+ background: var(--code-bg);
+ color: var(--code-text);
+ padding: 1rem 1.2rem;
+ border-radius: 10px;
+ overflow-x: auto;
+ font-size: 0.88rem;
+ line-height: 1.55;
+ }
+ code { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; }
+ table {
+ width: 100%;
+ border-collapse: collapse;
+ margin: 1rem 0;
+ font-size: 0.93rem;
+ }
+ th, td {
+ border: 1px solid var(--border);
+ padding: 0.62rem 0.78rem;
+ text-align: left;
+ vertical-align: top;
+ }
+ th {
+ background: #e2e8f0;
+ color: var(--primary);
+ font-weight: 700;
+ }
+ canvas {
+ max-width: 100%;
+ height: auto;
+ display: block;
+ margin: 0 auto;
+ }
+ figcaption {
+ margin-top: 0.65rem;
+ font-size: 0.9rem;
+ color: var(--muted);
+ text-align: left;
+ }
+ footer {
+ text-align: center;
+ color: var(--muted);
+ font-size: 0.9rem;
+ padding: 1.6rem 1rem;
+ border-top: 1px solid var(--border);
+ margin-top: 2rem;
+ }
+ @media print {
+ body { background: #fff; }
+ section, .sim-lab, .callout, .derivation-box, .figure-card { break-inside: avoid; box-shadow: none; }
+ .controls-grid, .btn-row { display: none; }
+ }
+ @media (max-width: 680px) {
+ nav.toc ul { columns: 1; }
+ section { padding: 1.3rem 1.1rem; }
+ h1 { font-size: 1.56rem; }
+ }
+ </style>
+</head>
+<body class="tex2jax_process">
+
+<header>
+ <div class="container">
+ <span class="badge">CHUYÊN ĐỀ MỞ RỘNG • M8: VẬT LÝ HẠT CƠ BẢN, MÔ HÌNH CHUẨN &amp; NĂNG LƯỢNG CAO</span>
+ <h1>Chuyên Đề M8: Vật Lý Hạt Cơ Bản, Mô Hình Chuẩn &amp; Vật Lý Năng Lượng Cao</h1>
+ <p class="subtitle">Cấu trúc vi mô tận cùng của vật chất và tương tác: quark, lepton, boson chuẩn, cơ chế Higgs, đối xứng và bảo toàn, giới hạn phân giải de Broglie và phòng thí nghiệm va chạm năng lượng cao.</p>
+ </div>
+</header>
+
+<div class="container">
+
+ <nav class="toc">
+ <h2>Mục lục Chuyên đề M8</h2>
+ <ul>
+ <li><a href="#sec1">1. Các Hạt Sơ Cấp &amp; Bốn Tương Tác Cơ Bản Trong Mô Hình Chuẩn</a></li>
+ <li><a href="#sec2">2. Giới Hạn Phân Giải De Broglie, Đối Xứng &amp; Cơ Chế Higgs</a></li>
+ <li><a href="#sec3">3. Phòng Thí Nghiệm Tương Tác M8.1: Bước Sóng De Broglie &amp; Khả Năng Thăm Dò Vi Mô</a></li>
+ <li><a href="#sec4">4. Máy Gia Tốc Hạt, Máy Dò &amp; Những Câu Hỏi Mở Sau Mô Hình Chuẩn</a></li>
+ <li><a href="#sec5">5. Liên Kết 36 Chương &amp; Mã Python Tính Năng Lượng Va Chạm &amp; Bước Sóng</a></li>
+ </ul>
+ </nav>
+
+ <section id="sec1">
+ <h2>1. Các Hạt Sơ Cấp &amp; Bốn Tương Tác Cơ Bản Trong Mô Hình Chuẩn</h2>
+ <div class="hook-box">
+ <div class="hook-title">Câu hỏi dẫn nhập</div>
+ <p>Proton và neutron từng được coi là các hạt không thể chia nhỏ, cho đến khi các thí nghiệm tán xạ điện tử năng lượng cao lộ ra các thành phần điểm bên trong gọi là <strong>quark</strong>. <strong>Mô Hình Chuẩn (Standard Model)</strong> của vật lý hạt thống nhất mô tả vật chất sơ cấp và ba tương tác vi mô (điện từ, mạnh, yếu) dưới ngôn ngữ lý thuyết trường lượng tử chuẩn.</p>
+ </div>
+
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: vì sao không thể quan sát một quark tự do đơn lẻ?</span>
+ <p>Khác với tương tác điện từ yếu dần theo khoảng cách, lực sắc (tương tác mạnh qua gluon) không giảm khi kéo hai quark tách xa nhau; khi năng lượng đủ lớn, chân không tạo ra cặp quark–phản quark mới tạo thành các hadron — hiện tượng gọi là <strong>giam cầm màu (color confinement)</strong>.</p>
+ </div>
+
+ <table>
+ <thead>
+ <tr>
+ <th>Nhóm hạt / Tương tác</th>
+ <th>Thành viên tiêu biểu (spin)</th>
+ <th>Vai trò vật lý</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td><strong>Quark</strong> (3 thế hệ)</td>
+ <td>$u, d$; $c, s$; $t, b$ (spin $1/2$, điện tích $\pm 1/3 e$ hoặc $\pm 2/3 e$)</td>
+ <td>Mang điện tích màu; liên kết qua gluon tạo nên <em>hadron</em> (proton $uud$, neutron $udd$, meson).</td>
+ </tr>
+ <tr>
+ <td><strong>Lepton</strong> (3 thế hệ)</td>
+ <td>$e^-, \nu_e$; $\mu^-, \nu_\mu$; $\tau^-, \nu_\tau$ (spin $1/2$)</td>
+ <td>Không mang điện tích màu; electron quyết định cấu trúc nguyên tử và hóa học, neutrino tương tác rất yếu.</td>
+ </tr>
+ <tr>
+ <td><strong>Boson chuẩn</strong></td>
+ <td>Photon $\gamma$ (spin $1$), 8 gluon $g$ (spin $1$), $W^\pm, Z^0$ (spin $1$)</td>
+ <td>Truyền tương tác điện từ, tương tác mạnh (giam cầm màu) và tương tác yếu (phân rã beta).</td>
+ </tr>
+ <tr>
+ <td><strong>Boson Higgs</strong></td>
+ <td>$H^0$ (spin $0$)</td>
+ <td>Kích thích của trường Higgs; tương tác với trường này cấp khối lượng hiệu dụng cho các hạt cơ bản.</td>
+ </tr>
+ </tbody>
+ </table>
+ </section>
+
+ <section id="sec2">
+ <h2>2. Giới Hạn Phân Giải De Broglie, Đối Xứng &amp; Cơ Chế Higgs</h2>
+ 
+ <div class="figure-card">
+ <svg viewBox="0 0 720 250" role="img" aria-label="Sơ đồ thang năng lượng, bước sóng de Broglie và cấu trúc Mô Hình Chuẩn">
+ <defs>
+ <linearGradient id="scaleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+ <stop offset="0%" stop-color="#0284c7"/>
+ <stop offset="55%" stop-color="#6d28d9"/>
+ <stop offset="100%" stop-color="#d97706"/>
+ </linearGradient>
+ </defs>
+
+ <rect x="0" y="0" width="720" height="250" rx="10" fill="#ffffff"/>
+
+ <!-- Title inside SVG -->
+ <text x="28" y="34" fill="#0f294a" font-size="13" font-weight="700">Thang năng lượng thăm dò &amp; bước sóng de Broglie (λ ≈ hc / E)</text>
+
+ <!-- Axis bar -->
+ <rect x="28" y="64" width="664" height="14" rx="7" fill="url(#scaleGrad)"/>
+
+ <!-- Tick markers -->
+ <g stroke="#334155" stroke-width="1.5">
+ <line x1="80" y1="56" x2="80" y2="86"/>
+ <line x1="260" y1="56" x2="260" y2="86"/>
+ <line x1="450" y1="56" x2="450" y2="86"/>
+ <line x1="635" y1="56" x2="635" y2="86"/>
+ </g>
+
+ <text x="80" y="104" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="600">~1 GeV (λ ~ 1 fm)</text>
+ <text x="80" y="119" text-anchor="middle" fill="#475569" font-size="10">Cấu trúc hadron</text>
+
+ <text x="260" y="104" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="600">~10 GeV (λ ~ 0.1 fm)</text>
+ <text x="260" y="119" text-anchor="middle" fill="#475569" font-size="10">Tán xạ sâu không đàn hồi</text>
+
+ <text x="450" y="104" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="600">~125 GeV (λ ~ 0.01 fm)</text>
+ <text x="450" y="119" text-anchor="middle" fill="#475569" font-size="10">Vùng boson Higgs H⁰</text>
+
+ <text x="635" y="104" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="600">≥ 1 TeV (λ ≤ 10⁻³ fm)</text>
+ <text x="635" y="119" text-anchor="middle" fill="#475569" font-size="10">Biên giới vật lý mới</text>
+
+ <!-- Three summary cards -->
+ <rect x="28" y="142" width="208" height="84" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+ <text x="42" y="164" fill="#1e3a8a" font-size="11.5" font-weight="700">Fermion (spin 1/2)</text>
+ <text x="42" y="184" fill="#1e293b" font-size="10.5">• 6 quark: u, d, c, s, t, b</text>
+ <text x="42" y="202" fill="#1e293b" font-size="10.5">• 6 lepton: e, μ, τ &amp; ν</text>
+ <text x="42" y="218" fill="#475569" font-size="10">3 thế hệ vật chất</text>
+
+ <rect x="256" y="142" width="208" height="84" rx="8" fill="#f5f3ff" stroke="#c4b5fd"/>
+ <text x="270" y="164" fill="#5b21b6" font-size="11.5" font-weight="700">Boson chuẩn (spin 1)</text>
+ <text x="270" y="184" fill="#1e293b" font-size="10.5">• γ (điện từ), g (mạnh)</text>
+ <text x="270" y="202" fill="#1e293b" font-size="10.5">• W±, Z⁰ (tương tác yếu)</text>
+ <text x="270" y="218" fill="#475569" font-size="10">Truyền lực vi mô</text>
+
+ <rect x="484" y="142" width="208" height="84" rx="8" fill="#fffbeb" stroke="#fcd34d"/>
+ <text x="498" y="164" fill="#92400e" font-size="11.5" font-weight="700">Trường Higgs (spin 0)</text>
+ <text x="498" y="184" fill="#1e293b" font-size="10.5">• Boson H⁰ (~125 GeV)</text>
+ <text x="498" y="202" fill="#1e293b" font-size="10.5">• Cấp khối lượng hiệu dụng</text>
+ <text x="498" y="218" fill="#475569" font-size="10">Phá vỡ đối xứng chuẩn</text>
+ </svg>
+ <figcaption><strong>Hình M8.0 (minh họa):</strong> Tương quan giữa năng lượng thăm dò $E$, bước sóng de Broglie $\lambda \approx hc/E$ và ba nhóm thành phần cốt lõi của Mô Hình Chuẩn (fermion vật chất, boson chuẩn truyền tương tác và boson Higgs).</figcaption>
+ </div>
+
+ <div class="derivation-box">
+ <div class="derivation-title">Suy luận từng bước: Năng lượng cao, bước sóng de Broglie và quy luật bảo toàn</div>
+ <ol class="step-list">
+ <li>Để "nhìn" thấy cấu trúc ở thang chiều dài $\Delta x$, bước sóng de Broglie của hạt đầu dò phải đủ nhỏ ($\lambda \lesssim \Delta x$):
+ $$\lambda = \frac{h}{p}$$</li>
+ <li>Trong vùng năng lượng cực tương đối tính ($E \gg m_0 c^2$), liên hệ năng lượng–động lượng là $E \approx pc$, nên:
+ $$\lambda \approx \frac{hc}{E}$$
+ Do đó, khám phá các cấu trúc ngày càng nhỏ đòi hỏi máy gia tốc đạt năng lượng ngày càng lớn (từ $\text{MeV}$ đến $\text{GeV}$ và $\text{TeV}$).</li>
+ <li><strong>Định lý Noether &amp; đối xứng:</strong> Mỗi đối xứng liên tục của tác dụng ứng với một đại lượng bảo toàn (tịnh tiến thời gian $\leftrightarrow$ năng lượng; tịnh tiến không gian $\leftrightarrow$ động lượng; quay $\leftrightarrow$ mômen động lượng; đối xứng pha chuẩn $\leftrightarrow$ điện tích).</li>
+ </ol>
+ </div>
+
+ <div class="callout callout-example">
+ <span class="callout-title">Ví dụ minh họa: Thang phân giải ở năng lượng $E = 125\text{ GeV}$</span>
+ <p><strong>Giả thiết:</strong> Lấy $hc \approx 1.240\text{ GeV}\cdot\text{fm}$. Ở mức năng lượng $E = 125\text{ GeV}$ (vùng khối lượng boson Higgs), bước sóng de Broglie cực tương đối tính là $\lambda \approx 1.240 / 125 \approx 9.92 \times 10^{-3}\text{ fm}$ ($\approx 10^{-17}\text{ m}$), nhỏ hơn kích thước proton ($\sim 0.84\text{ fm}$) gần hai bậc độ lớn.</p>
+ </div>
+ </section>
+
+ <section id="sec3">
+ <h2>3. Phòng Thí Nghiệm Tương Tác M8.1: Bước Sóng De Broglie &amp; Khả Năng Thăm Dò Vi Mô</h2>
+ <div class="sim-lab">
+ <div class="sim-header">
+ <span class="sim-title">Mô phỏng trực tiếp: Bước sóng de Broglie $\lambda$ theo động năng / tổng năng lượng $E$</span>
+ <span class="sim-badge">Tương tác trực tiếp</span>
+ </div>
+ <p style="font-size:0.9rem; margin-top:0;">Kéo thanh trượt năng lượng <strong>$E$ (tính theo $\text{GeV}$)</strong> của hạt thăm dò (hoặc chọn nhanh các mức năng lượng đặc trưng) để xem bước sóng giảm xuống như thế nào khi năng lượng tăng từ mức $\text{GeV}$ lên thang $\text{TeV}$.</p>
+ <div class="btn-row">
+ <button class="sim-btn" onclick="setColliderPreset(1.0)">Mức 1 GeV (thang ~1 fm)</button>
+ <button class="sim-btn" onclick="setColliderPreset(10.0)">Mức 10 GeV</button>
+ <button class="sim-btn secondary-btn" onclick="setColliderPreset(125.0)">Mức ~125 GeV (vùng khối lượng Higgs)</button>
+ <button class="sim-btn secondary-btn" onclick="setColliderPreset(1000.0)">Mức 1 TeV (1000 GeV)</button>
+ </div>
+ <div class="controls-grid">
+ <div class="control-item">
+ <label><span>Năng lượng $E$ (GeV):</span> <span id="lbl-Egev">10.0</span></label>
+ <input type="range" id="sl-Egev" min="0.5" max="1000.0" step="0.5" value="10.0" oninput="runColliderLab()">
+ </div>
+ </div>
+ <canvas id="collider-canvas" width="760" height="240" style="background:#ffffff; border:1px solid #cbd5e1; border-radius:8px;"></canvas>
+ <div class="sim-readout" id="collider-output">Đang tính toán bước sóng de Broglie...</div>
+ <figcaption><strong>Hình M8.1 (tương tác):</strong> Đường cong bước sóng de Broglie $\lambda$ (thang logarit, đơn vị $\text{fm}$) theo năng lượng thăm dò $E$. <em>Đang thấy gì:</em> $\lambda$ giảm tuyến tính theo $1/E$ trên thang log–log khi năng lượng tăng. <em>Hãy thử:</em> chuyển từ <em>Mức 1 GeV</em> sang <em>Mức ~125 GeV</em> rồi <em>Mức 1 TeV</em>. <em>Rút ra điều gì:</em> thăm dò cấu trúc hạ hạt nhân đòi hỏi năng lượng máy gia tốc tăng tương ứng để rút ngắn bước sóng đầu dò.</figcaption>
+ </div>
+ </section>
+
+ <section id="sec4">
+ <h2>4. Máy Gia Tốc Hạt, Máy Dò &amp; Những Câu Hỏi Mở Sau Mô Hình Chuẩn</h2>
+ <div class="app-anatomy">
+ <div class="app-title">Hạ tầng thực nghiệm &amp; các bài toán mở của vật lý cơ bản</div>
+ <ul>
+ <li><strong>Máy gia tốc &amp; máy dò đa lớp:</strong> Các máy gia tốc vòng hoặc thẳng dùng trường điện cao tần và nam châm siêu dẫn dẫn hướng chùm hạt va chạm, kết hợp hệ thống máy dò lớp hành lang (tracker, nhiệt lượng kế điện từ/hadron, buồng muon) để tái dựng quỹ đạo và năng lượng sản phẩm va chạm.</li>
+ <li><strong>Vật chất tối &amp; năng lượng tối:</strong> Quan sát chuyển động quay thiên hà, thấu kính hấp dẫn và bức xạ phông vi sóng vũ trụ cho thấy vật chất thường chỉ chiếm một phần nhỏ tổng mật độ năng lượng vũ trụ.</li>
+ <li><strong>Khối lượng neutrino, bất đối xứng vật chất–phản vật chất &amp; hấp dẫn lượng tử:</strong> Dao động hương neutrino chứng tỏ neutrino có khối lượng nhỏ khác $0$; cơ chế tạo dư thừa vật chất so với phản vật chất và sự thống nhất cơ học lượng tử với thuyết tương đối rộng vẫn là các biên giới nghiên cứu trọng yếu.</li>
+ </ul>
+ </div>
+
+ <div class="callout callout-deep">
+ <span class="callout-title">Tại sao boson Higgs lại đặc biệt trong phổ hạt của Mô Hình Chuẩn?</span>
+ <p>Khác với photon hay gluon không có khối lượng ở mức đối xứng chuẩn chưa bị phá vỡ, cơ chế Higgs thông qua giá trị kỳ vọng chân không khác $0$ cho phép các boson $W^\pm, Z^0$ và fermion có khối lượng hữu hạn mà vẫn giữ được tính khả tái chuẩn hóa của lý thuyết trường lượng tử.</p>
+ </div>
+ </section>
+
+ <section id="sec5">
+ <h2>5. Liên Kết 36 Chương &amp; Mã Python Tính Năng Lượng Va Chạm &amp; Bước Sóng</h2>
+ <p>Chuyên đề M8 tổng hợp <em>Cơ học lượng tử (lưỡng tính sóng–hạt, toán tử, đối xứng)</em>, <em>Thuyết tương đối hẹp (động lực học tương đối tính, bất biến khối lượng)</em> và <em>Điện từ học (gia tốc và lái chùm hạt tích điện)</em>.</p>
+ <pre><code>import numpy as np
+
+# hc ≈ 1239.841984 MeV*fm = 1.239841984 GeV*fm
+hc_GeV_fm = 1.239841984
+
+def de_broglie_fm_ultra_rel(E_GeV):
+ return hc_GeV_fm / E_GeV
+
+for e_val in [1.0, 10.0, 125.0, 1000.0]:
+ lam_fm = de_broglie_fm_ultra_rel(e_val)
+ print(f"E = {e_val:6.1f} GeV | λ (cực tương đối tính) ≈ {lam_fm:.5e} fm")</code></pre>
+ </section>
+
+</div>
+
+<footer>
+ Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Chuyên đề mở rộng M8 (Vật lý hạt cơ bản, mô hình chuẩn &amp; năng lượng cao)
+</footer>
+
+<script>
+ function setColliderPreset(val) {
+ document.getElementById('sl-Egev').value = val;
+ runColliderLab();
+ }
+
+ function runColliderLab() {
+ const eGeV = parseFloat(document.getElementById('sl-Egev').value);
+ document.getElementById('lbl-Egev').textContent = eGeV.toFixed(1);
+
+ const hc_GeV_fm = 1.239841984;
+ const lam_fm = hc_GeV_fm / eGeV;
+
+ const canvas = document.getElementById('collider-canvas');
+ const ctx = canvas.getContext('2d');
+ ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+ const padL = 62, padR = 26, padT = 24, padB = 34;
+ const w = canvas.width - padL - padR;
+ const ch = canvas.height - padT - padB;
+
+ const logMin = Math.log10(0.5);
+ const logMax = Math.log10(1000.0);
+ const yLogMin = Math.log10(hc_GeV_fm / 1000.0);
+ const yLogMax = Math.log10(hc_GeV_fm / 0.5);
+
+ const toX = e => padL + ((Math.log10(e) - logMin) / (logMax - logMin)) * w;
+ const toY = lam => {
+ const ly = Math.log10(lam);
+ return padT + (1.0 - (ly - yLogMin) / (yLogMax - yLogMin)) * ch;
+ };
+
+ ctx.strokeStyle = '#cbd5e1';
+ ctx.lineWidth = 1;
+ ctx.strokeRect(padL, padT, w, ch);
+
+ ctx.strokeStyle = '#6d28d9';
+ ctx.lineWidth = 2.5;
+ ctx.beginPath();
+ for (let i = 0; i <= 200; i++) {
+ const le = logMin + (i / 200) * (logMax - logMin);
+ const e = Math.pow(10, le);
+ const l = hc_GeV_fm / e;
+ if (i === 0) ctx.moveTo(toX(e), toY(l));
+ else ctx.lineTo(toX(e), toY(l));
+ }
+ ctx.stroke();
+
+ const cx = toX(eGeV);
+ const cy = toY(lam_fm);
+ ctx.fillStyle = '#d97706';
+ ctx.beginPath();
+ ctx.arc(cx, cy, 5.5, 0, 2 * Math.PI);
+ ctx.fill();
+
+ ctx.fillStyle = '#0f172a';
+ ctx.font = '11px sans-serif';
+ ctx.fillText('~2.5 fm', 12, padT + 8);
+ ctx.fillText('~1e-3 fm', 8, padT + ch + 2);
+ ctx.fillText('Năng lượng E (thang log): 0.5 GeV → 1000 GeV (1 TeV)', padL + w / 2 - 145, canvas.height - 8);
+ ctx.fillStyle = '#6d28d9';
+ ctx.fillText('λ (fm, log)', 10, padT - 7);
+
+ document.getElementById('collider-output').innerHTML =
+ `<strong>Tại E = ${eGeV.toFixed(1)} GeV:</strong> ` +
+ `Bước sóng de Broglie (cực tương đối tính) <strong>λ ≈ <span style="color:#6d28d9">${lam_fm.toExponential(3)} fm</span></strong> ` +
+ `(<strong>${(lam_fm * 1e-15).toExponential(3)} m</strong>).`;
+ }
+
+ window.addEventListener('DOMContentLoaded', runColliderLab);
+</script>
+
+</body>
+</html>

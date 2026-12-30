@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Chuyên Đề M6: Quang Tử Học, Laser &amp; Sợi Quang</title>
+ <script>
+ window.MathJax = {
+ tex: {
+ inlineMath: [['$', '$'], ['\\(', '\\)']],
+ displayMath: [['$$', '$$'], ['\\[', '\\]']],
+ processEscapes: true
+ },
+ options: {
+ skipHtmlClass: 'tex2jax_ignore',
+ processHtmlClass: 'tex2jax_process'
+ }
+ };
+ </script>
+ <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+ <style>
+ :root {
+ --primary: #0f294a;
+ --secondary: #1d4ed8;
+ --accent: #d97706;
+ --teal: #0f766e;
+ --rose: #be123c;
+ --bg: #f1f5f9;
+ --card-bg: #ffffff;
+ --text: #1e293b;
+ --muted: #475569;
+ --border: #cbd5e1;
+ --hook-bg: #eff6ff;
+ --proof-bg: #f0fdf4;
+ --proof-border: #16a34a;
+ --sim-bg: #f8fafc;
+ --app-bg: #fffbeb;
+ --code-bg: #0f172a;
+ --code-text: #e2e8f0;
+ --box-deep: #faf5ff;
+ --box-example: #fffbeb;
+ --box-discover: #ecfeff;
+ }
+ * { box-sizing: border-box; }
+ body {
+ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+ line-height: 1.75;
+ color: var(--text);
+ background-color: var(--bg);
+ margin: 0;
+ padding: 0;
+ }
+ header {
+ background: linear-gradient(135deg, #0f172a, #9f1239 55%, #1d4ed8);
+ color: #fff;
+ padding: 2.5rem 1.5rem;
+ border-bottom: 5px solid var(--accent);
+ }
+ .container {
+ max-width: 960px;
+ margin: 0 auto;
+ padding: 1.2rem 1.2rem 3.5rem;
+ }
+ header .container { padding: 0; }
+ .badge {
+ display: inline-block;
+ background: rgba(255,255,255,0.16);
+ border: 1px solid rgba(255,255,255,0.28);
+ padding: 0.28rem 0.85rem;
+ border-radius: 999px;
+ font-size: 0.84rem;
+ font-weight: 600;
+ letter-spacing: 0.03em;
+ margin-bottom: 0.7rem;
+ }
+ h1 {
+ margin: 0.2rem 0 0.7rem;
+ font-size: 1.94rem;
+ line-height: 1.28;
+ }
+ .subtitle {
+ margin: 0;
+ font-size: 1.04rem;
+ opacity: 0.94;
+ max-width: 860px;
+ }
+ nav.toc {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 12px;
+ padding: 1.2rem 1.5rem;
+ margin: 1.5rem 0 2rem;
+ box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+ }
+ nav.toc h2 {
+ margin: 0 0 0.65rem;
+ font-size: 1.08rem;
+ color: var(--primary);
+ border: none;
+ padding: 0;
+ }
+ nav.toc ul {
+ margin: 0;
+ padding-left: 1.2rem;
+ columns: 2;
+ column-gap: 2rem;
+ }
+ nav.toc li { margin-bottom: 0.4rem; }
+ nav.toc a {
+ color: var(--secondary);
+ text-decoration: none;
+ font-weight: 500;
+ }
+ nav.toc a:hover { text-decoration: underline; }
+ section {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 14px;
+ padding: 1.85rem 2rem;
+ margin-bottom: 1.85rem;
+ box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+ }
+ h2 {
+ color: var(--primary);
+ font-size: 1.48rem;
+ margin-top: 0;
+ padding-bottom: 0.5rem;
+ border-bottom: 2px solid #e2e8f0;
+ }
+ h3 {
+ color: var(--secondary);
+ font-size: 1.18rem;
+ margin-top: 1.5rem;
+ margin-bottom: 0.55rem;
+ }
+ .hook-box {
+ background: var(--hook-bg);
+ border-left: 5px solid var(--secondary);
+ border-radius: 0 10px 10px 0;
+ padding: 1.05rem 1.25rem;
+ margin: 1rem 0 1.3rem;
+ }
+ .hook-title {
+ font-weight: 700;
+ color: #1e3a8a;
+ font-size: 0.96rem;
+ text-transform: uppercase;
+ letter-spacing: 0.03em;
+ margin-bottom: 0.35rem;
+ }
+ .derivation-box {
+ background: var(--proof-bg);
+ border: 1px solid #bbf7d0;
+ border-left: 5px solid var(--proof-border);
+ border-radius: 0 10px 10px 0;
+ padding: 1.1rem 1.3rem;
+ margin: 1.2rem 0;
+ }
+ .derivation-title {
+ font-weight: 700;
+ color: #166534;
+ margin-bottom: 0.5rem;
+ font-size: 1.02rem;
+ }
+ .callout {
+ padding: 0.95rem 1.15rem;
+ border-radius: 8px;
+ margin: 1rem 0;
+ border-left: 4px solid;
+ }
+ .callout-deep { background: var(--box-deep); border-color: #805ad5; }
+ .callout-example { background: var(--box-example); border-color: #d69e0e; }
+ .callout-discover { background: var(--box-discover); border-color: #0891b2; }
+ .callout-title {
+ font-weight: 700;
+ margin-bottom: 0.35rem;
+ display: block;
+ color: var(--primary);
+ }
+ .callout-deep .callout-title { color: #553c9a; }
+ .callout-example .callout-title { color: #744210; }
+ .callout-discover .callout-title { color: #0e7490; }
+ .step-list {
+ margin: 0.4rem 0 0;
+ padding-left: 1.25rem;
+ }
+ .step-list li { margin-bottom: 0.55rem; }
+ .figure-card {
+ background: #f8fafc;
+ border: 1px solid #cbd5e1;
+ border-radius: 12px;
+ padding: 1rem 1.2rem;
+ margin: 1.25rem 0;
+ }
+ .sim-lab {
+ background: var(--sim-bg);
+ border: 1px solid #94a3b8;
+ border-radius: 12px;
+ padding: 1.25rem 1.35rem;
+ margin: 1.4rem 0;
+ }
+ .sim-header {
+ display: flex;
+ flex-wrap: wrap;
+ justify-content: space-between;
+ align-items: center;
+ gap: 0.5rem;
+ margin-bottom: 0.8rem;
+ padding-bottom: 0.5rem;
+ border-bottom: 1px solid #cbd5e1;
+ }
+ .sim-title {
+ font-weight: 700;
+ color: var(--primary);
+ font-size: 1.05rem;
+ }
+ .sim-badge {
+ background: #be123c;
+ color: #fff;
+ font-size: 0.78rem;
+ font-weight: 700;
+ padding: 0.2rem 0.65rem;
+ border-radius: 999px;
+ }
+ .controls-grid {
+ display: grid;
+ grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+ gap: 0.9rem;
+ margin-bottom: 0.9rem;
+ }
+ .control-item {
+ background: #fff;
+ border: 1px solid #cbd5e1;
+ border-radius: 8px;
+ padding: 0.65rem 0.85rem;
+ }
+ .control-item label {
+ display: flex;
+ justify-content: space-between;
+ font-size: 0.88rem;
+ font-weight: 600;
+ color: var(--primary);
+ margin-bottom: 0.35rem;
+ }
+ .control-item input[type="range"] {
+ width: 100%;
+ accent-color: var(--rose);
+ cursor: pointer;
+ }
+ .btn-row {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 0.5rem;
+ margin-bottom: 0.85rem;
+ }
+ .sim-btn {
+ background: #be123c;
+ color: #ffffff;
+ border: none;
+ border-radius: 6px;
+ padding: 0.42rem 0.85rem;
+ font-size: 0.84rem;
+ font-weight: 600;
+ cursor: pointer;
+ }
+ .sim-btn:hover { background: #9f1239; }
+ .sim-btn.secondary-btn {
+ background: #e2e8f0;
+ color: #1e293b;
+ border: 1px solid #cbd5e1;
+ }
+ .sim-btn.secondary-btn:hover { background: #cbd5e1; }
+ .sim-readout {
+ background: #fff;
+ border: 1px solid #cbd5e1;
+ border-radius: 8px;
+ padding: 0.75rem 1rem;
+ margin-top: 0.85rem;
+ font-size: 0.92rem;
+ }
+ .app-anatomy {
+ background: var(--app-bg);
+ border: 1px solid #fde68a;
+ border-left: 5px solid var(--accent);
+ border-radius: 0 10px 10px 0;
+ padding: 1.1rem 1.3rem;
+ margin: 1.25rem 0;
+ }
+ .app-title {
+ font-weight: 700;
+ color: #92400e;
+ margin-bottom: 0.45rem;
+ font-size: 1.02rem;
+ }
+ pre {
+ background: var(--code-bg);
+ color: var(--code-text);
+ padding: 1rem 1.2rem;
+ border-radius: 10px;
+ overflow-x: auto;
+ font-size: 0.88rem;
+ line-height: 1.55;
+ }
+ code { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; }
+ table {
+ width: 100%;
+ border-collapse: collapse;
+ margin: 1rem 0;
+ font-size: 0.93rem;
+ }
+ th, td {
+ border: 1px solid var(--border);
+ padding: 0.62rem 0.78rem;
+ text-align: left;
+ vertical-align: top;
+ }
+ th {
+ background: #e2e8f0;
+ color: var(--primary);
+ font-weight: 700;
+ }
+ canvas {
+ max-width: 100%;
+ height: auto;
+ display: block;
+ margin: 0 auto;
+ }
+ figcaption {
+ margin-top: 0.65rem;
+ font-size: 0.9rem;
+ color: var(--muted);
+ text-align: left;
+ }
+ footer {
+ text-align: center;
+ color: var(--muted);
+ font-size: 0.9rem;
+ padding: 1.6rem 1rem;
+ border-top: 1px solid var(--border);
+ margin-top: 2rem;
+ }
+ @media print {
+ body { background: #fff; }
+ section, .sim-lab, .callout, .derivation-box, .figure-card { break-inside: avoid; box-shadow: none; }
+ .controls-grid, .btn-row { display: none; }
+ }
+ @media (max-width: 680px) {
+ nav.toc ul { columns: 1; }
+ section { padding: 1.3rem 1.1rem; }
+ h1 { font-size: 1.56rem; }
+ }
+ </style>
+</head>
+<body class="tex2jax_process">
+
+<header>
+ <div class="container">
+ <span class="badge">CHUYÊN ĐỀ MỞ RỘNG • M6: QUANG TỬ HỌC, LASER &amp; SỢI QUANG</span>
+ <h1>Chuyên Đề M6: Quang Tử Học, Laser &amp; Sợi Quang</h1>
+ <p class="subtitle">Khi ánh sáng được điều khiển ở mức lượng tử và dẫn đường qua hàng nghìn km cáp quang: ba quá trình chuyển mức Einstein, điều kiện đảo ngược độ tích lũy và khuếch đại Laser, phản xạ toàn phần trong sợi quang, khẩu độ số (NA) và phòng thí nghiệm mô phỏng đường đi tia sáng trong lõi quang.</p>
+ </div>
+</header>
+
+<div class="container">
+
+ <nav class="toc">
+ <h2>Mục lục Chuyên đề M6</h2>
+ <ul>
+ <li><a href="#sec1">1. Ba Quá Trình Chuyển Mức Einstein &amp; Nguyên Lý Laser</a></li>
+ <li><a href="#sec2">2. Sợi Quang, Phản Xạ Toàn Phần &amp; Khẩu Độ Số (NA)</a></li>
+ <li><a href="#sec3">3. Phòng Thí Nghiệm Tương Tác M6.1: Dẫn Sóng Trong Sợi Quang</a></li>
+ <li><a href="#sec4">4. Giải Phẫu Ứng Dụng: Laser Y Tế, Viễn Thông &amp; Cảm Biến Quang</a></li>
+ <li><a href="#sec5">5. Liên Kết 36 Chương &amp; Mã Python Tính Suy Hao Đường Truyền</a></li>
+ </ul>
+ </nav>
+
+ <!-- ==================== MỤC 1 ==================== -->
+ <section id="sec1">
+ <h2>1. Ba Quá Trình Chuyển Mức Einstein &amp; Nguyên Lý Laser</h2>
+
+ <div class="hook-box">
+ <div class="hook-title">Câu hỏi dẫn nhập</div>
+ <p>Ánh sáng từ bóng đèn sợi đốt hay đèn LED phát ra theo mọi hướng, gồm nhiều pha ngẫu nhiên. Ngược lại, chùm tia <strong>Laser</strong> (<em>Light Amplification by Stimulated Emission of Radiation</em>) lại đơn sắc, kết hợp pha cực cao và truyền xa hầu như không loe. Bí mật nằm ở việc ép nguyên tử thực hiện <strong>phát xạ cảm ứng</strong> thay vì phát xạ tự phát.</p>
+ </div>
+
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: vì sao không thể tạo laser chỉ với hệ hai mức năng lượng ở cân bằng nhiệt?</span>
+ <p>Ở cân bằng nhiệt, phân bố Boltzmann luôn đảm bảo $N_2 &lt; N_1$ nên tốc độ hấp thụ luôn lớn hơn phát xạ cảm ứng. Ngay cả khi bơm quang cực mạnh giữa hai mức, giới hạn lý thuyết chỉ đạt $N_2 \approx N_1$ (bão hòa) chứ không thể đảo ngược độ tích lũy $N_2 &gt; N_1$.</p>
+ </div>
+
+ <table>
+ <thead>
+ <tr>
+ <th>Quá trình Einstein</th>
+ <th>Cơ chế chuyển mức năng lượng ($E_2 &gt; E_1$)</th>
+ <th>Đặc điểm photon</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td><strong>Hấp thụ cảm ứng</strong></td>
+ <td>Nguyên tử ở $E_1$ hấp thụ photon $h\nu = E_2 - E_1$ để nhảy lên $E_2$.</td>
+ <td>Tỉ lệ với $N_1 u(\nu)$; làm suy giảm cường độ chùm sáng.</td>
+ </tr>
+ <tr>
+ <td><strong>Phát xạ tự phát</strong></td>
+ <td>Nguyên tử ở $E_2$ tự rơi về $E_1$ sau thời gian sống đặc trưng.</td>
+ <td>Hướng, pha và phân cực hoàn toàn ngẫu nhiên.</td>
+ </tr>
+ <tr>
+ <td><strong>Phát xạ cảm ứng</strong></td>
+ <td>Một photon tới $h\nu$ kích thích nguyên tử ở $E_2$ rơi về $E_1$, phát ra photon thứ hai.</td>
+ <td>Cùng tần số, cùng pha, cùng hướng và cùng phân cực với photon tới (<strong>nhân bản kết hợp</strong>).</td>
+ </tr>
+ </tbody>
+ </table>
+
+ <div class="derivation-box">
+ <div class="derivation-title">Điều kiện cần để có khuếch đại Laser: Đảo ngược độ tích lũy ($N_2 &gt; N_1$)</div>
+ <ol class="step-list">
+ <li>Ở cân bằng nhiệt, phân bố Boltzmann luôn cho $N_2 / N_1 = \exp\!\left(-\frac{E_2 - E_1}{k_B T}\right) &lt; 1$, nên hấp thụ luôn thắng phát xạ cảm ứng.</li>
+ <li>Để ánh sáng được khuếch đại qua môi trường hoạt chất, cần bơm năng lượng (quang học hoặc điện) để tạo ra <strong>đảo ngược độ tích lũy</strong> ($N_2 &gt; N_1$, thường dùng hệ 3 mức hoặc 4 mức năng lượng).</li>
+ <li>Đặt môi trường hoạt chất giữa hai gương tạo <strong>buồng cộng hưởng quang học Fabry–Pérot</strong>: chỉ các sóng dừng thỏa mãn $L = m\frac{\lambda}{2}$ mới được phản xạ qua lại và khuếch đại mạnh, tạo chùm tia kết hợp thoát ra qua gương bán mạ.</li>
+ </ol>
+ </div>
+ </section>
+
+ <!-- ==================== MỤC 2 ==================== -->
+ <section id="sec2">
+ <h2>2. Sợi Quang, Phản Xạ Toàn Phần &amp; Khẩu Độ Số (NA)</h2>
+
+ <p>Một sợi quang bậc chiết suất gồm <strong>lõi (core)</strong> có chiết suất $n_1$ được bao bọc bởi <strong>vỏ (cladding)</strong> có chiết suất nhỏ hơn $n_2 &lt; n_1$. Để tia sáng bị giữ lại hoàn toàn bên trong lõi mà không thất thoát ra vỏ, góc tới $\theta_i$ tại mặt phân cách lõi–vỏ phải lớn hơn hoặc bằng <strong>góc tới hạn $\theta_c$</strong>:</p>
+ $$\sin\theta_c = \frac{n_2}{n_1}$$
+
+ <p>Chiếu tia sáng từ không khí ($n_0 \approx 1$) vào mặt đầu sợi quang với góc tới $\theta_a$. Áp dụng định luật Snell ở mặt đầu và điều kiện phản xạ toàn phần ở biên lõi–vỏ, ta thu được <strong>góc thu nhận cực đại $\theta_{\max}$</strong> và <strong>khẩu độ số (Numerical Aperture — NA)</strong>:</p>
+ $$\text{NA} = \sin\theta_{\max} = \sqrt{n_1^2 - n_2^2}$$
+
+ <div class="callout callout-example">
+ <span class="callout-title">Ví dụ minh họa: Tính khẩu độ số và góc thu nhận cực đại của sợi quang silic</span>
+ <p><strong>Giả thiết:</strong> Xét sợi quang có lõi $n_1 = 1.48$ và vỏ $n_2 = 1.46$. Khi đó $\text{NA} = \sqrt{1.48^2 - 1.46^2} \approx 0.242$, góc thu nhận cực đại $\theta_{\max} = \arcsin(0.242) \approx 14.0^\circ$, và góc tới hạn tại biên lõi–vỏ $\theta_c = \arcsin(1.46/1.48) \approx 80.6^\circ$. Tia sáng chiếu vào từ không khí với góc $\theta_a \le 14.0^\circ$ sẽ bị dẫn trọn trong lõi.</p>
+ </div>
+ </section>
+
+ <!-- ==================== MỤC 3 ==================== -->
+ <section id="sec3">
+ <h2>3. Phòng Thí Nghiệm Tương Tác M6.1: Dẫn Sóng Trong Sợi Quang</h2>
+
+ <div class="sim-lab">
+ <div class="sim-header">
+ <span class="sim-title">Mô phỏng trực tiếp: Tia sáng truyền qua sợi quang bậc chiết suất ($n_1 &gt; n_2$)</span>
+ <span class="sim-badge">Tương tác trực tiếp</span>
+ </div>
+ <p style="font-size:0.9rem; margin-top:0;">Kéo thanh trượt <strong>Góc tới $\theta_a$</strong> ở mặt đầu sợi quang (hoặc chỉnh $n_1, n_2$) để kiểm tra xem tia sáng có thỏa mãn <strong>phản xạ toàn phần</strong> bên trong lõi hay bị khúc xạ thất thoát ra ngoài lớp vỏ.</p>
+
+ <div class="btn-row">
+ <button class="sim-btn" onclick="setFiberPreset(1.48, 1.46, 10)">Bị dẫn trong lõi ($\theta_a = 10^\circ$)</button>
+ <button class="sim-btn secondary-btn" onclick="setFiberPreset(1.48, 1.46, 20)">Thoát ra vỏ ($\theta_a = 20^\circ$)</button>
+ <button class="sim-btn secondary-btn" onclick="setFiberPreset(1.52, 1.45, 20)">Sợi NA lớn ($n_1=1.52, n_2=1.45$)</button>
+ </div>
+
+ <div class="controls-grid">
+ <div class="control-item">
+ <label><span>Chiết suất lõi $n_1$:</span> <span id="lbl-n1">1.48</span></label>
+ <input type="range" id="sl-n1" min="1.44" max="1.60" step="0.01" value="1.48" oninput="runFiberLab()">
+ </div>
+ <div class="control-item">
+ <label><span>Chiết suất vỏ $n_2$:</span> <span id="lbl-n2">1.46</span></label>
+ <input type="range" id="sl-n2" min="1.35" max="1.50" step="0.01" value="1.46" oninput="runFiberLab()">
+ </div>
+ <div class="control-item">
+ <label><span>Góc tới ngoài $\theta_a$ (độ):</span> <span id="lbl-ta">10</span></label>
+ <input type="range" id="sl-ta" min="1" max="40" step="1" value="10" oninput="runFiberLab()">
+ </div>
+ </div>
+
+ <canvas id="fiber-canvas" width="760" height="230" style="background:#ffffff; border:1px solid #cbd5e1; border-radius:8px;"></canvas>
+ <div class="sim-readout" id="fiber-output">Đang tính toán đường truyền tia sáng...</div>
+ <figcaption><strong>Hình M6.1 (tương tác):</strong> Đường đi của tia sáng trong sợi quang bậc chiết suất. <em>Đang thấy gì:</em> tia đỏ phản xạ nhiều lần trong lõi khi đạt phản xạ toàn phần, còn tia cam bị khúc xạ thoát ra vỏ. <em>Hãy thử:</em> chuyển từ <em>Bị dẫn trong lõi ($\theta_a = 10^\circ$)</em> sang <em>Thoát ra vỏ ($\theta_a = 20^\circ$)</em> rồi sang <em>Sợi NA lớn</em>. <em>Rút ra điều gì:</em> tăng chênh lệch chiết suất $n_1 - n_2$ làm tăng NA và mở rộng góc thu nhận ánh sáng.</figcaption>
+ </div>
+ </section>
+
+ <!-- ==================== MỤC 4 ==================== -->
+ <section id="sec4">
+ <h2>4. Giải Phẫu Ứng Dụng: Laser Y Tế, Viễn Thông &amp; Cảm Biến Quang</h2>
+
+ <div class="app-anatomy">
+ <div class="app-title">Ứng dụng thực tế của Quang tử học</div>
+ <ul>
+ <li><strong>Viễn thông quang đường dài:</strong> Dùng cửa sổ suy hao cực thấp của sợi silic ở bước sóng $\lambda = 1550\text{ nm}$ (suy hao $\sim 0.2\text{ dB/km}$) kết hợp bộ khuếch đại sợi quang pha Erbi (EDFA) để truyền dữ liệu xuyên đại dương.</li>
+ <li><strong>Y học &amp; nhãn khoa:</strong> Laser excimer tái định hình giác mạc (LASIK), laser femtosecond cắt vi phẫu cực chính xác và chụp cắt lớp kết hợp quang học (OCT) phân giải micromet.</li>
+ <li><strong>Cảm biến &amp; LiDAR:</strong> Đo khoảng cách, tốc độ bằng thời gian bay (time-of-flight) hoặc giao thoa kế laser trong xe tự hành và địa trắc.</li>
+ </ul>
+ </div>
+
+ <div class="callout callout-deep">
+ <span class="callout-title">Vì sao cửa sổ 1550 nm được ưu tiên cho cáp quang xuyên đại dương?</span>
+ <p>Ở bước sóng $\lambda = 1550\text{ nm}$, tán xạ Rayleigh (tỉ lệ với $\lambda^{-4}$) giảm mạnh so với vùng ánh sáng khả kiến, đồng thời nằm đúng dải khuếch đại tự nhiên của bộ khuếch đại quang EDFA — cho phép khuếch đại tín hiệu ánh sáng trực tiếp mà không cần đổi sang tín hiệu điện.</p>
+ </div>
+ </section>
+
+ <!-- ==================== MỤC 5 ==================== -->
+ <section id="sec5">
+ <h2>5. Liên Kết 36 Chương &amp; Mã Python Tính Suy Hao Đường Truyền</h2>
+
+ <p>Chuyên đề M6 nối trực tiếp <em>Quang học hình học (định luật Snell, phản xạ toàn phần)</em>, <em>Quang học sóng (giao thoa buồng cộng hưởng)</em> và <em>Cơ học lượng tử (photon, chuyển mức nguyên tử)</em>.</p>
+
+ <pre><code>import numpy as np
+
+def fiber_metrics(n1, n2, alpha_dB_km=0.2, L_km=50.0):
+ na = np.sqrt(max(n1**2 - n2**2, 0.0))
+ theta_max = np.degrees(np.arcsin(min(na, 1.0)))
+ theta_c = np.degrees(np.arcsin(n2 / n1))
+ power_ratio = 10 ** (-alpha_dB_km * L_km / 10.0)
+ return na, theta_max, theta_c, power_ratio
+
+na, tmax, tc, pr = fiber_metrics(1.48, 1.46, 0.2, 50.0)
+print(f"NA = {na:.3f} | θ_max = {tmax:.2f}° | θ_c = {tc:.2f}° | Sau 50 km còn {pr*100:.1f}% công suất")</code></pre>
+ </section>
+
+</div>
+
+<footer>
+ Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Chuyên đề mở rộng M6 (Quang tử học, Laser &amp; Sợi quang)
+</footer>
+
+<script>
+ function setFiberPreset(n1, n2, ta) {
+ document.getElementById('sl-n1').value = n1;
+ document.getElementById('sl-n2').value = n2;
+ document.getElementById('sl-ta').value = ta;
+ runFiberLab();
+ }
+
+ function runFiberLab() {
+ let n1 = parseFloat(document.getElementById('sl-n1').value);
+ let n2 = parseFloat(document.getElementById('sl-n2').value);
+ const taDeg = parseFloat(document.getElementById('sl-ta').value);
+
+ if (n2 >= n1) {
+ n2 = Math.max(1.35, +(n1 - 0.01).toFixed(2));
+ document.getElementById('sl-n2').value = n2;
+ }
+
+ document.getElementById('lbl-n1').textContent = n1.toFixed(2);
+ document.getElementById('lbl-n2').textContent = n2.toFixed(2);
+ document.getElementById('lbl-ta').textContent = taDeg.toFixed(0);
+
+ const NA = Math.sqrt(n1 * n1 - n2 * n2);
+ const thetaMaxDeg = Math.asin(Math.min(1, NA)) * 180 / Math.PI;
+ const thetaCDeg = Math.asin(n2 / n1) * 180 / Math.PI;
+
+ const taRad = taDeg * Math.PI / 180;
+ const theta1Rad = Math.asin(Math.sin(taRad) / n1);
+ const thetaCoreBoundaryDeg = 90 - (theta1Rad * 180 / Math.PI);
+ const isTIR = thetaCoreBoundaryDeg >= thetaCDeg;
+
+ const canvas = document.getElementById('fiber-canvas');
+ const ctx = canvas.getContext('2d');
+ ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+ const startX = 110, endX = 735;
+ const midY = 115;
+ const cladHalf = 74, coreHalf = 42;
+
+ ctx.fillStyle = '#e2e8f0';
+ ctx.fillRect(startX, midY - cladHalf, endX - startX, cladHalf * 2);
+ ctx.fillStyle = '#dbeafe';
+ ctx.fillRect(startX, midY - coreHalf, endX - startX, coreHalf * 2);
+ ctx.strokeStyle = '#1d4ed8';
+ ctx.lineWidth = 1.5;
+ ctx.strokeRect(startX, midY - coreHalf, endX - startX, coreHalf * 2);
+
+ ctx.strokeStyle = '#64748b';
+ ctx.setLineDash([4, 4]);
+ ctx.beginPath();
+ ctx.moveTo(20, midY);
+ ctx.lineTo(endX, midY);
+ ctx.stroke();
+ ctx.setLineDash([]);
+
+ const inLen = 85;
+ const inX = startX - inLen * Math.cos(taRad);
+ const inY = midY + inLen * Math.sin(taRad);
+ ctx.strokeStyle = '#be123c';
+ ctx.lineWidth = 2.6;
+ ctx.beginPath();
+ ctx.moveTo(inX, inY);
+ ctx.lineTo(startX, midY);
+ ctx.stroke();
+
+ const slope = Math.tan(theta1Rad);
+ let x = startX, y = midY;
+ let dir = -1;
+
+ ctx.strokeStyle = isTIR ? '#be123c' : '#d97706';
+ ctx.lineWidth = 2.4;
+ ctx.beginPath();
+ ctx.moveTo(x, y);
+
+ if (isTIR) {
+ let guard = 0;
+ while (x < endX && guard < 30) {
+ const targetY = (dir < 0) ? (midY - coreHalf) : (midY + coreHalf);
+ const dx = Math.abs(targetY - y) / Math.max(slope, 0.01);
+ if (x + dx >= endX) {
+ const yEnd = y + dir * slope * (endX - x);
+ ctx.lineTo(endX, yEnd);
+ break;
+ }
+ x += dx;
+ y = targetY;
+ ctx.lineTo(x, y);
+ dir *= -1;
+ guard++;
+ }
+ ctx.stroke();
+ } else {
+ const dxHit = coreHalf / Math.max(slope, 0.01);
+ const hitX = Math.min(endX, startX + dxHit);
+ const hitY = midY - coreHalf;
+ ctx.lineTo(hitX, hitY);
+ const sinTheta2 = (n1 / n2) * Math.sin(thetaCoreBoundaryDeg * Math.PI / 180);
+ const leakAngle = sinTheta2 < 1 ? Math.asin(sinTheta2) : Math.PI / 2 - 0.1;
+ const leakSlope = 1 / Math.max(Math.tan(leakAngle), 0.15);
+ const outX = Math.min(endX, hitX + (cladHalf - coreHalf + 18) / leakSlope);
+ ctx.lineTo(outX, hitY - (outX - hitX) * leakSlope);
+ ctx.stroke();
+ }
+
+ ctx.fillStyle = '#0f172a';
+ ctx.font = '11px sans-serif';
+ ctx.fillText('Không khí', 34, 42);
+ ctx.fillText(`Vỏ (n₂ = ${n2.toFixed(2)})`, startX + 12, midY - coreHalf - 10);
+ ctx.fillText(`Lõi (n₁ = ${n1.toFixed(2)})`, startX + 12, midY + coreHalf - 8);
+
+ const status = isTIR
+ ? `<strong style="color:#15803d">Phản xạ toàn phần!</strong> Tia sáng được dẫn trọn trong lõi.`
+ : `<strong style="color:#dc2626">Không đạt phản xạ toàn phần!</strong> Tia sáng bị khúc xạ thất thoát ra vỏ.`;
+
+ document.getElementById('fiber-output').innerHTML =
+ `<strong>Khẩu độ số NA = ${NA.toFixed(3)}</strong> &nbsp;|&nbsp; ` +
+ `Góc thu nhận cực đại θ<sub>max</sub> = <strong>${thetaMaxDeg.toFixed(1)}°</strong> &nbsp;|&nbsp; ` +
+ `Góc tới hạn lõi–vỏ θ<sub>c</sub> = <strong>${thetaCDeg.toFixed(1)}°</strong><br>` +
+ `Góc tới tại biên lõi–vỏ: <strong>${thetaCoreBoundaryDeg.toFixed(1)}°</strong> &nbsp;→&nbsp; ${status}`;
+ }
+
+ window.addEventListener('DOMContentLoaded', runFiberLab);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chương 28 (Phần 2): Bài tập &amp; Lời giải Chi tiết — Nhiễu xạ &amp; Phân cực Ánh sáng</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlClass: 'tex2jax_ignore',
+        processHtmlClass: 'tex2jax_process'
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --primary: #1a365d;
+      --secondary: #2b6cb0;
+      --accent: #dd6b20;
+      --green: #2f855a;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --sol-bg: #f0fdf4;
+      --sol-border: #38a169;
+      --concept-bg: #ebf8ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.72;
+      color: var(--text);
+      background-color: var(--bg);
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2b6cb0);
+      color: #fff;
+      padding: 2.1rem 1.5rem;
+      border-bottom: 4px solid var(--accent);
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 1.2rem 1.2rem 3rem;
+    }
+    header .container { padding: 0; }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.6rem;
+    }
+    h1 {
+      margin: 0.2rem 0 0.6rem;
+      font-size: 1.9rem;
+      line-height: 1.3;
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 1.02rem;
+      opacity: 0.92;
+    }
+    nav.toc {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.4rem;
+      margin: 1.4rem 0 2rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    nav.toc h2 {
+      margin: 0 0 0.6rem;
+      font-size: 1.08rem;
+      color: var(--primary);
+      border: none;
+      padding: 0;
+    }
+    nav.toc ul {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+    nav.toc li { margin-bottom: 0.35rem; }
+    nav.toc a {
+      color: var(--secondary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav.toc a:hover { text-decoration: underline; }
+    section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.6rem 1.8rem;
+      margin-bottom: 1.6rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    h2 {
+      color: var(--primary);
+      font-size: 1.4rem;
+      margin-top: 0;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    .problem-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 1.25rem 1.4rem;
+      margin: 1.3rem 0;
+      background: #ffffff;
+    }
+    .problem-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.7rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+    .problem-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--primary);
+    }
+    .tag {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      background: var(--concept-bg);
+      color: var(--secondary);
+    }
+    .tag-adv {
+      background: #fffaf0;
+      color: #c05621;
+    }
+    details.solution {
+      margin-top: 0.9rem;
+      background: var(--sol-bg);
+      border-left: 4px solid var(--sol-border);
+      border-radius: 0 8px 8px 0;
+      padding: 0.85rem 1.15rem;
+    }
+    details.solution summary {
+      font-weight: 700;
+      color: #22543d;
+      cursor: pointer;
+      user-select: none;
+      padding: 0.2rem 0;
+    }
+    details.solution[open] summary {
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid #bbf7d0;
+    }
+    .formula-inline-box {
+      background: #ffffff;
+      border: 1px solid #bbf7d0;
+      border-radius: 6px;
+      padding: 0.65rem 0.95rem;
+      margin: 0.7rem 0;
+      overflow-x: auto;
+    }
+    figure {
+      margin: 1.2rem 0;
+      padding: 0.9rem;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-align: center;
+    }
+    figcaption {
+      margin-top: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: left;
+    }
+    svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 1.5rem 1rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+    @media (max-width: 680px) {
+      section { padding: 1.2rem 1.1rem; }
+      .problem-card { padding: 1rem 1.05rem; }
+      h1 { font-size: 1.52rem; }
+    }
+  </style>
+</head>
+<body class="tex2jax_process">
+
+<header>
+  <div class="container">
+    <span class="badge">PHẦN IV: QUANG HỌC &amp; VẬT LÝ HIỆN ĐẠI • CHƯƠNG 28 (BÀI TẬP &amp; LỜI GIẢI)</span>
+    <h1>Bài tập &amp; Lời giải Chi tiết: Nhiễu xạ &amp; Phân cực Ánh sáng</h1>
+    <p class="subtitle">Hệ thống câu hỏi định tính và 6 bài toán phân hóa từ cơ bản đến nâng cao về nhiễu xạ Fraunhofer qua một khe hẹp, tiêu chuẩn phân giải Rayleigh cho kính thiên văn và kính hiển vi, cách tử nhiễu xạ và năng suất phân giải phổ, nhiễu xạ tia X Bragg, hệ ba kính phân cực (định luật Malus), góc Brewster và bản phần tư sóng lưỡng chiết.</p>
+  </div>
+</header>
+
+<div class="container">
+
+  <nav class="toc">
+    <h2>Mục lục Hệ thống Bài tập Chương 28</h2>
+    <ul>
+      <li><a href="#phan-a">Phần A: Câu hỏi Định tính &amp; Kiểm tra Bản chất Nhiễu xạ – Phân cực (4 câu)</a></li>
+      <li><a href="#phan-b">Phần B: Bài tập Cơ bản &amp; Trung bình (Bài 28.1 – 28.4)</a></li>
+      <li><a href="#phan-c">Phần C: Bài tập Nâng cao &amp; Quang học Phổ – Tinh thể (Bài 28.5 – 28.6)</a></li>
+    </ul>
+  </nav>
+
+  <!-- PHẦN A -->
+  <section id="phan-a">
+    <h2>Phần A: Câu hỏi Định tính &amp; Kiểm tra Bản chất Nhiễu xạ – Phân cực</h2>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 28.1: Bề Rộng Cực Đại Trung Tâm Thay Đổi Thế Nào Khi Thu Hẹp Khe Nhiễu Xạ?</span>
+        <span class="tag">Nhiễu xạ Một khe</span>
+      </div>
+      <p>Trong thí nghiệm nhiễu xạ Fraunhofer qua một khe hẹp thẳng đứng, nếu ta từ từ giảm bề rộng $a$ của khe xuống còn một nửa ($a \to a/2$) trong khi giữ nguyên bước sóng $\lambda$ và khoảng cách màn $L$, thì bề rộng cực đại sáng trung tâm và độ sáng tại tâm vân thay đổi như thế nào?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <ul>
+          <li><strong>Bề rộng cực đại trung tâm tăng gấp đôi:</strong> Vì $\Delta y_{\text{tt}} = \frac{2\lambda L}{a}$, khi $a$ giảm $2$ lần thì chùm sáng bị trải rộng ra gấp $2$ lần (hệ quả trực tiếp của tính chất sóng tương tự nguyên lý bất định sóng $\Delta x \cdot \Delta k_x \sim 2\pi$).</li>
+          <li><strong>Cường độ tại tâm $I_{\max}$ giảm $4$ lần:</strong> Biên độ điện trường tổng hợp tại tâm $\theta = 0$ tỉ lệ thuận với bề rộng khe $a$ ($E_0 \propto a$), nên cường độ sáng cực đại $I_{\max} \propto E_0^2 \propto a^2$ giảm đi $4$ lần (tổng công suất qua khe giảm $2$ lần và lại dàn trải trên diện tích rộng gấp $2$ lần).</li>
+        </ul>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 28.2: Tại Sao Kính Thiên Văn Vô Tuyến Lại Cần Đường Kính Lớn Hơn Rất Nhiều So Với Kính Thiên Văn Quang Học?</span>
+        <span class="tag">Tiêu chuẩn Rayleigh</span>
+      </div>
+      <p>Các kính thiên văn quang học mặt đất có đường kính gương từ $1\text{ m}$ đến $10\text{ m}$, trong khi các đĩa ăng-ten kính thiên văn vô tuyến thường có đường kính hàng chục đến hàng trăm mét (ví dụ FAST đường kính $500\text{ m}$). Giải thích lý do vật lý dựa trên tiêu chuẩn phân giải Rayleigh.</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Đáp án: Vì bước sóng vô tuyến $\lambda_{\text{vt}}$ lớn hơn bước sóng ánh sáng khả kiến $\lambda_{\text{qh}}$ từ $10^4$ đến $10^6$ lần, nên để đạt được góc phân giải giới hạn $\theta_{\min} = 1.22\frac{\lambda}{D}$ đủ nhỏ, đường kính khẩu độ $D$ phải cực lớn.</strong></p>
+        <p><strong>Giải thích:</strong> Ánh sáng khả kiến có $\lambda \approx 500\text{ nm}$, còn sóng vô tuyến thiên văn có $\lambda \sim 1\text{ mm}\text{–}1\text{ m}$. Nếu dùng đĩa vô tuyến đường kính vài mét, góc phân giải $\theta_{\min}$ sẽ lên tới vài độ, không thể tách rời các nguồn phát xạ thiên hà ở xa.</p>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 28.3: Hiện Tượng Kỳ Lạ Khi Chèn Kính Phân Cực Thứ Ba Vào Giữa Hai Kính Phân Cực Vuông Góc</span>
+        <span class="tag">Định luật Malus</span>
+      </div>
+      <p>Đặt hai kính phân cực lý tưởng $P_1$ và $P_3$ có trục truyền qua vuông góc với nhau ($90^\circ$) trước một nguồn sáng tự nhiên cường độ $I_0$: cường độ ánh sáng ló ra sau $P_3$ bằng $0$. Bây giờ chèn thêm một kính phân cực thứ hai $P_2$ vào giữa $P_1$ và $P_3$ sao cho trục của $P_2$ hợp với trục của $P_1$ một góc $45^\circ$. Cường độ ánh sáng ló ra sau $P_3$ lúc này bằng bao nhiêu?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Đáp án: Cường độ ánh sáng ló ra sau $P_3$ tăng từ $0$ lên thành $\frac{1}{8}I_0 = 0.125 I_0$.</strong></p>
+        <p><strong>Giải thích:</strong> Sau $P_1$, ánh sáng phân cực thẳng có cường độ $I_1 = \frac{1}{2}I_0$. Qua $P_2$ (lệch $45^\circ$ so với $P_1$), $I_2 = I_1 \cos^2 45^\circ = \frac{1}{2}I_0 \cdot \frac{1}{2} = \frac{1}{4}I_0$, đồng thời vectơ $\mathbf{E}$ bị xoay sang phương của $P_2$. Khi tiếp tục qua $P_3$ (lệch $90^\circ - 45^\circ = 45^\circ$ so với $P_2$), cường độ ló là $I_3 = I_2 \cos^2 45^\circ = \frac{1}{4}I_0 \cdot \frac{1}{2} = \frac{1}{8}I_0$.</p>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 28.4: Tại Sao Kính Râm Phân Cực Khử Được Ánh Sáng Chói Phản Xạ Từ Mặt Đường Hoặc Mặt Nước?</span>
+        <span class="tag">Góc Brewster</span>
+      </div>
+      <p>Khi lái xe dưới trời nắng hoặc nhìn xuống mặt hồ phẳng lặng, ánh sáng phản xạ chói lóa bị phân cực chủ yếu theo phương nào? Trục truyền qua của tròng kính râm phân cực (Polaroid) phải được đặt theo phương thẳng đứng hay nằm ngang?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Đáp án: Ánh sáng phản xạ trên mặt phẳng nằm ngang (mặt nước, mặt đường nhựa) bị phân cực mạnh theo phương nằm ngang, do đó trục truyền qua của kính râm phân cực phải đặt theo phương thẳng đứng.</strong></p>
+        <p><strong>Giải thích:</strong> Theo định luật Brewster, tại góc tới gần góc phân cực $\theta_B$, thành phần điện trường nằm trong mặt phẳng tới (mặt phẳng thẳng đứng) bị khúc xạ đi vào nước/mặt đường mà không phản xạ; chỉ thành phần điện trường vuông góc với mặt phẳng tới (tức <strong>nằm ngang</strong>) mới phản xạ mạnh tới mắt. Trục truyền qua thẳng đứng của kính phân cực sẽ chặn đứng thành phần chói nằm ngang này.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- PHẦN B -->
+  <section id="phan-b">
+    <h2>Phần B: Bài tập Cơ bản &amp; Trung bình</h2>
+
+    <!-- BÀI 28.1 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 28.1: Nhiễu Xạ Một Khe Hẹp &amp; Tỉ Số Cường Độ Cực Đại Phụ Thứ Nhất</span>
+        <span class="tag">Nhiễu xạ Một khe</span>
+      </div>
+      <p>Một chùm ánh sáng laser đơn sắc có bước sóng $\lambda = 632.8\text{ nm}$ chiếu vuông góc vào một khe hẹp thẳng đứng có bề rộng $a = 0.120\text{ mm}$ ($1.20 \times 10^{-4}\text{ m}$). Hình ảnh nhiễu xạ Fraunhofer được quan sát trên màn đặt cách khe $L = 2.50\text{ m}$.</p>
+      <ol>
+        <li>Tính khoảng cách từ tâm vân sáng trung tâm đến vân tối bậc $1$ ($m = 1$) và bề rộng tuyến tính $\Delta y_{\text{tt}}$ của cực đại trung tâm trên màn.</li>
+        <li>Tính tỉ số cường độ $I(\theta)/I_{\max}$ tại vị trí gần đúng của cực đại phụ bậc $1$ ứng với $\beta \approx \frac{3\pi}{2}$.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 28.1</summary>
+        <p><strong>1. Khoảng cách đến cực tiểu bậc $1$ và bề rộng cực đại trung tâm:</strong></p>
+        <div class="formula-inline-box">
+          $$y_1 = \frac{\lambda L}{a} = \frac{(6.328 \times 10^{-7}\text{ m})(2.50\text{ m})}{1.20 \times 10^{-4}\text{ m}} = 1.318 \times 10^{-2}\text{ m} \approx 13.2\text{ mm}$$
+          $$\Delta y_{\text{tt}} = 2y_1 \approx 26.4\text{ mm}$$
+        </div>
+        <p><strong>2. Tỉ số cường độ tại cực đại phụ bậc $1$ ($\beta = 3\pi/2$):</strong></p>
+        <div class="formula-inline-box">
+          $$\frac{I}{I_{\max}} = \left(\frac{\sin(3\pi/2)}{3\pi/2}\right)^2 = \left(\frac{-1}{3\pi/2}\right)^2 = \frac{4}{9\pi^2} \approx 0.0450 \quad (4.50\%)$$
+        </div>
+      </details>
+    </div>
+
+    <!-- BÀI 28.2 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 28.2: Giới Hạn Phân Giải Rayleigh Của Kính Thiên Văn Vũ Trụ</span>
+        <span class="tag">Tiêu chuẩn Rayleigh</span>
+      </div>
+      <p>Kính thiên văn vũ trụ Hubble có gương chính đường kính $D = 2.40\text{ m}$. Giả sử kính quan sát một hệ sao đôi ở xa phát ánh sáng có bước sóng trung bình $\lambda = 550\text{ nm}$ ($5.50 \times 10^{-7}\text{ m}$) và hoạt động ở giới hạn nhiễu xạ lý tưởng.</p>
+      <ol>
+        <li>Tính góc phân giải giới hạn $\theta_{\min}$ (theo đơn vị radian và giây cung, biết $1\text{ rad} \approx 206\,265''$) của kính thiên văn này.</li>
+        <li>Nếu hệ sao đôi này nằm cách Trái Đất một khoảng $R = 4.20\text{ năm ánh sáng}$ ($1\text{ ly} \approx 9.46 \times 10^{15}\text{ m}$), khoảng cách ngang tối thiểu $d_{\min}$ giữa hai ngôi sao để kính vừa đủ phân giải chúng bằng bao nhiêu $\text{km}$ và bao nhiêu đơn vị thiên văn $\text{AU}$ ($1\text{ AU} \approx 1.50 \times 10^8\text{ km}$)?</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 28.2</summary>
+        <p><strong>1. Góc phân giải giới hạn $\theta_{\min}$:</strong></p>
+        <div class="formula-inline-box">
+          $$\theta_{\min} = 1.22\,\frac{\lambda}{D} = 1.22\,\frac{5.50 \times 10^{-7}\text{ m}}{2.40\text{ m}} \approx 2.80 \times 10^{-7}\text{ rad}$$
+          $$\theta_{\min}(\text{giây cung}) = (2.80 \times 10^{-7}\text{ rad})(206\,265''/\text{rad}) \approx 0.0577''$$
+        </div>
+        <p><strong>2. Khoảng cách tối thiểu $d_{\min}$ giữa hai ngôi sao ở khoảng cách $4.20\text{ ly}$:</strong></p>
+        <p>Ta có $R = 4.20 \times 9.46 \times 10^{15}\text{ m} \approx 3.973 \times 10^{16}\text{ m}$:</p>
+        <div class="formula-inline-box">
+          $$d_{\min} = R\,\theta_{\min} = (3.973 \times 10^{16}\text{ m})(2.796 \times 10^{-7}\text{ rad}) \approx 1.11 \times 10^{10}\text{ m} = 1.11 \times 10^7\text{ km} \approx 0.074\text{ AU}$$
+        </div>
+      </details>
+    </div>
+
+    <!-- BÀI 28.3 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 28.3: Cách Tử Nhiễu Xạ &amp; Tách Đôi Vạch Vàng Natri (Sodium Doublet)</span>
+        <span class="tag">Cách tử Nhiễu xạ</span>
+      </div>
+      <p>Một cách tử nhiễu xạ phẳng có mật độ $n_{\text{vạch}} = 500\text{ vạch/mm}$ được chiếu vuông góc bởi ánh sáng phát ra từ đèn hơi natri gồm hai vạch vàng rất gần nhau có bước sóng $\lambda_1 = 589.0\text{ nm}$ và $\lambda_2 = 589.6\text{ nm}$.</p>
+      <ol>
+        <li>Tính chu kỳ cách tử $d$ (theo $\mu\text{m}$) và góc nhiễu xạ $\theta_1$ của cực đại bậc $1$ đối với vạch $\lambda_1 = 589.0\text{ nm}$.</li>
+        <li>Tính bậc nhiễu xạ cực đại $m_{\max}$ có thể quan sát được đối với ánh sáng vàng natri.</li>
+        <li>Để tách rời hai vạch vàng $\lambda_1$ và $\lambda_2$ ở bậc nhiễu xạ $m = 2$ theo tiêu chuẩn Rayleigh, chùm sáng chiếu tới cách tử phải phủ lên tối thiểu bao nhiêu khe $N_{\min}$?</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 28.3</summary>
+        <p><strong>1. Chu kỳ cách tử $d$ và góc nhiễu xạ bậc $1$:</strong></p>
+        <div class="formula-inline-box">
+          $$d = \frac{1\text{ mm}}{500} = 2.00 \times 10^{-3}\text{ mm} = 2.00\ \mu\text{m} = 2.00 \times 10^{-6}\text{ m}$$
+          $$\sin\theta_1 = \frac{1 \cdot \lambda_1}{d} = \frac{589.0 \times 10^{-9}\text{ m}}{2.00 \times 10^{-6}\text{ m}} = 0.2945 \implies \theta_1 = \arcsin(0.2945) \approx 17.1^\circ$$
+        </div>
+        <p><strong>2. Bậc nhiễu xạ cực đại $m_{\max}$ ($\sin\theta \le 1$):</strong></p>
+        <div class="formula-inline-box">
+          $$m_{\max} \le \frac{d}{\lambda_1} = \frac{2000\text{ nm}}{589.0\text{ nm}} \approx 3.39 \implies m_{\max} = 3$$
+        </div>
+        <p><strong>3. Số khe tối thiểu $N_{\min}$ để phân giải hai vạch ở bậc $m = 2$:</strong></p>
+        <div class="formula-inline-box">
+          $$R = \frac{\bar{\lambda}}{\Delta\lambda} = m N_{\min} \implies N_{\min} = \frac{589.3\text{ nm}}{2(589.6 - 589.0)\text{ nm}} = \frac{589.3}{1.2} \approx 492\text{ khe}$$
+        </div>
+      </details>
+    </div>
+
+    <!-- BÀI 28.4 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 28.4: Phân Cực Do Phản Xạ (Góc Brewster) Trên Mặt Thủy Tinh</span>
+        <span class="tag">Góc Brewster</span>
+      </div>
+      <p>Một chùm ánh sáng tự nhiên truyền trong không khí ($n_1 = 1.00$) chiếu tới mặt phẳng của một tấm thủy tinh flint có chiết suất $n_2 = 1.66$.</p>
+      <ol>
+        <li>Tính góc tới Brewster $\theta_B$ để tia phản xạ bị phân cực thẳng hoàn toàn.</li>
+        <li>Tính góc khúc xạ $\theta_r$ tương ứng bên trong tấm thủy tinh và kiểm chứng hệ thức $\theta_B + \theta_r = 90^\circ$.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 28.4</summary>
+        <p><strong>1. Góc tới Brewster $\theta_B$:</strong></p>
+        <div class="formula-inline-box">
+          $$\tan\theta_B = \frac{n_2}{n_1} = \frac{1.66}{1.00} = 1.66 \implies \theta_B = \arctan(1.66) \approx 58.9^\circ$$
+        </div>
+        <p><strong>2. Góc khúc xạ $\theta_r$ và kiểm chứng:</strong></p>
+        <div class="formula-inline-box">
+          $$\sin\theta_r = \frac{n_1 \sin\theta_B}{n_2} = \frac{\sin 58.93^\circ}{1.66} \approx 0.5160 \implies \theta_r \approx 31.1^\circ \quad (\theta_B + \theta_r = 58.9^\circ + 31.1^\circ = 90.0^\circ)$$
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- PHẦN C -->
+  <section id="phan-c">
+    <h2>Phần C: Bài tập Nâng cao &amp; Quang học Phổ – Tinh thể</h2>
+
+    <!-- BÀI 28.5 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 28.5: Hiện Tượng Thiếu Bậc (Missing Orders) Trong Nhiễu Xạ Hai Khe Hữu Hạn</span>
+        <span class="tag tag-adv">Nâng cao • Giao thoa – Nhiễu xạ Kết hợp</span>
+      </div>
+      <p>Trong một thí nghiệm khe đôi thực tế, mỗi khe không phải là nguồn điểm vô cùng hẹp mà có bề rộng hữu hạn $a = 0.040\text{ mm}$, và khoảng cách giữa tâm hai khe là $d = 0.200\text{ mm}$. Chiếu vuông góc ánh sáng đơn sắc bước sóng $\lambda = 500\text{ nm}$ vào hai khe.</p>
+
+      <figure>
+        <svg viewBox="0 0 580 175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Đồ thị cường độ nhiễu xạ hai khe hữu hạn với đường bao nhiễu xạ một khe và vân giao thoa bị triệt tiêu tại cực tiểu nhiễu xạ">
+          <!-- Axes -->
+          <line x1="40" y1="145" x2="540" y2="145" stroke="#64748b" stroke-width="1.3"/>
+          <line x1="290" y1="20" x2="290" y2="152" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,3"/>
+
+          <!-- Single-slit diffraction envelope (dashed orange) -->
+          <path d="M 55,145 Q 95,128 135,145 C 185,145 235,32 290,32 C 345,32 395,145 445,145 Q 485,128 525,145" fill="none" stroke="#dd6b20" stroke-width="2" stroke-dasharray="6,4"/>
+
+          <!-- Interference fringes inside envelope (solid blue) -->
+          <path d="M 135,145 Q 150,145 166,120 Q 181,145 197,92 Q 212,145 228,64 Q 243,145 259,42 Q 274,145 290,32 Q 306,145 321,42 Q 337,145 352,64 Q 368,145 383,92 Q 399,145 414,120 Q 430,145 445,145" fill="none" stroke="#2b6cb0" stroke-width="2"/>
+
+          <!-- Missing order markers at x = 135 and x = 445 (m = ±5) -->
+          <circle cx="135" cy="145" r="4" fill="#c53030"/>
+          <circle cx="445" cy="145" r="4" fill="#c53030"/>
+          <text x="135" y="164" text-anchor="middle" font-size="10" font-weight="bold" fill="#9b2c2c">m = −5 (thiếu bậc)</text>
+          <text x="445" y="164" text-anchor="middle" font-size="10" font-weight="bold" fill="#9b2c2c">m = +5 (thiếu bậc)</text>
+          <text x="290" y="164" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1e3a8a">m = 0</text>
+          <text x="440" y="46" font-size="10.5" font-weight="bold" fill="#c05621">Đường bao nhiễu xạ (sin β / β)²</text>
+        </svg>
+        <figcaption><strong>Hình 28.5:</strong> Hàm cường độ $I(\theta) = I_{\max}\cos^2\delta\left(\frac{\sin\beta}{\beta}\right)^2$: các cực đại giao thoa trùng với cực tiểu nhiễu xạ của từng khe ($d/a = 5 \implies m = \pm 5, \pm 10, \dots$) bị triệt tiêu hoàn toàn.</figcaption>
+      </figure>
+
+      <ol>
+        <li>Viết biểu thức hàm cường độ $I(\theta)$ tổng hợp của hệ hai khe hữu hạn này và xác định bậc giao thoa $m$ đầu tiên bị biến mất ("thiếu bậc") nằm ngay trên cực tiểu nhiễu xạ bậc $1$ của mỗi khe.</li>
+        <li>Có bao nhiêu vân sáng giao thoa quan sát được nằm trọn bên trong cực đại nhiễu xạ trung tâm (giữa hai cực tiểu nhiễu xạ bậc $1$ ở hai bên)?</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 28.5</summary>
+        <p><strong>1. Bậc giao thoa thiếu bậc đầu tiên:</strong></p>
+        <p>Phân bố cường độ kết hợp nhiễu xạ một khe và giao thoa hai khe là:
+        $$I(\theta) = I_{\max}\cos^2\!\left(\frac{\pi d\sin\theta}{\lambda}\right)\left(\frac{\sin\beta}{\beta}\right)^2, \qquad \beta = \frac{\pi a\sin\theta}{\lambda}$$
+        Cực đại giao thoa bậc $m$ thỏa $d\sin\theta = m\lambda$, còn cực tiểu nhiễu xạ bậc $p$ thỏa $a\sin\theta = p\lambda$. Chia hai vế ta được điều kiện thiếu bậc:</p>
+        <div class="formula-inline-box">
+          $$\frac{m}{p} = \frac{d}{a} = \frac{0.200\text{ mm}}{0.040\text{ mm}} = 5 \implies \text{Với } p = \pm 1 \text{ thì } m = \pm 5\text{ bị triệt tiêu}$$
+        </div>
+        <p><strong>2. Số vân sáng giao thoa bên trong cực đại nhiễu xạ trung tâm:</strong></p>
+        <p>Nằm nghiêm ngặt giữa $m = -5$ và $m = +5$ gồm các bậc nguyên $m \in \{-4, -3, -2, -1, 0, +1, +2, +3, +4\}$:</p>
+        <div class="formula-inline-box">
+          $$N_{\text{vân}} = 2(5) - 1 = 9\text{ vân sáng giao thoa}$$
+        </div>
+      </details>
+    </div>
+
+    <!-- BÀI 28.6 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 28.6: Nhiễu Xạ Tia X Bragg Trên Tinh Thể Muối Ăn ($\text{NaCl}$) &amp; Bản Phần Tư Sóng Thạch Anh</span>
+        <span class="tag tag-adv">Nâng cao • Tinh thể học Tia X &amp; Lưỡng chiết</span>
+      </div>
+      <p>Bài toán gồm hai ứng dụng độc lập của quang học tinh thể:</p>
+      <ol>
+        <li><strong>Nhiễu xạ tia X Bragg:</strong> Một chùm tia X đơn sắc có bước sóng $\lambda = 0.154\text{ nm}$ (vạch đặc trưng $\text{Cu } K_\alpha$) chiếu tới tinh thể $\text{NaCl}$ có khoảng cách giữa các mặt phẳng nguyên tử song song là $d = 0.282\text{ nm}$. Tính góc trượt $\theta_1$ và $\theta_2$ của hai cực đại phản xạ Bragg bậc $1$ và bậc $2$.</li>
+        <li><strong>Chế tạo bản phần tư sóng ($\lambda/4$):</strong> Tinh thể thạch anh ($\text{SiO}_2$) có chiết suất đối với tia thường là $n_o = 1.544$ và tia bất thường là $n_e = 1.553$ tại bước sóng $\lambda_0 = 589\text{ nm}$. Tính bề dày tối thiểu $t_{\min}$ của một bản thạch anh cắt song song với quang trục để nó hoạt động như một bản phần tư sóng ở bước sóng này.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 28.6</summary>
+        <p><strong>1. Góc trượt phản xạ Bragg bậc $1$ và bậc $2$:</strong></p>
+        <div class="formula-inline-box">
+          $$m = 1: \quad \sin\theta_1 = \frac{1 \cdot \lambda}{2d} = \frac{0.154\text{ nm}}{2(0.282\text{ nm})} \approx 0.2730 \implies \theta_1 \approx 15.8^\circ$$
+          $$m = 2: \quad \sin\theta_2 = \frac{2 \cdot \lambda}{2d} = \frac{0.154\text{ nm}}{0.282\text{ nm}} \approx 0.5461 \implies \theta_2 \approx 33.1^\circ$$
+        </div>
+        <p><strong>2. Bề dày tối thiểu $t_{\min}$ của bản phần tư sóng thạch anh:</strong></p>
+        <p>Ứng với bậc $m = 0$ trong điều kiện $|n_e - n_o|t_{\min} = \frac{\lambda_0}{4}$:</p>
+        <div class="formula-inline-box">
+          $$t_{\min} = \frac{\lambda_0}{4|n_e - n_o|} = \frac{589\text{ nm}}{4(1.553 - 1.544)} = \frac{589\text{ nm}}{0.036} \approx 16\,361\text{ nm} \approx 16.4\ \mu\text{m}$$
+        </div>
+      </details>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Phần IV, Chương 28 (Bài tập &amp; Lời giải)
+</footer>
+
+</body>
+</html>

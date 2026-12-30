@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Chuyên Đề M7: Thuyết Tương Đối Rộng Nhập Môn, Sóng Hấp Dẫn &amp; Vũ Trụ Học</title>
+ <script>
+ window.MathJax = {
+ tex: {
+ inlineMath: [['$', '$'], ['\\(', '\\)']],
+ displayMath: [['$$', '$$'], ['\\[', '\\]']],
+ processEscapes: true
+ },
+ options: {
+ skipHtmlClass: 'tex2jax_ignore',
+ processHtmlClass: 'tex2jax_process'
+ }
+ };
+ </script>
+ <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+ <style>
+ :root {
+ --primary: #0f294a;
+ --secondary: #1d4ed8;
+ --accent: #d97706;
+ --indigo: #3730a3;
+ --bg: #f1f5f9;
+ --card-bg: #ffffff;
+ --text: #1e293b;
+ --muted: #475569;
+ --border: #cbd5e1;
+ --hook-bg: #eff6ff;
+ --proof-bg: #f0fdf4;
+ --proof-border: #16a34a;
+ --sim-bg: #f8fafc;
+ --app-bg: #fffbeb;
+ --code-bg: #0f172a;
+ --code-text: #e2e8f0;
+ --box-deep: #faf5ff;
+ --box-example: #fffbeb;
+ --box-discover: #ecfeff;
+ }
+ * { box-sizing: border-box; }
+ body {
+ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+ line-height: 1.75;
+ color: var(--text);
+ background-color: var(--bg);
+ margin: 0;
+ padding: 0;
+ }
+ header {
+ background: linear-gradient(135deg, #090d16, #1e1b4b 55%, #1d4ed8);
+ color: #fff;
+ padding: 2.5rem 1.5rem;
+ border-bottom: 5px solid var(--accent);
+ }
+ .container {
+ max-width: 960px;
+ margin: 0 auto;
+ padding: 1.2rem 1.2rem 3.5rem;
+ }
+ header .container { padding: 0; }
+ .badge {
+ display: inline-block;
+ background: rgba(255,255,255,0.16);
+ border: 1px solid rgba(255,255,255,0.28);
+ padding: 0.28rem 0.85rem;
+ border-radius: 999px;
+ font-size: 0.84rem;
+ font-weight: 600;
+ letter-spacing: 0.03em;
+ margin-bottom: 0.7rem;
+ }
+ h1 {
+ margin: 0.2rem 0 0.7rem;
+ font-size: 1.94rem;
+ line-height: 1.28;
+ }
+ .subtitle {
+ margin: 0;
+ font-size: 1.04rem;
+ opacity: 0.94;
+ max-width: 860px;
+ }
+ nav.toc {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 12px;
+ padding: 1.2rem 1.5rem;
+ margin: 1.5rem 0 2rem;
+ box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+ }
+ nav.toc h2 {
+ margin: 0 0 0.65rem;
+ font-size: 1.08rem;
+ color: var(--primary);
+ border: none;
+ padding: 0;
+ }
+ nav.toc ul {
+ margin: 0;
+ padding-left: 1.2rem;
+ columns: 2;
+ column-gap: 2rem;
+ }
+ nav.toc li { margin-bottom: 0.4rem; }
+ nav.toc a {
+ color: var(--secondary);
+ text-decoration: none;
+ font-weight: 500;
+ }
+ nav.toc a:hover { text-decoration: underline; }
+ section {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 14px;
+ padding: 1.85rem 2rem;
+ margin-bottom: 1.85rem;
+ box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+ }
+ h2 {
+ color: var(--primary);
+ font-size: 1.48rem;
+ margin-top: 0;
+ padding-bottom: 0.5rem;
+ border-bottom: 2px solid #e2e8f0;
+ }
+ h3 {
+ color: var(--secondary);
+ font-size: 1.18rem;
+ margin-top: 1.5rem;
+ margin-bottom: 0.55rem;
+ }
+ .hook-box {
+ background: var(--hook-bg);
+ border-left: 5px solid var(--secondary);
+ border-radius: 0 10px 10px 0;
+ padding: 1.05rem 1.25rem;
+ margin: 1rem 0 1.3rem;
+ }
+ .hook-title {
+ font-weight: 700;
+ color: #1e3a8a;
+ font-size: 0.96rem;
+ text-transform: uppercase;
+ letter-spacing: 0.03em;
+ margin-bottom: 0.35rem;
+ }
+ .derivation-box {
+ background: var(--proof-bg);
+ border: 1px solid #bbf7d0;
+ border-left: 5px solid var(--proof-border);
+ border-radius: 0 10px 10px 0;
+ padding: 1.1rem 1.3rem;
+ margin: 1.2rem 0;
+ }
+ .derivation-title {
+ font-weight: 700;
+ color: #166534;
+ margin-bottom: 0.5rem;
+ font-size: 1.02rem;
+ }
+ .callout {
+ padding: 0.95rem 1.15rem;
+ border-radius: 8px;
+ margin: 1rem 0;
+ border-left: 4px solid;
+ }
+ .callout-deep { background: var(--box-deep); border-color: #805ad5; }
+ .callout-example { background: var(--box-example); border-color: #d69e0e; }
+ .callout-discover { background: var(--box-discover); border-color: #0891b2; }
+ .callout-title {
+ font-weight: 700;
+ margin-bottom: 0.35rem;
+ display: block;
+ color: var(--primary);
+ }
+ .callout-deep .callout-title { color: #553c9a; }
+ .callout-example .callout-title { color: #744210; }
+ .callout-discover .callout-title { color: #0e7490; }
+ .step-list {
+ margin: 0.4rem 0 0;
+ padding-left: 1.25rem;
+ }
+ .step-list li { margin-bottom: 0.55rem; }
+ .figure-card {
+ background: #f8fafc;
+ border: 1px solid #cbd5e1;
+ border-radius: 12px;
+ padding: 1rem 1.2rem;
+ margin: 1.25rem 0;
+ }
+ .sim-lab {
+ background: var(--sim-bg);
+ border: 1px solid #94a3b8;
+ border-radius: 12px;
+ padding: 1.25rem 1.35rem;
+ margin: 1.4rem 0;
+ }
+ .sim-header {
+ display: flex;
+ flex-wrap: wrap;
+ justify-content: space-between;
+ align-items: center;
+ gap: 0.5rem;
+ margin-bottom: 0.8rem;
+ padding-bottom: 0.5rem;
+ border-bottom: 1px solid #cbd5e1;
+ }
+ .sim-title {
+ font-weight: 700;
+ color: var(--primary);
+ font-size: 1.05rem;
+ }
+ .sim-badge {
+ background: #3730a3;
+ color: #fff;
+ font-size: 0.78rem;
+ font-weight: 700;
+ padding: 0.2rem 0.65rem;
+ border-radius: 999px;
+ }
+ .controls-grid {
+ display: grid;
+ grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+ gap: 0.9rem;
+ margin-bottom: 0.9rem;
+ }
+ .control-item {
+ background: #fff;
+ border: 1px solid #cbd5e1;
+ border-radius: 8px;
+ padding: 0.65rem 0.85rem;
+ }
+ .control-item label {
+ display: flex;
+ justify-content: space-between;
+ font-size: 0.88rem;
+ font-weight: 600;
+ color: var(--primary);
+ margin-bottom: 0.35rem;
+ }
+ .control-item input[type="range"] {
+ width: 100%;
+ accent-color: var(--indigo);
+ cursor: pointer;
+ }
+ .btn-row {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 0.5rem;
+ margin-bottom: 0.85rem;
+ }
+ .sim-btn {
+ background: #3730a3;
+ color: #ffffff;
+ border: none;
+ border-radius: 6px;
+ padding: 0.42rem 0.85rem;
+ font-size: 0.84rem;
+ font-weight: 600;
+ cursor: pointer;
+ }
+ .sim-btn:hover { background: #312e81; }
+ .sim-btn.secondary-btn {
+ background: #e2e8f0;
+ color: #1e293b;
+ border: 1px solid #cbd5e1;
+ }
+ .sim-btn.secondary-btn:hover { background: #cbd5e1; }
+ .sim-readout {
+ background: #fff;
+ border: 1px solid #cbd5e1;
+ border-radius: 8px;
+ padding: 0.75rem 1rem;
+ margin-top: 0.85rem;
+ font-size: 0.92rem;
+ }
+ .app-anatomy {
+ background: var(--app-bg);
+ border: 1px solid #fde68a;
+ border-left: 5px solid var(--accent);
+ border-radius: 0 10px 10px 0;
+ padding: 1.1rem 1.3rem;
+ margin: 1.25rem 0;
+ }
+ .app-title {
+ font-weight: 700;
+ color: #92400e;
+ margin-bottom: 0.45rem;
+ font-size: 1.02rem;
+ }
+ pre {
+ background: var(--code-bg);
+ color: var(--code-text);
+ padding: 1rem 1.2rem;
+ border-radius: 10px;
+ overflow-x: auto;
+ font-size: 0.88rem;
+ line-height: 1.55;
+ }
+ code { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; }
+ table {
+ width: 100%;
+ border-collapse: collapse;
+ margin: 1rem 0;
+ font-size: 0.93rem;
+ }
+ th, td {
+ border: 1px solid var(--border);
+ padding: 0.62rem 0.78rem;
+ text-align: left;
+ vertical-align: top;
+ }
+ th {
+ background: #e2e8f0;
+ color: var(--primary);
+ font-weight: 700;
+ }
+ canvas {
+ max-width: 100%;
+ height: auto;
+ display: block;
+ margin: 0 auto;
+ }
+ figcaption {
+ margin-top: 0.65rem;
+ font-size: 0.9rem;
+ color: var(--muted);
+ text-align: left;
+ }
+ footer {
+ text-align: center;
+ color: var(--muted);
+ font-size: 0.9rem;
+ padding: 1.6rem 1rem;
+ border-top: 1px solid var(--border);
+ margin-top: 2rem;
+ }
+ @media print {
+ body { background: #fff; }
+ section, .sim-lab, .callout, .derivation-box, .figure-card { break-inside: avoid; box-shadow: none; }
+ .controls-grid, .btn-row { display: none; }
+ }
+ @media (max-width: 680px) {
+ nav.toc ul { columns: 1; }
+ section { padding: 1.3rem 1.1rem; }
+ h1 { font-size: 1.56rem; }
+ }
+ </style>
+</head>
+<body class="tex2jax_process">
+
+<header>
+ <div class="container">
+ <span class="badge">CHUYÊN ĐỀ MỞ RỘNG • M7: THUYẾT TƯƠNG ĐỐI RỘNG, SÓNG HẤP DẪN &amp; VŨ TRỤ HỌC</span>
+ <h1>Chuyên Đề M7: Thuyết Tương Đối Rộng Nhập Môn, Sóng Hấp Dẫn &amp; Vũ Trụ Học</h1>
+ <p class="subtitle">Khi hấp dẫn không còn là lực hút tức thời qua không gian phẳng mà là độ cong của không–thời gian: nguyên lý tương đương, phương trình trường Einstein, bán kính Schwarzschild, dịch chuyển đỏ hấp dẫn, sóng hấp dẫn và phòng thí nghiệm giãn nở thời gian hấp dẫn.</p>
+ </div>
+</header>
+
+<div class="container">
+
+ <nav class="toc">
+ <h2>Mục lục Chuyên đề M7</h2>
+ <ul>
+ <li><a href="#sec1">1. Nguyên Lý Tương Đương &amp; Không–Thời Gian Cong</a></li>
+ <li><a href="#sec2">2. Phương Trình Trường Einstein, Schwarzschild &amp; Dịch Chuyển Đỏ Hấp Dẫn</a></li>
+ <li><a href="#sec3">3. Phòng Thí Nghiệm Tương Tác M7.1: Giãn Nở Thời Gian &amp; Dịch Chuyển Đỏ Gần Vật Thể Siêu Đặc</a></li>
+ <li><a href="#sec4">4. Sóng Hấp Dẫn, Hố Đen &amp; Vũ Trụ Học Hiện Đại</a></li>
+ <li><a href="#sec5">5. Liên Kết 36 Chương &amp; Mã Python Tính Bán Kính Schwarzschild &amp; Dịch Chuyển Đỏ</a></li>
+ </ul>
+ </nav>
+
+ <section id="sec1">
+ <h2>1. Nguyên Lý Tương Đương &amp; Không–Thời Gian Cong</h2>
+ <div class="hook-box">
+ <div class="hook-title">Câu hỏi dẫn nhập</div>
+ <p>Trong thang máy rơi tự do không ma sát, mọi vật bên trong đều lơ lửng không trọng lượng — gia tốc rơi tự do triệt tiêu hoàn toàn ảnh hưởng của trọng trường địa phương. <strong>Nguyên lý tương đương (Equivalence Principle)</strong> của Einstein chỉ ra rằng tại mọi điểm nhỏ đủ hẹp, một hệ quy chiếu gia tốc đồng đều không thể phân biệt được về mặt vật lý với một trường hấp dẫn đồng nhất.</p>
+ </div>
+ <p>Hệ quả sâu xa của nguyên lý tương đương là các hạt rơi tự do (kể cả ánh sáng) đi theo các <strong>đường trắc địa (geodesics)</strong> trong một <strong>không–thời gian bốn chiều cong</strong> được xác định bởi phân bố vật chất và năng lượng: <em>"Vật chất bảo không–thời gian phải cong; không–thời gian cong bảo vật chất phải chuyển động như thế nào"</em> (John A. Wheeler).</p>
+
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: vì sao ánh sáng không có khối lượng nghỉ nhưng vẫn bị bẻ cong bởi hấp dẫn?</span>
+ <p>Trong thang máy đang gia tốc lên trên, một tia sáng chiếu ngang qua vách thang máy sẽ chạm vách đối diện ở vị trí thấp hơn — tạo thành quỹ đạo cong đối với người quan sát bên trong. Theo nguyên lý tương đương, tia sáng đi qua gần một khối lượng lớn như Mặt Trời cũng phải bị bẻ cong dọc theo đường trắc địa của không–thời gian cong.</p>
+ </div>
+ </section>
+
+ <section id="sec2">
+ <h2>2. Phương Trình Trường Einstein, Schwarzschild &amp; Dịch Chuyển Đỏ Hấp Dẫn</h2>
+ <p>Mối liên hệ định lượng giữa độ cong hình học của không–thời gian và mật độ năng lượng–động lượng được viết gọn trong <strong>phương trình trường Einstein</strong>:</p>
+ $$G_{\mu\nu} + \Lambda g_{\mu\nu} = \frac{8\pi G}{c^4} T_{\mu\nu}$$
+ <p>trong đó $g_{\mu\nu}$ là tenxơ mêtric mô tả hình học không–thời gian, $G_{\mu\nu}$ là tenxơ Einstein (chứa đạo hàm bậc hai của $g_{\mu\nu}$), $T_{\mu\nu}$ là tenxơ năng lượng–động lượng, và $\Lambda$ là hằng số vũ trụ.</p>
+ 
+ <div class="figure-card">
+ <svg viewBox="0 0 720 260" role="img" aria-label="Sơ đồ không-thời gian Schwarzschild, chân trời sự kiện và đường trắc địa">
+ <defs>
+ <radialGradient id="bhGrad" cx="50%" cy="50%" r="50%">
+ <stop offset="0%" stop-color="#020617"/>
+ <stop offset="68%" stop-color="#0f172a"/>
+ <stop offset="100%" stop-color="#3730a3" stop-opacity="0.85"/>
+ </radialGradient>
+ <linearGradient id="rayGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+ <stop offset="0%" stop-color="#38bdf8"/>
+ <stop offset="50%" stop-color="#f59e0b"/>
+ <stop offset="100%" stop-color="#ef4444"/>
+ </linearGradient>
+ </defs>
+
+ <!-- Background grid -->
+ <rect x="0" y="0" width="720" height="260" rx="10" fill="#ffffff"/>
+ <g stroke="#e2e8f0" stroke-width="1">
+ <line x1="40" y1="210" x2="680" y2="210"/>
+ <line x1="250" y1="25" x2="250" y2="230"/>
+ </g>
+
+ <!-- Curved spacetime funnel lines -->
+ <path d="M 60,128 Q 165,128 215,152 Q 250,170 285,152 Q 335,128 440,128" fill="none" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 4"/>
+ <path d="M 85,105 Q 175,112 222,145 Q 250,164 278,145 Q 325,112 415,105" fill="none" stroke="#cbd5e1" stroke-width="1.2"/>
+ <path d="M 85,158 Q 175,152 222,158 Q 250,168 278,158 Q 325,152 415,158" fill="none" stroke="#cbd5e1" stroke-width="1.2"/>
+
+ <!-- Photon sphere & Schwarzschild radius -->
+ <circle cx="250" cy="128" r="64" fill="none" stroke="#6366f1" stroke-width="1.4" stroke-dasharray="5 4"/>
+ <circle cx="250" cy="128" r="38" fill="url(#bhGrad)" stroke="#d97706" stroke-width="2.5"/>
+ <text x="250" y="132" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">R_s</text>
+ <text x="250" y="56" text-anchor="middle" fill="#3730a3" font-size="11" font-weight="600">Vành photon (1.5 R_s)</text>
+
+ <!-- Deflected light ray -->
+ <path d="M 35,84 Q 175,80 250,94 Q 335,110 455,165" fill="none" stroke="url(#rayGrad)" stroke-width="3"/>
+ <polygon points="455,165 443,155 448,168" fill="#ef4444"/>
+ <text x="68" y="72" fill="#0284c7" font-size="11" font-weight="600">Tia sáng tới (λ_e)</text>
+ <text x="382" y="176" fill="#dc2626" font-size="11" font-weight="600">Dịch chuyển đỏ (λ_∞)</text>
+
+ <!-- Right side legend / clock comparison -->
+ <rect x="478" y="34" width="214" height="186" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+ <text x="492" y="56" fill="#0f294a" font-size="12" font-weight="700">Hiệu ứng gần R_s</text>
+ <text x="492" y="80" fill="#1e293b" font-size="11">• r &lt; R_s: Chân trời sự kiện</text>
+ <text x="492" y="104" fill="#1e293b" font-size="11">• r = 1.5 R_s: Quỹ đạo photon</text>
+ <text x="492" y="128" fill="#1e293b" font-size="11">• dτ/dt = √(1 - R_s/r) → 0</text>
+ <text x="492" y="152" fill="#1e293b" font-size="11">• 1 + z = 1 / √(1 - R_s/r)</text>
+ <line x1="492" y1="168" x2="678" y2="168" stroke="#cbd5e1"/>
+ <text x="492" y="190" fill="#b45309" font-size="11" font-weight="600">Ánh sáng bị bẻ cong &amp;</text>
+ <text x="492" y="206" fill="#b45309" font-size="11" font-weight="600">kéo dài bước sóng khi thoát</text>
+ </svg>
+ <figcaption><strong>Hình M7.0 (minh họa):</strong> Cấu trúc không–thời gian Schwarzschild quanh hố đen tĩnh với bán kính $R_s = 2GM/c^2$, đường trắc địa bị bẻ cong và dịch chuyển đỏ hấp dẫn khi photon truyền ra vùng trường yếu.</figcaption>
+ </div>
+
+ <div class="derivation-box">
+ <div class="derivation-title">Các đại lượng đặc trưng quanh khối cầu tĩnh đối xứng cầu (mêtric Schwarzschild)</div>
+ <ol class="step-list">
+ <li><strong>Bán kính Schwarzschild ($R_s$):</strong> Bán kính giới hạn mà nếu toàn bộ khối lượng $M$ bị nén vào trong đó thì vận tốc thoát vượt quá $c$ và hình thành chân trời sự kiện của hố đen tĩnh:
+ $$R_s = \frac{2GM}{c^2}$$
+ Với Mặt Trời ($M_\odot \approx 1.989 \times 10^{30}\text{ kg}$), $R_s \approx 2.95\text{ km}$; với Trái Đất ($M_\oplus \approx 5.972 \times 10^{24}\text{ kg}$), $R_s \approx 8.87\text{ mm}$.</li>
+ <li><strong>Giãn nở thời gian hấp dẫn:</strong> Đồng hồ đặt cố định ở bán kính tọa độ $r &gt; R_s$ chạy chậm hơn đồng hồ ở xa vô cực ($\tau$ là thời gian riêng của đồng hồ ở $r$, $t$ là thời gian tọa độ ở xa):
+ $$\frac{d\tau}{dt} = \sqrt{1 - \frac{R_s}{r}}$$</li>
+ <li><strong>Dịch chuyển đỏ hấp dẫn ($z$):</strong> Khi photon phát ra từ $r$ bay tới vùng hấp dẫn yếu hơn ở xa, bước sóng bị kéo dài ra theo tỉ số:
+ $$1 + z = \frac{\lambda_{\infty}}{\lambda_e} = \frac{1}{\sqrt{1 - R_s / r}}$$</li>
+ </ol>
+ </div>
+
+ <div class="callout callout-example">
+ <span class="callout-title">Ví dụ minh họa: Thời gian và bước sóng tại $r = 2 R_s$</span>
+ <p><strong>Giả thiết:</strong> Một đồng hồ và một nguồn sáng đặt cố định ở bán kính $r = 2.0 R_s$ bên ngoài hố đen Schwarzschild. Khi đó tỉ lệ thời gian riêng là $d\tau/dt = \sqrt{1 - 1/2} = \sqrt{0.5} \approx 0.7071$ (đồng hồ chạy chậm còn khoảng $70.7\%$ so với đồng hồ ở rất xa). Photon thoát ra vô cực bị dịch chuyển đỏ với $z = 1/0.7071 - 1 \approx 0.4142$, nghĩa là bước sóng bị kéo dài thêm khoảng $41.4\%$.</p>
+ </div>
+ </section>
+
+ <section id="sec3">
+ <h2>3. Phòng Thí Nghiệm Tương Tác M7.1: Giãn Nở Thời Gian &amp; Dịch Chuyển Đỏ Gần Vật Thể Siêu Đặc</h2>
+ <div class="sim-lab">
+ <div class="sim-header">
+ <span class="sim-title">Mô phỏng trực tiếp: Tỉ lệ thời gian riêng $d\tau/dt$ và hệ số dịch chuyển đỏ $z$ theo khoảng cách $r/R_s$</span>
+ <span class="sim-badge">Tương tác trực tiếp</span>
+ </div>
+ <p style="font-size:0.9rem; margin-top:0;">Kéo thanh trượt khoảng cách <strong>$r / R_s$</strong> (hoặc chọn nhanh vị trí mẫu) để quan sát đồng hồ chậm lại thế nào khi tiến gần chân trời sự kiện $r \to R_s$ và mức độ dịch chuyển đỏ của ánh sáng thoát ra.</p>
+ <div class="btn-row">
+ <button class="sim-btn" onclick="setGravPreset(1.2)">Sát chân trời sự kiện (r = 1.2 R<sub>s</sub>)</button>
+ <button class="sim-btn" onclick="setGravPreset(2.0)">Quỹ đạo gần (r = 2.0 R<sub>s</sub>)</button>
+ <button class="sim-btn secondary-btn" onclick="setGravPreset(5.0)">Vùng trường trung bình (r = 5.0 R<sub>s</sub>)</button>
+ <button class="sim-btn secondary-btn" onclick="setGravPreset(15.0)">Vùng trường yếu (r = 15.0 R<sub>s</sub>)</button>
+ </div>
+ <div class="controls-grid">
+ <div class="control-item">
+ <label><span>Khoảng cách $r / R_s$:</span> <span id="lbl-rrs">2.00</span></label>
+ <input type="range" id="sl-rrs" min="1.05" max="20.0" step="0.05" value="2.00" oninput="runGravLab()">
+ </div>
+ </div>
+ <canvas id="grav-canvas" width="760" height="250" style="background:#ffffff; border:1px solid #cbd5e1; border-radius:8px;"></canvas>
+ <div class="sim-readout" id="grav-output">Đang tính toán hiệu ứng hấp dẫn tương đối tính...</div>
+ <figcaption><strong>Hình M7.1 (tương tác):</strong> Đường cong tỉ lệ thời gian riêng $d\tau/dt$ theo khoảng cách chuẩn hóa $r/R_s$. <em>Đang thấy gì:</em> đường cong tiệm cận $1.0$ ở xa vô cực nhưng tụt dốc rất nhanh về $0$ khi $r$ tiến sát chân trời sự kiện $R_s$. <em>Hãy thử:</em> chuyển từ <em>Vùng trường yếu ($r = 15.0 R_s$)</em> sang <em>Sát chân trời sự kiện ($r = 1.2 R_s$)</em>. <em>Rút ra điều gì:</em> càng gần chân trời sự kiện, thời gian riêng chạy càng chậm và dịch chuyển đỏ hấp dẫn $z$ tăng vọt không giới hạn.</figcaption>
+ </div>
+ </section>
+
+ <section id="sec4">
+ <h2>4. Sóng Hấp Dẫn, Hố Đen &amp; Vũ Trụ Học Hiện Đại</h2>
+ <div class="app-anatomy">
+ <div class="app-title">Những trụ cột thực nghiệm &amp; vũ trụ học gắn với Thuyết Tương Đối Rộng</div>
+ <ul>
+ <li><strong>Sóng hấp dẫn (Gravitational waves):</strong> Các hệ khối lượng lớn chuyển động gia tốc bất đối xứng (như hai hố đen hoặc sao neutron xoắn ốc hợp nhất) bức xạ các gợn sóng độ cong không–thời gian lan truyền với vận tốc ánh sáng $c$, làm biến dạng vi sai chiều dài cỡ $\Delta L / L \sim 10^{-21}$ được giao thoa kế laser LIGO/Virgo/KAGRA ghi nhận.</li>
+ <li><strong>Ảnh chân trời sự kiện &amp; quỹ đạo sao gần tâm Ngân Hà:</strong> Giao thoa kế vô tuyến VLBI (Event Horizon Telescope) chụp được bóng tối hố đen siêu khối lượng; chuyển động của các ngôi sao quanh Sagittarius A* xác nhận chính xác tiên đoán tương đối tính rộng.</li>
+ <li><strong>Vũ trụ học giãn nở &amp; định vị GPS:</strong> Mô hình FLRW mô tả sự giãn nở của vũ trụ; đồng thời vệ tinh GPS phải hiệu chỉnh đồng thời cả giãn nở thời gian theo thuyết tương đối hẹp (vận tốc vệ tinh) lẫn giãn nở thời gian hấp dẫn (độ cao quỹ đạo) để duy trì độ chính xác định vị mét.</li>
+ </ul>
+ </div>
+
+ <div class="callout callout-deep">
+ <span class="callout-title">Hai hiệu ứng tương đối tính ngược dấu trên đồng hồ vệ tinh GPS</span>
+ <p>Do chuyển động nhanh trên quỹ đạo, hiệu ứng thuyết tương đối hẹp làm đồng hồ trên vệ tinh GPS chạy chậm đi so với mặt đất. Ngược lại, do ở độ cao lớn nơi trường hấp dẫn Trái Đất yếu hơn, hiệu ứng thuyết tương đối rộng làm đồng hồ chạy nhanh hơn — và hiệu ứng hấp dẫn chiếm ưu thế, đòi hỏi hệ thống phải hiệu chỉnh tần số đồng hồ nguyên tử trước khi phóng.</p>
+ </div>
+ </section>
+
+ <section id="sec5">
+ <h2>5. Liên Kết 36 Chương &amp; Mã Python Tính Bán Kính Schwarzschild &amp; Dịch Chuyển Đỏ</h2>
+ <p>Chuyên đề M7 kết nối <em>Cơ học cổ điển (hấp dẫn Newton, bảo toàn năng lượng/mômen động lượng)</em>, <em>Thuyết tương đối hẹp</em> và <em>Quang học sóng (giao thoa kế laser)</em> lên khung cảnh không–thời gian động học.</p>
+ <pre><code>import numpy as np
+
+G = 6.67430e-11
+c = 2.99792458e8
+M_sun = 1.98847e30
+
+def schwarzschild_radius(mass_kg):
+ return 2.0 * G * mass_kg / (c**2)
+
+def grav_effects(r_over_rs):
+ tau_ratio = np.sqrt(1.0 - 1.0 / r_over_rs)
+ z = 1.0 / tau_ratio - 1.0
+ return tau_ratio, z
+
+rs_sun = schwarzschild_radius(M_sun)
+tau_r, z = grav_effects(2.0)
+print(f"Rs(M_sun) = {rs_sun:.1f} m | Tại r = 2 Rs: dτ/dt = {tau_r:.4f}, z = {z:.4f}")</code></pre>
+ </section>
+
+</div>
+
+<footer>
+ Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Chuyên đề mở rộng M7 (Thuyết tương đối rộng, sóng hấp dẫn &amp; vũ trụ học)
+</footer>
+
+<script>
+ function setGravPreset(val) {
+ document.getElementById('sl-rrs').value = val;
+ runGravLab();
+ }
+
+ function runGravLab() {
+ const rRatio = parseFloat(document.getElementById('sl-rrs').value);
+ document.getElementById('lbl-rrs').textContent = rRatio.toFixed(2);
+
+ const tauRatio = Math.sqrt(Math.max(0, 1.0 - 1.0 / rRatio));
+ const z = tauRatio > 0 ? (1.0 / tauRatio - 1.0) : Infinity;
+
+ const canvas = document.getElementById('grav-canvas');
+ const ctx = canvas.getContext('2d');
+ ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+ const padL = 56, padR = 26, padT = 24, padB = 34;
+ const w = canvas.width - padL - padR;
+ const ch = canvas.height - padT - padB;
+ const rMin = 1.0, rMax = 20.0;
+
+ const toX = r => padL + ((r - rMin) / (rMax - rMin)) * w;
+ const toY = v => padT + (1.0 - v) * ch;
+
+ ctx.strokeStyle = '#cbd5e1';
+ ctx.lineWidth = 1;
+ ctx.strokeRect(padL, padT, w, ch);
+
+ ctx.strokeStyle = '#3730a3';
+ ctx.lineWidth = 2.5;
+ ctx.beginPath();
+ for (let i = 0; i <= 200; i++) {
+ const r = rMin + (i / 200) * (rMax - rMin);
+ const yVal = Math.sqrt(Math.max(0, 1.0 - 1.0 / r));
+ if (i === 0) ctx.moveTo(toX(r), toY(yVal));
+ else ctx.lineTo(toX(r), toY(yVal));
+ }
+ ctx.stroke();
+
+ const cx = toX(rRatio);
+ const cy = toY(tauRatio);
+ ctx.fillStyle = '#d97706';
+ ctx.beginPath();
+ ctx.arc(cx, cy, 5.5, 0, 2 * Math.PI);
+ ctx.fill();
+
+ ctx.fillStyle = '#0f172a';
+ ctx.font = '11px sans-serif';
+ ctx.fillText('1.0', 22, padT + 6);
+ ctx.fillText('0.5', 22, padT + ch / 2 + 4);
+ ctx.fillText('0.0', 22, padT + ch + 2);
+ ctx.fillText('Khoảng cách r / R_s: 1.0 (chân trời sự kiện) → 20.0', padL + w / 2 - 140, canvas.height - 8);
+ ctx.fillStyle = '#3730a3';
+ ctx.fillText('dτ/dt', 12, padT - 7);
+
+ document.getElementById('grav-output').innerHTML =
+ `<strong>Tại r = ${rRatio.toFixed(2)} R<sub>s</sub>:</strong> ` +
+ `Tỉ lệ thời gian riêng <strong>dτ/dt = <span style="color:#3730a3">${tauRatio.toFixed(4)}</span></strong> &nbsp;|&nbsp; ` +
+ `Dịch chuyển đỏ hấp dẫn <strong>z = <span style="color:#b45309">${z.toFixed(4)}</span></strong> &nbsp;|&nbsp; ` +
+ `Bước sóng bị kéo dài gấp <strong>${(1 + z).toFixed(4)}</strong> lần.`;
+ }
+
+ window.addEventListener('DOMContentLoaded', runGravLab);
+</script>
+
+</body>
+</html>

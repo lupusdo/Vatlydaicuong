@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chương 32 (Phần 2): Bài tập &amp; Lời giải Chi tiết — Nguyên Tử Hydro, Spin &amp; Cấu Trúc Nguyên Tử</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlClass: 'tex2jax_ignore',
+        processHtmlClass: 'tex2jax_process'
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --primary: #1a365d;
+      --secondary: #2b6cb0;
+      --accent: #dd6b20;
+      --green: #2f855a;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --sol-bg: #f0fdf4;
+      --sol-border: #38a169;
+      --concept-bg: #ebf8ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.72;
+      color: var(--text);
+      background-color: var(--bg);
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2b6cb0);
+      color: #fff;
+      padding: 2.1rem 1.5rem;
+      border-bottom: 4px solid var(--accent);
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 1.2rem 1.2rem 3rem;
+    }
+    header .container { padding: 0; }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.6rem;
+    }
+    h1 {
+      margin: 0.2rem 0 0.6rem;
+      font-size: 1.9rem;
+      line-height: 1.3;
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 1.02rem;
+      opacity: 0.92;
+    }
+    nav.toc {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.4rem;
+      margin: 1.4rem 0 2rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    nav.toc h2 {
+      margin: 0 0 0.6rem;
+      font-size: 1.08rem;
+      color: var(--primary);
+      border: none;
+      padding: 0;
+    }
+    nav.toc ul {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+    nav.toc li { margin-bottom: 0.35rem; }
+    nav.toc a {
+      color: var(--secondary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav.toc a:hover { text-decoration: underline; }
+    section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.6rem 1.8rem;
+      margin-bottom: 1.6rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    h2 {
+      color: var(--primary);
+      font-size: 1.4rem;
+      margin-top: 0;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    .problem-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 1.25rem 1.4rem;
+      margin: 1.3rem 0;
+      background: #ffffff;
+    }
+    .problem-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.7rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+    .problem-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--primary);
+    }
+    .tag {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      background: var(--concept-bg);
+      color: var(--secondary);
+    }
+    .tag-adv {
+      background: #fffaf0;
+      color: #c05621;
+    }
+    details.solution {
+      margin-top: 0.9rem;
+      background: var(--sol-bg);
+      border-left: 4px solid var(--sol-border);
+      border-radius: 0 8px 8px 0;
+      padding: 0.85rem 1.15rem;
+    }
+    details.solution summary {
+      font-weight: 700;
+      color: #22543d;
+      cursor: pointer;
+      user-select: none;
+      padding: 0.2rem 0;
+    }
+    details.solution[open] summary {
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid #bbf7d0;
+    }
+    .formula-inline-box {
+      background: #ffffff;
+      border: 1px solid #bbf7d0;
+      border-radius: 6px;
+      padding: 0.65rem 0.95rem;
+      margin: 0.7rem 0;
+      overflow-x: auto;
+    }
+    figure {
+      margin: 1.2rem 0;
+      padding: 0.9rem;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-align: center;
+    }
+    figcaption {
+      margin-top: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: left;
+    }
+    svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 1.5rem 1rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+    @media (max-width: 680px) {
+      section { padding: 1.2rem 1.1rem; }
+      .problem-card { padding: 1rem 1.05rem; }
+      h1 { font-size: 1.52rem; }
+    }
+  </style>
+</head>
+<body class="tex2jax_process">
+
+<header>
+  <div class="container">
+    <span class="badge">PHẦN IV: QUANG HỌC &amp; VẬT LÝ HIỆN ĐẠI • CHƯƠNG 32 (BÀI TẬP &amp; LỜI GIẢI)</span>
+    <h1>Bài tập &amp; Lời giải Chi tiết: Nguyên Tử Hydro, Spin &amp; Cấu Trúc Nguyên Tử</h1>
+    <p class="subtitle">Hệ thống câu hỏi định tính và 6 bài toán phân hóa từ cơ bản đến nâng cao về bốn số lượng tử $(n, \ell, m_\ell, m_s)$, lượng tử hóa mômen động lượng quỹ đạo và spin, tách mức từ trường Zeeman, nguyên lý loại trừ Pauli, mật độ xác suất xuyên tâm trạng thái $1s$ của nguyên tử hydro, định luật Moseley cho tia X đặc trưng và công suất xung laser.</p>
+  </div>
+</header>
+
+<div class="container">
+
+  <nav class="toc">
+    <h2>Mục lục Hệ thống Bài tập Chương 32</h2>
+    <ul>
+      <li><a href="#phan-a">Phần A: Câu hỏi Định tính &amp; Kiểm tra Bản chất Vật lý Nguyên tử (4 câu)</a></li>
+      <li><a href="#phan-b">Phần B: Bài tập Cơ bản &amp; Trung bình (Bài 32.1 – 32.4)</a></li>
+      <li><a href="#phan-c">Phần C: Bài tập Nâng cao &amp; Hàm Sóng Xuyên Tâm – Hiệu Ứng Zeeman (Bài 32.5 – 32.6)</a></li>
+    </ul>
+  </nav>
+
+  <!-- PHẦN A -->
+  <section id="phan-a">
+    <h2>Phần A: Câu hỏi Định tính &amp; Kiểm tra Bản chất Vật lý Nguyên tử</h2>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 32.1: Tại Sao Hình Chiếu $L_z$ Không Bao Giờ Bằng Độ Lớn $|\vec{L}|$ Khi $\ell > 0$?</span>
+        <span class="tag">Lượng tử hóa không gian</span>
+      </div>
+      <p>Với một electron ở phân lớp $p$ ($\ell = 1$), giá trị cực đại của hình chiếu mômen động lượng quỹ đạo lên trục $z$ là $L_{z,\max} = +\hbar$, nhỏ hơn độ lớn mômen động lượng quỹ đạo $|\vec{L}| = \sqrt{2}\,\hbar \approx 1.414\hbar$. Giải thích ý nghĩa vật lý của sự chênh lệch này.</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Đáp án: Vectơ $\vec{L}$ không thể hướng thẳng hoàn toàn dọc theo trục $z$ ($L_x = L_y = 0$), bởi vì nếu biết đồng thời cả ba thành phần $(L_x, L_y, L_z) = (0, 0, L)$ thì sẽ vi phạm hệ thức bất định của mômen động lượng giữa các trục vuông góc.</strong></p>
+        <p><strong>Giải thích:</strong> Khi $L_z$ được xác định chính xác bằng $m_\ell\hbar$, hai thành phần vuông góc $L_x$ và $L_y$ hoàn toàn bất định, thỏa mãn $L_x^2 + L_y^2 = L^2 - L_z^2 = [\ell(\ell+1) - m_\ell^2]\hbar^2 \ge \ell\hbar^2 > 0$. Về mặt hình học, vectơ $\vec{L}$ nằm trên một mặt nón quanh trục $z$ với góc nghiêng tối thiểu $\theta_{\min} = \arccos\left(\frac{\ell}{\sqrt{\ell(\ell+1)}}\right) > 0$.</p>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 32.2: Ý Nghĩa Thí Nghiệm Stern–Gerlach Đối Với Nguyên Tử Bạc ($\text{Ag}$)</span>
+        <span class="tag">Spin của electron</span>
+      </div>
+      <p>Trong thí nghiệm Stern–Gerlach kinh điển (1922), một chùm nguyên tử bạc trung hòa điện ($Z = 47$, cấu hình lớp ngoài cùng $5s^1$) đi qua từ trường không đều có gradient mạnh $\frac{\partial B_z}{\partial z}$ bị tách thành đúng <strong>hai</strong> vết riêng biệt trên màn hứng, chứ không phải một vết hay ba vết. Điều này chứng tỏ điều gì?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Đáp án: Mômen từ toàn phần của nguyên tử bạc xuất phát từ spin nội tại của electron hóa trị duy nhất $5s^1$ với số lượng tử spin bán nguyên $s = \frac{1}{2}$, cho $2s + 1 = 2$ định hướng lượng tử hóa ($m_s = +\frac{1}{2}$ và $m_s = -\frac{1}{2}$).</strong></p>
+        <p><strong>Giải thích:</strong> Toàn bộ $46$ electron lớp trong của bạc tạo thành các phân lớp bão hòa có mômen từ tổng cộng bằng không, còn electron hóa trị $5s^1$ có $\ell = 0$ nên không có mômen từ quỹ đạo ($\vec{\mu}_\ell = 0$). Nếu chỉ có mômen động lượng quỹ đạo ($\ell$ luôn là số nguyên), số chùm tách ra $2\ell + 1$ phải luôn là số lẻ ($1, 3, 5, \dots$); việc thu được đúng $2$ vệt là bằng chứng trực tiếp của spin electron $s = 1/2$.</p>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 32.3: Điều Kiện Thiết Yếu Để Hệ Laser Hoạt Động Liên Tục</span>
+        <span class="tag">Nguyên lý Laser</span>
+      </div>
+      <p>Tại sao không thể tạo ra trạng thái nghịch đảo độ số ($N_2 > N_1$) ổn định chỉ bằng cách chiếu ánh sáng bơm trực tiếp giữa hai mức năng lượng $E_1$ và $E_2$ (hệ laser hai mức), mà thực tế phải dùng hệ ba mức hoặc bốn mức?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Đáp án: Trong hệ hai mức, xác suất hấp thụ ($1 \to 2$) và xác suất phát xạ cảm ứng ($2 \to 1$) dưới tác dụng của bức xạ bơm tần số $f = (E_2 - E_1)/h$ bằng nhau, nên bơm quang học mạnh nhất cũng chỉ làm cân bằng quần thể ($N_2 \to N_1$), không bao giờ vượt qua ngưỡng $N_2 > N_1$.</strong></p>
+        <p><strong>Giải thích:</strong> Trong hệ ba mức hoặc bốn mức, nguyên tử được bơm từ mức nền $E_1$ lên một dải mức bơm cao $E_3$, sau đó hồi phục không bức xạ cực nhanh xuống mức giả bền (metastable state) $E_2$ có thời gian sống dài ($\sim 10^{-3}\text{ s}$), giúp tích tụ quần thể ở $E_2$ vượt trội so với mức dưới của chuyển dời laser.</p>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 32.4: Nhận Diện Bộ Số Lượng Tử Hợp Lệ Theo Quy Tắc Lượng Tử Hóa &amp; Nguyên Lý Pauli</span>
+        <span class="tag">Số lượng tử &amp; Nguyên lý Pauli</span>
+      </div>
+      <p>Trong các bộ bốn số lượng tử $(n, \ell, m_\ell, m_s)$ sau đây của một electron trong nguyên tử, những bộ nào <strong>không hợp lệ</strong> và vì sao?
+      <br>(a) $(3, 2, -2, +\frac{1}{2})$ &nbsp;&nbsp;|&nbsp;&nbsp; (b) $(2, 2, 0, -\frac{1}{2})$ &nbsp;&nbsp;|&nbsp;&nbsp; (c) $(4, 1, -2, +\frac{1}{2})$ &nbsp;&nbsp;|&nbsp;&nbsp; (d) $(3, 0, 0, 0)$.</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Đáp án: Bộ (a) hợp lệ; các bộ (b), (c) và (d) đều không hợp lệ.</strong></p>
+        <p><strong>Giải thích chi tiết:</strong></p>
+        <ul>
+          <li><strong>(a) $(3, 2, -2, +\frac{1}{2})$:</strong> Hợp lệ (ứng với phân lớp $3d$, vì $n = 3 \ge 1$, $0 \le \ell = 2 \le n - 1$, $-\ell \le m_\ell = -2 \le +\ell$, $m_s = \pm 1/2$).</li>
+          <li><strong>(b) $(2, 2, 0, -\frac{1}{2})$:</strong> Không hợp lệ vì với $n = 2$, số lượng tử quỹ đạo chỉ nhận giá trị $\ell \in \{0, 1\}$, không thể có $\ell = 2$ (không tồn tại phân lớp $2d$).</li>
+          <li><strong>(c) $(4, 1, -2, +\frac{1}{2})$:</strong> Không hợp lệ vì với $\ell = 1$, số lượng tử từ $m_\ell$ chỉ nhận giá trị $\{-1, 0, +1\}$, không thể có $m_\ell = -2$.</li>
+          <li><strong>(d) $(3, 0, 0, 0)$:</strong> Không hợp lệ vì electron là hạt có spin $s = 1/2$ nên $m_s$ chỉ nhận một trong hai giá trị $+\frac{1}{2}$ hoặc $-\frac{1}{2}$, không bao giờ bằng $0$.</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <!-- PHẦN B -->
+  <section id="phan-b">
+    <h2>Phần B: Bài tập Cơ bản &amp; Trung bình</h2>
+
+    <!-- BÀI 32.1 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 32.1: Liệt Kê Trạng Thái Lượng Tử Ở Lớp $n = 3$ &amp; Góc Định Hướng Vectơ $\vec{L}$</span>
+        <span class="tag">Số lượng tử &amp; Mômen động lượng</span>
+      </div>
+      <p>Xét lớp chính $n = 3$ (lớp $M$) của nguyên tử hydro.</p>
+      <ol>
+        <li>Liệt kê các phân lớp có thể có ở lớp $n = 3$ và tính tổng số trạng thái lượng tử $(n, \ell, m_\ell, m_s)$ tối đa của lớp này, đối chiếu với công thức $2n^2$.</li>
+        <li>Đối với một electron ở phân lớp $3d$ ($\ell = 2$), tính độ lớn mômen động lượng quỹ đạo $|\vec{L}|$ (theo $\hbar$) và các góc $\theta$ có thể có giữa vectơ $\vec{L}$ và trục $+z$.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 32.1</summary>
+        <p><strong>1. Các phân lớp và tổng số trạng thái ở $n = 3$:</strong></p>
+        <p>Với $n = 3$, số lượng tử quỹ đạo $\ell$ nhận $3$ giá trị: $\ell = 0$ ($3s$), $\ell = 1$ ($3p$), và $\ell = 2$ ($3d$):</p>
+        <div class="formula-inline-box">
+          $$\text{Phân lớp } 3s\ (\ell=0): 1 \times 2 = 2\text{ trạng thái}; \quad 3p\ (\ell=1): 3 \times 2 = 6\text{ trạng thái}; \quad 3d\ (\ell=2): 5 \times 2 = 10\text{ trạng thái}$$
+          $$\text{Tổng cộng} = 2 + 6 + 10 = 18 = 2(3)^2\text{ trạng thái}$$
+        </div>
+        <p><strong>2. Độ lớn $|\vec{L}|$ và các góc định hướng $\theta$ ở phân lớp $3d$ ($\ell = 2$):</strong></p>
+        <div class="formula-inline-box">
+          $$|\vec{L}| = \sqrt{\ell(\ell + 1)}\,\hbar = \sqrt{2(2 + 1)}\,\hbar = \sqrt{6}\,\hbar \approx 2.449\,\hbar$$
+          $$\cos\theta = \frac{L_z}{|\vec{L}|} = \frac{m_\ell}{\sqrt{6}} \quad \text{với } m_\ell \in \{+2, +1, 0, -1, -2\}$$
+          $$\theta = \arccos\!\left(\frac{+2}{\sqrt{6}}\right) \approx 35.3^\circ,\ \arccos\!\left(\frac{+1}{\sqrt{6}}\right) \approx 65.9^\circ,\ 90.0^\circ,\ 114.1^\circ,\ 144.7^\circ$$
+        </div>
+      </details>
+    </div>
+
+    <!-- BÀI 32.2 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 32.2: Ion Kiểu Hydro $\text{He}^+$ &amp; Phổ Phát Xạ Tử Ngoại Xa</span>
+        <span class="tag">Nguyên tử kiểu hydro</span>
+      </div>
+      <p>Ion heli một lần ion hóa $\text{He}^+$ ($Z = 2$) là một hệ một electron tương tự nguyên tử hydro. Cho năng lượng ion hóa của nguyên tử hydro ở trạng thái cơ bản là $13.606\text{ eV}$ và $hc = 1240\text{ eV}\cdot\text{nm}$.</p>
+      <ol>
+        <li>Tính năng lượng trạng thái cơ bản $E_1$ và năng lượng ion hóa của ion $\text{He}^+$.</li>
+        <li>Tính bước sóng của photon phát ra khi electron trong ion $\text{He}^+$ chuyển từ trạng thái $n = 3$ về trạng thái $n = 2$.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 32.2</summary>
+        <p><strong>1. Năng lượng trạng thái cơ bản của $\text{He}^+$ ($Z = 2$, $n = 1$):</strong></p>
+        <div class="formula-inline-box">
+          $$E_1(\text{He}^+) = -\frac{Z^2 \cdot 13.606\text{ eV}}{1^2} = -4(13.606\text{ eV}) = -54.42\text{ eV}$$
+        </div>
+        <p>Do đó, năng lượng ion hóa của $\text{He}^+$ từ trạng thái cơ bản là $E_{\text{ion}} = +54.42\text{ eV}$.</p>
+        <p><strong>2. Bước sóng photon chuyển dời $n = 3 \to n = 2$ của $\text{He}^+$:</strong></p>
+        <div class="formula-inline-box">
+          $$\Delta E = E_3 - E_2 = (54.42\text{ eV})\left(\frac{1}{2^2} - \frac{1}{3^2}\right) = 54.42 \times \frac{5}{36} = 7.559\text{ eV}$$
+          $$\lambda_{3\to 2} = \frac{hc}{\Delta E} = \frac{1240\text{ eV}\cdot\text{nm}}{7.559\text{ eV}} \approx 164.0\text{ nm}\ (\text{vùng tử ngoại xa})$$
+        </div>
+      </details>
+    </div>
+
+    <!-- BÀI 32.3 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 32.3: Xác Định Nguyên Tố Bia Từ Phổ Tia X Đặc Trưng (Định Luật Moseley)</span>
+        <span class="tag">Phổ tia X &amp; Định luật Moseley</span>
+      </div>
+      <p>Trong một thí nghiệm nhiễu xạ tia X, vạch bức xạ đặc trưng $K_\alpha$ phát ra từ một bia kim loại chưa biết được đo có bước sóng $\lambda_{K_\alpha} = 0.1542\text{ nm}$. Cho $hc = 1240\text{ eV}\cdot\text{nm}$ và công thức Moseley $\Delta E_{K_\alpha} \approx (10.20\text{ eV})(Z - 1)^2$.</p>
+      <ol>
+        <li>Tính năng lượng photon tia X $K_\alpha$ (theo đơn vị $\text{keV}$).</li>
+        <li>Xác định số hiệu nguyên tử $Z$ và tên nguyên tố hóa học của bia kim loại đó.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 32.3</summary>
+        <p><strong>1. Năng lượng photon tia X $K_\alpha$:</strong></p>
+        <div class="formula-inline-box">
+          $$\Delta E_{K_\alpha} = \frac{hc}{\lambda_{K_\alpha}} = \frac{1240\text{ eV}\cdot\text{nm}}{0.1542\text{ nm}} = 8041.5\text{ eV} \approx 8.042\text{ keV}$$
+        </div>
+        <p><strong>2. Số hiệu nguyên tử $Z$ của bia kim loại:</strong></p>
+        <div class="formula-inline-box">
+          $$(Z - 1)^2 \approx \frac{8041.5\text{ eV}}{10.20\text{ eV}} = 788.38 \implies Z - 1 \approx \sqrt{788.38} = 28.08 \implies Z = 29$$
+        </div>
+        <p>Nguyên tố có số hiệu nguyên tử $Z = 29$ là <strong>Đồng ($\text{Cu}$)</strong> — đây chính là vạch $\text{Cu } K_\alpha$ ($8.04\text{ keV}$) tiêu chuẩn được dùng phổ biến nhất trong các máy nhiễu xạ tia X tinh thể.</p>
+      </details>
+    </div>
+
+    <!-- BÀI 32.4 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 32.4: Công Suất Đỉnh &amp; Số Photon Trong Một Xung Laser Cực Ngắn</span>
+        <span class="tag">Bức xạ cảm ứng &amp; Laser</span>
+      </div>
+      <p>Một hệ laser xung Nd:YAG phát ra các xung ánh sáng hồng ngoại có bước sóng $\lambda = 1064\text{ nm}$, năng lượng mỗi xung $E_{\text{xung}} = 0.250\text{ J}$ và độ rộng xung $\Delta t = 5.00\text{ ns}$ ($5.00 \times 10^{-9}\text{ s}$). Cho $h = 6.626 \times 10^{-34}\text{ J}\cdot\text{s}$ và $c = 3.00 \times 10^8\text{ m/s}$.</p>
+      <ol>
+        <li>Tính công suất đỉnh (công suất trung bình trong suốt thời gian tồn tại của một xung) của chùm laser này.</li>
+        <li>Tính số photon kết hợp được phát ra trong mỗi xung laser.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 32.4</summary>
+        <p><strong>1. Công suất đỉnh của xung laser:</strong></p>
+        <div class="formula-inline-box">
+          $$P_{\text{đỉnh}} = \frac{E_{\text{xung}}}{\Delta t} = \frac{0.250\text{ J}}{5.00 \times 10^{-9}\text{ s}} = 5.00 \times 10^7\text{ W} = 50.0\text{ MW}$$
+        </div>
+        <p><strong>2. Số photon trong mỗi xung:</strong></p>
+        <div class="formula-inline-box">
+          $$\varepsilon_{\text{photon}} = \frac{hc}{\lambda} = \frac{(6.626 \times 10^{-34}\text{ J}\cdot\text{s})(3.00 \times 10^8\text{ m/s})}{1.064 \times 10^{-6}\text{ m}} = 1.868 \times 10^{-19}\text{ J}$$
+          $$N = \frac{E_{\text{xung}}}{\varepsilon_{\text{photon}}} = \frac{0.250\text{ J}}{1.868 \times 10^{-19}\text{ J}} \approx 1.34 \times 10^{18}\text{ photon}$$
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- PHẦN C -->
+  <section id="phan-c">
+    <h2>Phần C: Bài tập Nâng cao &amp; Hàm Sóng Xuyên Tâm – Hiệu Ứng Zeeman</h2>
+
+    <!-- BÀI 32.5 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 32.5: Mật Độ Xác Suất Xuyên Tâm &amp; Bán Kính Khả Dĩ Nhất Của Trạng Thái Cơ Bản Hydro ($1s$)</span>
+        <span class="tag tag-adv">Nâng cao • Hàm sóng Hydro 3D</span>
+      </div>
+      <p>Hàm sóng chuẩn hóa của trạng thái cơ bản $1s$ ($n = 1, \ell = 0, m_\ell = 0$) của nguyên tử hydro có đối xứng cầu:
+      $$\psi_{1s}(r) = \frac{1}{\sqrt{\pi a_1^3}}\,e^{-r/a_1}$$
+      trong đó $a_1 = 0.05292\text{ nm}$ là bán kính Bohr. Xét một lớp vỏ cầu mỏng có bán kính $r$ và bề dày $dr$ (thể tích $dV = 4\pi r^2\,dr$).</p>
+
+      <figure>
+        <svg viewBox="0 0 580 175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Đồ thị mật độ xác suất xuyên tâm P(r) = 4*pi*r^2*|psi_1s(r)|^2 đạt cực đại tại r = a_1">
+          <!-- Axes -->
+          <line x1="65" y1="142" x2="530" y2="142" stroke="#334155" stroke-width="1.5"/>
+          <line x1="65" y1="142" x2="65" y2="20" stroke="#334155" stroke-width="1.5"/>
+
+          <!-- Radial probability density curve P(r) = (4/a1)*(r/a1)^2 * exp(-2*r/a1) -->
+          <!-- Peak at r = a1 -> x = 165, y = 34; r = 2*a1 -> x = 265, y = 68; r = 3*a1 -> x = 365, y = 114; r = 4*a1 -> x = 465, y = 135 -->
+          <path d="M 65,142 C 95,142 125,34 165,34 C 205,34 235,68 265,68 C 305,88 335,114 365,114 C 405,128 435,135 510,141" fill="none" stroke="#1e3a8a" stroke-width="2.4"/>
+
+          <!-- Peak marker at r = a_1 -->
+          <line x1="165" y1="34" x2="165" y2="142" stroke="#dd6b20" stroke-width="1.4" stroke-dasharray="4,3"/>
+          <circle cx="165" cy="34" r="4" fill="#dd6b20"/>
+
+          <!-- Labels -->
+          <text x="65" y="158" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#334155">0</text>
+          <text x="165" y="158" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#c05621">r = a₁</text>
+          <text x="265" y="158" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#334155">2a₁</text>
+          <text x="365" y="158" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#334155">3a₁</text>
+          <text x="465" y="158" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#334155">4a₁</text>
+          <text x="275" y="28" font-size="10.5" font-weight="bold" fill="#1e3a8a">P(r) = 4πr²|ψ₁ₛ(r)|² (cực đại tại r = a₁)</text>
+        </svg>
+        <figcaption><strong>Hình 32.5:</strong> Hàm mật độ xác suất xuyên tâm $P(r) = 4\pi r^2|\psi_{1s}(r)|^2$ triệt tiêu tại gốc $r = 0$ (do diện tích mặt cầu $4\pi r^2 \to 0$) và đạt cực đại đúng tại bán kính Bohr $r = a_1$.</figcaption>
+      </figure>
+
+      <ol>
+        <li>Thiết lập biểu thức mật độ xác suất xuyên tâm $P(r) = \frac{dP}{dr} = 4\pi r^2|\psi_{1s}(r)|^2$ và chứng minh bằng phép lấy đạo hàm rằng khoảng cách từ hạt nhân mà tại đó xác suất tìm thấy electron là lớn nhất (bán kính khả dĩ nhất) chính bằng bán kính Bohr $r_{\text{mp}} = a_1$.</li>
+        <li>Tính xác suất tìm thấy electron nằm bên trong hình cầu có bán kính bằng bán kính Bohr ($0 \le r \le a_1$).</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 32.5</summary>
+        <p><strong>1. Chứng minh bán kính khả dĩ nhất $r_{\text{mp}} = a_1$:</strong></p>
+        <div class="formula-inline-box">
+          $$P(r) = 4\pi r^2 |\psi_{1s}(r)|^2 = 4\pi r^2 \left(\frac{1}{\pi a_1^3}e^{-2r/a_1}\right) = \frac{4}{a_1^3}r^2 e^{-2r/a_1}$$
+          $$\frac{dP(r)}{dr} = \frac{4}{a_1^3}\left(2r\,e^{-2r/a_1} - \frac{2}{a_1}r^2 e^{-2r/a_1}\right) = \frac{8r}{a_1^3}\left(1 - \frac{r}{a_1}\right)e^{-2r/a_1} = 0 \implies r_{\text{mp}} = a_1$$
+        </div>
+        <p><strong>2. Xác suất tìm thấy electron trong vùng $0 \le r \le a_1$:</strong></p>
+        <p>Đặt biến không thứ nguyên $u = \frac{2r}{a_1}$ ($dr = \frac{a_1}{2}du$, cận $u$ từ $0$ đến $2$) và tích phân từng phần:</p>
+        <div class="formula-inline-box">
+          $$P(0 \le r \le a_1) = \int_0^{a_1} \frac{4}{a_1^3}r^2 e^{-2r/a_1}\,dr = \frac{1}{2}\int_0^2 u^2 e^{-u}\,du = \frac{1}{2}\left[-e^{-u}(u^2 + 2u + 2)\right]_0^2$$
+          $$P(0 \le r \le a_1) = \frac{1}{2}\left[2 - e^{-2}(4 + 4 + 2)\right] = 1 - 5e^{-2} \approx 1 - 5(0.13534) = 0.3233 \quad (32.3\%)$$
+        </div>
+        <p><em>Nhận xét:</em> Có tới $67.7\%$ xác suất tìm thấy electron nằm ngoài bán kính Bohr $r > a_1$.</p>
+      </details>
+    </div>
+
+    <!-- BÀI 32.6 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 32.6: Sự Tách Vạch Quang Phổ Trong Hiệu Ứng Zeeman Chuẩn</span>
+        <span class="tag tag-adv">Nâng cao • Hiệu ứng Zeeman</span>
+      </div>
+      <p>Một nguyên tử thực hiện chuyển dời phát xạ giữa trạng thái kích thích $3d$ ($\ell = 2$) và trạng thái thấp hơn $2p$ ($\ell = 1$), phát ra ánh sáng có bước sóng $\lambda_0 = 656.3\text{ nm}$ khi không có từ trường ngoài. Đặt nguồn phát nguyên tử này vào một từ trường đều có độ lớn $B = 2.00\text{ T}$ dọc theo trục $z$. Cho magneton Bohr $\mu_B = 5.788 \times 10^{-5}\text{ eV/T}$, $h = 6.626 \times 10^{-34}\text{ J}\cdot\text{s}$ và $c = 3.00 \times 10^8\text{ m/s}$.</p>
+      <ol>
+        <li>Tính độ dịch chuyển năng lượng $\Delta E = \mu_B B$ (theo $\text{eV}$) giữa hai mức con Zeeman kề nhau.</li>
+        <li>Theo quy tắc chọn lọc lưỡng cực điện $\Delta m_\ell = m_{\ell,\text{trên}} - m_{\ell,\text{dưới}} \in \{-1, 0, +1\}$, vạch quang phổ $\lambda_0$ bị tách thành bao nhiêu thành phần bước sóng phân biệt và độ tách bước sóng $\Delta\lambda = |\lambda - \lambda_0|$ của hai thành phần biên ($\Delta m_\ell = \pm 1$) bằng bao nhiêu $\text{nm}$?</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 32.6</summary>
+        <p><strong>1. Khoảng cách năng lượng giữa hai mức con Zeeman kề nhau:</strong></p>
+        <div class="formula-inline-box">
+          $$\Delta E = \mu_B B = (5.788 \times 10^{-5}\text{ eV/T})(2.00\text{ T}) = 1.158 \times 10^{-4}\text{ eV}$$
+        </div>
+        <p><strong>2. Số thành phần vạch quang phổ và độ tách bước sóng $\Delta\lambda$:</strong></p>
+        <p>Năng lượng mức con Zeeman là $E(n, \ell, m_\ell) = E_{n\ell} + m_\ell \mu_B B$. Khi chuyển từ $(3d, m_{\ell,\text{trên}})$ xuống $(2p, m_{\ell,\text{dưới}})$, năng lượng photon phát ra là:</p>
+        <div class="formula-inline-box">
+          $$hf = hf_0 + (m_{\ell,\text{trên}} - m_{\ell,\text{dưới}})\mu_B B = hf_0 + \Delta m_\ell\,\mu_B B$$
+        </div>
+        <p>Vì $\Delta m_\ell$ chỉ nhận $3$ giá trị $\{-1, 0, +1\}$, dù mức $3d$ tách thành $5$ mức con và mức $2p$ tách thành $3$ mức con, vạch quang phổ chỉ tách thành <strong>$3$ thành phần bước sóng phân biệt</strong> (bộ ba Lorentz): $\lambda_0 - \Delta\lambda$, $\lambda_0$, và $\lambda_0 + \Delta\lambda$.</p>
+        <p>Sử dụng vi phân $\Delta\lambda \approx \frac{\lambda_0^2}{hc}\Delta E$ (với $hc = 1240\text{ eV}\cdot\text{nm}$):</p>
+        <div class="formula-inline-box">
+          $$\Delta\lambda \approx \frac{(656.3\text{ nm})^2}{1240\text{ eV}\cdot\text{nm}}(1.158 \times 10^{-4}\text{ eV}) \approx 0.0402\text{ nm}$$
+        </div>
+      </details>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Phần IV, Chương 32 (Bài tập &amp; Lời giải)
+</footer>
+
+</body>
+</html>

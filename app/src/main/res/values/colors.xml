@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Blue Primary Theme -->
+    <color name="blue_primary">#1565C0</color>
+    <color name="blue_primary_dark">#0D47A1</color>
+    <color name="blue_accent">#0288D1</color>
+
+    <!-- Light Theme Surface & Background -->
+    <color name="light_background">#F4F6F9</color>
+    <color name="light_surface">#FFFFFF</color>
+    <color name="light_divider">#E0E6ED</color>
+
+    <!-- Dark Theme Surface & Background -->
+    <color name="dark_background">#121820</color>
+    <color name="dark_surface">#1E2632</color>
+    <color name="dark_divider">#2C3646</color>
+</resources>

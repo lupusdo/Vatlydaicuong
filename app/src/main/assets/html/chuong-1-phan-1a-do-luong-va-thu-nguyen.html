@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chương 1 (Phần 1A — Nâng Cấp): Đo Lường Vật Lý, Độ Bất Định &amp; Phân Tích Thứ Nguyên</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlClass: 'tex2jax_ignore',
+        processHtmlClass: 'tex2jax_process'
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --primary: #0f294a;
+      --secondary: #1d4ed8;
+      --accent: #d97706;
+      --teal: #0f766e;
+      --bg: #f1f5f9;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --hook-bg: #eff6ff;
+      --proof-bg: #f0fdf4;
+      --proof-border: #16a34a;
+      --sim-bg: #f8fafc;
+      --app-bg: #fffbeb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.75;
+      color: var(--text);
+      background-color: var(--bg);
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a 60%, #1d4ed8);
+      color: #fff;
+      padding: 2.5rem 1.5rem;
+      border-bottom: 5px solid var(--accent);
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 1.2rem 1.2rem 3.5rem;
+    }
+    header .container { padding: 0; }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.28);
+      padding: 0.28rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.7rem;
+    }
+    h1 {
+      margin: 0.2rem 0 0.7rem;
+      font-size: 1.96rem;
+      line-height: 1.28;
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 1.04rem;
+      opacity: 0.93;
+      max-width: 850px;
+    }
+    nav.toc {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem 1.5rem;
+      margin: 1.5rem 0 2rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+    nav.toc h2 {
+      margin: 0 0 0.65rem;
+      font-size: 1.08rem;
+      color: var(--primary);
+      border: none;
+      padding: 0;
+    }
+    nav.toc ul {
+      margin: 0;
+      padding-left: 1.2rem;
+      columns: 2;
+      column-gap: 2rem;
+    }
+    nav.toc li { margin-bottom: 0.4rem; }
+    nav.toc a {
+      color: var(--secondary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav.toc a:hover { text-decoration: underline; }
+    section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.85rem 2rem;
+      margin-bottom: 1.85rem;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+    }
+    h2 {
+      color: var(--primary);
+      font-size: 1.48rem;
+      margin-top: 0;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    h3 {
+      color: var(--secondary);
+      font-size: 1.18rem;
+      margin-top: 1.5rem;
+      margin-bottom: 0.55rem;
+    }
+    .hook-box {
+      background: var(--hook-bg);
+      border-left: 5px solid var(--secondary);
+      border-radius: 0 10px 10px 0;
+      padding: 1.05rem 1.25rem;
+      margin: 1rem 0 1.3rem;
+    }
+    .hook-title {
+      font-weight: 700;
+      color: #1e3a8a;
+      font-size: 0.96rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.35rem;
+    }
+    .derivation-box {
+      background: var(--proof-bg);
+      border: 1px solid #bbf7d0;
+      border-left: 5px solid var(--proof-border);
+      border-radius: 0 10px 10px 0;
+      padding: 1.1rem 1.3rem;
+      margin: 1.2rem 0;
+    }
+    .derivation-title {
+      font-weight: 700;
+      color: #166534;
+      margin-bottom: 0.5rem;
+      font-size: 1.02rem;
+    }
+    .step-list {
+      margin: 0.4rem 0 0;
+      padding-left: 1.25rem;
+    }
+    .step-list li {
+      margin-bottom: 0.55rem;
+    }
+    .sim-lab {
+      background: var(--sim-bg);
+      border: 1px solid #94a3b8;
+      border-radius: 12px;
+      padding: 1.25rem 1.35rem;
+      margin: 1.4rem 0;
+    }
+    .sim-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.8rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid #cbd5e1;
+    }
+    .sim-title {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 1.05rem;
+    }
+    .sim-badge {
+      background: #0f766e;
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+    }
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 0.9rem;
+    }
+    .control-item {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 0.65rem 0.85rem;
+    }
+    .control-item label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 0.35rem;
+    }
+    .control-item input[type="range"] {
+      width: 100%;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+    .sim-btn {
+      background: #1d4ed8;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 0.42rem 0.85rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .sim-btn:hover { background: #1e40af; }
+    .sim-btn.secondary-btn {
+      background: #e2e8f0;
+      color: #1e293b;
+      border: 1px solid #cbd5e1;
+    }
+    .sim-btn.secondary-btn:hover { background: #cbd5e1; }
+    .sim-readout {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      margin-top: 0.85rem;
+      font-size: 0.92rem;
+    }
+    .app-anatomy {
+      background: var(--app-bg);
+      border: 1px solid #fde68a;
+      border-left: 5px solid var(--accent);
+      border-radius: 0 10px 10px 0;
+      padding: 1.1rem 1.3rem;
+      margin: 1.25rem 0;
+    }
+    .app-title {
+      font-weight: 700;
+      color: #92400e;
+      margin-bottom: 0.45rem;
+      font-size: 1.02rem;
+    }
+    .chain-flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      margin: 0.65rem 0;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .chain-node {
+      background: #fff;
+      border: 1px solid #f59e0b;
+      color: #78350f;
+      padding: 0.32rem 0.65rem;
+      border-radius: 6px;
+    }
+    .chain-arrow {
+      color: #d97706;
+      font-weight: 800;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.93rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.62rem 0.78rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #e2e8f0;
+      color: var(--primary);
+      font-weight: 700;
+    }
+    canvas {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 1.6rem 1rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+    @media (max-width: 680px) {
+      nav.toc ul { columns: 1; }
+      section { padding: 1.3rem 1.1rem; }
+      h1 { font-size: 1.56rem; }
+    }
+  </style>
+</head>
+<body class="tex2jax_process">
+
+<header>
+  <div class="container">
+    <span class="badge">PHẦN I: CƠ HỌC &amp; DAO ĐỘNG – SÓNG • CHƯƠNG 1 (PHẦN 1A — BẢN NÂNG CẤP)</span>
+    <h1>Chương 1 (Phần 1A): Đo Lường Vật Lý, Độ Bất Định &amp; Phân Tích Thứ Nguyên</h1>
+    <p class="subtitle">Vì sao đo lường là ngôn ngữ đối thoại với tự nhiên; nguồn gốc hệ SI hiện hành đặt trên các hằng số bất biến; thống kê sai số và độ bất định đo lường; suy luận quy luật tỉ lệ từ phân tích thứ nguyên và giải phẫu kỹ thuật đo đạc hiện đại.</p>
+  </div>
+</header>
+
+<div class="container">
+
+  <nav class="toc">
+    <h2>Mục lục Chương 1 — Phần 1A</h2>
+    <ul>
+      <li><a href="#sec1">1. Vì Sao Đo Lường Là Nền Tảng Vật Lý &amp; Nguồn Gốc Hệ SI Hiện Hành</a></li>
+      <li><a href="#sec2">2. Sai Số Hệ Thống, Sai Số Ngẫu Nhiên &amp; Phòng Thí Nghiệm Đo Lường Tương Tác</a></li>
+      <li><a href="#sec3">3. Phân Tích Thứ Nguyên &amp; Suy Luận Quy Luật Tỉ Lệ Của Tự Nhiên</a></li>
+      <li><a href="#sec4">4. Giải Phẫu Nguyên Lý Kỹ Thuật Đo Lường &amp; Cảm Biến Hiện Đại</a></li>
+    </ul>
+  </nav>
+
+  <!-- ==================== MỤC 1 ==================== -->
+  <section id="sec1">
+    <h2>1. Vì Sao Đo Lường Là Nền Tảng Vật Lý &amp; Nguồn Gốc Hệ SI Hiện Hành</h2>
+
+    <div class="hook-box">
+      <div class="hook-title">Câu hỏi dẫn nhập hiện tượng học</div>
+      <p>Năm 1999, tàu thăm dò khí hậu <em>Mars Climate Orbiter</em> của NASA trị giá hơn $125\text{ triệu USD}$ đã bốc cháy trong khí quyển Sao Hỏa chỉ vì một phần mềm tính lực đẩy dùng đơn vị <strong>pound-force ($\text{lbf}$)</strong> của hệ Anh thay vì <strong>newton ($\text{N}$)</strong> của hệ SI. <strong>Tại sao vật lý lại khắt khe đến mức một con số không kèm đơn vị và chuẩn mực thống nhất có thể biến thành thảm họa kỹ thuật?</strong></p>
+    </div>
+
+    <h3>1.1. Ý nghĩa vật lý của phép đo và đơn vị chuẩn</h3>
+    <p>Một đại lượng vật lý chỉ có ý nghĩa khoa học khi gắn với một <strong>quy trình đo lường xác định</strong> (operational definition) và được so sánh với một <strong>đơn vị chuẩn</strong> cùng loại. Con số $5$ tự thân chưa nói lên điều gì nếu chưa biết ta đang nói tới $5\text{ mét}$, $5\text{ giây}$ hay $5\text{ kilôgam}$.</p>
+    <p>Trong lịch sử, các đơn vị từng gắn với vật mẫu chế tạo thủ công (như thỏi hợp kim Platin–Iridi chuẩn kilôgam ở Paris). Tuy nhiên, vật chất vĩ mô luôn có thể biến đổi khối lượng do hấp phụ khí, mài mòn hay sai lệch vi mô theo thời gian. Bước ngoặt của <strong>Hệ đơn vị quốc tế SI sửa đổi (có hiệu lực từ ngày 20/05/2019)</strong> là loại bỏ hoàn toàn vật mẫu nhân tạo và gán giá trị số cố định cho <strong>bảy hằng số tự nhiên bất biến</strong> (như $c$, $h$, $e$, $k_B$, $N_A$, $\Delta\nu_{\text{Cs}}$).</p>
+
+    <div class="derivation-box">
+      <div class="derivation-title">Suy luận từng bước: Cách định nghĩa lại mét và kilôgam từ hằng số tự nhiên</div>
+      <ol class="step-list">
+        <li><strong>Định nghĩa mét ($1\text{ m}$) từ tốc độ ánh sáng $c$:</strong> Do tốc độ ánh sáng trong chân không $c = 299\,792\,458\text{ m/s}$ là hằng số phổ quát, quãng đường ánh sáng truyền trong chân không sau khoảng thời gian $\Delta t$ là $l = c\,\Delta t$. Khi cố định giá trị số của $c$, đơn vị chiều dài mét được liên kết trực tiếp với đơn vị thời gian giây (xác định qua tần số chuyển mức nguyên tử Cesium-133 $\Delta\nu_{\text{Cs}} = 9\,192\,631\,770\text{ Hz}$).</li>
+        <li><strong>Định nghĩa kilôgam ($1\text{ kg}$) từ hằng số Planck $h$:</strong> Trong cơ học lượng tử, năng lượng photon tần số $\nu$ là $E = h\nu$, còn theo tương đương khối lượng – năng lượng $E = mc^2$. Kết hợp hai biểu thức này, một lượng năng lượng lượng tử có kích thước $h\nu$ tương ứng với khối lượng quán tính tỉ lệ với $\frac{h\nu}{c^2}$. Bằng cách cố định $h = 6.62607015 \times 10^{-34}\text{ J}\cdot\text{s}$ (cùng $c$ và $\Delta\nu_{\text{Cs}}$), kilôgam được thực hiện hóa qua <em>cân Kibble</em> (cân điện từ cân bằng lực hấp dẫn $mg$ với lực điện từ $BI l$ quy về $h$).</li>
+      </ol>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Đại lượng cơ bản SI</th>
+          <th>Tên đơn vị</th>
+          <th>Ký hiệu</th>
+          <th>Hằng số tự nhiên giữ giá trị cố định</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Thời gian</td>
+          <td>giây</td>
+          <td>$\text{s}$</td>
+          <td>Tần số siêu tinh tế của Cesium-133: $\Delta\nu_{\text{Cs}} = 9\,192\,631\,770\text{ Hz}$</td>
+        </tr>
+        <tr>
+          <td>Chiều dài</td>
+          <td>mét</td>
+          <td>$\text{m}$</td>
+          <td>Tốc độ ánh sáng trong chân không: $c = 299\,792\,458\text{ m/s}$</td>
+        </tr>
+        <tr>
+          <td>Khối lượng</td>
+          <td>kilôgam</td>
+          <td>$\text{kg}$</td>
+          <td>Hằng số Planck: $h = 6.62607015 \times 10^{-34}\text{ J}\cdot\text{s}$</td>
+        </tr>
+        <tr>
+          <td>Cường độ dòng điện</td>
+          <td>ampe</td>
+          <td>$\text{A}$</td>
+          <td>Điện tích nguyên tố: $e = 1.602176634 \times 10^{-19}\text{ C}$</td>
+        </tr>
+        <tr>
+          <td>Nhiệt độ nhiệt động</td>
+          <td>kelvin</td>
+          <td>$\text{K}$</td>
+          <td>Hằng số Boltzmann: $k_B = 1.380649 \times 10^{-23}\text{ J/K}$</td>
+        </tr>
+        <tr>
+          <td>Lượng chất</td>
+          <td>mol</td>
+          <td>$\text{mol}$</td>
+          <td>Hằng số Avogadro: $N_A = 6.02214076 \times 10^{23}\text{ mol}^{-1}$</td>
+        </tr>
+        <tr>
+          <td>Cường độ sáng</td>
+          <td>candela</td>
+          <td>$\text{cd}$</td>
+          <td>Hiệu suất phát quang đơn sắc tần số $540 \times 10^{12}\text{ Hz}$: $K_{\text{cd}} = 683\text{ lm/W}$</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ==================== MỤC 2 ==================== -->
+  <section id="sec2">
+    <h2>2. Sai Số Hệ Thống, Sai Số Ngẫu Nhiên &amp; Phòng Thí Nghiệm Đo Lường Tương Tác</h2>
+
+    <div class="hook-box">
+      <div class="hook-title">Câu hỏi dẫn nhập hiện tượng học</div>
+      <p>Nếu bạn đo chiều dài một thanh kim loại bằng cùng một thước kẻ $10$ lần và nhận được $10$ giá trị hơi khác nhau quanh $24.38\text{ cm}$, <strong>đâu mới là "chiều dài thật" của thanh kim loại?</strong> Và nếu thước kẻ bị co ngắn $0.2\text{ cm}$ do nhiệt độ cao, việc lặp lại phép đo $1000$ lần có giúp triệt tiêu sai lệch này không?</p>
+    </div>
+
+    <p>Trong vật lý thực nghiệm, mọi phép đo đều tồn tại <strong>độ bất định (uncertainty)</strong>. Ta cần phân biệt rạch ròi hai nguồn sai số cơ bản:</p>
+    <ul>
+      <li><strong>Sai số hệ thống (Systematic error):</strong> Làm kết quả lệch có hướng (luôn lớn hơn hoặc luôn nhỏ hơn giá trị thực), xuất phát từ dụng cụ hiệu chuẩn sai, điểm không bị lệch hoặc điều kiện môi trường biến đổi đều. <em>Lặp lại nhiều lần cùng một dụng cụ không làm giảm sai số hệ thống</em> — chỉ có hiệu chuẩn lại hoặc đổi phương pháp đo mới khắc phục được.</li>
+      <li><strong>Sai số ngẫu nhiên (Random error):</strong> Gây ra sự dao động khó dự đoán trước quanh giá trị trung bình ở từng lần đo do nhiễu nhiệt, giới hạn độ phân giải mắt/cảm biến hoặc biến động vi mô. Khi thực hiện $N$ phép đo độc lập có độ lệch chuẩn $\sigma$, độ bất định thống kê của giá trị trung bình $\bar{x} = \frac{1}{N}\sum_{i=1}^N x_i$ giảm theo quy luật:
+      $$u(\bar{x}) = \frac{\sigma}{\sqrt{N}}$$</li>
+    </ul>
+
+    <div class="derivation-box">
+      <div class="derivation-title">Suy luận từng bước: Quy tắc lan truyền độ bất định cho phép nhân và lũy thừa</div>
+      <ol class="step-list">
+        <li>Giả sử ta tính đại lượng $Q = c\,x^a y^b$ từ hai đại lượng đo độc lập $x \pm \delta x$ và $y \pm \delta y$, với độ bất định tương đối nhỏ ($\frac{\delta x}{|x|} \ll 1$, $\frac{\delta y}{|y|} \ll 1$).</li>
+        <li>Lấy vi phân logarit hai vế của $Q = c\,x^a y^b$:
+        $$\ln Q = \ln c + a\ln x + b\ln y \implies \frac{\delta Q}{Q} \approx a\frac{\delta x}{x} + b\frac{\delta y}{y}$$</li>
+        <li>Trong thực nghiệm, các sai số ngẫu nhiên độc lập cộng theo <strong>bình phương trung bình (căn bậc hai tổng bình phương — quadrature)</strong> để tránh đánh giá quá mức khi các sai số bù trừ cho nhau:
+        $$\frac{\delta Q}{|Q|} = \sqrt{\left(a\frac{\delta x}{x}\right)^2 + \left(b\frac{\delta y}{y}\right)^2}$$
+        Ví dụ, khi tính chu kỳ con lắc đơn $T = 2\pi\sqrt{L/g} \propto L^{1/2}g^{-1/2}$, sai số tương đối của $L$ chỉ đóng góp một nửa ($\frac{1}{2}\frac{\delta L}{L}$) vào sai số tương đối của $T$.</li>
+      </ol>
+    </div>
+
+    <!-- INTERACTIVE WIDGET 1: MEASUREMENT UNCERTAINTY LAB -->
+    <div class="sim-lab" id="measure-lab">
+      <div class="sim-header">
+        <span class="sim-title">Phòng Thí Nghiệm Tương Tác 1A.1: Mô Phỏng Phép Đo, Sai Số Hệ Thống &amp; Giảm Nhiễu $\propto 1/\sqrt{N}$</span>
+        <span class="sim-badge">Tương tác trực tiếp</span>
+      </div>
+      <p style="font-size:0.9rem; margin-top:0;">Giả sử chiều dài thực của mẫu là $L_{\text{thực}} = 100.00\text{ mm}$. Hãy kéo thanh trượt <strong>Số lần đo $N$</strong>, <strong>Độ nhiễu ngẫu nhiên $\sigma$</strong> và <strong>Độ lệch hệ thống $\Delta_{\text{sys}}$</strong> rồi bấm "Thực hiện phép đo mới":</p>
+
+      <div class="btn-row">
+        <button class="sim-btn" onclick="runMeasurements()">Thực hiện phép đo mới</button>
+        <button class="sim-btn secondary-btn" onclick="resetMeasureLab()">Đặt lại mặc định</button>
+      </div>
+
+      <div class="controls-grid">
+        <div class="control-item">
+          <label><span>Số lần đo $N$:</span> <span id="lbl-N">25</span></label>
+          <input type="range" id="sl-N" min="5" max="400" step="5" value="25" oninput="runMeasurements()">
+        </div>
+        <div class="control-item">
+          <label><span>Nhiễu ngẫu nhiên $\sigma$ (mm):</span> <span id="lbl-sigma">2.50</span></label>
+          <input type="range" id="sl-sigma" min="0.2" max="6.0" step="0.1" value="2.5" oninput="runMeasurements()">
+        </div>
+        <div class="control-item">
+          <label><span>Sai số hệ thống $\Delta_{\text{sys}}$ (mm):</span> <span id="lbl-sys">0.00</span></label>
+          <input type="range" id="sl-sys" min="-4.0" max="4.0" step="0.2" value="0.0" oninput="runMeasurements()">
+        </div>
+      </div>
+
+      <canvas id="measure-canvas" width="760" height="230" style="background:#ffffff; border:1px solid #cbd5e1; border-radius:8px;"></canvas>
+
+      <div class="sim-readout" id="measure-output">
+        Đang chạy mô phỏng phép đo...
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MỤC 3 ==================== -->
+  <section id="sec3">
+    <h2>3. Phân Tích Thứ Nguyên &amp; Suy Luận Quy Luật Tỉ Lệ Của Tự Nhiên</h2>
+
+    <div class="hook-box">
+      <div class="hook-title">Câu hỏi dẫn nhập hiện tượng học</div>
+      <p>Giả sử một con lắc đơn có dây treo chiều dài $\ell$, vật nặng khối lượng $m$, dao động với biên độ góc nhỏ dưới gia tốc trọng trường $g$. <strong>Không cần giải phương trình vi phân $\ddot{\theta} + (g/\ell)\theta = 0$, ta có thể đoán trước chu kỳ $T$ phụ thuộc vào $m$, $\ell$ và $g$ như thế nào không?</strong></p>
+    </div>
+
+    <p><strong>Thứ nguyên (dimension)</strong> biểu diễn bản chất vật lý của một đại lượng thông qua các thứ nguyên cơ bản: chiều dài $[\text{L}]$, khối lượng $[\text{M}]$, thời gian $[\text{T}]$ (cùng dòng điện $[\text{I}]$, nhiệt độ $[\Theta]$...). Hai vế của mọi phương trình vật lý hợp lệ <em>bắt buộc phải có cùng thứ nguyên</em> (nguyên lý đồng nhất thứ nguyên), và đối số của các hàm siêu việt như $\sin$, $\cos$, $e^x$, $\ln x$ phải <strong>không có thứ nguyên</strong>.</p>
+
+    <div class="derivation-box">
+      <div class="derivation-title">Suy luận từng bước: Suy ra chu kỳ con lắc đơn bằng phân tích thứ nguyên</div>
+      <ol class="step-list">
+        <li>Giả sử chu kỳ $T$ (thứ nguyên $[\text{T}^1]$) chỉ phụ thuộc vào khối lượng $m$ ($[\text{M}^1]$), chiều dài $\ell$ ($[\text{L}^1]$) và gia tốc trọng trường $g$ ($[\text{L}^1\text{T}^{-2}]$) theo dạng tích lũy thừa:
+        $$T = C\,m^\alpha \ell^\beta g^\gamma$$
+        trong đó $C$ là hằng số không thứ nguyên.</li>
+        <li>Viết phương trình cân bằng thứ nguyên cho hai vế:
+        $$[\text{M}^0 \text{L}^0 \text{T}^1] = [\text{M}^\alpha] [\text{L}^\beta] [\text{L}^\gamma \text{T}^{-2\gamma}] = \text{M}^\alpha \text{L}^{\beta + \gamma} \text{T}^{-2\gamma}$$</li>
+        <li>Đồng nhất số mũ của từng thứ nguyên cơ bản:
+        <ul>
+          <li>Với $[\text{T}]$: $-2\gamma = 1 \implies \gamma = -\frac{1}{2}$.</li>
+          <li>Với $[\text{L}]$: $\beta + \gamma = 0 \implies \beta = -\gamma = +\frac{1}{2}$.</li>
+          <li>Với $[\text{M}]$: $\alpha = 0$ (khối lượng biến mất hoàn toàn!).</li>
+        </ul></li>
+        <li>Thay trở lại ta thu được ngay quy luật tỉ lệ chính xác:
+        $$T = C\sqrt{\frac{\ell}{g}}$$
+        (phân tích vi phân dao động nhỏ cho $C = 2\pi$). Lưu ý rằng phân tích thứ nguyên không tìm được hằng số $C$ không thứ nguyên, nhưng nó chỉ ra ngay rằng chu kỳ không phụ thuộc khối lượng $m$, tăng theo căn bậc hai chiều dài $\ell$ và giảm theo căn bậc hai gia tốc trọng trường $g$.</li>
+      </ol>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Đại lượng vật lý</th>
+          <th>Thứ nguyên</th>
+          <th>Đơn vị SI</th>
+          <th>Lưu ý kiểm tra nhanh</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Vận tốc / Tốc độ</td>
+          <td>$\text{L}\cdot\text{T}^{-1}$</td>
+          <td>$\text{m/s}$</td>
+          <td>Tần số góc $\omega = 2\pi/T$ có thứ nguyên $\text{T}^{-1}$ ($\text{rad/s}$)</td>
+        </tr>
+        <tr>
+          <td>Gia tốc</td>
+          <td>$\text{L}\cdot\text{T}^{-2}$</td>
+          <td>$\text{m/s}^2$</td>
+          <td>Cùng thứ nguyên với $v^2/r$ và $F/m$</td>
+        </tr>
+        <tr>
+          <td>Lực / Trọng lực</td>
+          <td>$\text{M}\cdot\text{L}\cdot\text{T}^{-2}$</td>
+          <td>$\text{N} = \text{kg}\cdot\text{m/s}^2$</td>
+          <td>Mômen lực $\boldsymbol{\tau} = \mathbf{r} \times \mathbf{F}$ có thứ nguyên $\text{M}\cdot\text{L}^2\cdot\text{T}^{-2}$</td>
+        </tr>
+        <tr>
+          <td>Công / Động năng / Nhiệt lượng</td>
+          <td>$\text{M}\cdot\text{L}^2\cdot\text{T}^{-2}$</td>
+          <td>$\text{J} = \text{N}\cdot\text{m}$</td>
+          <td>Cũng chính là thứ nguyên của mômen lực, nhưng khác bản chất vật lý</td>
+        </tr>
+        <tr>
+          <td>Áp suất / Mật độ năng lượng</td>
+          <td>$\text{M}\cdot\text{L}^{-1}\cdot\text{T}^{-2}$</td>
+          <td>$\text{Pa} = \text{N/m}^2 = \text{J/m}^3$</td>
+          <td>Giúp kiểm tra ngay tính nhất quán của phương trình Bernoulli</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ==================== MỤC 4 ==================== -->
+  <section id="sec4">
+    <h2>4. Giải Phẫu Nguyên Lý Kỹ Thuật Đo Lường &amp; Cảm Biến Hiện Đại</h2>
+
+    <div class="app-anatomy">
+      <div class="app-title">Giải phẫu Kỹ thuật: Cảm Biến Biến Dạng Điện Trở (Strain Gauge) &amp; Cầu Wheatstone</div>
+      <p>Trong kỹ thuật cơ khí, hàng không và y sinh (cân lực, cảm biến áp suất, đo ứng suất khung cầu/máy bay), làm sao người ta đo được độ giãn dài cực nhỏ $\Delta L / L \sim 10^{-6}$ của vật rắn?</p>
+      <div class="chain-flow">
+        <span class="chain-node">1. Ứng suất cơ học ($\sigma = F/A$)</span>
+        <span class="chain-arrow">→</span>
+        <span class="chain-node">2. Biến dạng $\varepsilon = \Delta L / L$</span>
+        <span class="chain-arrow">→</span>
+        <span class="chain-node">3. Thay đổi điện trở $\Delta R / R = G_f\,\varepsilon$</span>
+        <span class="chain-arrow">→</span>
+        <span class="chain-node">4. Cầu Wheatstone khuếch đại vi sai</span>
+      </div>
+      <ul>
+        <li><strong>Cơ chế vật lý từ điện trở suất:</strong> Điện trở dây dẫn kim loại là $R = \rho \frac{L}{A}$. Khi thanh kim loại bị kéo giãn thêm $\Delta L$, chiều dài tăng nhưng tiết diện $A = \pi r^2$ thu hẹp theo hệ số Poisson $\nu_p$ ($\frac{\Delta A}{A} = -2\nu_p \frac{\Delta L}{L}$). Lấy vi phân $\ln R = \ln\rho + \ln L - \ln A$, ta thu được <em>hệ số gauge</em> $G_f = \frac{\Delta R / R}{\Delta L / L} \approx 1 + 2\nu_p + \frac{\Delta\rho/\rho}{\varepsilon}$ (thường $\approx 2.0$ với hợp kim Constantan).</li>
+        <li><strong>Vì sao dùng mạch cầu Wheatstone thay vì đo trực tiếp $\Delta R$?</strong> Vì $\Delta R$ chỉ cỡ vài phần triệu của $R$, dễ bị trôi theo nhiệt độ môi trường. Mạch cầu bốn nhánh đặt các strain gauge đối xứng giúp triệt tiêu sai số nhiệt độ chung và biến sự thay đổi điện trở vi mô thành hiệu điện thế ra tỉ lệ tuyến tính dễ khuếch đại chính xác.</li>
+      </ul>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Chương 1 (Phần 1A — Phiên bản Nâng cấp Sư phạm &amp; Tương tác)
+</footer>
+
+<script>
+  // Normal random helper (Box-Muller)
+  function randNormal(mean = 0, std = 1) {
+    let u = 0, v = 0;
+    while (u === 0) u = Math.random();
+    while (v === 0) v = Math.random();
+    return mean + std * Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
+  }
+
+  function resetMeasureLab() {
+    document.getElementById('sl-N').value = 25;
+    document.getElementById('sl-sigma').value = 2.5;
+    document.getElementById('sl-sys').value = 0.0;
+    runMeasurements();
+  }
+
+  function runMeasurements() {
+    const N = parseInt(document.getElementById('sl-N').value, 10);
+    const sigma = parseFloat(document.getElementById('sl-sigma').value);
+    const sysErr = parseFloat(document.getElementById('sl-sys').value);
+
+    document.getElementById('lbl-N').textContent = N;
+    document.getElementById('lbl-sigma').textContent = sigma.toFixed(2);
+    document.getElementById('lbl-sys').textContent = (sysErr >= 0 ? '+' : '') + sysErr.toFixed(2);
+
+    const trueVal = 100.0;
+    const samples = [];
+    for (let i = 0; i < N; i++) {
+      samples.push(trueVal + sysErr + randNormal(0, sigma));
+    }
+
+    const meanVal = samples.reduce((a, b) => a + b, 0) / N;
+    const stdMean = sigma / Math.sqrt(N);
+
+    const canvas = document.getElementById('measure-canvas');
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    const padL = 55, padR = 25, padT = 24, padB = 34;
+    const w = canvas.width - padL - padR;
+    const h = canvas.height - padT - padB;
+    const yCenter = padT + h / 2;
+    const scaleY = h / 20; // ±10 mm range around 100 mm
+
+    // Grid & true value line
+    ctx.strokeStyle = '#cbd5e1';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(padL, padT, w, h);
+
+    ctx.strokeStyle = '#16a34a';
+    ctx.setLineDash([5, 4]);
+    ctx.beginPath();
+    ctx.moveTo(padL, yCenter);
+    ctx.lineTo(padL + w, yCenter);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    ctx.fillStyle = '#15803d';
+    ctx.font = 'bold 10.5px sans-serif';
+    ctx.fillText('Giá trị thực = 100.00 mm', padL + 8, yCenter - 6);
+
+    // Plot samples
+    ctx.fillStyle = 'rgba(29, 78, 216, 0.65)';
+    for (let i = 0; i < N; i++) {
+      const px = padL + ((i + 0.5) / N) * w;
+      const diff = samples[i] - trueVal;
+      const py = Math.max(padT + 4, Math.min(padT + h - 4, yCenter - diff * scaleY));
+      ctx.beginPath();
+      ctx.arc(px, py, N > 150 ? 2 : 3.2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Plot sample mean line
+    const meanDiff = meanVal - trueVal;
+    const meanY = Math.max(padT + 4, Math.min(padT + h - 4, yCenter - meanDiff * scaleY));
+    ctx.strokeStyle = '#dc2626';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(padL, meanY);
+    ctx.lineTo(padL + w, meanY);
+    ctx.stroke();
+
+    ctx.fillStyle = '#0f172a';
+    ctx.font = '10.5px sans-serif';
+    ctx.fillText('Lần đo i = 1 → N', padL + w / 2 - 35, canvas.height - 10);
+    ctx.fillText('+10mm', 12, padT + 8);
+    ctx.fillText('100mm', 10, yCenter + 4);
+    ctx.fillText('-10mm', 12, padT + h);
+
+    document.getElementById('measure-output').innerHTML =
+      `<strong>Kết quả thống kê phép đo:</strong> Giá trị trung bình $\\bar{L} = ${meanVal.toFixed(2)}\\text{ mm}$ &nbsp;|&nbsp; ` +
+      `Độ bất định ngẫu nhiên của trung bình $u(\\bar{L}) = \\sigma/\\sqrt{N} = \\pm ${stdMean.toFixed(2)}\\text{ mm}$ &nbsp;|&nbsp; ` +
+      `Sai số hệ thống hiện tại: <strong>${(sysErr >= 0 ? '+' : '') + sysErr.toFixed(2)} mm</strong>.`;
+
+    if (window.MathJax && MathJax.typesetPromise) {
+      MathJax.typesetPromise([document.getElementById('measure-output')]);
+    }
+  }
+
+  window.addEventListener('DOMContentLoaded', runMeasurements);
+</script>
+
+</body>
+</html>

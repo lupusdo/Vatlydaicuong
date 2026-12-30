@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chương 01: Động học Chất điểm (1D, 2D &amp; 3D) | Giáo trình Vật lý Đại cương 36 Chương</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlClass: 'tex2jax_ignore',
+        processHtmlClass: 'tex2jax_process'
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --primary: #1a365d;
+      --secondary: #2b6cb0;
+      --accent: #dd6b20;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --box-info: #ebf8ff;
+      --box-warn: #fffaf0;
+      --box-proof: #f0fdf4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.72;
+      color: var(--text);
+      background-color: var(--bg);
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #fff;
+      padding: 2.2rem 1.5rem;
+      border-bottom: 4px solid var(--accent);
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 1.2rem 1.2rem 3rem;
+    }
+    header .container { padding: 0; }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.6rem;
+    }
+    h1 {
+      margin: 0.2rem 0 0.6rem;
+      font-size: 1.95rem;
+      line-height: 1.3;
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 1.02rem;
+      opacity: 0.92;
+    }
+    nav.toc {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.4rem;
+      margin: 1.4rem 0 2rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    nav.toc h2 {
+      margin: 0 0 0.6rem;
+      font-size: 1.08rem;
+      color: var(--primary);
+      border: none;
+      padding: 0;
+    }
+    nav.toc ul {
+      margin: 0;
+      padding-left: 1.2rem;
+      columns: 2;
+      column-gap: 2rem;
+    }
+    nav.toc li { margin-bottom: 0.35rem; }
+    nav.toc a {
+      color: var(--secondary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav.toc a:hover { text-decoration: underline; }
+    section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.6rem 1.8rem;
+      margin-bottom: 1.6rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    h2 {
+      color: var(--primary);
+      font-size: 1.42rem;
+      margin-top: 0;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    h3 {
+      color: var(--secondary);
+      font-size: 1.16rem;
+      margin-top: 1.4rem;
+      margin-bottom: 0.5rem;
+    }
+    .formula-block {
+      background: #f1f5f9;
+      border-left: 4px solid var(--secondary);
+      padding: 0.85rem 1.1rem;
+      margin: 1rem 0;
+      border-radius: 0 8px 8px 0;
+      overflow-x: auto;
+    }
+    .callout {
+      padding: 1rem 1.2rem;
+      border-radius: 8px;
+      margin: 1.1rem 0;
+      border-left: 4px solid;
+    }
+    .callout-info {
+      background: var(--box-info);
+      border-color: #3182ce;
+    }
+    .callout-warn {
+      background: var(--box-warn);
+      border-color: var(--accent);
+    }
+    .callout-proof {
+      background: var(--box-proof);
+      border-color: #2f855a;
+    }
+    .callout-title {
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      display: block;
+      color: var(--primary);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.1rem 0;
+      font-size: 0.95rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.65rem 0.8rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #edf2f7;
+      color: var(--primary);
+      font-weight: 700;
+    }
+    tr:nth-child(even) td { background: #f8fafc; }
+    figure {
+      margin: 1.4rem 0;
+      padding: 1rem;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-align: center;
+    }
+    figcaption {
+      margin-top: 0.7rem;
+      font-size: 0.92rem;
+      color: var(--muted);
+      text-align: left;
+    }
+    svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 1.5rem 1rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+    @media (max-width: 680px) {
+      nav.toc ul { columns: 1; }
+      section { padding: 1.2rem 1.1rem; }
+      h1 { font-size: 1.55rem; }
+    }
+  
+    :root { --box-deep: #faf5ff; --box-example: #fffbeb; }
+    .callout-deep { background: var(--box-deep); border-color: #805ad5; }
+    .callout-example { background: var(--box-example); border-color: #d69e0e; }
+    .callout-deep .callout-title { color: #553c9a; }
+    .callout-example .callout-title { color: #744210; }
+    .callout ol, .callout ul { margin: 0.4rem 0 0.4rem; padding-left: 1.3rem; }
+    .callout li { margin-bottom: 0.3rem; }
+    .callout p { margin: 0.5rem 0; }
+    .callout .formula-block { background: rgba(255,255,255,0.7); }
+    svg text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+    .sr-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+    @media print {
+      body { background: #fff; }
+      section, figure, .callout, table { break-inside: avoid; box-shadow: none; }
+    }
+  
+    :root { --box-discover: #ecfeff; }
+    .callout-discover { background: var(--box-discover); border-color: #0891b2; }
+    .callout-discover .callout-title { color: #0e7490; }
+    figure.widget { background: #f0f9ff; border-color: #7dd3fc; }
+    .controls { display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; justify-content: center; margin: 0.8rem 0 0.4rem; font-size: 0.92rem; }
+    .controls label { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; justify-content: center; }
+    .controls input[type=range] { width: 170px; accent-color: #2b6cb0; }
+    .readout { background: #fff; border: 1px solid #bae6fd; border-radius: 8px; padding: 0.55rem 0.8rem; margin: 0.4rem auto; font-size: 0.93rem; text-align: left; line-height: 1.6; }
+    @media print { .controls { display: none; } }
+  </style>
+</head>
+<body class="tex2jax_process">
+
+<!-- Mũi tên dùng chung cho các hình SVG mới -->
+<svg class="sr-defs" aria-hidden="true" focusable="false">
+  <defs>
+    <marker id="m-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2b6cb0"/></marker>
+    <marker id="m-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2f855a"/></marker>
+    <marker id="m-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#dd6b20"/></marker>
+    <marker id="m-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/></marker>
+    <marker id="m-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#6b46c1"/></marker>
+    <marker id="m-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/></marker>
+    <marker id="m-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1a365d"/></marker>
+  </defs>
+</svg>
+
+<header>
+  <div class="container">
+    <span class="badge">PHẦN I: CƠ HỌC CỔ ĐIỂN &amp; VẬT RẮN • CHƯƠNG 01</span>
+    <h1>Chương 01: Động học Chất điểm (1D, 2D &amp; 3D)</h1>
+    <p class="subtitle">Mô tả hình học chuyển động trong không – thời gian cổ điển, giải tích vi tích phân quỹ đạo, chuyển động ném xiên, chuyển động tròn và biến đổi vận tốc Galilei.</p>
+  </div>
+</header>
+
+<div class="container">
+
+  <nav class="toc">
+    <h2>Mục lục nội dung Chương 01</h2>
+    <ul>
+      <li><a href="#sec1">1. Bản chất vật lý &amp; Hệ quy chiếu</a></li>
+      <li><a href="#sec2">2. Vị trí, Độ dịch chuyển &amp; Quãng đường</a></li>
+      <li><a href="#sec3">3. Vận tốc &amp; Gia tốc tức thời (Giải tích 1D–3D)</a></li>
+      <li><a href="#sec4">4. Chuyển động thẳng biến đổi đều &amp; Rơi tự do</a></li>
+      <li><a href="#sec5">5. Chuyển động ném xiên trong trọng trường đều</a></li>
+      <li><a href="#sec6">6. Chuyển động tròn &amp; Gia tốc tiếp tuyến – Pháp tuyến</a></li>
+      <li><a href="#sec7">7. Chuyển động tương đối &amp; Biến đổi Galilei</a></li>
+      <li><a href="#sec8">8. Bối cảnh lịch sử &amp; Ứng dụng kỹ thuật</a></li>
+      <li><a href="#sec9">9. Bảng Tổng hợp Công thức Chương 01</a></li>
+    </ul>
+  </nav>
+
+  <!-- MỤC 1 -->
+  <section id="sec1">
+    <h2>1. Bản chất vật lý &amp; Hệ quy chiếu</h2>
+    <p><strong>Động học (Kinematics)</strong> là nhánh mở đầu của Cơ học nghiên cứu cách thức chuyển động của vật thể theo không gian và thời gian mà <em>chưa xét đến nguyên nhân gây ra chuyển động</em> (lực hay tương tác). Để mô tả định lượng mọi chuyển động, ta thiết lập ba khái niệm nền tảng:</p>
+    <ul>
+      <li><strong>Chất điểm (Particle):</strong> Một mô hình lý tưởng hóa trong đó kích thước hình học của vật rất nhỏ so với quy mô quỹ đạo khảo sát (ví dụ: Trái Đất chuyển động quanh Mặt Trời, hoặc một viên đạn bay trong không khí khi bỏ qua chuyển động tự quay). Toàn bộ khối lượng được xem như tập trung tại một điểm hình học.</li>
+      <li><strong>Hệ quy chiếu (Reference Frame):</strong> Gồm một vật làm mốc gắn với hệ trục tọa độ không gian (thường là hệ tọa độ Descartes vuông góc $Oxyz$) và một đồng hồ đo thời gian $t$. Chuyển động có tính <em>tương đối</em>: một hành khách ngồi yên trên tàu hỏa so với toa tàu nhưng lại chuyển động với tốc độ lớn so với sân ga.</li>
+      <li><strong>Không gian và Thời gian Newton:</strong> Trong giới hạn tốc độ thấp ($v \ll c$, với $c \approx 2.998 \times 10^8\text{ m/s}$), không gian tuân theo hình học Euclid ba chiều và thời gian $t$ trôi đều phổ quát, đồng nhất trong mọi hệ quy chiếu.</li>
+    </ul>
+
+    <div class="callout callout-discover">
+      <span class="callout-title">Khám phá: một quả bóng rơi, hai cách mô tả</span>
+      <p>Trên một toa tàu chạy thẳng đều, hành khách thả quả bóng từ độ cao $2\text{ m}$: bóng rơi thẳng xuống chân. Người đứng ở sân ga nhìn qua cửa kính lại thấy bóng đi theo một <em>đường cong</em>. Ai đúng? Cả hai đều đúng, nhưng họ nói về chuyển động <em>so với</em> những vật mốc khác nhau. Từ một thí nghiệm đơn giản ta rút ra ba bài học:</p>
+      <ol>
+        <li><strong>Chuyển động mang tính tương đối</strong>: câu hỏi "vật đi đường nào, nhanh bao nhiêu" chỉ có nghĩa khi nói rõ vật mốc, tức hệ quy chiếu.</li>
+        <li>Để mô tả bằng số cần một <strong>hệ tọa độ</strong> (thước) và một <strong>đồng hồ</strong>.</li>
+        <li>Hai mô tả khác nhau nhưng liên hệ với nhau bằng một quy tắc chuyển đổi chính xác, sẽ được xây dựng ở mục 7.</li>
+      </ol>
+      <p>Hãy kéo thanh trượt tốc độ tàu trong mô phỏng sau và so sánh hai cách nhìn.</p>
+    </div>
+
+    <figure class="widget" id="a1">
+      <svg viewBox="0 0 680 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Quả bóng rơi trong toa tàu quan sát từ toa và từ mặt đất">
+        <text x="14" y="18" font-size="13" font-weight="bold" fill="#1a365d">A. Người trong toa tàu: bóng rơi thẳng</text>
+        <text x="352" y="18" font-size="13" font-weight="bold" fill="#1a365d">B. Người trên sân ga: bóng đi theo parabol</text>
+        <line x1="330" y1="26" x2="330" y2="244" stroke="#cbd5e1" stroke-dasharray="4,4"/>
+        <rect x="50" y="24" width="230" height="196" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+        <polyline id="a1lp" points="" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>
+        <g fill="#fb923c" stroke="#9a3412" stroke-width="1.5">
+          <circle id="a1l0" r="6"/><circle id="a1l1" r="6"/><circle id="a1l2" r="6"/><circle id="a1l3" r="6"/><circle id="a1l4" r="6"/><circle id="a1l5" r="6"/><circle id="a1l6" r="6"/>
+        </g>
+        <line x1="340" y1="222" x2="670" y2="222" stroke="#94a3b8" stroke-width="2"/>
+        <rect x="350" y="24" width="160" height="196" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,4"/>
+        <rect id="a1train" x="350" y="24" width="160" height="196" fill="#f1f5f9" fill-opacity="0.6" stroke="#64748b" stroke-width="2"/>
+        <polyline id="a1gp" points="" fill="none" stroke="#2b6cb0" stroke-width="1.5"/>
+        <g fill="#fb923c" stroke="#9a3412" stroke-width="1.5">
+          <circle id="a1g0" r="6"/><circle id="a1g1" r="6"/><circle id="a1g2" r="6"/><circle id="a1g3" r="6"/><circle id="a1g4" r="6"/><circle id="a1g5" r="6"/><circle id="a1g6" r="6"/>
+        </g>
+        <text x="352" y="240" font-size="11" fill="#475569">Nét đứng = toa tàu lúc thả; nét liền = lúc bóng chạm sàn (tỉ lệ ngang nén)</text>
+      </svg>
+      <div class="controls">
+        <label>Tốc độ tàu so với đất V = <output id="a1Vo">15</output> m/s (<output id="a1kmh">54</output> km/h) <input type="range" id="a1V" min="0" max="30" step="1" value="15"></label>
+      </div>
+      <div class="readout" id="a1out"></div>
+      <figcaption><strong>Hình 1.1 (tương tác):</strong> Bóng thả từ độ cao $2\text{ m}$ (các chấm cách nhau những khoảng thời gian bằng nhau). Đặt $V=0$ rồi tăng dần: trong toa bóng luôn rơi thẳng; trên mặt đất bóng vẽ parabol. <em>Hãy thử:</em> thời gian rơi có phụ thuộc $V$ không?</figcaption>
+    </figure>
+    <div class="callout callout-warn">
+      <span class="callout-title">Chuẩn hóa ký hiệu theo Hệ thống 36 Chương</span>
+      Để tránh nhầm lẫn xuyên suốt giáo trình, vận tốc ký hiệu là $\vec{v}$ (đơn vị $\text{m/s}$), vectơ vị trí là $\vec{r}$ ($\text{m}$), độ dịch chuyển là $\Delta\vec{r}$ ($\text{m}$), quãng đường đi được là $s$ ($\text{m}$), và gia tốc là $\vec{a}$ ($\text{m/s}^2$).
+    </div>
+    <div class="callout callout-deep">
+      <span class="callout-title">Phân tích sâu: khi nào được phép coi vật là chất điểm?</span>
+      <ul>
+        <li>Tiêu chí không phải là "vật nhỏ" theo nghĩa tuyệt đối mà là <strong>kích thước vật rất nhỏ so với quy mô chuyển động đang khảo sát</strong>, đồng thời có thể bỏ qua sự tự quay và biến dạng của vật.</li>
+        <li><strong>Ví dụ so sánh:</strong> khi tính chuyển động của Trái Đất quanh Mặt Trời, tỉ số bán kính Trái Đất trên bán kính quỹ đạo là $\dfrac{6.4\times10^{3}\text{ km}}{1.5\times10^{8}\text{ km}}\approx4\times10^{-5}$, rất nhỏ, nên coi là chất điểm. Nhưng nếu hỏi vì sao có ngày và đêm thì sự tự quay là then chốt, Trái Đất <em>không</em> còn là chất điểm.</li>
+        <li><strong>Chuyển động tịnh tiến:</strong> khi mọi điểm của vật có cùng quỹ đạo (như thùng xe chạy thẳng), chỉ cần theo dõi một điểm đại diện (khối tâm), nên có thể coi vật là chất điểm dù kích thước lớn.</li>
+      </ul>
+    </div>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">Phân tích sâu: điều kiện $v \ll c$ có nghĩa là gì?</span>
+      Cơ học Newton là xấp xỉ của thuyết tương đối khi tốc độ thấp. Sai khác tương đối giữa hai lý thuyết cỡ $\dfrac{v^2}{2c^2}$. Với máy bay phản lực bay $300\text{ m/s}$: $\dfrac{(300)^2}{2\times(3\times10^8)^2}=\dfrac{9\times10^{4}}{1.8\times10^{17}}\approx5\times10^{-13}$, nhỏ hơn mọi sai số đo cơ học. Vì thế giả thiết thời gian tuyệt đối của Newton đủ chính xác cho kỹ thuật thông thường, và chỉ phải thay khi $v$ tiến gần $c$ (Chương 28).
+    </div>
+  </section>
+
+  <!-- MỤC 2 -->
+  <section id="sec2">
+    <h2>2. Vị trí, Độ dịch chuyển &amp; Quãng đường</h2>
+    <div class="callout callout-discover">
+      <span class="callout-title">Khám phá: cần bao nhiêu con số để nói "vật ở đâu"?</span>
+      <p>Một viên bi trên máng thẳng: chỉ cần <em>một</em> số (khoảng cách tới điểm gốc, kèm dấu để biết bên nào). Một con kiến trên mặt bàn: cần <em>hai</em> số. Một con ruồi trong phòng: cần <em>ba</em> số. Số con số cần thiết chính là số chiều của không gian chuyển động.</p>
+      <p>Nhưng khoảng cách tới gốc vẫn chưa đủ: "cách gốc $5\text{ m}$" có vô số vị trí. Ta còn cần <em>hướng</em>. Đại lượng có cả độ lớn và hướng gọi là <strong>vectơ</strong>, nên vị trí được mô tả bằng một vectơ $\vec r$ kể từ gốc tọa độ.</p>
+    </div>
+    <p>Trong hệ tọa độ Descartes $Oxyz$ với bộ ba vectơ đơn vị trực chuẩn $(\hat{i}, \hat{j}, \hat{k})$, vị trí của chất điểm tại thời điểm $t$ được xác định bởi <strong>vectơ vị trí</strong> $\vec{r}(t)$:</p>
+    <div class="formula-block">
+      $$\vec{r}(t) = x(t)\,\hat{i} + y(t)\,\hat{j} + z(t)\,\hat{k}$$
+    </div>
+
+    <figure>
+      <svg viewBox="0 0 680 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hệ tọa độ Descartes ba chiều, vectơ vị trí và các thành phần">
+        <!-- box edges (dashed) -->
+        <g stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="5,4" fill="none">
+          <line x1="160" y1="240" x2="325" y2="240"/>
+          <line x1="160" y1="240" x2="160" y2="140"/>
+          <line x1="385" y1="200" x2="325" y2="240"/>
+          <line x1="385" y1="200" x2="385" y2="100"/>
+          <line x1="220" y1="100" x2="160" y2="140"/>
+          <line x1="220" y1="100" x2="385" y2="100"/>
+          <line x1="325" y1="240" x2="325" y2="140"/>
+          <line x1="160" y1="140" x2="325" y2="140"/>
+          <line x1="385" y1="100" x2="325" y2="140"/>
+        </g>
+        <!-- axes -->
+        <line x1="220" y1="200" x2="82" y2="292" stroke="#475569" stroke-width="2" marker-end="url(#m-gray)"/>
+        <line x1="220" y1="200" x2="500" y2="200" stroke="#475569" stroke-width="2" marker-end="url(#m-gray)"/>
+        <line x1="220" y1="200" x2="220" y2="22" stroke="#475569" stroke-width="2" marker-end="url(#m-gray)"/>
+        <text x="64" y="300" font-size="15" font-weight="bold" fill="#334155">x</text>
+        <text x="508" y="205" font-size="15" font-weight="bold" fill="#334155">y</text>
+        <text x="228" y="26" font-size="15" font-weight="bold" fill="#334155">z</text>
+        <text x="200" y="216" font-size="14" font-weight="bold" fill="#334155">O</text>
+        <!-- unit vectors -->
+        <line x1="220" y1="200" x2="190" y2="220" stroke="#dd6b20" stroke-width="3" marker-end="url(#m-orange)"/>
+        <line x1="220" y1="200" x2="275" y2="200" stroke="#dd6b20" stroke-width="3" marker-end="url(#m-orange)"/>
+        <line x1="220" y1="200" x2="220" y2="150" stroke="#dd6b20" stroke-width="3" marker-end="url(#m-orange)"/>
+        <text x="168" y="226" font-size="14" font-weight="bold" fill="#c05621">î</text>
+        <text x="266" y="192" font-size="14" font-weight="bold" fill="#c05621">ĵ</text>
+        <text x="204" y="158" font-size="14" font-weight="bold" fill="#c05621">k̂</text>
+        <!-- r vector -->
+        <line x1="220" y1="200" x2="320" y2="143" stroke="#2b6cb0" stroke-width="3.2" marker-end="url(#m-blue)"/>
+        <circle cx="325" cy="140" r="5" fill="#1a365d"/>
+        <text x="334" y="134" font-size="14" font-weight="bold" fill="#1a365d">P(2; 3; 2) m</text>
+        <text x="262" y="158" font-size="14" font-weight="bold" fill="#1a365d">r</text>
+        <!-- component labels -->
+        <text x="112" y="196" font-size="13" font-weight="bold" fill="#475569">x = 2 m</text>
+        <text x="330" y="262" font-size="13" font-weight="bold" fill="#475569">y = 3 m</text>
+        <text x="392" y="156" font-size="13" font-weight="bold" fill="#475569">z = 2 m</text>
+        <text x="440" y="60" font-size="13" fill="#1e293b">r = 2î + 3ĵ + 2k̂ (m)</text>
+        <text x="440" y="82" font-size="13" fill="#1e293b">|r| = √(2² + 3² + 2²) = √17 ≈ 4.12 m</text>
+      </svg>
+      <figcaption><strong>Hình 1.2:</strong> Hệ tọa độ Descartes $Oxyz$ và vectơ vị trí $\vec{r}$ của điểm $P(2;3;2)$ (đơn vị m). Các vectơ đơn vị $\hat{i},\hat{j},\hat{k}$ (màu cam) có độ dài 1 và vuông góc nhau; hộp nét đứt chỉ ba hình chiếu của $P$ lên các trục.</figcaption>
+    </figure>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">Phân tích sâu: các thành phần và độ lớn của vectơ vị trí</span>
+      <ul>
+        <li><strong>Thành phần là hình chiếu:</strong> $x=\vec{r}\cdot\hat{i}$, $y=\vec{r}\cdot\hat{j}$, $z=\vec{r}\cdot\hat{k}$, vì $\hat{i},\hat{j},\hat{k}$ trực chuẩn ($\hat{i}\cdot\hat{i}=1$, $\hat{i}\cdot\hat{j}=0$, ...).</li>
+        <li><strong>Độ lớn:</strong> áp dụng định lý Pythagoras hai lần (một lần trong mặt phẳng $Oxy$, một lần với trục $z$): $\|\vec{r}\| = \sqrt{x^2+y^2+z^2}$. Với $P(2;3;2)$: $\sqrt{4+9+4}=\sqrt{17}\approx4.12\text{ m}$.</li>
+        <li><strong>Phụ thuộc gốc tọa độ:</strong> $\vec{r}$ thay đổi khi dời gốc $O$, nhưng độ dịch chuyển $\Delta\vec{r}=\vec{r}_2-\vec{r}_1$ thì <em>không</em> đổi vì là hiệu hai vectơ cùng gốc. Vật lý chỉ quan tâm các đại lượng loại này.</li>
+        <li><strong>Ý nghĩa then chốt:</strong> chuyển động 3D chính là ba chuyển động 1D $x(t),y(t),z(t)$ chạy song song; đây là cơ sở của nguyên lý độc lập ở mục 5.</li>
+      </ul>
+    </div>
+
+    <div class="callout callout-example">
+      <span class="callout-title">Ví dụ 1.1: Độ dịch chuyển trong mặt phẳng</span>
+      Chất điểm đi từ $P_1(1;2)$ đến $P_2(4;6)$ (đơn vị m). Khi đó $\Delta\vec{r}=(4-1)\hat{i}+(6-2)\hat{j}=3\hat{i}+4\hat{j}$, nên $\|\Delta\vec{r}\|=\sqrt{3^2+4^2}=5\text{ m}$. Nếu chất điểm đi theo một cung cong dài $7\text{ m}$ thì $s=7\text{ m}\ge5\text{ m}$, phù hợp bất đẳng thức $\|\Delta\vec{r}\|\le s$.
+    </div>
+    <p>Tập hợp các điểm đầu mút của vectơ $\vec{r}(t)$ khi $t$ biến thiên liên tục tạo thành đường cong gọi là <strong>quỹ đạo (trajectory)</strong>. Khi chất điểm di chuyển từ vị trí $\vec{r}_1 = \vec{r}(t_1)$ đến $\vec{r}_2 = \vec{r}(t_2)$ trong khoảng thời gian $\Delta t = t_2 - t_1$:</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Tiêu chí so sánh</th>
+          <th>Độ dịch chuyển ($\Delta\vec{r}$)</th>
+          <th>Quãng đường đi được ($s$)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Bản chất toán học</strong></td>
+          <td>Đại lượng <strong>vectơ</strong>: $\Delta\vec{r} = \vec{r}_2 - \vec{r}_1$</td>
+          <td>Đại lượng <strong>vô hướng không âm</strong>: $s = \int_{t_1}^{t_2} \|\vec{v}(t)\|\,dt \ge 0$</td>
+        </tr>
+        <tr>
+          <td><strong>Sự phụ thuộc quỹ đạo</strong></td>
+          <td>Chỉ phụ thuộc điểm đầu và điểm cuối.</td>
+          <td>Phụ thuộc toàn bộ hình dạng đường đi thực tế.</td>
+        </tr>
+        <tr>
+          <td><strong>Quan hệ độ lớn</strong></td>
+          <td colspan="2">Luôn thỏa mãn bất đẳng thức tam giác: $\|\Delta\vec{r}\| \le s$. Dấu bằng chỉ xảy ra khi chất điểm chuyển động thẳng không đổi chiều.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <figure>
+      <svg viewBox="0 0 680 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vectơ vị trí, độ dịch chuyển và vectơ vận tốc tiếp tuyến">
+        <defs>
+          <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#2b6cb0"/>
+          </marker>
+          <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#dd6b20"/>
+          </marker>
+          <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#2f855a"/>
+          </marker>
+          <marker id="arr-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+          </marker>
+        </defs>
+        <line x1="60" y1="265" x2="620" y2="265" stroke="#475569" stroke-width="2" marker-end="url(#arr-axis)"/>
+        <line x1="80" y1="285" x2="80" y2="25" stroke="#475569" stroke-width="2" marker-end="url(#arr-axis)"/>
+        <text x="628" y="270" font-size="15" font-weight="bold" fill="#334155">x</text>
+        <text x="64" y="28" font-size="15" font-weight="bold" fill="#334155">y</text>
+        <text x="62" y="283" font-size="15" font-weight="bold" fill="#334155">O</text>
+
+        <path d="M 140 225 C 210 90, 390 60, 540 165" fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="6,5"/>
+        <text x="345" y="78" font-size="13" fill="#475569" font-style="italic">Quỹ đạo chuyển động (s)</text>
+
+        <line x1="80" y1="265" x2="215" y2="142" stroke="#2b6cb0" stroke-width="2.3" marker-end="url(#arr-blue)"/>
+        <line x1="80" y1="265" x2="455" y2="122" stroke="#2b6cb0" stroke-width="2.3" marker-end="url(#arr-blue)"/>
+        <text x="125" y="192" font-size="15" font-weight="bold" fill="#1a365d">r(t₁)</text>
+        <text x="275" y="212" font-size="15" font-weight="bold" fill="#1a365d">r(t₂)</text>
+
+        <line x1="218" y1="140" x2="452" y2="120" stroke="#dd6b20" stroke-width="2.6" marker-end="url(#arr-orange)"/>
+        <text x="315" y="120" font-size="15" font-weight="bold" fill="#c05621">Δr = r(t₂) − r(t₁)</text>
+
+        <line x1="218" y1="140" x2="310" y2="62" stroke="#2f855a" stroke-width="2.4" marker-end="url(#arr-green)"/>
+        <text x="242" y="62" font-size="14" font-weight="bold" fill="#22543d">v(t₁) (tiếp tuyến quỹ đạo)</text>
+
+        <circle cx="218" cy="140" r="5" fill="#1a365d"/>
+        <text x="195" y="130" font-size="14" font-weight="bold" fill="#1e293b">P₁</text>
+        <circle cx="458" cy="120" r="5" fill="#1a365d"/>
+        <text x="466" y="116" font-size="14" font-weight="bold" fill="#1e293b">P₂</text>
+      </svg>
+      <figcaption><strong>Hình 1.3:</strong> Quan hệ hình học giữa vectơ vị trí $\vec{r}(t_1), \vec{r}(t_2)$, vectơ độ dịch chuyển $\Delta\vec{r}$ (dây cung) và vectơ vận tốc tức thời $\vec{v}(t_1)$ (tiếp tuyến với quỹ đạo tại $P_1$).</figcaption>
+    </figure>
+
+    <figure>
+      <svg viewBox="0 0 680 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Quãng đường và độ dịch chuyển trên trục số">
+        <line x1="40" y1="120" x2="640" y2="120" stroke="#475569" stroke-width="2" marker-end="url(#m-gray)"/>
+        <g stroke="#475569" stroke-width="1.6">
+          <line x1="100" y1="114" x2="100" y2="126"/><line x1="190" y1="114" x2="190" y2="126"/><line x1="280" y1="114" x2="280" y2="126"/>
+          <line x1="370" y1="114" x2="370" y2="126"/><line x1="460" y1="114" x2="460" y2="126"/><line x1="550" y1="114" x2="550" y2="126"/>
+        </g>
+        <g font-size="13" fill="#334155" text-anchor="middle">
+          <text x="100" y="142">0</text><text x="190" y="142">1</text><text x="280" y="142">2</text>
+          <text x="370" y="142">3</text><text x="460" y="142">4</text><text x="550" y="142">5</text>
+        </g>
+        <text x="624" y="108" font-size="14" font-weight="bold" fill="#334155">x (m)</text>
+        <path d="M 100 112 Q 235 28 366 112" fill="none" stroke="#2b6cb0" stroke-width="3" marker-end="url(#m-blue)"/>
+        <text x="190" y="52" font-size="13" font-weight="bold" fill="#1a365d">đi phải 3 m</text>
+        <path d="M 370 128 Q 325 172 284 128" fill="none" stroke="#dd6b20" stroke-width="3" marker-end="url(#m-orange)"/>
+        <text x="296" y="178" font-size="13" font-weight="bold" fill="#c05621">quay lại 1 m</text>
+        <line x1="100" y1="200" x2="278" y2="200" stroke="#2f855a" stroke-width="3.2" marker-end="url(#m-green)"/>
+        <text x="96" y="192" font-size="13" font-weight="bold" fill="#22543d">Δx = +2 m</text>
+        <text x="410" y="58" font-size="13" fill="#1e293b">Quãng đường: s = 3 + 1 = 4 m</text>
+        <text x="410" y="78" font-size="13" fill="#1e293b">Độ dịch chuyển: Δx = 2 − 0 = +2 m</text>
+        <text x="410" y="98" font-size="13" font-weight="bold" fill="#1a365d">‖Δx‖ = 2 m &lt; s = 4 m</text>
+      </svg>
+      <figcaption><strong>Hình 1.4:</strong> Chất điểm đi từ $x=0$ đến $x=3\text{ m}$ rồi quay lại $x=2\text{ m}$. Độ dịch chuyển chỉ phụ thuộc điểm đầu và cuối, còn quãng đường cộng dồn toàn bộ đoạn đã đi.</figcaption>
+    </figure>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">Phân tích sâu: vận tốc trung bình và tốc độ trung bình khác nhau thế nào?</span>
+      <ul>
+        <li>Từ định nghĩa, $\vec{v}_{\text{tb}}=\dfrac{\Delta\vec{r}}{\Delta t}$ là <strong>vectơ</strong>, còn <strong>tốc độ trung bình</strong> là đại lượng vô hướng $\dfrac{s}{\Delta t}$. Chúng chỉ có cùng độ lớn khi chuyển động thẳng không đổi chiều.</li>
+        <li><strong>Ví dụ kinh điển:</strong> vận động viên chạy trọn một vòng $400\text{ m}$ trong $50\text{ s}$ trở về chỗ xuất phát: $\Delta\vec{r}=\vec{0}$ nên $\vec{v}_{\text{tb}}=\vec{0}$, nhưng tốc độ trung bình $=\dfrac{400}{50}=8\text{ m/s}$.</li>
+        <li><strong>Vì sao có $\|\Delta\vec{r}\|\le s$?</strong> Đoạn thẳng nối hai điểm là đường ngắn nhất giữa chúng (bất đẳng thức tam giác), còn quãng đường là độ dài đường thực tế đã đi.</li>
+      </ul>
+    </div>
+
+    <div class="callout callout-discover">
+      <span class="callout-title">Khám phá: chạy một vòng sân, bạn đã "đi" bao nhiêu mét?</span>
+      Chạy trọn một vòng sân $400\text{ m}$ rồi về đúng chỗ xuất phát: bạn đã chạy $400\text{ m}$ hay $0\text{ m}$? Cả hai đều đúng, vì ta có thể hỏi hai câu khác nhau: "đã đi qua bao nhiêu đoạn đường?" (cho $400\text{ m}$) và "cuối cùng đã dời chỗ bao nhiêu so với lúc đầu?" (cho $0$). Vật lý đặt tên cho hai đại lượng khác nhau này: <em>quãng đường</em> và <em>độ dịch chuyển</em>. Hãy tự khám phá mối quan hệ của chúng ở mô phỏng dưới đây.
+    </div>
+
+    <figure class="widget" id="a2">
+      <svg viewBox="0 0 680 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Quãng đường và độ dịch chuyển trên trục số, tương tác">
+        <line x1="40" y1="120" x2="650" y2="120" stroke="#475569" stroke-width="2" marker-end="url(#m-gray)"/>
+        <g id="a2ticks" font-size="11" fill="#475569" text-anchor="middle"></g>
+        <path id="a2p1" d="" fill="none" stroke="#2b6cb0" stroke-width="3.4" marker-end="url(#m-blue)"/>
+        <path id="a2p2" d="" fill="none" stroke="#dd6b20" stroke-width="3.4" marker-end="url(#m-orange)"/>
+        <line id="a2d" x1="340" y1="190" x2="340" y2="190" stroke="#2f855a" stroke-width="3.6" marker-end="url(#m-green)"/>
+        <text x="40" y="206" font-size="12" font-weight="bold" fill="#22543d">Độ dịch chuyển Δx (từ vị trí đầu đến vị trí cuối)</text>
+        <text x="40" y="30" font-size="12" font-weight="bold" fill="#1a365d">Xanh: đi tới a; cam: quay lại b</text>
+        <text x="630" y="108" font-size="12" fill="#475569">x (m)</text>
+      </svg>
+      <div class="controls">
+        <label>Đi tới a = <output id="a2ao">6</output> m <input type="range" id="a2a" min="0" max="10" step="0.5" value="6"></label>
+        <label>Quay lại b = <output id="a2bo">2</output> m <input type="range" id="a2b" min="0" max="10" step="0.5" value="2"></label>
+        <label>Tổng thời gian = <output id="a2To">8</output> s <input type="range" id="a2T" min="2" max="20" step="1" value="8"></label>
+      </div>
+      <div class="readout" id="a2out"></div>
+      <figcaption><strong>Hình 1.5 (tương tác):</strong> Chất điểm xuất phát từ $x=0$, đi tới $a$ rồi quay lại $b$. <em>Hãy thử:</em> (a) cho $b=a$ để về chỗ cũ và so sánh vận tốc trung bình với tốc độ trung bình; (b) cho $b=0$ để thấy khi nào hai đại lượng bằng nhau; (c) cho $b>a$ để độ dịch chuyển đổi dấu.</figcaption>
+    </figure>
+  </section>
+
+  <!-- MỤC 3 -->
+  <section id="sec3">
+    <h2>3. Vận tốc &amp; Gia tốc tức thời (Giải tích 1D–3D)</h2>
+    <h3>3.1. Vận tốc trung bình và Vận tốc tức thời</h3>
+    <div class="callout callout-discover">
+      <span class="callout-title">Khám phá: đồng hồ tốc độ trên xe đo cái gì?</span>
+      <p>Xe đi $100\text{ km}$ trong $2\text{ h}$ thì <em>trung bình</em> $50\text{ km/h}$, nhưng chắc chắn không lúc nào kim cũng chỉ $50$. Muốn biết tốc độ <em>đúng tại lúc này</em>, ta thu hẹp khoảng thời gian đo: quãng đường đi được trong $1\text{ s}$, rồi trong $0.1\text{ s}$, $0.01\text{ s}$, ... Các tỉ số $\dfrac{\Delta x}{\Delta t}$ lấy được sẽ tiến gần tới <em>một con số xác định</em>. Con số đó là vận tốc tức thời, và phép "thu hẹp $\Delta t\to0$" chính là phép lấy đạo hàm.</p>
+      <p>Về hình học, tỉ số $\dfrac{\Delta x}{\Delta t}$ là độ dốc của <em>dây cung</em> nối hai điểm trên đồ thị $x(t)$; khi hai điểm sát nhau, dây cung trở thành <em>tiếp tuyến</em>. Hãy tự quan sát ở mô phỏng ngay sau phần phân tích sâu bên dưới.</p>
+    </div>
+    <p><strong>Vận tốc trung bình</strong> trong khoảng thời gian $\Delta t$ đặc trưng cho mức độ dịch chuyển ròng trên một đơn vị thời gian:</p>
+    <div class="formula-block">
+      $$\vec{v}_{\text{tb}} = \frac{\Delta\vec{r}}{\Delta t} = \frac{\vec{r}(t_2) - \vec{r}(t_1)}{t_2 - t_1}$$
+    </div>
+    <p>Khi cho $\Delta t \to 0$, dây cung $P_1 P_2$ tiến tới tiếp tuyến của quỹ đạo tại $P_1$. Ta nhận được <strong>vectơ vận tốc tức thời</strong> là đạo hàm bậc nhất của vectơ vị trí theo thời gian:</p>
+    <div class="formula-block">
+      $$\vec{v}(t) = \lim_{\Delta t \to 0}\frac{\Delta\vec{r}}{\Delta t} = \frac{d\vec{r}}{dt} = v_x(t)\,\hat{i} + v_y(t)\,\hat{j} + v_z(t)\,\hat{k}, \quad \text{với } v_x = \frac{dx}{dt},\; v_y = \frac{dy}{dt},\; v_z = \frac{dz}{dt}$$
+    </div>
+    <p><strong>Tốc độ tức thời (Speed)</strong> là độ lớn vô hướng của vectơ vận tốc tức thời: $v(t) = \|\vec{v}(t)\| = \sqrt{v_x^2 + v_y^2 + v_z^2} = \frac{ds}{dt}$.</p>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">Phân tích sâu: vì sao vận tốc luôn tiếp tuyến với quỹ đạo?</span>
+      <ol>
+        <li>Vectơ $\Delta\vec{r}$ là dây cung $P_1P_2$. Khi $\Delta t\to0$, điểm $P_2$ tiến sát $P_1$ và dây cung quay dần thành <em>tiếp tuyến</em> tại $P_1$ (Hình 1.3). Do đó $\vec{v}=\dfrac{d\vec{r}}{dt}$ luôn nằm dọc tiếp tuyến, hướng theo chiều chuyển động.</li>
+        <li><strong>Độ lớn:</strong> khi $\Delta t\to0$, độ dài dây cung tiến tới độ dài cung, tức $\|d\vec{r}\|=ds$. Suy ra $\|\vec{v}\|=\dfrac{ds}{dt}$, đúng như định nghĩa tốc độ.</li>
+        <li><strong>Đạo hàm từng thành phần:</strong> vì $\hat{i},\hat{j},\hat{k}$ là các vectơ hằng trong hệ quy chiếu cố định, $\dfrac{d\vec{r}}{dt}=\dfrac{dx}{dt}\hat{i}+\dfrac{dy}{dt}\hat{j}+\dfrac{dz}{dt}\hat{k}$. (Ở các hệ tọa độ cong như Frenet, vectơ đơn vị tự quay nên quy tắc này thay đổi; xem mục 6.)</li>
+        <li><strong>Đọc dấu:</strong> trong 1D, $v_x>0$ nghĩa là chất điểm đi theo chiều $+x$, $v_x<0$ là đi theo chiều ngược lại; $v_x=0$ tại điểm mà đồ thị $x(t)$ có tiếp tuyến nằm ngang (Hình 1.7).</li>
+      </ol>
+    </div>
+
+
+    <figure class="widget" id="a3">
+      <svg viewBox="0 0 680 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dây cung tiến tới tiếp tuyến khi thu hẹp khoảng thời gian">
+        <line x1="80" y1="250" x2="80" y2="24" stroke="#1e293b" stroke-width="1.6" marker-end="url(#m-dark)"/>
+        <line x1="80" y1="250" x2="656" y2="250" stroke="#1e293b" stroke-width="1.6" marker-end="url(#m-dark)"/>
+        <text x="52" y="30" font-size="12" fill="#1e293b">x (m)</text><text x="630" y="270" font-size="12" fill="#1e293b">t (s)</text>
+        <g font-size="11" fill="#475569" text-anchor="middle"><text x="220" y="266">1</text><text x="360" y="266">2</text><text x="500" y="266">3</text><text x="640" y="266">4</text></g>
+        <path id="a3curve" d="" fill="none" stroke="#2b6cb0" stroke-width="3.2"/>
+        <line id="a3tan" x1="0" y1="0" x2="0" y2="0" stroke="#2f855a" stroke-width="2.4"/>
+        <line id="a3sec" x1="0" y1="0" x2="0" y2="0" stroke="#dd6b20" stroke-width="2.4" stroke-dasharray="6,4"/>
+        <circle id="a3p0" r="5.5" fill="#1a365d"/><circle id="a3p1" r="5.5" fill="#dd6b20"/>
+        <text x="96" y="46" font-size="12" font-weight="bold" fill="#c05621">Dây cung (cam): độ dốc = v trung bình</text>
+        <text x="96" y="64" font-size="12" font-weight="bold" fill="#22543d">Tiếp tuyến (xanh lá): độ dốc = v tức thời</text>
+      </svg>
+      <div class="controls">
+        <label>Thời điểm t₀ = <output id="a3to">2</output> s <input type="range" id="a3t" min="0" max="3.8" step="0.1" value="1.5"></label>
+        <label>Khoảng Δt = <output id="a3do">1.5</output> s <input type="range" id="a3d" min="0.02" max="2" step="0.02" value="1.5"></label>
+      </div>
+      <div class="readout" id="a3out"></div>
+      <figcaption><strong>Hình 1.6 (tương tác):</strong> Đồ thị $x(t)=t^3-6t^2+9t$ (cùng ví dụ 1.2). Kéo $\Delta t$ về gần $0$ và xem độ dốc dây cung (cam) tiến tới độ dốc tiếp tuyến (xanh lá). <em>Hãy thử:</em> đặt $t_0=1$ hoặc $3$ s, ở đó tiếp tuyến nằm ngang nên $v=0$.</figcaption>
+    </figure>
+    <h3>3.2. Gia tốc trung bình và Gia tốc tức thời</h3>
+    <div class="callout callout-discover">
+      <span class="callout-title">Khám phá: "0 đến 100 km/h trong 8 giây" nghĩa là gì?</span>
+      Quảng cáo xe hơi thường nói vậy. Đổi đơn vị: $100\text{ km/h}\approx27.8\text{ m/s}$, nên sau $8\text{ s}$ vận tốc tăng thêm $27.8\text{ m/s}$, tức trung bình mỗi giây tăng $\dfrac{27.8}{8}\approx3.5\text{ m/s}$. Đại lượng "mỗi giây vận tốc đổi bao nhiêu" chính là <strong>gia tốc</strong>, $a=\dfrac{\Delta v}{\Delta t}$ với đơn vị $\text{m/s}^2$ (m/s trên mỗi giây). Giống như vận tốc là tốc độ biến thiên của vị trí, gia tốc là tốc độ biến thiên của <em>vận tốc</em>; hai khái niệm có cùng cấu trúc toán học (đạo hàm).
+    </div>
+    <p>Bất kỳ sự thay đổi nào của vectơ vận tốc $\vec{v}(t)$ — dù là thay đổi <em>độ lớn</em> (tốc độ) hay thay đổi <em>phương chiều</em> chuyển động — đều tạo ra gia tốc. <strong>Vectơ gia tốc tức thời</strong> là đạo hàm bậc nhất của vận tốc (và đạo hàm bậc hai của vị trí) theo thời gian:</p>
+    <div class="formula-block">
+      $$\vec{a}(t) = \lim_{\Delta t \to 0}\frac{\Delta\vec{v}}{\Delta t} = \frac{d\vec{v}}{dt} = \frac{d^2\vec{r}}{dt^2} = a_x(t)\,\hat{i} + a_y(t)\,\hat{j} + a_z(t)\,\hat{k}$$
+    </div>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">Phân tích sâu: gia tốc xuất hiện khi nào?</span>
+      <ul>
+        <li>Gia tốc đo <em>tốc độ biến thiên của vectơ vận tốc</em>, nên $\vec{a}\neq\vec{0}$ trong ba trường hợp: (i) chỉ đổi độ lớn $v$ (xe tăng tốc trên đường thẳng); (ii) chỉ đổi hướng (xe chạy đều qua cua, ở đó $v$ không đổi nhưng $\vec{a}\ne\vec{0}$); (iii) đổi cả hai.</li>
+        <li><strong>Trong chuyển động thẳng:</strong> $a_x$ và $v_x$ cùng dấu thì chất điểm nhanh dần, trái dấu thì chậm dần. Dấu của $a_x$ <em>một mình</em> không cho biết nhanh hay chậm.</li>
+        <li>Gia tốc không cho biết vật đi về đâu, chỉ cho biết vận tốc sẽ thay đổi ra sao. Chẳng hạn khi ném vật lên, tại đỉnh $v_y=0$ nhưng $a_y=-g\neq0$.</li>
+        <li><strong>Đơn vị:</strong> $\text{m/s}^2$ nghĩa là mỗi giây vận tốc đổi thêm bấy nhiêu m/s. Gia tốc $9.8\text{ m/s}^2$ làm vận tốc tăng $9.8\text{ m/s}$ sau mỗi giây.</li>
+      </ul>
+    </div>
+
+    <div class="callout callout-proof">
+      <span class="callout-title">Bài toán ngược của Động học (Phép lấy tích phân)</span>
+      Khi biết quy luật gia tốc $\vec{a}(t)$ và điều kiện ban đầu $\vec{r}_0 = \vec{r}(0)$, $\vec{v}_0 = \vec{v}(0)$, ta khôi phục hoàn toàn trạng thái chuyển động tại mọi thời điểm $t$ bằng tích phân xác định:
+      $$\vec{v}(t) = \vec{v}_0 + \int_0^t \vec{a}(t')\,dt', \qquad \vec{r}(t) = \vec{r}_0 + \int_0^t \vec{v}(t')\,dt'$$
+    </div>
+
+    <div class="callout callout-example">
+      <span class="callout-title">Ví dụ 1.2: Từ phương trình chuyển động đến vận tốc, gia tốc và quãng đường</span>
+      <p>Chất điểm chuyển động thẳng theo $x(t)=t^3-6t^2+9t$ ($x$ tính bằng m, $t$ bằng s). Tìm $v(t)$, $a(t)$, thời điểm dừng, độ dịch chuyển và quãng đường trong $0\to3\text{ s}$.</p>
+      <p><strong>Giải:</strong> $v=\dfrac{dx}{dt}=3t^2-12t+9=3(t-1)(t-3)$ và $a=\dfrac{dv}{dt}=6t-12$. Chất điểm dừng tại $t=1\text{ s}$ và $t=3\text{ s}$. Ta có $x(0)=0$, $x(1)=4\text{ m}$, $x(2)=2\text{ m}$, $x(3)=0$. Vậy:</p>
+      <ul>
+        <li>Từ $0\to1\text{ s}$ chất điểm đi theo $+x$ tới $x=4\text{ m}$; từ $1\to3\text{ s}$ nó quay về $x=0$.</li>
+        <li>Độ dịch chuyển $\Delta x=x(3)-x(0)=0$, nên $v_{\text{tb}}=0$; nhưng quãng đường $s=4+4=8\text{ m}$.</li>
+        <li>Tại $t=2\text{ s}$: $v=-3\text{ m/s}$ (đi ngược chiều $+x$) và $a=0$. Vận tốc trung bình trong $0\to2\text{ s}$ là $\dfrac{2-0}{2}=+1\text{ m/s}$, khác hẳn vận tốc tức thời $-3\text{ m/s}$ tại $t=2\text{ s}$.</li>
+      </ul>
+    </div>
+
+    <figure>
+      <svg viewBox="0 0 680 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Đồ thị x theo t của ví dụ 1.2 với tiếp tuyến và dây cung">
+        <line x1="80" y1="250" x2="80" y2="24" stroke="#1e293b" stroke-width="1.6" marker-end="url(#m-dark)"/>
+        <line x1="80" y1="250" x2="656" y2="250" stroke="#1e293b" stroke-width="1.6" marker-end="url(#m-dark)"/>
+        <text x="52" y="30" font-size="13" fill="#1e293b">x (m)</text>
+        <text x="630" y="272" font-size="13" fill="#1e293b">t (s)</text>
+        <g font-size="12" fill="#475569" text-anchor="middle">
+          <text x="220" y="268">1</text><text x="360" y="268">2</text><text x="500" y="268">3</text><text x="640" y="268">4</text>
+        </g>
+        <g font-size="12" fill="#475569" text-anchor="end">
+          <text x="70" y="254">0</text><text x="70" y="204">1</text><text x="70" y="154">2</text><text x="70" y="104">3</text><text x="70" y="54">4</text>
+        </g>
+        <line x1="80" y1="50" x2="640" y2="50" stroke="#e2e8f0"/>
+        <!-- chord 0->2 -->
+        <line x1="80" y1="250" x2="360" y2="150" stroke="#dd6b20" stroke-width="2" stroke-dasharray="6,4"/>
+        <text x="100" y="196" font-size="12" font-weight="bold" fill="#c05621">dây cung 0→2 s:</text>
+        <text x="100" y="212" font-size="12" font-weight="bold" fill="#c05621">v_tb = +1 m/s</text>
+        <!-- tangent at t=2 -->
+        <line x1="276" y1="60" x2="444" y2="240" stroke="#2f855a" stroke-width="2.4"/>
+        <text x="372" y="102" font-size="12" font-weight="bold" fill="#22543d">tiếp tuyến tại t = 2 s:</text>
+        <text x="372" y="118" font-size="12" font-weight="bold" fill="#22543d">độ dốc v = −3 m/s</text>
+        <!-- curve -->
+        <path d="M80.0 250.0 L94.0 207.9 L108.0 171.6 L122.0 140.6 L136.0 114.8 L150.0 93.8 L164.0 77.2 L178.0 64.8 L192.0 56.4 L206.0 51.6 L220.0 50.0 L234.0 51.5 L248.0 55.6 L262.0 62.1 L276.0 70.8 L290.0 81.2 L304.0 93.2 L318.0 106.4 L332.0 120.4 L346.0 135.1 L360.0 150.0 L374.0 164.9 L388.0 179.6 L402.0 193.6 L416.0 206.8 L430.0 218.8 L444.0 229.2 L458.0 237.9 L472.0 244.4 L486.0 248.5 L500.0 250.0 L514.0 248.5 L528.0 243.6 L542.0 235.2 L556.0 222.8 L570.0 206.2 L584.0 185.2 L598.0 159.4 L612.0 128.4 L626.0 92.1 L640.0 50.0" fill="none" stroke="#2b6cb0" stroke-width="3.2"/>
+        <g fill="#1a365d"><circle cx="220" cy="50" r="4.5"/><circle cx="360" cy="150" r="4.5"/><circle cx="500" cy="250" r="4.5"/></g>
+        <text x="152" y="40" font-size="12" font-weight="bold" fill="#1a365d">t = 1 s: v = 0</text>
+        <text x="440" y="236" font-size="12" font-weight="bold" fill="#1a365d" text-anchor="end">t = 3 s: v = 0</text>
+      </svg>
+      <figcaption><strong>Hình 1.7:</strong> Đồ thị $x(t)$ của Ví dụ 1.2. Độ dốc của <em>tiếp tuyến</em> tại một điểm chính là vận tốc tức thời $v=dx/dt$; độ dốc của <em>dây cung</em> nối hai điểm là vận tốc trung bình. Hai điểm có tiếp tuyến nằm ngang ($t=1$ s và $t=3$ s) là hai lần đổi chiều chuyển động.</figcaption>
+    </figure>
+
+    <figure>
+      <svg viewBox="0 0 680 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Đồ thị v theo t của ví dụ 1.2 với diện tích có dấu">
+        <line x1="80" y1="270" x2="80" y2="26" stroke="#1e293b" stroke-width="1.6" marker-end="url(#m-dark)"/>
+        <line x1="80" y1="200" x2="656" y2="200" stroke="#1e293b" stroke-width="1.6" marker-end="url(#m-dark)"/>
+        <text x="46" y="32" font-size="13" fill="#1e293b">v (m/s)</text>
+        <text x="630" y="190" font-size="13" fill="#1e293b">t (s)</text>
+        <g font-size="12" fill="#475569" text-anchor="middle">
+          <text x="220" y="216">1</text><text x="360" y="216">2</text><text x="500" y="216">3</text><text x="640" y="216">4</text>
+        </g>
+        <g font-size="12" fill="#475569" text-anchor="end">
+          <text x="70" y="69">9</text><text x="70" y="114">6</text><text x="70" y="159">3</text><text x="70" y="249">−3</text>
+        </g>
+        <polygon points="80.0,65.0 87.0,73.9 94.0,82.5 101.0,91.0 108.0,99.2 115.0,107.2 122.0,115.0 129.0,122.5 136.0,129.8 143.0,136.9 150.0,143.8 157.0,150.4 164.0,156.8 171.0,163.0 178.0,168.9 185.0,174.7 192.0,180.2 199.0,185.5 206.0,190.6 213.0,195.4 220.0,200.0 220.0,200.0 80.0,200.0" fill="#bfdbfe" opacity="0.6"/>
+        <polygon points="220.0,200.0 227.0,204.4 234.0,208.6 241.0,212.5 248.0,216.2 255.0,219.7 262.0,223.0 269.0,226.0 276.0,228.8 283.0,231.4 290.0,233.8 297.0,235.9 304.0,237.8 311.0,239.5 318.0,240.9 325.0,242.2 332.0,243.2 339.0,244.0 346.0,244.5 353.0,244.9 360.0,245.0 367.0,244.9 374.0,244.6 381.0,244.0 388.0,243.2 395.0,242.2 402.0,240.9 409.0,239.5 416.0,237.8 423.0,235.9 430.0,233.8 437.0,231.4 444.0,228.8 451.0,226.0 458.0,223.0 465.0,219.7 472.0,216.2 479.0,212.5 486.0,208.6 493.0,204.4 500.0,200.0 500.0,200.0 220.0,200.0" fill="#fed7aa" opacity="0.6"/>
+        <polygon points="500.0,200.0 507.0,195.4 514.0,190.5 521.0,185.5 528.0,180.2 535.0,174.7 542.0,168.9 549.0,163.0 556.0,156.8 563.0,150.4 570.0,143.8 577.0,136.9 584.0,129.8 591.0,122.5 598.0,114.9 605.0,107.2 612.0,99.2 619.0,91.0 626.0,82.6 633.0,73.9 640.0,65.0 640.0,200.0 500.0,200.0" fill="#bfdbfe" opacity="0.6"/>
+        <path d="M80.0 65.0 L94.0 82.5 L108.0 99.2 L122.0 115.0 L136.0 129.8 L150.0 143.8 L164.0 156.8 L178.0 168.9 L192.0 180.2 L206.0 190.6 L220.0 200.0 L234.0 208.6 L248.0 216.2 L262.0 223.0 L276.0 228.8 L290.0 233.8 L304.0 237.8 L318.0 240.9 L332.0 243.2 L346.0 244.5 L360.0 245.0 L374.0 244.6 L388.0 243.2 L402.0 240.9 L416.0 237.8 L430.0 233.8 L444.0 228.8 L458.0 223.0 L472.0 216.2 L486.0 208.6 L500.0 200.0 L514.0 190.5 L528.0 180.2 L542.0 168.9 L556.0 156.8 L570.0 143.8 L584.0 129.8 L598.0 114.9 L612.0 99.2 L626.0 82.5 L640.0 65.0" fill="none" stroke="#2b6cb0" stroke-width="3.2"/>
+        <text x="115" y="176" font-size="13" font-weight="bold" fill="#1a365d">+4 m</text>
+        <text x="338" y="226" font-size="13" font-weight="bold" fill="#9a3412">−4 m</text>
+        <text x="570" y="176" font-size="13" font-weight="bold" fill="#1a365d">+4 m</text>
+        <text x="372" y="262" font-size="12" font-weight="bold" fill="#475569">v_min = −3 m/s tại t = 2 s (a = 0)</text>
+      </svg>
+      <figcaption><strong>Hình 1.8:</strong> Đồ thị $v(t)$ của cùng ví dụ. Diện tích đại số giữa đường cong và trục thời gian là độ dịch chuyển: $+4\text{ m}$ (đi tới), $-4\text{ m}$ (quay về), $+4\text{ m}$ (đi tới lần nữa). Tổng độ dịch chuyển trong $0\to3\text{ s}$ là $0$, còn quãng đường là tổng các giá trị tuyệt đối $4+4=8\text{ m}$.</figcaption>
+    </figure>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">Phân tích sâu: đọc đồ thị chuyển động</span>
+      <table>
+        <thead><tr><th>Đồ thị</th><th>Độ dốc tại một điểm cho biết</th><th>Diện tích dưới đồ thị cho biết</th></tr></thead>
+        <tbody>
+          <tr><td>$x(t)$</td><td>Vận tốc tức thời $v=\dfrac{dx}{dt}$</td><td>Không có ý nghĩa vật lý trực tiếp</td></tr>
+          <tr><td>$v(t)$</td><td>Gia tốc $a=\dfrac{dv}{dt}$</td><td>Độ dịch chuyển $\Delta x=\displaystyle\int_{t_1}^{t_2} v\,dt$ (diện tích có dấu)</td></tr>
+          <tr><td>$a(t)$</td><td>Độ giật (jerk) $\dfrac{da}{dt}$</td><td>Biến thiên vận tốc $\Delta v=\displaystyle\int a\,dt$</td></tr>
+        </tbody>
+      </table>
+      Điều cần nhớ: diện tích <em>có dấu</em> cho độ dịch chuyển; muốn quãng đường phải tích phân $|v|$ (cộng diện tích các phần dưới trục theo giá trị dương), như $s=\int_{t_1}^{t_2}\|\vec{v}\|\,dt$ ở mục 2.
+    </div>
+  </section>
+
+  <!-- MỤC 4 -->
+  <section id="sec4">
+    <h2>4. Chuyển động thẳng biến đổi đều &amp; Rơi tự do</h2>
+    <div class="callout callout-discover">
+      <span class="callout-title">Khám phá: cách Galileo tìm ra quy luật rơi</span>
+      <p>Vật rơi tự do quá nhanh để đo bằng đồng hồ thời Galileo, nên ông cho viên bi lăn trên máng nghiêng và đo thời gian bằng đồng hồ nước. Số liệu ông nhận được có dạng: sau các thời gian $1, 2, 3, 4$ đơn vị thì quãng đường là $1, 4, 9, 16$ đơn vị. Tỉ lệ <em>bình phương</em> theo thời gian: $x\propto t^2$.</p>
+      <p>Giải thích: nếu vận tốc tăng đều theo thời gian ($v=at$), thì quãng đường là diện tích dưới đồ thị $v(t)$, một tam giác đáy $t$ cao $at$, tức $x=\tfrac12\cdot t\cdot at=\tfrac12at^2$. Quả thật tỉ lệ với $t^2$. Vậy <em>gia tốc không đổi</em> là mô hình đúng, và các công thức dưới đây là hệ quả toán học của giả thiết đó.</p>
+    </div>
+    <p>Xét chuyển động dọc theo trục $Ox$ với gia tốc không đổi $a_x = a = \text{hằng số}$. Tích phân trực tiếp hai lần từ $t_0 = 0$ đến $t$ cho hệ bốn phương trình động học kinh điển:</p>
+    <div class="formula-block">
+      $$v_x(t) = v_{0x} + a_x t$$
+      $$x(t) = x_0 + v_{0x} t + \frac{1}{2}a_x t^2$$
+      $$v_x^2 - v_{0x}^2 = 2a_x(x - x_0)$$
+      $$x - x_0 = \frac{1}{2}(v_{0x} + v_x)t$$
+    </div>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">Phân tích sâu: dẫn xuất bốn phương trình từ tích phân</span>
+      <p>Bắt đầu từ $a_x=a=\text{const}$. Tích phân gia tốc theo thời gian cho vận tốc, tích phân vận tốc cho vị trí:</p>
+      <div class="formula-block">$$v_x(t)=v_{0x}+\int_0^t a\,dt'=v_{0x}+at,\qquad x(t)=x_0+\int_0^t\left(v_{0x}+at'\right)dt'=x_0+v_{0x}t+\tfrac12at^2$$</div>
+      <p><strong>Phương trình thứ ba (khử $t$):</strong> từ phương trình đầu, $t=\dfrac{v_x-v_{0x}}{a}$. Thay vào phương trình thứ hai:</p>
+      <div class="formula-block">$$x-x_0=v_{0x}\frac{v_x-v_{0x}}{a}+\frac{(v_x-v_{0x})^2}{2a}=\frac{(v_x-v_{0x})(v_x+v_{0x})}{2a}\;\Longrightarrow\; v_x^2-v_{0x}^2=2a(x-x_0)$$</div>
+      <p><strong>Phương trình thứ tư:</strong> vì $v_x$ biến thiên <em>tuyến tính</em> theo $t$ nên vận tốc trung bình đúng bằng trung bình cộng hai đầu, $\bar v=\tfrac12(v_{0x}+v_x)$, và $x-x_0=\bar v\,t$. Lưu ý: đẳng thức $\bar v=\tfrac12(v_0+v)$ <em>chỉ đúng khi gia tốc không đổi</em> (với ví dụ 1.2 thì sai).</p>
+      <p><strong>Chọn công thức nào?</strong> Mỗi phương trình thiếu đúng một đại lượng, nên cứ xem bài toán không cho và không hỏi đại lượng nào:</p>
+      <table>
+        <thead><tr><th>Phương trình</th><th>Không chứa</th></tr></thead>
+        <tbody>
+          <tr><td>$v_x=v_{0x}+a_xt$</td><td>Độ dịch chuyển $x-x_0$</td></tr>
+          <tr><td>$x=x_0+v_{0x}t+\tfrac12a_xt^2$</td><td>Vận tốc cuối $v_x$</td></tr>
+          <tr><td>$v_x^2-v_{0x}^2=2a_x(x-x_0)$</td><td>Thời gian $t$</td></tr>
+          <tr><td>$x-x_0=\tfrac12(v_{0x}+v_x)t$</td><td>Gia tốc $a_x$</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <figure>
+      <svg viewBox="0 0 680 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ba đồ thị x–t, v–t, a–t của chuyển động thẳng biến đổi đều">
+        <text x="30" y="20" font-size="13" font-weight="bold" fill="#1a365d">x(t): parabol</text>
+        <text x="262" y="20" font-size="13" font-weight="bold" fill="#1a365d">v(t): đường thẳng</text>
+        <text x="492" y="20" font-size="13" font-weight="bold" fill="#1a365d">a(t): nằm ngang</text>
+        <g stroke="#cbd5e1" stroke-dasharray="4,4"><line x1="238" y1="30" x2="238" y2="240"/><line x1="472" y1="30" x2="472" y2="240"/></g>
+
+        <!-- x-t -->
+        <line x1="40" y1="200" x2="40" y2="34" stroke="#1e293b" stroke-width="1.5" marker-end="url(#m-dark)"/>
+        <line x1="40" y1="200" x2="225" y2="200" stroke="#1e293b" stroke-width="1.5" marker-end="url(#m-dark)"/>
+        <path d="M 40 150 Q 105 138 200 50" fill="none" stroke="#2b6cb0" stroke-width="3"/>
+        <text x="14" y="154" font-size="12" font-weight="bold" fill="#475569">x₀</text>
+        <text x="206" y="216" font-size="12" fill="#1e293b">t</text>
+        <text x="50" y="228" font-size="12" fill="#475569">độ dốc = v, tăng dần theo t</text>
+
+        <!-- v-t -->
+        <line x1="270" y1="200" x2="270" y2="34" stroke="#1e293b" stroke-width="1.5" marker-end="url(#m-dark)"/>
+        <line x1="270" y1="200" x2="455" y2="200" stroke="#1e293b" stroke-width="1.5" marker-end="url(#m-dark)"/>
+        <polygon points="270,200 270,150 420,70 420,200" fill="#bfdbfe" opacity="0.65"/>
+        <line x1="270" y1="150" x2="420" y2="70" stroke="#2b6cb0" stroke-width="3"/>
+        <text x="248" y="154" font-size="12" font-weight="bold" fill="#475569">v₀</text>
+        <text x="426" y="74" font-size="12" font-weight="bold" fill="#475569">v</text>
+        <text x="418" y="216" font-size="12" fill="#1e293b">t</text>
+        <text x="296" y="186" font-size="12" font-weight="bold" fill="#1a365d">Δx = ½(v₀ + v)t</text>
+        <text x="290" y="112" font-size="12" font-weight="bold" fill="#c05621">độ dốc = a</text>
+        <text x="280" y="228" font-size="12" fill="#475569">diện tích hình thang = Δx</text>
+
+        <!-- a-t -->
+        <line x1="504" y1="200" x2="504" y2="34" stroke="#1e293b" stroke-width="1.5" marker-end="url(#m-dark)"/>
+        <line x1="504" y1="200" x2="665" y2="200" stroke="#1e293b" stroke-width="1.5" marker-end="url(#m-dark)"/>
+        <rect x="504" y="110" width="130" height="90" fill="#c6f6d5" opacity="0.7"/>
+        <line x1="504" y1="110" x2="634" y2="110" stroke="#2f855a" stroke-width="3"/>
+        <text x="520" y="100" font-size="12" font-weight="bold" fill="#22543d">a = hằng số</text>
+        <text x="514" y="160" font-size="12" font-weight="bold" fill="#22543d">diện tích = Δv = at</text>
+        <text x="640" y="216" font-size="12" fill="#1e293b">t</text>
+      </svg>
+      <figcaption><strong>Hình 1.9:</strong> Ba đồ thị của chuyển động thẳng biến đổi đều (ở đây $a>0$). Mỗi đồ thị là đạo hàm của đồ thị bên trái nó và là tích phân của đồ thị bên phải nó.</figcaption>
+    </figure>
+    <p><strong>Sự rơi tự do (Free Fall):</strong> Là chuyển động của vật chỉ dưới tác dụng của trọng lực (bỏ qua lực cản không khí). Gần bề mặt Trái Đất, mọi vật rơi tự do với cùng vectơ gia tốc trọng trường $\vec{g}$ hướng thẳng đứng xuống dưới ($g \approx 9.81\text{ m/s}^2$). Nếu chọn trục $Oy$ hướng thẳng đứng lên trên thì $a_y = -g$.</p>
+
+    <figure class="widget" id="a4">
+      <svg viewBox="0 0 680 262" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Đồ thị x(t) và v(t) của chuyển động thẳng biến đổi đều, tương tác">
+        <text x="50" y="22" font-size="13" font-weight="bold" fill="#1a365d">x(t) (m)</text>
+        <text x="390" y="22" font-size="13" font-weight="bold" fill="#1a365d">v(t) (m/s)</text>
+        <line x1="50" y1="40" x2="50" y2="222" stroke="#1e293b" stroke-width="1.5"/><line x1="320" y1="222" x2="320" y2="222" stroke="#1e293b"/>
+        <line x1="390" y1="40" x2="390" y2="222" stroke="#1e293b" stroke-width="1.5"/>
+        <line id="a4xz" x1="50" y1="222" x2="320" y2="222" stroke="#64748b" stroke-width="1.5"/>
+        <line id="a4vz" x1="390" y1="222" x2="660" y2="222" stroke="#64748b" stroke-width="1.5"/>
+        <path id="a4xc" d="" fill="none" stroke="#2b6cb0" stroke-width="3.2"/>
+        <path id="a4vc" d="" fill="none" stroke="#dd6b20" stroke-width="3.2"/>
+        <line id="a4xcur" x1="0" y1="40" x2="0" y2="222" stroke="#94a3b8" stroke-dasharray="4,3"/>
+        <line id="a4vcur" x1="0" y1="40" x2="0" y2="222" stroke="#94a3b8" stroke-dasharray="4,3"/>
+        <circle id="a4xpt" r="5.5" fill="#1a365d"/><circle id="a4vpt" r="5.5" fill="#1a365d"/>
+        <g font-size="11" fill="#475569"><text id="a4xT" x="46" y="44" text-anchor="end"></text><text id="a4xB" x="46" y="226" text-anchor="end"></text>
+        <text id="a4vT" x="386" y="44" text-anchor="end"></text><text id="a4vB" x="386" y="226" text-anchor="end"></text></g>
+        <text x="270" y="244" font-size="11" fill="#475569">t: 0 đến 10 s</text><text x="610" y="244" font-size="11" fill="#475569">t: 0 đến 10 s</text>
+      </svg>
+      <div class="controls">
+        <label>v₀ = <output id="a4vo">5</output> m/s <input type="range" id="a4v" min="-10" max="20" step="1" value="5"></label>
+        <label>a = <output id="a4ao">2</output> m/s² <input type="range" id="a4a" min="-10" max="10" step="0.5" value="2"></label>
+        <label>t = <output id="a4to">3</output> s <input type="range" id="a4t" min="0" max="10" step="0.1" value="3"></label>
+      </div>
+      <div class="readout" id="a4out"></div>
+      <figcaption><strong>Hình 1.10 (tương tác):</strong> Chuyển động thẳng biến đổi đều với $x_0=0$. Đồ thị $x(t)$ là parabol, $v(t)$ là đường thẳng với độ dốc $a$ (các trục tự co dãn). <em>Hãy thử:</em> cho $v_0>0$ và $a<0$ để vật chậm dần, dừng, rồi quay lại; tìm thời điểm đổi chiều và so với $t=-v_0/a$.</figcaption>
+    </figure>
+    <div class="callout callout-deep">
+      <span class="callout-title">Phân tích sâu: rơi tự do và quy luật số lẻ của Galileo</span>
+      <ul>
+        <li><strong>Quy ước dấu:</strong> chọn $Oy$ hướng lên thì $a_y=-g$; chọn hướng xuống thì $a_y=+g$. Mọi công thức mục 4 dùng nguyên dạng, chỉ cần thay đúng dấu của $a$ và các điều kiện đầu.</li>
+        <li><strong>Quy luật số lẻ:</strong> từ thả rơi ($v_0=0$): $y=\tfrac12gt^2$. Quãng đường trong giây thứ $n$ (khoảng $[n-1,n]\,\tau$) là $\tfrac12g\tau^2\left[n^2-(n-1)^2\right]=\tfrac12g\tau^2(2n-1)$, tức tỉ lệ $1:3:5:7:\dots$ (Hình 1.11). Đây là kết quả Galileo đo bằng máng nghiêng ở mục 8.</li>
+        <li><strong>Không phụ thuộc khối lượng:</strong> khi bỏ qua lực cản, công thức $y=\tfrac12gt^2$ không chứa $m$. Lý do vật lý (vì sao gia tốc không phụ thuộc khối lượng) được giải thích ở Chương 02.</li>
+      </ul>
+    </div>
+
+    <div class="callout callout-warn">
+      <span class="callout-title">Lỗi thường gặp: "tại đỉnh quỹ đạo thì gia tốc bằng 0"</span>
+      Khi ném vật thẳng đứng lên, tại điểm cao nhất vận tốc $v_y=0$ nhưng gia tốc vẫn là $a_y=-g$. Nếu $a$ cũng bằng 0 thì vật sẽ đứng lơ lửng mãi, điều không xảy ra.
+    </div>
+
+    <figure>
+      <svg viewBox="0 0 680 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ảnh nhấp nháy vật rơi tự do với các khoảng cách theo tỉ lệ 1:3:5:7">
+        <line x1="110" y1="14" x2="110" y2="262" stroke="#e2e8f0" stroke-width="2"/>
+        <g fill="#fb923c" stroke="#9a3412" stroke-width="2">
+          <circle cx="110" cy="24" r="9"/><circle cx="110" cy="38" r="9"/><circle cx="110" cy="80" r="9"/><circle cx="110" cy="150" r="9"/><circle cx="110" cy="248" r="9"/>
+        </g>
+        <g font-size="12" fill="#475569">
+          <text x="124" y="28">t = 0</text><text x="124" y="42">τ</text><text x="124" y="84">2τ</text><text x="124" y="154">3τ</text><text x="124" y="252">4τ</text>
+        </g>
+        <!-- intervals -->
+        <g stroke="#2b6cb0" stroke-width="2">
+          <line x1="72" y1="24" x2="72" y2="38"/><line x1="72" y1="38" x2="72" y2="80"/><line x1="72" y1="80" x2="72" y2="150"/><line x1="72" y1="150" x2="72" y2="248"/>
+          <line x1="66" y1="24" x2="78" y2="24"/><line x1="66" y1="38" x2="78" y2="38"/><line x1="66" y1="80" x2="78" y2="80"/><line x1="66" y1="150" x2="78" y2="150"/><line x1="66" y1="248" x2="78" y2="248"/>
+        </g>
+        <g font-size="13" font-weight="bold" fill="#1a365d" text-anchor="end">
+          <text x="60" y="35">1</text><text x="60" y="63">3</text><text x="60" y="119">5</text><text x="60" y="203">7</text>
+        </g>
+        <!-- velocity arrows -->
+        <g stroke="#2f855a" stroke-width="3">
+          <line x1="190" y1="38" x2="190" y2="54" marker-end="url(#m-green)"/>
+          <line x1="190" y1="80" x2="190" y2="112" marker-end="url(#m-green)"/>
+          <line x1="190" y1="150" x2="190" y2="198" marker-end="url(#m-green)"/>
+          <line x1="190" y1="248" x2="190" y2="312" marker-end="url(#m-green)"/>
+        </g>
+        <text x="204" y="102" font-size="12" font-weight="bold" fill="#22543d">v = gt</text>
+        <text x="204" y="180" font-size="12" font-weight="bold" fill="#22543d">(mũi tên dài dần)</text>
+
+        <text x="300" y="60" font-size="13" font-weight="bold" fill="#1a365d">Sau những khoảng thời gian τ bằng nhau:</text>
+        <text x="300" y="88" font-size="13" fill="#1e293b">• vận tốc tăng thêm lượng không đổi gτ;</text>
+        <text x="300" y="112" font-size="13" fill="#1e293b">• quãng đường từng khoảng tăng theo</text>
+        <text x="312" y="132" font-size="13" font-weight="bold" fill="#1a365d">1 : 3 : 5 : 7 (đơn vị ½gτ²);</text>
+        <text x="300" y="156" font-size="13" fill="#1e293b">• tổng quãng đường tăng theo</text>
+        <text x="312" y="176" font-size="13" font-weight="bold" fill="#1a365d">1 : 4 : 9 : 16, tức y = ½gt².</text>
+      </svg>
+      <figcaption><strong>Hình 1.11:</strong> Ảnh nhấp nháy vật thả rơi tự do (không vẽ theo tỉ lệ thật). Hiệu hai khoảng liên tiếp luôn bằng $g\tau^2$, đặc trưng của gia tốc không đổi.</figcaption>
+    </figure>
+
+    <div class="callout callout-example">
+      <span class="callout-title">Ví dụ 1.3: Ném thẳng đứng lên</span>
+      <p>Ném vật thẳng đứng lên với $v_0=20\text{ m/s}$ ($g=9.8\text{ m/s}^2$, chọn $Oy$ hướng lên, $y_0=0$). Tìm thời gian lên tới đỉnh, độ cao cực đại, thời gian bay tới khi về chỗ cũ và vận tốc lúc đó.</p>
+      <p><strong>Giải:</strong> Tại đỉnh $v_y=0$ nên $t_{\text{lên}}=\dfrac{v_0}{g}=\dfrac{20}{9.8}\approx2.04\text{ s}$. Độ cao cực đại, dùng phương trình không chứa $t$: $0-v_0^2=2(-g)H\Rightarrow H=\dfrac{v_0^2}{2g}=\dfrac{400}{19.6}\approx20.4\text{ m}$. Vật về chỗ cũ khi $y=0$: $v_0t-\tfrac12gt^2=0\Rightarrow t=\dfrac{2v_0}{g}\approx4.08\text{ s}$ (gấp đôi $t_{\text{lên}}$, vì chuyển động lên và xuống đối xứng). Khi đó $v_y=v_0-gt=-20\text{ m/s}$: cùng độ lớn, ngược chiều.</p>
+    </div>
+
+    <div class="callout callout-example">
+      <span class="callout-title">Ví dụ 1.4: Đo chiều sâu giếng bằng viên đá</span>
+      Thả viên đá không vận tốc đầu vào giếng, sau $2.5\text{ s}$ nghe tiếng chạm đáy (bỏ qua thời gian truyền âm). Độ sâu $h=\tfrac12gt^2=\tfrac12\times9.8\times2.5^2\approx30.6\text{ m}$ và tốc độ lúc chạm $v=gt=24.5\text{ m/s}$. Thực tế, tiếng động truyền về mất thêm khoảng $0.09\text{ s}$ (với tốc độ âm $\approx340\text{ m/s}$), nên kết quả này hơi lớn so với độ sâu thật.
+    </div>
+  </section>
+
+  <!-- MỤC 5 -->
+  <section id="sec5">
+    <h2>5. Chuyển động ném xiên trong trọng trường đều</h2>
+    <div class="callout callout-discover">
+      <span class="callout-title">Khám phá: bắn ngang hay thả rơi, viên nào chạm đất trước?</span>
+      <p>Đặt hai viên bi ngang nhau trên mép bàn; một viên được thả rơi thẳng, viên kia bị búng văng ngang cùng lúc. Ảnh nhấp nháy cho thấy ở mọi thời điểm hai viên luôn ở <em>cùng độ cao</em> và chạm đất <em>cùng lúc</em>. Viên bị bắn ngang chỉ đi xa hơn theo phương ngang.</p>
+      <p>Kết luận: chuyển động theo phương thẳng đứng hoàn toàn không bị ảnh hưởng bởi chuyển động ngang. Ta có thể tách bài toán thành hai bài toán một chiều: <strong>đều theo phương ngang</strong> (không có gia tốc ngang) và <strong>biến đổi đều theo phương thẳng đứng</strong> (gia tốc $-g$). Đó là nguyên lý độc lập của các chuyển động thành phần, nền tảng cho cả mục này.</p>
+    </div>
+    <p>Một vật được ném từ độ cao ban đầu $y_0$ với vận tốc đầu $\vec{v}_0$ hợp với phương ngang $Ox$ một góc $\theta_0$ trong trọng trường đều $\vec{g} = -g\hat{j}$. Theo <strong>nguyên lý độc lập của các chuyển động thành phần</strong> (Galilei), chuyển động 2D trong mặt phẳng $Oxy$ tách thành hai chuyển động độc lập:</p>
+    <ul>
+      <li><strong>Phương ngang ($Ox$):</strong> Không có gia tốc ($a_x = 0$), chuyển động thẳng đều với $v_x(t) = v_0\cos\theta_0$ và $x(t) = v_0\cos\theta_0\,t$.</li>
+      <li><strong>Phương thẳng đứng ($Oy$):</strong> Chuyển động thẳng biến đổi đều với $a_y = -g$, $v_y(t) = v_0\sin\theta_0 - gt$ và $y(t) = y_0 + (v_0\sin\theta_0)t - \frac{1}{2}gt^2$.</li>
+    </ul>
+
+    <div class="formula-block">
+      <strong>Phương trình quỹ đạo (Parabol) khi $y_0 = 0$:</strong>
+      $$y(x) = (\tan\theta_0)\,x - \frac{g}{2v_0^2\cos^2\theta_0}\,x^2$$
+      <strong>Các thông số đặc trưng (trên mặt phẳng ngang $y_0 = 0$):</strong>
+      $$t_{\text{bay}} = \frac{2v_0\sin\theta_0}{g}, \qquad H_{\max} = \frac{v_0^2\sin^2\theta_0}{2g}, \qquad R_{\text{tầm xa}} = \frac{v_0^2\sin(2\theta_0)}{g}$$
+    </div>
+
+    <figure>
+      <svg viewBox="0 0 680 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Quỹ đạo parabol của chuyển động ném xiên và các thành phần vận tốc">
+        <defs>
+          <marker id="p-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+          </marker>
+          <marker id="p-vec" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#dd6b20"/>
+          </marker>
+          <marker id="p-comp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#2b6cb0"/>
+          </marker>
+          <marker id="p-grav" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#c53030"/>
+          </marker>
+        </defs>
+        <line x1="40" y1="255" x2="640" y2="255" stroke="#475569" stroke-width="2.2" marker-end="url(#p-axis)"/>
+        <line x1="75" y1="275" x2="75" y2="25" stroke="#475569" stroke-width="2" marker-end="url(#p-axis)"/>
+        <text x="646" y="260" font-size="14" font-weight="bold" fill="#334155">x</text>
+        <text x="58" y="28" font-size="14" font-weight="bold" fill="#334155">y</text>
+
+        <path d="M 75 255 Q 335 -35 595 255" fill="none" stroke="#1a365d" stroke-width="2.8"/>
+
+        <line x1="560" y1="55" x2="560" y2="105" stroke="#c53030" stroke-width="2.4" marker-end="url(#p-grav)"/>
+        <text x="570" y="85" font-size="14" font-weight="bold" fill="#c53030">g = −gĵ</text>
+
+        <line x1="75" y1="255" x2="175" y2="145" stroke="#dd6b20" stroke-width="2.6" marker-end="url(#p-vec)"/>
+        <line x1="75" y1="255" x2="175" y2="255" stroke="#2b6cb0" stroke-width="2.2" marker-end="url(#p-comp)"/>
+        <line x1="75" y1="255" x2="75" y2="145" stroke="#2b6cb0" stroke-width="2.2" marker-end="url(#p-comp)"/>
+        <line x1="175" y1="145" x2="175" y2="255" stroke="#94a3b8" stroke-dasharray="4,4"/>
+        <line x1="75" y1="145" x2="175" y2="145" stroke="#94a3b8" stroke-dasharray="4,4"/>
+        <path d="M 115 255 A 40 40 0 0 0 103 225" fill="none" stroke="#dd6b20" stroke-width="1.8"/>
+        <text x="120" y="242" font-size="13" font-weight="bold" fill="#c05621">θ₀</text>
+        <text x="165" y="138" font-size="14" font-weight="bold" fill="#c05621">v₀</text>
+        <text x="115" y="272" font-size="13" font-weight="bold" fill="#2b6cb0">v₀ₓ = v₀cosθ₀</text>
+        <text x="14" y="195" font-size="13" font-weight="bold" fill="#2b6cb0">v₀ᵧ</text>
+
+        <line x1="335" y1="110" x2="335" y2="255" stroke="#64748b" stroke-width="1.6" stroke-dasharray="5,4"/>
+        <line x1="335" y1="110" x2="435" y2="110" stroke="#2b6cb0" stroke-width="2.4" marker-end="url(#p-comp)"/>
+        <circle cx="335" cy="110" r="4.5" fill="#dd6b20"/>
+        <text x="345" y="98" font-size="13" font-weight="bold" fill="#1a365d">Đỉnh quỹ đạo: vᵧ = 0, v = v₀ₓ</text>
+        <text x="342" y="192" font-size="13" font-weight="bold" fill="#475569">H_max</text>
+
+        <line x1="75" y1="292" x2="595" y2="292" stroke="#2f855a" stroke-width="2"/>
+        <line x1="75" y1="286" x2="75" y2="298" stroke="#2f855a" stroke-width="2"/>
+        <line x1="595" y1="286" x2="595" y2="298" stroke="#2f855a" stroke-width="2"/>
+        <text x="295" y="287" font-size="13" font-weight="bold" fill="#22543d">Tầm xa R = v₀²sin(2θ₀)/g</text>
+      </svg>
+      <figcaption><strong>Hình 1.12:</strong> Phân tích vectơ vận tốc trong chuyển động ném xiên: thành phần ngang $v_x = v_0\cos\theta_0$ bảo toàn suốt quá trình bay, trong khi thành phần đứng $v_y$ giảm dần về $0$ tại đỉnh $H_{\max}$ rồi đổi chiều.</figcaption>
+    </figure>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">Phân tích sâu: dẫn xuất các công thức ném xiên</span>
+      <ol>
+        <li><strong>Quỹ đạo là parabol:</strong> khử $t$ từ $x=v_0\cos\theta_0\,t$ (suy ra $t=\dfrac{x}{v_0\cos\theta_0}$) rồi thế vào $y=(v_0\sin\theta_0)t-\tfrac12gt^2$:
+          $$y=\tan\theta_0\,x-\frac{g}{2v_0^2\cos^2\theta_0}\,x^2$$
+          Đây là hàm bậc hai của $x$ với hệ số $x^2$ âm, nên là parabol quay bề lõm xuống.</li>
+        <li><strong>Thời gian bay:</strong> cho $y=0$ (với $y_0=0$): $t\left(v_0\sin\theta_0-\tfrac12gt\right)=0$. Nghiệm $t=0$ là lúc ném, nghiệm còn lại $t_{\text{bay}}=\dfrac{2v_0\sin\theta_0}{g}$ là lúc chạm đất.</li>
+        <li><strong>Độ cao cực đại:</strong> tại đỉnh $v_y=0$ nên $t_{\text{đỉnh}}=\dfrac{v_0\sin\theta_0}{g}$ (đúng bằng nửa thời gian bay). Thay vào $y(t)$ ta được $H_{\max}=\dfrac{v_0^2\sin^2\theta_0}{2g}$.</li>
+        <li><strong>Tầm xa:</strong> $R=v_0\cos\theta_0\cdot t_{\text{bay}}=\dfrac{2v_0^2\sin\theta_0\cos\theta_0}{g}=\dfrac{v_0^2\sin2\theta_0}{g}$ (dùng $\sin2\theta=2\sin\theta\cos\theta$).</li>
+      </ol>
+      <p><strong>Đọc kết quả:</strong> $R$ lớn nhất khi $\sin2\theta_0=1$, tức $\theta_0=45^\circ$, với $R_{\max}=v_0^2/g$. Hai góc phụ nhau ($\theta_0$ và $90^\circ-\theta_0$) cho cùng tầm xa vì $\sin2\theta_0=\sin(180^\circ-2\theta_0)$, nhưng góc lớn hơn bay cao hơn và lâu hơn (Hình 1.13). Tại đỉnh, vận tốc chỉ còn thành phần ngang $v_0\cos\theta_0$, và tốc độ lúc chạm lại đúng bằng $v_0$ nếu cùng độ cao ném.</p>
+    </div>
+
+    <div class="callout callout-example">
+      <span class="callout-title">Ví dụ 1.5: Ném xiên $30^\circ$</span>
+      Ném vật từ mặt đất với $v_0=20\text{ m/s}$, $\theta_0=30^\circ$, $g=9.8\text{ m/s}^2$. Khi đó $t_{\text{bay}}=\dfrac{2\times20\times0.5}{9.8}\approx2.04\text{ s}$; $H_{\max}=\dfrac{400\times0.25}{2\times9.8}\approx5.10\text{ m}$; $R=\dfrac{400\times\sin60^\circ}{9.8}\approx35.4\text{ m}$. Kiểm tra bằng cách khác: $R=v_0\cos30^\circ\cdot t_{\text{bay}}=17.3\times2.04\approx35.4\text{ m}$. Nếu ném $60^\circ$ thì cũng $R\approx35.4\text{ m}$ nhưng $t_{\text{bay}}\approx3.54\text{ s}$ và $H_{\max}\approx15.3\text{ m}$.
+    </div>
+
+    <figure>
+      <svg viewBox="0 0 680 306" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Quỹ đạo ném xiên với cùng tốc độ đầu và các góc ném khác nhau">
+        <line x1="40" y1="270" x2="650" y2="270" stroke="#1e293b" stroke-width="1.6" marker-end="url(#m-dark)"/>
+        <line x1="40" y1="270" x2="40" y2="18" stroke="#1e293b" stroke-width="1.6" marker-end="url(#m-dark)"/>
+        <text x="654" y="275" font-size="13" fill="#1e293b">x</text><text x="26" y="20" font-size="13" fill="#1e293b">y</text>
+        <path d="M40.0 270.0 L44.3 268.9 L48.5 267.8 L52.8 266.8 L57.0 265.7 L61.3 264.8 L65.5 263.8 L69.8 263.0 L74.0 262.1 L78.3 261.3 L82.5 260.5 L86.8 259.8 L91.0 259.1 L95.3 258.4 L99.5 257.8 L103.8 257.2 L108.0 256.6 L112.3 256.1 L116.5 255.6 L120.8 255.2 L125.0 254.8 L129.3 254.4 L133.5 254.1 L137.8 253.8 L142.0 253.6 L146.3 253.4 L150.5 253.2 L154.8 253.1 L159.0 253.0 L163.3 252.9 L167.6 252.9 L171.8 252.9 L176.1 253.0 L180.3 253.1 L184.6 253.2 L188.8 253.4 L193.1 253.6 L197.3 253.8 L201.6 254.1 L205.8 254.4 L210.1 254.8 L214.3 255.2 L218.6 255.6 L222.8 256.1 L227.1 256.6 L231.3 257.2 L235.6 257.8 L239.8 258.4 L244.1 259.1 L248.3 259.8 L252.6 260.5 L256.8 261.3 L261.1 262.1 L265.3 263.0 L269.6 263.8 L273.8 264.8 L278.1 265.7 L282.3 266.8 L286.6 267.8 L290.9 268.9 L295.1 270.0" fill="none" stroke="#2f855a" stroke-width="2.4"/>
+        <path d="M40.0 270.0 L47.4 265.8 L54.7 261.8 L62.1 257.9 L69.5 254.1 L76.8 250.5 L84.2 247.0 L91.5 243.7 L98.9 240.5 L106.3 237.5 L113.6 234.6 L121.0 231.8 L128.4 229.2 L135.7 226.7 L143.1 224.4 L150.5 222.2 L157.8 220.1 L165.2 218.2 L172.6 216.4 L179.9 214.8 L187.3 213.3 L194.6 212.0 L202.0 210.8 L209.4 209.7 L216.7 208.8 L224.1 208.0 L231.5 207.4 L238.8 206.9 L246.2 206.5 L253.6 206.3 L260.9 206.2 L268.3 206.3 L275.7 206.5 L283.0 206.9 L290.4 207.4 L297.7 208.0 L305.1 208.8 L312.5 209.7 L319.8 210.8 L327.2 212.0 L334.6 213.3 L341.9 214.8 L349.3 216.4 L356.7 218.2 L364.0 220.1 L371.4 222.2 L378.8 224.4 L386.1 226.7 L393.5 229.2 L400.8 231.8 L408.2 234.6 L415.6 237.5 L422.9 240.5 L430.3 243.7 L437.7 247.0 L445.0 250.5 L452.4 254.1 L459.8 257.9 L467.1 261.8 L474.5 265.8 L481.8 270.0" fill="none" stroke="#2b6cb0" stroke-width="2.4"/>
+        <path d="M40.0 270.0 L48.5 261.6 L57.0 253.6 L65.5 245.8 L74.0 238.3 L82.5 231.0 L91.0 224.1 L99.5 217.4 L108.0 211.0 L116.5 204.9 L125.0 199.1 L133.5 193.6 L142.0 188.4 L150.5 183.4 L159.0 178.7 L167.6 174.3 L176.1 170.2 L184.6 166.4 L193.1 162.9 L201.6 159.6 L210.1 156.6 L218.6 153.9 L227.1 151.5 L235.6 149.4 L244.1 147.6 L252.6 146.0 L261.1 144.7 L269.6 143.7 L278.1 143.0 L286.6 142.6 L295.1 142.4 L303.6 142.6 L312.1 143.0 L320.6 143.7 L329.1 144.7 L337.6 146.0 L346.1 147.6 L354.6 149.4 L363.1 151.5 L371.6 153.9 L380.1 156.6 L388.6 159.6 L397.1 162.9 L405.6 166.4 L414.1 170.2 L422.7 174.3 L431.2 178.7 L439.7 183.4 L448.2 188.4 L456.7 193.6 L465.2 199.1 L473.7 204.9 L482.2 211.0 L490.7 217.4 L499.2 224.1 L507.7 231.0 L516.2 238.3 L524.7 245.8 L533.2 253.6 L541.7 261.6 L550.2 270.0" fill="none" stroke="#dd6b20" stroke-width="3.4"/>
+        <path d="M40.0 270.0 L47.4 257.5 L54.7 245.3 L62.1 233.6 L69.5 222.4 L76.8 211.5 L84.2 201.1 L91.5 191.1 L98.9 181.6 L106.3 172.4 L113.6 163.7 L121.0 155.4 L128.4 147.6 L135.7 140.1 L143.1 133.1 L150.5 126.5 L157.8 120.3 L165.2 114.6 L172.6 109.3 L179.9 104.4 L187.3 99.9 L194.6 95.9 L202.0 92.3 L209.4 89.1 L216.7 86.3 L224.1 84.0 L231.5 82.1 L238.8 80.6 L246.2 79.5 L253.6 78.9 L260.9 78.7 L268.3 78.9 L275.7 79.5 L283.0 80.6 L290.4 82.1 L297.7 84.0 L305.1 86.3 L312.5 89.1 L319.8 92.3 L327.2 95.9 L334.6 99.9 L341.9 104.4 L349.3 109.3 L356.7 114.6 L364.0 120.3 L371.4 126.5 L378.8 133.1 L386.1 140.1 L393.5 147.6 L400.8 155.4 L408.2 163.7 L415.6 172.4 L422.9 181.6 L430.3 191.1 L437.7 201.1 L445.0 211.5 L452.4 222.4 L459.8 233.6 L467.1 245.3 L474.5 257.5 L481.8 270.0" fill="none" stroke="#6b46c1" stroke-width="2.4"/>
+        <path d="M40.0 270.0 L44.3 254.4 L48.5 239.3 L52.8 224.8 L57.0 210.8 L61.3 197.3 L65.5 184.3 L69.8 171.9 L74.0 160.0 L78.3 148.6 L82.5 137.8 L86.8 127.5 L91.0 117.7 L95.3 108.4 L99.5 99.7 L103.8 91.5 L108.0 83.8 L112.3 76.7 L116.5 70.1 L120.8 64.0 L125.0 58.4 L129.3 53.4 L133.5 48.9 L137.8 44.9 L142.0 41.5 L146.3 38.6 L150.5 36.2 L154.8 34.4 L159.0 33.0 L163.3 32.3 L167.6 32.0 L171.8 32.3 L176.1 33.0 L180.3 34.4 L184.6 36.2 L188.8 38.6 L193.1 41.5 L197.3 44.9 L201.6 48.9 L205.8 53.4 L210.1 58.4 L214.3 64.0 L218.6 70.1 L222.8 76.7 L227.1 83.8 L231.3 91.5 L235.6 99.7 L239.8 108.4 L244.1 117.7 L248.3 127.5 L252.6 137.8 L256.8 148.6 L261.1 160.0 L265.3 171.9 L269.6 184.3 L273.8 197.3 L278.1 210.8 L282.3 224.8 L286.6 239.3 L290.9 254.4 L295.1 270.0" fill="none" stroke="#b91c1c" stroke-width="2.4"/>
+        <line x1="295.1" y1="265" x2="295.1" y2="275" stroke="#1e293b" stroke-width="1.6"/>
+        <text x="215" y="288" font-size="11" font-weight="bold" fill="#475569">20.4 m (15° và 75°)</text>
+        <line x1="481.9" y1="265" x2="481.9" y2="275" stroke="#1e293b" stroke-width="1.6"/>
+        <text x="400" y="288" font-size="11" font-weight="bold" fill="#475569">35.4 m (30° và 60°)</text>
+        <line x1="550.2" y1="265" x2="550.2" y2="275" stroke="#1e293b" stroke-width="1.6"/>
+        <text x="500" y="302" font-size="11" font-weight="bold" fill="#475569">40.8 m (45°)</text>
+        <text x="430" y="28" font-size="13" font-weight="bold" fill="#1a365d">v₀ = 20 m/s (cùng tốc độ đầu)</text>
+        <line x1="430" y1="54" x2="462" y2="54" stroke="#2f855a" stroke-width="3"/>
+        <text x="470" y="58" font-size="12" fill="#1e293b">θ₀ = 15°: H_max ≈ 1.4 m</text>
+        <line x1="430" y1="76" x2="462" y2="76" stroke="#2b6cb0" stroke-width="3"/>
+        <text x="470" y="80" font-size="12" fill="#1e293b">θ₀ = 30°: H_max ≈ 5.1 m</text>
+        <line x1="430" y1="98" x2="462" y2="98" stroke="#dd6b20" stroke-width="3"/>
+        <text x="470" y="102" font-size="12" fill="#1e293b">θ₀ = 45°: H_max ≈ 10.2 m</text>
+        <line x1="430" y1="120" x2="462" y2="120" stroke="#6b46c1" stroke-width="3"/>
+        <text x="470" y="124" font-size="12" fill="#1e293b">θ₀ = 60°: H_max ≈ 15.3 m</text>
+        <line x1="430" y1="142" x2="462" y2="142" stroke="#b91c1c" stroke-width="3"/>
+        <text x="470" y="146" font-size="12" fill="#1e293b">θ₀ = 75°: H_max ≈ 19.0 m</text>
+      </svg>
+      <figcaption><strong>Hình 1.13:</strong> Các quỹ đạo của cùng tốc độ đầu $v_0=20\text{ m/s}$ ở năm góc ném khác nhau (bỏ qua lực cản không khí). Tầm xa lớn nhất ở $45^\circ$; $30^\circ$ và $60^\circ$ (cũng như $15^\circ$ và $75^\circ$) có cùng tầm xa nhưng độ cao khác nhau.</figcaption>
+    </figure>
+
+    <figure class="widget" id="a5">
+      <svg viewBox="0 0 680 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Quỹ đạo ném xiên tương tác với thanh trượt thời gian">
+        <line x1="30" y1="235" x2="660" y2="235" stroke="#94a3b8" stroke-width="2"/>
+        <line id="a5cliff" x1="50" y1="235" x2="50" y2="235" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4,3"/>
+        <path id="a5path" d="" fill="none" stroke="#2b6cb0" stroke-width="3"/>
+        <line id="a5vx" x1="0" y1="0" x2="0" y2="0" stroke="#dd6b20" stroke-width="2.6" stroke-dasharray="4,3" marker-end="url(#m-orange)"/>
+        <line id="a5vy" x1="0" y1="0" x2="0" y2="0" stroke="#2f855a" stroke-width="2.6" stroke-dasharray="4,3" marker-end="url(#m-green)"/>
+        <line id="a5v" x1="0" y1="0" x2="0" y2="0" stroke="#1a365d" stroke-width="3.2" marker-end="url(#m-dark)"/>
+        <circle id="a5ball" r="7" fill="#fb923c" stroke="#9a3412" stroke-width="2"/>
+        <text x="40" y="20" font-size="12" font-weight="bold" fill="#c05621">vₓ (cam, không đổi)</text>
+        <text x="200" y="20" font-size="12" font-weight="bold" fill="#22543d">v_y (xanh lá, thay đổi)</text>
+        <text x="372" y="20" font-size="12" font-weight="bold" fill="#1a365d">v (đen, tiếp tuyến quỹ đạo)</text>
+        <text id="a5sc" x="660" y="256" font-size="11" fill="#475569" text-anchor="end"></text>
+      </svg>
+      <div class="controls">
+        <label>v₀ = <output id="a5vo">20</output> m/s <input type="range" id="a5vv" min="5" max="30" step="1" value="20"></label>
+        <label>θ₀ = <output id="a5to">40</output>° <input type="range" id="a5th" min="5" max="85" step="1" value="40"></label>
+        <label>Độ cao ném y₀ = <output id="a5ho">0</output> m <input type="range" id="a5h" min="0" max="10" step="1" value="0"></label>
+        <label>Thời điểm = <output id="a5so">40</output>% <input type="range" id="a5s" min="0" max="100" step="1" value="40"></label>
+      </div>
+      <div class="readout" id="a5out"></div>
+      <figcaption><strong>Hình 1.14 (tương tác):</strong> Khi kéo thời điểm, thành phần ngang $v_x$ không đổi còn $v_y$ giảm đều, đổi dấu tại đỉnh. <em>Hãy thử:</em> (a) tìm góc cho tầm xa lớn nhất khi $y_0=0$ và đối chiếu $45^\circ$; (b) tăng $y_0$ và xem góc tối ưu có còn là $45^\circ$ không; (c) kiểm tra rằng ở đỉnh quỹ đạo $v_y=0$.</figcaption>
+    </figure>
+    <div class="callout callout-warn">
+      <span class="callout-title">Giới hạn của mô hình</span>
+      Các kết quả trên giả sử trọng trường đều, bỏ qua lực cản không khí và ném từ mặt đất. Khi có lực cản, quỹ đạo không còn đối xứng, tầm xa giảm và góc cho tầm xa lớn nhất nhỏ hơn $45^\circ$. Khi ném từ độ cao $y_0>0$ xuống đất thấp hơn, góc tối ưu cũng nhỏ hơn $45^\circ$.
+    </div>
+  </section>
+
+  <!-- MỤC 6 -->
+  <section id="sec6">
+    <h2>6. Chuyển động tròn &amp; Gia tốc tiếp tuyến – Pháp tuyến</h2>
+    <div class="callout callout-discover">
+      <span class="callout-title">Khám phá: tốc độ không đổi mà vẫn có gia tốc?</span>
+      <p>Xe chạy qua một khúc cua tròn với kim đồng hồ chỉ đúng $20\text{ m/s}$ không đổi, nhưng hành khách vẫn bị "đẩy" sang bên. Điều này có vẻ mâu thuẫn nếu ta nghĩ gia tốc chỉ là "nhanh dần". Nhưng vận tốc là <em>vectơ</em>: đổi hướng cũng là đổi vận tốc. Vẽ hai vận tốc $\vec v_1,\vec v_2$ tại hai thời điểm gần nhau trên cùng gốc, hiệu $\Delta\vec v=\vec v_2-\vec v_1$ khác $\vec 0$ và hướng vào phía lõm của đường cong. Vậy luôn có gia tốc hướng vào tâm.</p>
+      <p>Để tìm độ lớn: tam giác vận tốc cân, hai cạnh dài $v$, góc ở đỉnh là góc $\Delta\theta$ mà xe quay được; $|\Delta\vec v|\approx v\,\Delta\theta$ và $\Delta\theta=\dfrac{v\,\Delta t}{R}$, nên gia tốc hướng tâm là $\dfrac{|\Delta\vec v|}{\Delta t}=\dfrac{v^2}{R}$.</p>
+    </div>
+    <p>Đối với một chất điểm chuyển động trên đường cong bất kỳ có bán kính cong tức thời $R$, người ta phân tích vectơ gia tốc toàn phần $\vec{a}$ theo cặp vectơ đơn vị tự nhiên $(\hat{e}_t, \hat{e}_n)$ gắn với quỹ đạo (hệ tọa độ Frenet):</p>
+    <div class="formula-block">
+      $$\vec{a} = \vec{a}_t + \vec{a}_n = a_t\,\hat{e}_t + a_n\,\hat{e}_n, \qquad a = \sqrt{a_t^2 + a_n^2}$$
+      <ul>
+        <li><strong>Gia tốc tiếp tuyến ($a_t = \frac{dv}{dt}$):</strong> Đặc trưng cho sự biến thiên về <em>độ lớn tốc độ</em> của chất điểm dọc theo tiếp tuyến quỹ đạo.</li>
+        <li><strong>Gia tốc pháp tuyến / hướng tâm ($a_n = \frac{v^2}{R} = \omega^2 R$):</strong> Đặc trưng cho sự biến thiên về <em>phương chiều</em> của vectơ vận tốc, luôn hướng về tâm cong của quỹ đạo.</li>
+      </ul>
+    </div>
+    <p>Trong trường hợp riêng <strong>chuyển động tròn đều</strong> ($v = \text{const}$, $R = \text{const}$): $a_t = 0$, gia tốc toàn phần trùng với gia tốc hướng tâm $a = a_n = \frac{v^2}{R}$, chu kỳ quay $T = \frac{2\pi R}{v} = \frac{2\pi}{\omega}$ và tần số $f = \frac{1}{T}$.</p>
+
+    <figure>
+      <svg viewBox="0 0 680 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Phân tích gia tốc tiếp tuyến và gia tốc pháp tuyến trên quỹ đạo tròn">
+        <defs>
+          <marker id="c-tan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#2f855a"/>
+          </marker>
+          <marker id="c-rad" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#2b6cb0"/>
+          </marker>
+          <marker id="c-tot" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#dd6b20"/>
+          </marker>
+        </defs>
+        <circle cx="230" cy="145" r="105" fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-dasharray="6,4"/>
+        <circle cx="230" cy="145" r="4" fill="#1a365d"/>
+        <text x="208" y="150" font-size="14" font-weight="bold" fill="#1a365d">O</text>
+
+        <line x1="230" y1="145" x2="316" y2="85" stroke="#64748b" stroke-width="1.6"/>
+        <text x="262" y="108" font-size="13" font-weight="bold" fill="#475569">R</text>
+
+        <line x1="316" y1="85" x2="265" y2="15" stroke="#2f855a" stroke-width="2.5" marker-end="url(#c-tan)"/>
+        <text x="200" y="25" font-size="14" font-weight="bold" fill="#22543d">aₜ = (dv/dt) êₜ</text>
+
+        <line x1="316" y1="85" x2="246" y2="134" stroke="#2b6cb0" stroke-width="2.6" marker-end="url(#c-rad)"/>
+        <text x="242" y="168" font-size="14" font-weight="bold" fill="#1a365d">aₙ = (v²/R) êₙ</text>
+
+        <line x1="316" y1="85" x2="195" y2="64" stroke="#dd6b20" stroke-width="2.8" marker-end="url(#c-tot)"/>
+        <line x1="265" y1="15" x2="195" y2="64" stroke="#94a3b8" stroke-dasharray="4,3"/>
+        <line x1="246" y1="134" x2="195" y2="64" stroke="#94a3b8" stroke-dasharray="4,3"/>
+        <text x="128" y="68" font-size="15" font-weight="bold" fill="#c05621">a = aₜ + aₙ</text>
+
+        <circle cx="316" cy="85" r="5.5" fill="#1a365d"/>
+        <text x="326" y="88" font-size="14" font-weight="bold" fill="#1e293b">Chất điểm P</text>
+
+        <rect x="405" y="45" width="250" height="190" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+        <text x="420" y="72" font-size="14" font-weight="bold" fill="#1a365d">Ý nghĩa thành phần:</text>
+        <text x="420" y="98" font-size="13" fill="#334155">• aₜ &gt; 0: Chuyển động nhanh dần</text>
+        <text x="420" y="122" font-size="13" fill="#334155">• aₜ &lt; 0: Chuyển động chậm dần</text>
+        <text x="420" y="146" font-size="13" fill="#334155">• aₜ = 0: Chuyển động tròn đều</text>
+        <text x="420" y="176" font-size="13" fill="#334155">• aₙ luôn hướng vào tâm cong,</text>
+        <text x="428" y="196" font-size="13" fill="#334155">không bao giờ làm thay đổi</text>
+        <text x="428" y="216" font-size="13" fill="#334155">độ lớn tốc độ v.</text>
+      </svg>
+      <figcaption><strong>Hình 1.15:</strong> Phân tích vectơ gia tốc toàn phần $\vec{a}$ thành hai thành phần trực giao: gia tốc tiếp tuyến $\vec{a}_t$ (đổi độ lớn vận tốc) và gia tốc pháp tuyến $\vec{a}_n$ (đổi hướng vận tốc).</figcaption>
+    </figure>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">Phân tích sâu: dẫn xuất $a_t=\dfrac{dv}{dt}$ và $a_n=\dfrac{v^2}{R}$ từ hệ Frenet</span>
+      <p>Viết vận tốc theo vectơ đơn vị tiếp tuyến: $\vec{v}=v\,\hat{e}_t$. Lấy đạo hàm theo $t$ bằng quy tắc tích, chú ý rằng $\hat{e}_t$ cũng <em>quay</em> khi chất điểm đi trên đường cong:</p>
+      <div class="formula-block">$$\vec{a}=\frac{d\vec{v}}{dt}=\frac{dv}{dt}\,\hat{e}_t+v\,\frac{d\hat{e}_t}{dt}$$</div>
+      <p>Gọi $\varphi$ là góc mà tiếp tuyến quay. Vì $\hat{e}_t$ có độ dài 1, nó chỉ đổi hướng: $\dfrac{d\hat{e}_t}{dt}=\dfrac{d\varphi}{dt}\,\hat{e}_n$. Trên cung có bán kính cong $R$, độ dài cung $ds=R\,d\varphi$ nên $\dfrac{d\varphi}{dt}=\dfrac{1}{R}\dfrac{ds}{dt}=\dfrac{v}{R}$. Thay vào:</p>
+      <div class="formula-block">$$\vec{a}=\underbrace{\frac{dv}{dt}}_{a_t}\hat{e}_t+\underbrace{\frac{v^2}{R}}_{a_n}\hat{e}_n$$</div>
+      <p><strong>Ý nghĩa:</strong> thành phần thứ nhất do $v$ đổi độ lớn, thành phần thứ hai do $\vec{v}$ đổi hướng. Hai thành phần vuông góc nhau nên $a=\sqrt{a_t^2+a_n^2}$ (Pythagoras). Cũng nhờ $\hat{e}_n$ luôn hướng vào tâm cong nên $a_n$ không bao giờ âm.</p>
+    </div>
+
+    <figure>
+      <svg viewBox="0 0 680 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Chuyển động tròn đều: góc, cung, tốc độ góc và hình học của độ biến thiên vận tốc">
+        <text x="12" y="20" font-size="13" font-weight="bold" fill="#1a365d">A. Góc, cung và tốc độ góc</text>
+        <text x="392" y="20" font-size="13" font-weight="bold" fill="#1a365d">B. Hình học của Δv</text>
+        <line x1="358" y1="30" x2="358" y2="280" stroke="#cbd5e1" stroke-dasharray="4,4"/>
+
+        <circle cx="170" cy="150" r="95" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="5,4"/>
+        <line x1="170" y1="150" x2="265" y2="150" stroke="#64748b" stroke-width="1.8"/>
+        <line x1="170" y1="150" x2="231.1" y2="77.2" stroke="#64748b" stroke-width="1.8"/>
+        <path d="M 265 150 A 95 95 0 0 0 231.1 77.2" fill="none" stroke="#2b6cb0" stroke-width="4"/>
+        <path d="M 200 150 A 30 30 0 0 0 189.3 127" fill="none" stroke="#1a365d" stroke-width="1.6"/>
+        <circle cx="170" cy="150" r="4" fill="#1a365d"/>
+        <circle cx="265" cy="150" r="5" fill="#1a365d"/>
+        <circle cx="231.1" cy="77.2" r="6" fill="#fb923c" stroke="#9a3412" stroke-width="1.5"/>
+        <line x1="231.1" y1="77.2" x2="192.8" y2="45.1" stroke="#dd6b20" stroke-width="3" marker-end="url(#m-orange)"/>
+        <text x="158" y="170" font-size="13" font-weight="bold" fill="#1a365d">O</text>
+        <text x="206" y="140" font-size="13" font-weight="bold" fill="#1a365d">θ</text>
+        <text x="206" y="168" font-size="12" font-weight="bold" fill="#475569">R</text>
+        <text x="272" y="108" font-size="13" font-weight="bold" fill="#2b6cb0">s = Rθ</text>
+        <text x="114" y="48" font-size="13" font-weight="bold" fill="#c05621">v = ωR</text>
+        <text x="12" y="270" font-size="12" fill="#1e293b">θ đo bằng rad: θ = s/R; ω = dθ/dt (rad/s).</text>
+        <text x="12" y="286" font-size="12" fill="#1e293b">Góc 1 rad ứng với cung dài đúng bằng R.</text>
+
+        <line x1="480" y1="205" x2="480" y2="105" stroke="#2b6cb0" stroke-width="3" marker-end="url(#m-blue)"/>
+        <line x1="480" y1="205" x2="430" y2="118.4" stroke="#2b6cb0" stroke-width="3" marker-end="url(#m-blue)"/>
+        <line x1="480" y1="105" x2="432" y2="116" stroke="#b91c1c" stroke-width="3" marker-end="url(#m-red)"/>
+        <text x="486" y="152" font-size="12" font-weight="bold" fill="#2b6cb0">v₁</text>
+        <text x="436" y="168" font-size="12" font-weight="bold" fill="#2b6cb0">v₂</text>
+        <text x="440" y="96" font-size="12" font-weight="bold" fill="#b91c1c">Δv (hướng tâm)</text>
+        <path d="M 480 165 A 40 40 0 0 0 460 170.4" fill="none" stroke="#1a365d" stroke-width="1.5"/>
+        <text x="452" y="158" font-size="12" font-weight="bold" fill="#1a365d">Δθ</text>
+        <text x="380" y="240" font-size="12" fill="#1e293b">|Δv| ≈ v·Δθ, với Δθ = v·Δt / R</text>
+        <text x="380" y="258" font-size="12" font-weight="bold" fill="#1e293b">⇒ a_n = |Δv|/Δt = v²/R</text>
+        <text x="380" y="276" font-size="12" fill="#475569">(tam giác vận tốc cân, hai cạnh dài v)</text>
+      </svg>
+      <figcaption><strong>Hình 1.16:</strong> (A) Chuyển động tròn: cung $s=R\theta$, vận tốc tiếp tuyến $v=\omega R$. (B) Cách dẫn xuất hình học của gia tốc hướng tâm: hai vận tốc cùng độ lớn $v$ nhưng lệch góc nhỏ $\Delta\theta$, hiệu của chúng hướng vào tâm.</figcaption>
+    </figure>
+
+    <figure class="widget" id="a6">
+      <svg viewBox="0 0 680 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Phân tích gia tốc thành thành phần tiếp tuyến và hướng tâm, tương tác">
+        <circle cx="190" cy="140" r="95" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="5,4"/>
+        <circle cx="190" cy="140" r="4" fill="#1a365d"/>
+        <line id="a6Rl" x1="190" y1="140" x2="285" y2="140" stroke="#cbd5e1" stroke-width="1.5"/>
+        <line id="a6v" x1="0" y1="0" x2="0" y2="0" stroke="#1a365d" stroke-width="3.2" marker-end="url(#m-dark)"/>
+        <line id="a6at" x1="0" y1="0" x2="0" y2="0" stroke="#2f855a" stroke-width="3.2" marker-end="url(#m-green)"/>
+        <line id="a6an" x1="0" y1="0" x2="0" y2="0" stroke="#2b6cb0" stroke-width="3.2" marker-end="url(#m-blue)"/>
+        <line id="a6a" x1="0" y1="0" x2="0" y2="0" stroke="#b91c1c" stroke-width="3.6" marker-end="url(#m-red)"/>
+        <circle id="a6ball" r="8" fill="#fb923c" stroke="#9a3412" stroke-width="2"/>
+        <text x="330" y="40" font-size="13" font-weight="bold" fill="#1a365d">■ v (vận tốc, tiếp tuyến)</text>
+        <text x="330" y="62" font-size="13" font-weight="bold" fill="#22543d">■ aₜ = dv/dt (dọc tiếp tuyến)</text>
+        <text x="330" y="84" font-size="13" font-weight="bold" fill="#2b6cb0">■ aₙ = v²/R (hướng vào tâm)</text>
+        <text x="330" y="106" font-size="13" font-weight="bold" fill="#b91c1c">■ a toàn phần = aₜ + aₙ</text>
+        <text id="a6st" x="330" y="150" font-size="14" font-weight="bold" fill="#1e293b"></text>
+        <text id="a6st2" x="330" y="174" font-size="13" fill="#1e293b"></text>
+        <text id="a6st3" x="330" y="196" font-size="13" fill="#1e293b"></text>
+      </svg>
+      <div class="controls">
+        <label>Bán kính R = <output id="a6Ro">10</output> m <input type="range" id="a6R" min="2" max="30" step="1" value="10"></label>
+        <label>Tốc độ v = <output id="a6vo">10</output> m/s <input type="range" id="a6vv" min="1" max="25" step="1" value="10"></label>
+        <label>aₜ = <output id="a6to">0</output> m/s² <input type="range" id="a6t" min="-8" max="8" step="0.5" value="0"></label>
+        <label>Vị trí = <output id="a6po">40</output>° <input type="range" id="a6p" min="0" max="360" step="5" value="40"></label>
+      </div>
+      <div class="readout" id="a6out"></div>
+      <figcaption><strong>Hình 1.17 (tương tác):</strong> Chất điểm chuyển động ngược chiều kim đồng hồ. Độ dài mũi tên gia tốc dùng chung một tỉ lệ nên tổng vectơ đúng. <em>Hãy thử:</em> đặt $a_t=0$ (chuyển động tròn đều: $a$ trùng $a_n$); tăng $a_t$ dương và âm để thấy $a$ nghiêng về phía trước hoặc phía sau; tăng gấp đôi $v$ và xem $a_n$ gấp mấy lần.</figcaption>
+    </figure>
+    <div class="callout callout-deep">
+      <span class="callout-title">Phân tích sâu: bảng đối chiếu đại lượng dài và đại lượng góc</span>
+      <table>
+        <thead><tr><th>Đại lượng</th><th>Công thức liên hệ</th><th>Đơn vị</th></tr></thead>
+        <tbody>
+          <tr><td>Cung và góc</td><td>$s=R\theta$</td><td>m; rad</td></tr>
+          <tr><td>Tốc độ dài và tốc độ góc</td><td>$v=\omega R$, với $\omega=\dfrac{d\theta}{dt}=\dfrac{2\pi}{T}=2\pi f$</td><td>m/s; rad/s</td></tr>
+          <tr><td>Gia tốc góc và gia tốc tiếp tuyến</td><td>$a_t=\alpha R$, với $\alpha=\dfrac{d\omega}{dt}$</td><td>rad/s²; m/s²</td></tr>
+          <tr><td>Gia tốc hướng tâm</td><td>$a_n=\dfrac{v^2}{R}=\omega^2R=\omega v$</td><td>m/s²</td></tr>
+        </tbody>
+      </table>
+      Radian là đại lượng không thứ nguyên (tỉ số cung trên bán kính), nên công thức $s=R\theta$ chỉ đúng khi $\theta$ đo bằng rad, không phải độ.
+    </div>
+
+    <div class="callout callout-example">
+      <span class="callout-title">Ví dụ 1.6: Xe đua tăng tốc trên đường tròn</span>
+      <p>Xe chạy trên đường tròn $R=100\text{ m}$, tốc độ tăng đều từ $10\text{ m/s}$ lên $20\text{ m/s}$ trong $5\text{ s}$. Tìm gia tốc toàn phần ngay khi $v=20\text{ m/s}$.</p>
+      <p><strong>Giải:</strong> $a_t=\dfrac{\Delta v}{\Delta t}=\dfrac{20-10}{5}=2\text{ m/s}^2$ (không đổi). Tại $v=20\text{ m/s}$: $a_n=\dfrac{v^2}{R}=\dfrac{400}{100}=4\text{ m/s}^2$. Vậy $a=\sqrt{2^2+4^2}=\sqrt{20}\approx4.47\text{ m/s}^2$, hợp với phương tiếp tuyến góc $\arctan\dfrac{a_n}{a_t}=\arctan2\approx63.4^\circ$. Chú ý $a_n$ tăng dần theo thời gian (vì $v$ tăng), còn $a_t$ giữ nguyên.</p>
+    </div>
+
+    <div class="callout callout-example">
+      <span class="callout-title">Ví dụ 1.7: Gia tốc của Trái Đất khi quay quanh Mặt Trời</span>
+      Coi quỹ đạo là tròn với $R=1.496\times10^{11}\text{ m}$, chu kỳ $T=365.25\text{ ngày}=3.156\times10^{7}\text{ s}$. Tốc độ $v=\dfrac{2\pi R}{T}\approx2.98\times10^{4}\text{ m/s}\approx29.8\text{ km/s}$; gia tốc hướng tâm $a_n=\dfrac{v^2}{R}\approx\dfrac{8.87\times10^{8}}{1.496\times10^{11}}\approx5.9\times10^{-3}\text{ m/s}^2$. Con số này rất nhỏ so với $g=9.8\text{ m/s}^2$ nhưng đủ giữ Trái Đất đi trên quỹ đạo vì tác dụng liên tục hàng tỉ năm.
+    </div>
+  </section>
+
+  <!-- MỤC 7 -->
+  <section id="sec7">
+    <h2>7. Chuyển động tương đối &amp; Biến đổi Galilei</h2>
+    <div class="callout callout-discover">
+      <span class="callout-title">Khám phá: đi bộ trên băng chuyền ở sân bay</span>
+      <p>Băng chuyền chạy $1\text{ m/s}$ so với nền nhà; bạn đi $1.5\text{ m/s}$ so với băng chuyền. So với nền nhà, bạn đi nhanh $2.5\text{ m/s}$ nếu đi cùng chiều, chỉ $0.5\text{ m/s}$ nếu đi ngược chiều. Nếu bạn bước ngang qua băng chuyền (vuông góc với nó) thì so với nền nhà bạn đi chéo với tốc độ $\sqrt{1^2+1.5^2}\approx1.8\text{ m/s}$. Ba trường hợp đều là <em>cộng vectơ</em>: vận tốc so với nền nhà bằng vận tốc so với băng chuyền cộng vận tốc của băng chuyền so với nền nhà. Đó là định lý cộng vận tốc; mô phỏng thuyền qua sông ngay dưới đây thử nó trong những tình huống phức tạp hơn.</p>
+    </div>
+    <p>Xét hai hệ quy chiếu quán tính: hệ đứng yên $S$ (gắn với mặt đất) và hệ $S'$ chuyển động tịnh tiến đối với $S$ với vận tốc $\vec{V}_{S'/S}$. Tại mọi thời điểm $t = t'$ (thời gian tuyệt đối trong cơ học cổ điển), tọa độ của cùng một chất điểm $P$ trong hai hệ liên hệ qua <strong>phép biến đổi vị trí Galilei</strong>:</p>
+    <div class="formula-block">
+      $$\vec{r}_{P/S}(t) = \vec{r}_{P/S'}(t) + \vec{R}_{S'/S}(t)$$
+    </div>
+    <p>Lấy đạo hàm bậc nhất và bậc hai hai vế theo thời gian $t$, ta nhận được <strong>định lý cộng vận tốc</strong> và <strong>tính bất biến của gia tốc</strong> trong cơ học cổ điển:</p>
+    <div class="formula-block">
+      $$\vec{v}_{P/S} = \vec{v}_{P/S'} + \vec{V}_{S'/S}$$
+      $$\vec{a}_{P/S} = \vec{a}_{P/S'} + \vec{A}_{S'/S}$$
+    </div>
+    <div class="callout callout-info">
+      <span class="callout-title">Hệ quả quan trọng cho Chương 02 &amp; Chương 28</span>
+      Khi hệ $S'$ chuyển động thẳng đều so với $S$ ($\vec{A}_{S'/S} = \vec{0}$), gia tốc của chất điểm đo được trong hai hệ hoàn toàn bằng nhau ($\vec{a}_{P/S} = \vec{a}_{P/S'}$). Đây là cơ sở cho <em>Nguyên lý tương đối Galilei</em> (các định luật Newton có cùng dạng trong mọi hệ quy chiếu quán tính), và sẽ được mở rộng thành <em>Biến đổi Lorentz</em> khi vận tốc tiệm cận tốc độ ánh sáng $c$ ở Chương 28.
+    </div>
+
+    <figure>
+      <svg viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vị trí của chất điểm P trong hai hệ quy chiếu S và S' chuyển động tịnh tiến">
+        <!-- S axes -->
+        <line x1="70" y1="250" x2="215" y2="250" stroke="#475569" stroke-width="2" marker-end="url(#m-gray)"/>
+        <line x1="70" y1="250" x2="70" y2="130" stroke="#475569" stroke-width="2" marker-end="url(#m-gray)"/>
+        <text x="220" y="255" font-size="14" font-weight="bold" fill="#334155">x</text>
+        <text x="56" y="130" font-size="14" font-weight="bold" fill="#334155">y</text>
+        <text x="48" y="266" font-size="14" font-weight="bold" fill="#334155">O</text>
+        <text x="96" y="276" font-size="13" font-weight="bold" fill="#1a365d">Hệ S (mặt đất)</text>
+        <!-- S' axes -->
+        <line x1="300" y1="170" x2="445" y2="170" stroke="#475569" stroke-width="2" stroke-dasharray="6,3" marker-end="url(#m-gray)"/>
+        <line x1="300" y1="170" x2="300" y2="62" stroke="#475569" stroke-width="2" stroke-dasharray="6,3" marker-end="url(#m-gray)"/>
+        <text x="450" y="175" font-size="14" font-weight="bold" fill="#334155">x′</text>
+        <text x="306" y="64" font-size="14" font-weight="bold" fill="#334155">y′</text>
+        <text x="278" y="188" font-size="14" font-weight="bold" fill="#334155">O′</text>
+        <text x="320" y="204" font-size="13" font-weight="bold" fill="#1a365d">Hệ S′ (toa tàu)</text>
+        <line x1="320" y1="216" x2="395" y2="216" stroke="#6b46c1" stroke-width="3" marker-end="url(#m-purple)"/>
+        <text x="320" y="236" font-size="12" font-weight="bold" fill="#6b46c1">V (S′ chuyển động đều)</text>
+        <!-- vectors -->
+        <line x1="70" y1="250" x2="516" y2="52" stroke="#2b6cb0" stroke-width="3" marker-end="url(#m-blue)"/>
+        <line x1="70" y1="250" x2="296" y2="173" stroke="#dd6b20" stroke-width="3" marker-end="url(#m-orange)"/>
+        <line x1="300" y1="170" x2="516" y2="52" stroke="#2f855a" stroke-width="3" marker-end="url(#m-green)"/>
+        <circle cx="520" cy="50" r="6" fill="#1a365d"/>
+        <text x="530" y="46" font-size="14" font-weight="bold" fill="#1e293b">P</text>
+        <text x="300" y="124" font-size="13" font-weight="bold" fill="#1a365d">r_P/S</text>
+        <text x="110" y="226" font-size="13" font-weight="bold" fill="#c05621">R_S′/S</text>
+        <text x="420" y="132" font-size="13" font-weight="bold" fill="#22543d">r_P/S′</text>
+        <text x="360" y="272" font-size="13" fill="#1e293b">r_P/S = r_P/S′ + R_S′/S</text>
+        <text x="360" y="290" font-size="13" fill="#1e293b">v_P/S = v_P/S′ + V_S′/S</text>
+      </svg>
+      <figcaption><strong>Hình 1.18:</strong> Cùng một chất điểm $P$ được mô tả trong hệ $S$ (mặt đất) và hệ $S'$ (toa tàu chạy đều). Vectơ vị trí trong hai hệ khác nhau đúng một vectơ $\vec{R}_{S'/S}$ nối hai gốc tọa độ.</figcaption>
+    </figure>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">Phân tích sâu: từ biến đổi vị trí đến cộng vận tốc và bất biến của gia tốc</span>
+      <ol>
+        <li><strong>Dạng tọa độ:</strong> nếu $S'$ chạy với vận tốc không đổi $V$ dọc trục $x$ và hai gốc trùng nhau lúc $t=0$ thì $x'=x-Vt$, $y'=y$, $z'=z$, $t'=t$ (<em>biến đổi Galilei</em>). Dòng cuối $t'=t$ là giả thiết thời gian tuyệt đối.</li>
+        <li><strong>Cộng vận tốc:</strong> đạo hàm theo $t$ phương trình $\vec{r}_{P/S}=\vec{r}_{P/S'}+\vec{R}_{S'/S}$ cho $\vec{v}_{P/S}=\vec{v}_{P/S'}+\vec{V}_{S'/S}$ với $\vec{V}_{S'/S}=\dfrac{d\vec{R}_{S'/S}}{dt}$. Đạo hàm lần nữa cho $\vec{a}_{P/S}=\vec{a}_{P/S'}+\vec{A}_{S'/S}$ với $\vec{A}_{S'/S}=\dfrac{d\vec{V}_{S'/S}}{dt}$ là gia tốc của hệ $S'$.</li>
+        <li><strong>Hệ quả:</strong> nếu $\vec{V}_{S'/S}$ không đổi thì $\vec{A}_{S'/S}=\vec{0}$, nên hai quan sát viên đo cùng một gia tốc. Do đó, nếu $\sum\vec{F}=m\vec{a}$ đúng trong $S$ thì cũng đúng trong $S'$ (Nguyên lý tương đối Galilei). Ngược lại, nếu $S'$ có gia tốc thì phải thêm "lực quán tính" (Chương 02).</li>
+        <li><strong>Giới hạn:</strong> áp dụng cho ánh sáng, quy tắc này dự đoán tốc độ ánh sáng đo được là $c+V$, nhưng thực nghiệm (Michelson–Morley, 1887) cho thấy luôn là $c$. Đó là lý do phải thay biến đổi Galilei bằng biến đổi Lorentz (Chương 28).</li>
+      </ol>
+    </div>
+
+    <figure class="widget" id="a7">
+      <svg viewBox="0 0 680 262" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Thuyền qua sông tương tác với vận tốc dòng nước và hướng mũi thuyền">
+        <rect x="40" y="40" width="400" height="176" fill="#dbeafe" stroke="#93c5fd"/>
+        <line x1="40" y1="40" x2="440" y2="40" stroke="#475569" stroke-width="3"/><line x1="40" y1="216" x2="440" y2="216" stroke="#475569" stroke-width="3"/>
+        <text x="46" y="32" font-size="11" fill="#475569">bờ đối diện (sông rộng 120 m)</text><text x="46" y="234" font-size="11" fill="#475569">bờ xuất phát</text>
+        <path id="a7path" d="" fill="none" stroke="#2f855a" stroke-width="3.2" stroke-dasharray="7,4"/>
+        <circle id="a7boat" cx="240" cy="216" r="7" fill="#fb923c" stroke="#9a3412" stroke-width="2"/>
+        <text x="460" y="30" font-size="13" font-weight="bold" fill="#1a365d">Tam giác vận tốc (cộng vectơ)</text>
+        <line id="a7vb" x1="0" y1="0" x2="0" y2="0" stroke="#dd6b20" stroke-width="3.2" marker-end="url(#m-orange)"/>
+        <line id="a7vr" x1="0" y1="0" x2="0" y2="0" stroke="#2b6cb0" stroke-width="3.2" marker-end="url(#m-blue)"/>
+        <line id="a7vg" x1="0" y1="0" x2="0" y2="0" stroke="#2f855a" stroke-width="3.6" marker-end="url(#m-green)"/>
+        <text x="460" y="236" font-size="12" font-weight="bold" fill="#c05621">■ thuyền/nước</text>
+        <text x="548" y="236" font-size="12" font-weight="bold" fill="#2b6cb0">■ nước/bờ</text>
+        <text x="624" y="236" font-size="12" font-weight="bold" fill="#22543d">■ thuyền/bờ</text>
+        <text id="a7sc" x="440" y="256" font-size="11" fill="#475569" text-anchor="end"></text>
+      </svg>
+      <div class="controls">
+        <label>Dòng nước V = <output id="a7Vo">3</output> m/s <input type="range" id="a7V" min="0" max="5" step="0.5" value="3"></label>
+        <label>Tốc độ thuyền/nước u = <output id="a7uo">4</output> m/s <input type="range" id="a7u" min="2" max="8" step="0.5" value="4"></label>
+        <label>Mũi thuyền lệch ngược dòng α = <output id="a7ao">0</output>° <input type="range" id="a7a" min="-70" max="70" step="1" value="0"></label>
+      </div>
+      <div class="readout" id="a7out"></div>
+      <figcaption><strong>Hình 1.19 (tương tác):</strong> $\alpha=0$: mũi thuyền vuông góc bờ; $\alpha>0$: mũi thuyền hướng chếch ngược dòng. Dòng nước chảy sang phải. <em>Hãy thử:</em> (a) với $\alpha=0$, thời gian qua sông có đổi khi $V$ đổi không? (b) tìm $\alpha$ để thuyền sang thẳng bờ đối diện và so với $\arcsin(V/u)$; (c) tìm $\alpha$ cho thời gian qua sông ngắn nhất.</figcaption>
+    </figure>
+    <div class="callout callout-example">
+      <span class="callout-title">Ví dụ 1.8: Thuyền qua sông</span>
+      <p>Dòng sông rộng $120\text{ m}$ chảy với $v_{\text{nước/bờ}}=3\text{ m/s}$. Thuyền có tốc độ $4\text{ m/s}$ so với nước.</p>
+      <p><strong>(a) Mũi thuyền hướng vuông góc với bờ.</strong> Hai vận tốc vuông góc nên $v_{\text{thuyền/bờ}}=\sqrt{4^2+3^2}=5\text{ m/s}$, lệch so với phương vuông góc bờ góc $\arctan\dfrac34\approx36.9^\circ$ về phía xuôi dòng. Thời gian qua sông chỉ do thành phần vuông góc quyết định: $t=\dfrac{120}{4}=30\text{ s}$, và thuyền bị trôi xuôi dòng $3\times30=90\text{ m}$.</p>
+      <p><strong>(b) Muốn sang thẳng bờ đối diện:</strong> phải hướng mũi thuyền ngược dòng một góc $\alpha$ sao cho thành phần dọc bờ triệt tiêu dòng nước, $4\sin\alpha=3\Rightarrow\alpha\approx48.6^\circ$. Khi đó vận tốc so với bờ là $\sqrt{4^2-3^2}=\sqrt7\approx2.65\text{ m/s}$ và $t=\dfrac{120}{2.65}\approx45.4\text{ s}$, lâu hơn vì thuyền phải "tốn" một phần tốc độ để chống dòng.</p>
+    </div>
+  </section>
+
+  <!-- MỤC 8 -->
+  <section id="sec8">
+    <h2>8. Bối cảnh lịch sử &amp; Ứng dụng kỹ thuật</h2>
+    <ul>
+      <li><strong>Bước ngoặt Galileo Galilei (1638):</strong> Trong tác phẩm <em>Discorsi (Hai khoa học mới)</em>, Galileo dùng máng nghiêng giảm tốc độ rơi để đo thời gian bằng đồng hồ nước, chứng minh quãng đường vật rơi tỉ lệ thuận với bình phương thời gian ($s \propto t^2$) và bác bỏ quan điểm sai lầm kéo dài gần 2.000 năm của Aristotle rằng vật nặng rơi nhanh hơn vật nhẹ.</li>
+      <li><strong>Ứng dụng kỹ thuật hiện đại:</strong>
+        <ul>
+          <li><em>Hệ thống dẫn đường quán tính (INS):</em> Các cảm biến gia tốc MEMS trên điện thoại thông minh, máy bay và tên lửa đo trực tiếp $a_x(t), a_y(t), a_z(t)$ rồi thực hiện phép lấy tích phân số hai lần theo thời gian để xác định vận tốc và tọa độ khi mất tín hiệu GPS.</li>
+          <li><em>Kỹ thuật đường sắt &amp; cao tốc:</em> Thiết kế bán kính cong chuyển tiếp (đường cong clothoid) giúp gia tốc pháp tuyến $a_n = v^2/R$ tăng tuyến tính từ $0$, tránh giật ngang đột ngột cho hành khách.</li>
+        </ul>
+      </li>
+    </ul>
+
+    <h3>8.1. Nguyên lý hoạt động của một số ứng dụng</h3>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">(1) Camera đo tốc độ trung bình trên đoạn đường</span>
+      <p>Hai camera cách nhau $L$ ghi lại thời điểm một biển số đi qua, rồi hệ thống tính $\bar v=\dfrac{L}{\Delta t}$. Ví dụ $L=5\text{ km}$ đi hết $\Delta t=3\text{ phút}=180\text{ s}$ thì $\bar v=\dfrac{5000}{180}\approx27.8\text{ m/s}=100\text{ km/h}$.</p>
+      <p><strong>Vì sao đủ để kết luận có vi phạm?</strong> Nếu vận tốc tức thời luôn dưới $100\text{ km/h}$ thì quãng đường đi được trong thời gian đó phải ít hơn $5\text{ km}$. Nói cách khác, vận tốc tức thời phải bằng đúng vận tốc trung bình ít nhất một lần trong đoạn đường (định lý giá trị trung bình; bạn có thể tự kiểm tra ở Hình 1.6: luôn tìm được một điểm trên đường cong mà tiếp tuyến song song với dây cung). Do đó $\bar v$ vượt giới hạn thì chắc chắn có lúc xe chạy nhanh hơn giới hạn.</p>
+    </div>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">(2) Cảm biến gia tốc MEMS và hạn chế của việc tích phân</span>
+      <p>Trong điện thoại, một khối thử rất nhỏ treo bằng các "lò xo" silicon. Khi điện thoại có gia tốc $a$, quán tính khiến khối lệch so với khung một đoạn tỉ lệ với $a$ (khoảng $x=\dfrac{ma}{k}$ theo định luật Hooke, Chương 02), làm thay đổi điện dung giữa khối và khung; mạch điện đọc điện dung này rồi quy ra $a$.</p>
+      <p>Muốn có vận tốc và vị trí phải tích phân $a$ một rồi hai lần (mục 3 và 4). Nhưng sai số nhỏ cũng bị khuếch đại: nếu cảm biến có lệch hệ thống $\delta a=0.01\text{ m/s}^2$ thì sau $60\text{ s}$ vị trí sai $\tfrac12\delta a\,t^2=\tfrac12\times0.01\times3600=18\text{ m}$. Vì vậy hệ dẫn đường quán tính phải thường xuyên hiệu chỉnh bằng GPS hoặc các cảm biến khác.</p>
+    </div>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">(3) Phân tích chuyển động bằng video hoặc ảnh nhấp nháy</span>
+      Khi ta ghi hình vật chuyển động rồi đọc vị trí qua từng khung, vận tốc được ước lượng bằng $v\approx\dfrac{\Delta x}{\Delta t}$ với $\Delta t$ là khoảng giữa hai khung (ví dụ $\tfrac1{30}\text{ s}$). Đây chính là vận tốc trung bình trên khoảng rất ngắn, xấp xỉ vận tốc tức thời như ở Hình 1.6: $\Delta t$ càng nhỏ càng sát lý thuyết. Nhưng nếu $\Delta t$ quá nhỏ, sai số đọc vị trí lại chiếm tỉ lệ lớn so với $\Delta x$. Người làm thí nghiệm phải chọn $\Delta t$ cân bằng giữa hai điều đó.
+    </div>
+  </section>
+
+  <!-- MỤC 9 -->
+  <section id="sec9">
+    <h2>9. Bảng Tổng hợp Công thức Chương 01</h2>
+    <table>
+      <thead>
+        <tr><th>Nội dung</th><th>Công thức</th><th>Lưu ý khi dùng</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Vectơ vị trí</td><td>$\vec{r}=x\hat{i}+y\hat{j}+z\hat{k}$, $\|\vec{r}\|=\sqrt{x^2+y^2+z^2}$</td><td>Phụ thuộc gốc tọa độ</td></tr>
+        <tr><td>Độ dịch chuyển, quãng đường</td><td>$\Delta\vec{r}=\vec{r}_2-\vec{r}_1$; $s=\int\|\vec{v}\|\,dt$; $\|\Delta\vec{r}\|\le s$</td><td>$\Delta\vec{r}$ là vectơ, $s\ge0$ là vô hướng</td></tr>
+        <tr><td>Vận tốc</td><td>$\vec{v}_{\text{tb}}=\dfrac{\Delta\vec{r}}{\Delta t}$; $\vec{v}=\dfrac{d\vec{r}}{dt}$; $\|\vec{v}\|=\dfrac{ds}{dt}$</td><td>$\vec{v}$ luôn tiếp tuyến quỹ đạo</td></tr>
+        <tr><td>Gia tốc</td><td>$\vec{a}=\dfrac{d\vec{v}}{dt}=\dfrac{d^2\vec{r}}{dt^2}$</td><td>Có khi đổi độ lớn <em>hoặc</em> hướng của $\vec{v}$</td></tr>
+        <tr><td>Bài toán ngược</td><td>$\vec{v}=\vec{v}_0+\int_0^t\vec{a}\,dt'$; $\vec{r}=\vec{r}_0+\int_0^t\vec{v}\,dt'$</td><td>Cần điều kiện đầu</td></tr>
+        <tr><td>Biến đổi đều ($a$ hằng)</td><td>$v=v_0+at$; $x=x_0+v_0t+\tfrac12at^2$; $v^2-v_0^2=2a(x-x_0)$; $x-x_0=\tfrac12(v_0+v)t$</td><td>Chỉ đúng khi $a$ không đổi</td></tr>
+        <tr><td>Rơi tự do</td><td>$a_y=-g$ (trục lên); $y=\tfrac12gt^2$ (thả rơi); $H=v_0^2/2g$ (ném lên)</td><td>Bỏ qua lực cản; $g\approx9.81\text{ m/s}^2$</td></tr>
+        <tr><td>Ném xiên</td><td>$t_{\text{bay}}=\dfrac{2v_0\sin\theta_0}{g}$; $H_{\max}=\dfrac{v_0^2\sin^2\theta_0}{2g}$; $R=\dfrac{v_0^2\sin2\theta_0}{g}$</td><td>Ném từ mặt đất; $R$ lớn nhất ở $45^\circ$</td></tr>
+        <tr><td>Chuyển động tròn</td><td>$s=R\theta$; $v=\omega R$; $a_t=\dfrac{dv}{dt}=\alpha R$; $a_n=\dfrac{v^2}{R}=\omega^2R$</td><td>$\theta$ đo bằng rad</td></tr>
+        <tr><td>Gia tốc toàn phần</td><td>$a=\sqrt{a_t^2+a_n^2}$</td><td>Hai thành phần vuông góc nhau</td></tr>
+        <tr><td>Chuyển động tương đối</td><td>$\vec{v}_{P/S}=\vec{v}_{P/S'}+\vec{V}_{S'/S}$; $\vec{a}_{P/S}=\vec{a}_{P/S'}+\vec{A}_{S'/S}$</td><td>Chỉ khi $v\ll c$; $\vec{A}=\vec{0}$ thì $\vec{a}$ bất biến</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+</div>
+
+<footer>
+  Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Phần I, Chương 01 • Tài liệu học tập &amp; tra cứu chuẩn hóa
+</footer>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  function setL(id,x1,y1,x2,y2){var e=$(id);e.setAttribute('x1',x1);e.setAttribute('y1',y1);e.setAttribute('x2',x2);e.setAttribute('y2',y2);}
+  function on(ids,fn){ids.forEach(function(i){$(i).addEventListener('input',fn);});fn();}
+  function d1(x){return (Math.round(x*10)/10).toFixed(1);}
+  function d2(x){return (Math.round(x*100)/100).toFixed(2);}
+  var g=9.8,PI=Math.PI;
+
+  /* A1: bóng rơi trong tàu */
+  function a1(){
+    var V=+$('a1V').value;$('a1Vo').textContent=V;$('a1kmh').textContent=Math.round(V*3.6);
+    var T=Math.sqrt(2*2/g),lp='',gp='';
+    for(var i=0;i<=6;i++){
+      var f=i/6,t=T*f,y=30+180*f*f,xl=165,xg=430+6*V*t;
+      $('a1l'+i).setAttribute('cx',xl);$('a1l'+i).setAttribute('cy',y);
+      $('a1g'+i).setAttribute('cx',xg.toFixed(1));$('a1g'+i).setAttribute('cy',y);
+      lp+=xl+','+y+' ';gp+=xg.toFixed(1)+','+y+' ';
+    }
+    $('a1lp').setAttribute('points',lp);$('a1gp').setAttribute('points',gp);
+    $('a1train').setAttribute('x',350+6*V*T);
+    var vy=g*T;
+    $('a1out').innerHTML='Thời gian rơi T = √(2h/g) = <b>'+d2(T)+' s</b> (không phụ thuộc V) &nbsp;|&nbsp; Trên đất bóng đi ngang thêm V·T = <b>'+d1(V*T)+' m</b><br>Vận tốc khi chạm sàn: so với toa = '+d1(vy)+' m/s (thẳng đứng), so với đất = √(V² + (gT)²) = <b>'+d1(Math.sqrt(V*V+vy*vy))+' m/s</b>';
+  }
+  on(['a1V'],a1);
+
+  /* A2: quãng đường và độ dịch chuyển */
+  (function(){var t='';for(var i=-10;i<=10;i+=2){var x=340+28*i;t+='<line x1="'+x+'" y1="114" x2="'+x+'" y2="126" stroke="#475569"/><text x="'+x+'" y="142">'+i+'</text>';}$('a2ticks').innerHTML=t;})();
+  function a2(){
+    var a=+$('a2a').value,b=+$('a2b').value,T=+$('a2T').value;
+    $('a2ao').textContent=a;$('a2bo').textContent=b;$('a2To').textContent=T;
+    var x0=340,x1=340+28*a,x2=340+28*(a-b);
+    $('a2p1').setAttribute('d','M '+x0+' 114 Q '+((x0+x1)/2)+' 54 '+x1+' 114');
+    $('a2p2').setAttribute('d','M '+x1+' 126 Q '+((x1+x2)/2)+' 186 '+x2+' 126');
+    setL('a2d',x0,172,x2,172);
+    var dx=a-b,s=a+b;
+    $('a2out').innerHTML='Độ dịch chuyển Δx = a − b = <b>'+d1(dx)+' m</b> &nbsp;|&nbsp; Quãng đường s = a + b = <b>'+d1(s)+' m</b> &nbsp;|&nbsp; |Δx| '+(Math.abs(dx)<=s+1e-9?'≤':'>')+' s<br>Vận tốc trung bình Δx/Δt = <b>'+d2(dx/T)+' m/s</b> &nbsp;|&nbsp; Tốc độ trung bình s/Δt = <b>'+d2(s/T)+' m/s</b>'+(b===0?'<br>(b = 0: chuyển động không đổi chiều nên hai giá trị bằng nhau)':'');
+  }
+  on(['a2a','a2b','a2T'],a2);
+
+  /* A3: dây cung → tiếp tuyến */
+  function X(t){return t*t*t-6*t*t+9*t;}
+  function Vv(t){return 3*t*t-12*t+9;}
+  function px(t){return 80+140*t;} function py(x){return 250-50*x;}
+  (function(){var d='';for(var i=0;i<=80;i++){var t=4*i/80;d+=(i?'L':'M')+px(t).toFixed(1)+' '+py(X(t)).toFixed(1)+' ';}$('a3curve').setAttribute('d',d);})();
+  function a3(){
+    var t0=+$('a3t').value,dt=+$('a3d').value;
+    var t1=Math.min(4,t0+dt),h=t1-t0;
+    $('a3to').textContent=t0;$('a3do').textContent=dt;
+    var x0=X(t0),x1=X(t1),vs=h>1e-9?(x1-x0)/h:Vv(t0),vt=Vv(t0);
+    $('a3p0').setAttribute('cx',px(t0));$('a3p0').setAttribute('cy',py(x0));
+    $('a3p1').setAttribute('cx',px(t1));$('a3p1').setAttribute('cy',py(x1));
+    var kx=140,ky=-50; /* độ dốc pixel = vs * (-50/140) */
+    function ext(id,v,col){var sl=v*ky/kx,L=140;setL(id,px(t0)-L,py(x0)+sl*(-L),px(t0)+L,py(x0)+sl*L);}
+    ext('a3tan',vt);
+    var sl2=vs*ky/kx,L2=120;setL('a3sec',px(t0)-L2,py(x0)-sl2*L2,px(t0)+L2,py(x0)+sl2*L2);
+    $('a3out').innerHTML='Dây cung từ t₀ = '+t0+' s đến t₀ + Δt = '+d2(t1)+' s: v<sub>tb</sub> = (x₂ − x₁)/Δt = <b>'+d2(vs)+' m/s</b><br>Vận tốc tức thời tại t₀: v = dx/dt = 3t² − 12t + 9 = <b>'+d2(vt)+' m/s</b> &nbsp;|&nbsp; Chênh lệch = '+d2(Math.abs(vs-vt))+' m/s'+(t0+dt>4?' (Δt bị giới hạn ở t = 4 s)':'');
+  }
+  on(['a3t','a3d'],a3);
+
+  /* A4: chuyển động biến đổi đều */
+  function a4(){
+    var v0=+$('a4v').value,a=+$('a4a').value,tc=+$('a4t').value;
+    $('a4vo').textContent=v0;$('a4ao').textContent=a;$('a4to').textContent=tc;
+    var N=50,xs=[],vs=[];
+    for(var i=0;i<=N;i++){var t=10*i/N;xs.push(v0*t+0.5*a*t*t);vs.push(v0+a*t);}
+    function range(arr){var mn=Math.min.apply(null,arr.concat([0])),mx=Math.max.apply(null,arr.concat([0]));if(mx-mn<1e-6)mx=mn+1;return [mn,mx];}
+    function draw(arr,p,x0,c,z,cur,pt,T,B,val){
+      var r=range(arr),H=180;function Y(v){return 222-(v-r[0])/(r[1]-r[0])*H;}
+      var d='';for(var i=0;i<=N;i++){d+=(i?'L':'M')+(x0+i/N*270).toFixed(1)+' '+Y(arr[i]).toFixed(1)+' ';}
+      $(p).setAttribute('d',d);setL(z,x0,Y(0),x0+270,Y(0));
+      var cx=x0+tc/10*270;setL(cur,cx,40,cx,222);$(pt).setAttribute('cx',cx);$(pt).setAttribute('cy',Y(val));
+      $(T).textContent=d1(r[1]);$(B).textContent=d1(r[0]);
+    }
+    var xc=v0*tc+0.5*a*tc*tc,vc=v0+a*tc;
+    draw(xs,'a4xc',50,'','a4xz','a4xcur','a4xpt','a4xT','a4xB',xc);
+    draw(vs,'a4vc',390,'','a4vz','a4vcur','a4vpt','a4vT','a4vB',vc);
+    var kind=Math.abs(a)<1e-9?'chuyển động đều':(Math.abs(vc)<0.05?'đang dừng tức thời':(a*vc>0?'nhanh dần':'chậm dần'));
+    var ts=(Math.abs(a)>1e-9)?-v0/a:NaN;
+    $('a4out').innerHTML='Tại t = '+tc+' s: x = v₀t + ½at² = <b>'+d1(xc)+' m</b>, v = v₀ + at = <b>'+d1(vc)+' m/s</b> ('+kind+')'+((ts>0&&ts<=10)?'<br>Vật dừng tức thời và đổi chiều tại t = −v₀/a = '+d2(ts)+' s':'')+'<br>Kiểm tra: v² − v₀² = '+d1(vc*vc-v0*v0)+' = 2a·Δx = '+d1(2*a*xc);
+  }
+  on(['a4v','a4a','a4t'],a4);
+
+  /* A5: ném xiên */
+  function a5(){
+    var v0=+$('a5vv').value,th=+$('a5th').value,h=+$('a5h').value,fr=+$('a5s').value/100,r=th*PI/180;
+    $('a5vo').textContent=v0;$('a5to').textContent=th;$('a5ho').textContent=h;$('a5so').textContent=Math.round(fr*100);
+    var vx=v0*Math.cos(r),vy0=v0*Math.sin(r),Tb=(vy0+Math.sqrt(vy0*vy0+2*g*h))/g,R=vx*Tb,Hm=h+vy0*vy0/(2*g);
+    var sc=Math.min(580/R,190/Hm),ox=50,oy=235,d='';
+    for(var i=0;i<=60;i++){var t=Tb*i/60,x=vx*t,y=h+vy0*t-0.5*g*t*t;d+=(i?'L':'M')+(ox+sc*x).toFixed(1)+' '+(oy-sc*Math.max(y,0)).toFixed(1)+' ';}
+    $('a5path').setAttribute('d',d);
+    setL('a5cliff',ox,oy,ox,oy-sc*h);
+    var t=Tb*fr,x=vx*t,y=Math.max(0,h+vy0*t-0.5*g*t*t),vy=vy0-g*t,bx=ox+sc*x,by=oy-sc*y,k=4;
+    $('a5ball').setAttribute('cx',bx);$('a5ball').setAttribute('cy',by);
+    setL('a5vx',bx,by,bx+k*vx,by);setL('a5vy',bx,by,bx,by-k*vy);setL('a5v',bx,by,bx+k*vx,by-k*vy);
+    $('a5sc').textContent='Tỉ lệ vẽ: 1 m ≈ '+d1(sc)+' px';
+    $('a5out').innerHTML='Thời gian bay = <b>'+d2(Tb)+' s</b> &nbsp;|&nbsp; Độ cao cực đại = <b>'+d1(Hm)+' m</b> &nbsp;|&nbsp; Tầm xa = <b>'+d1(R)+' m</b><br>Tại t = '+d2(t)+' s: x = '+d1(x)+' m, y = '+d1(y)+' m; vₓ = '+d1(vx)+' m/s, v_y = '+d1(vy)+' m/s, |v| = '+d1(Math.sqrt(vx*vx+vy*vy))+' m/s';
+  }
+  on(['a5vv','a5th','a5h','a5s'],a5);
+
+  /* A6: a_t và a_n */
+  function a6(){
+    var R=+$('a6R').value,v=+$('a6vv').value,at=+$('a6t').value,ph=+$('a6p').value,r=ph*PI/180;
+    $('a6Ro').textContent=R;$('a6vo').textContent=v;$('a6to').textContent=at;$('a6po').textContent=ph;
+    var cx=190,cy=140,rp=95,bx=cx+rp*Math.cos(r),by=cy-rp*Math.sin(r);
+    var tx=-Math.sin(r),ty=-Math.cos(r),nx=-Math.cos(r),ny=Math.sin(r);
+    $('a6ball').setAttribute('cx',bx);$('a6ball').setAttribute('cy',by);setL("a6Rl",cx,cy,bx,by);
+    var an=v*v/R,a=Math.sqrt(at*at+an*an),kv=Math.min(5,90/v);
+    setL('a6v',bx,by,bx+kv*v*tx,by+kv*v*ty);
+    var ka=Math.min(10,90/Math.max(a,0.01));
+    setL('a6an',bx,by,bx+ka*an*nx,by+ka*an*ny);
+    setL('a6at',bx,by,bx+ka*at*tx,by+ka*at*ty);
+    setL('a6a',bx,by,bx+ka*(at*tx+an*nx),by+ka*(at*ty+an*ny));
+    var kind=Math.abs(at)<1e-9?'Chuyển động tròn đều (a = aₙ)':(at>0?'Quay nhanh dần (a nghiêng về phía trước)':'Quay chậm dần (a nghiêng về phía sau)');
+    $('a6st').textContent=kind;
+    $('a6st2').textContent='aₙ = v²/R = '+d2(an)+' m/s²;  aₜ = '+d2(at)+' m/s²';
+    $('a6st3').textContent='a = √(aₜ² + aₙ²) = '+d2(a)+' m/s²';
+    $('a6out').innerHTML='ω = v/R = <b>'+d2(v/R)+' rad/s</b> &nbsp;|&nbsp; Chu kỳ (nếu v không đổi) T = 2πR/v = <b>'+d2(2*PI*R/v)+' s</b> &nbsp;|&nbsp; Góc giữa a và tiếp tuyến = <b>'+d1(Math.atan2(an,Math.abs(at))*180/PI)+'°</b>';
+  }
+  on(['a6R','a6vv','a6t','a6p'],a6);
+
+  /* A7: thuyền qua sông */
+  function a7(){
+    var V=+$('a7V').value,u=+$('a7u').value,al=+$('a7a').value,r=al*PI/180,w=120;
+    $('a7Vo').textContent=V;$('a7uo').textContent=u;$('a7ao').textContent=al;
+    var vy=u*Math.cos(r),vx=V-u*Math.sin(r),t=w/vy,drift=vx*t,vg=Math.sqrt(vx*vx+vy*vy);
+    var sy=176/w,sx=Math.min(sy,190/Math.max(Math.abs(drift),1)),x0=240,y0=216;
+    $('a7path').setAttribute('d','M '+x0+' '+y0+' L '+(x0+drift*sx).toFixed(1)+' 40');
+    $('a7boat').setAttribute('cx',x0+drift*sx);$('a7boat').setAttribute('cy',40);
+    $('a7sc').textContent=sx<sy-1e-6?'Tỉ lệ ngang đã thu nhỏ để vừa khung':'Tỉ lệ ngang = tỉ lệ dọc';
+    var ox=500,oy=190,k=16,bx=-u*Math.sin(r)*k,by=-u*Math.cos(r)*k;
+    setL('a7vb',ox,oy,ox+bx,oy+by);setL('a7vr',ox+bx,oy+by,ox+bx+V*k,oy+by);setL('a7vg',ox,oy,ox+bx+V*k,oy+by);
+    var asn=V<=u?Math.asin(V/u)*180/PI:NaN;
+    $('a7out').innerHTML='Thành phần sang sông: u cosα = '+d2(vy)+' m/s ⇒ thời gian qua sông t = 120/(u cosα) = <b>'+d1(t)+' s</b><br>Trôi theo dòng: (V − u sinα)·t = <b>'+d1(drift)+' m</b> &nbsp;|&nbsp; Tốc độ so với bờ = '+d2(vg)+' m/s'+(isNaN(asn)?'<br>V > u: không thể sang thẳng bờ đối diện.':'<br>Để sang thẳng bờ đối diện cần sinα = V/u ⇒ α = '+d1(asn)+'°');
+  }
+  on(['a7V','a7u','a7a'],a7);
+})();
+</script>
+</body>
+</html>

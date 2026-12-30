@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Chương 15: Sóng Nâng cao, Âm học Ứng dụng &amp; Sóng Phi tuyến | Giáo trình Vật lý Đại cương 36 Chương</title>
+ <script>
+ window.MathJax = {
+ tex: {
+ inlineMath: [['$', '$'], ['\\(', '\\)']],
+ displayMath: [['$$', '$$'], ['\\[', '\\]']],
+ processEscapes: true
+ },
+ options: {
+ skipHtmlClass: 'tex2jax_ignore',
+ processHtmlClass: 'tex2jax_process'
+ }
+ };
+ </script>
+ <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+ <style>
+ :root {
+ --primary: #1a365d;
+ --secondary: #2b6cb0;
+ --accent: #dd6b20;
+ --bg: #f8fafc;
+ --card-bg: #ffffff;
+ --text: #1e293b;
+ --muted: #475569;
+ --border: #cbd5e1;
+ --box-info: #ebf8ff;
+ --box-warn: #fffaf0;
+ --box-proof: #f0fdf4;
+ --box-deep: #faf5ff;
+ --box-example: #fffbeb;
+ --box-discover: #ecfeff;
+ }
+ * { box-sizing: border-box; }
+ body {
+ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+ line-height: 1.72;
+ color: var(--text);
+ background-color: var(--bg);
+ margin: 0;
+ padding: 0;
+ }
+ header {
+ background: linear-gradient(135deg, #0f172a, #1e3a8a, #2b6cb0);
+ color: #fff;
+ padding: 2.2rem 1.5rem;
+ border-bottom: 4px solid var(--accent);
+ }
+ .container {
+ max-width: 920px;
+ margin: 0 auto;
+ padding: 1.2rem 1.2rem 3rem;
+ }
+ header .container { padding: 0; }
+ .badge {
+ display: inline-block;
+ background: rgba(255,255,255,0.18);
+ padding: 0.25rem 0.75rem;
+ border-radius: 999px;
+ font-size: 0.85rem;
+ font-weight: 600;
+ letter-spacing: 0.03em;
+ margin-bottom: 0.6rem;
+ }
+ h1 {
+ margin: 0.2rem 0 0.6rem;
+ font-size: 1.92rem;
+ line-height: 1.3;
+ }
+ .subtitle {
+ margin: 0;
+ font-size: 1.02rem;
+ opacity: 0.92;
+ }
+ nav.toc {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 10px;
+ padding: 1.1rem 1.4rem;
+ margin: 1.4rem 0 2rem;
+ box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+ }
+ nav.toc h2 {
+ margin: 0 0 0.6rem;
+ font-size: 1.08rem;
+ color: var(--primary);
+ border: none;
+ padding: 0;
+ }
+ nav.toc ul {
+ margin: 0;
+ padding-left: 1.2rem;
+ columns: 2;
+ column-gap: 2rem;
+ }
+ nav.toc li { margin-bottom: 0.35rem; }
+ nav.toc a {
+ color: var(--secondary);
+ text-decoration: none;
+ font-weight: 500;
+ }
+ nav.toc a:hover { text-decoration: underline; }
+ section {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 12px;
+ padding: 1.6rem 1.8rem;
+ margin-bottom: 1.6rem;
+ box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+ }
+ h2 {
+ color: var(--primary);
+ font-size: 1.42rem;
+ margin-top: 0;
+ padding-bottom: 0.45rem;
+ border-bottom: 2px solid #e2e8f0;
+ }
+ h3 {
+ color: var(--secondary);
+ font-size: 1.16rem;
+ margin-top: 1.4rem;
+ margin-bottom: 0.5rem;
+ }
+ .formula-block {
+ background: #f1f5f9;
+ border-left: 4px solid var(--secondary);
+ padding: 0.85rem 1.1rem;
+ margin: 1rem 0;
+ border-radius: 0 8px 8px 0;
+ overflow-x: auto;
+ }
+ .callout {
+ padding: 1rem 1.2rem;
+ border-radius: 8px;
+ margin: 1.1rem 0;
+ border-left: 4px solid;
+ }
+ .callout-info { background: var(--box-info); border-color: #3182ce; }
+ .callout-warn { background: var(--box-warn); border-color: var(--accent); }
+ .callout-proof { background: var(--box-proof); border-color: #2f855a; }
+ .callout-deep { background: var(--box-deep); border-color: #805ad5; }
+ .callout-example { background: var(--box-example); border-color: #d69e0e; }
+ .callout-discover { background: var(--box-discover); border-color: #0891b2; }
+ .callout-title {
+ font-weight: 700;
+ margin-bottom: 0.35rem;
+ display: block;
+ color: var(--primary);
+ }
+ .callout-deep .callout-title { color: #553c9a; }
+ .callout-example .callout-title { color: #744210; }
+ .callout-discover .callout-title { color: #0e7490; }
+ .callout ol, .callout ul { margin: 0.4rem 0; padding-left: 1.3rem; }
+ .callout li { margin-bottom: 0.3rem; }
+ .callout p { margin: 0.5rem 0; }
+ .callout .formula-block { background: rgba(255,255,255,0.75); }
+ table {
+ width: 100%;
+ border-collapse: collapse;
+ margin: 1.1rem 0;
+ font-size: 0.95rem;
+ }
+ th, td {
+ border: 1px solid var(--border);
+ padding: 0.65rem 0.8rem;
+ text-align: left;
+ vertical-align: top;
+ }
+ th {
+ background: #edf2f7;
+ color: var(--primary);
+ font-weight: 700;
+ }
+ tr:nth-child(even) td { background: #f8fafc; }
+ figure {
+ margin: 1.4rem 0;
+ padding: 1rem;
+ background: #f8fafc;
+ border: 1px solid var(--border);
+ border-radius: 10px;
+ text-align: center;
+ }
+ figure.widget {
+ background: #f0f9ff;
+ border-color: #7dd3fc;
+ }
+ figcaption {
+ margin-top: 0.7rem;
+ font-size: 0.92rem;
+ color: var(--muted);
+ text-align: left;
+ }
+ .controls {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 0.6rem 1.3rem;
+ justify-content: center;
+ align-items: center;
+ margin: 0.8rem 0 0.4rem;
+ font-size: 0.92rem;
+ }
+ .controls label {
+ display: flex;
+ align-items: center;
+ gap: 0.4rem;
+ font-weight: 600;
+ color: var(--primary);
+ }
+ .controls input[type=range] { width: 150px; accent-color: #2b6cb0; }
+ .controls select { padding: 0.22rem 0.4rem; border: 1px solid var(--border); border-radius: 6px; background: #fff; }
+ .btn {
+ padding: 0.35rem 0.9rem;
+ border: 1px solid #2b6cb0;
+ background: #2b6cb0;
+ color: #fff;
+ border-radius: 6px;
+ cursor: pointer;
+ font-size: 0.92rem;
+ }
+ .btn:hover { background: #1e4e8c; }
+ .readout {
+ background: #fff;
+ border: 1px solid #bae6fd;
+ border-radius: 8px;
+ padding: 0.55rem 0.85rem;
+ margin: 0.45rem auto 0;
+ font-size: 0.93rem;
+ text-align: left;
+ line-height: 1.6;
+ }
+ canvas, svg {
+ max-width: 100%;
+ height: auto;
+ display: block;
+ margin: 0 auto;
+ }
+ svg text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+ .sr-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+ footer {
+ text-align: center;
+ color: var(--muted);
+ font-size: 0.9rem;
+ padding: 1.5rem 1rem;
+ border-top: 1px solid var(--border);
+ margin-top: 2rem;
+ }
+ @media print {
+ body { background: #fff; }
+ section, figure, .callout, table { break-inside: avoid; box-shadow: none; }
+ .controls { display: none; }
+ }
+ @media (max-width: 680px) {
+ nav.toc ul { columns: 1; }
+ section { padding: 1.2rem 1.1rem; }
+ h1 { font-size: 1.55rem; }
+ }
+ </style>
+</head>
+<body class="tex2jax_process">
+
+<svg class="sr-defs" aria-hidden="true" focusable="false">
+ <defs>
+ <marker id="m-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2b6cb0"/></marker>
+ <marker id="m-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2f855a"/></marker>
+ <marker id="m-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#dd6b20"/></marker>
+ </defs>
+</svg>
+
+<header>
+ <div class="container">
+ <span class="badge">PHẦN II: DAO ĐỘNG, SÓNG &amp; NHIỆT HỌC • CHƯƠNG 15 (MỞ RỘNG – ỨNG DỤNG)</span>
+ <h1>Chương 15: Sóng Nâng cao, Âm học Ứng dụng &amp; Sóng Phi tuyến</h1>
+ <p class="subtitle">Sóng 2D/3D, nguyên lý Huygens – phản xạ – khúc xạ – nhiễu xạ; trở kháng âm (acoustic impedance), phản xạ và truyền qua ranh giới; tiêu âm &amp; âm học phòng; sóng dừng 2D (màng rung); phách nâng cao, sóng xung kích (shock wave) và số Mach.</p>
+ </div>
+</header>
+
+<div class="container">
+
+ <nav class="toc">
+ <h2>Mục lục nội dung Chương 15</h2>
+ <ul>
+ <li><a href="#sec1">1. Sóng 2D/3D, Mặt Sóng &amp; Nguyên lý Huygens</a></li>
+ <li><a href="#sec2">2. Trở kháng Âm, Phản xạ &amp; Truyền qua Ranh giới</a></li>
+ <li><a href="#sec3">3. Tiêu âm, Âm học Phòng &amp; Bản đồ Mức Âm</a></li>
+ <li><a href="#sec4">4. Sóng Dừng 2D, Màng Rung &amp; Hình Chladni</a></li>
+ <li><a href="#sec5">5. Phách Nâng cao, Điều chế &amp; Tán sắc Nhóm</a></li>
+ <li><a href="#sec6">6. Sóng Xung kích, Số Mach &amp; Ứng dụng Kỹ thuật</a></li>
+ </ul>
+ </nav>
+
+ <!-- MỤC 1 -->
+ <section id="sec1">
+ <h2>1. Sóng 2D/3D, Mặt Sóng &amp; Nguyên lý Huygens</h2>
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: vì sao sóng âm có thể vòng qua góc hành lang dù không nhìn thấy nguồn?</span>
+ <p>Khác với chùm sáng hẹp trong hình học sơ cấp, sóng có bước sóng $\lambda$ cỡ mét lan truyền theo không gian 2D/3D và uốn cong khi gặp chướng ngại vật. <strong>Nguyên lý Huygens (Huygens' principle)</strong> xem mỗi điểm trên mặt sóng tại thời điểm $t$ như một nguồn thứ cấp phát sóng cầu nhỏ; bao hình của chúng tạo nên mặt sóng mới.</p>
+ </div>
+ <p>Trong không gian ba chiều, phương trình sóng tuyến tính mở rộng từ dạng 1D sang dạng <strong>Laplacian</strong>:</p>
+ <div class="formula-block">
+ $$\nabla^2 \psi = \frac{1}{v^2}\frac{\partial^2 \psi}{\partial t^2}, \qquad \psi(\vec{r}, t) = \frac{\psi_0}{r}\cos(\vec{k}\cdot\vec{r} - \omega t + \varphi_0)$$
+ </div>
+ <p>Từ nguyên lý Huygens, ta thu được các quy luật hình học của sóng tại mặt phân cách giữa hai môi trường có tốc độ $v_1$ và $v_2$:</p>
+ <ul>
+ <li><strong>Định luật phản xạ:</strong> Góc tới bằng góc phản xạ ($\theta_i = \theta_r$).</li>
+ <li><strong>Định luật khúc xạ (Snell):</strong> $\dfrac{\sin\theta_1}{v_1} = \dfrac{\sin\theta_2}{v_2}$.</li>
+ <li><strong>Nhiễu xạ qua khe / vật cản:</strong> Khi kích thước khe $a$ so sánh được với $\lambda$, sóng lan tỏa quạt rộng rõ rệt; cực tiểu nhiễu xạ khe đơn thỏa mãn $a\sin\theta = m\lambda$ ($m = \pm 1, \pm 2, \dots$).</li>
+ </ul>
+
+ <figure class="widget" id="w15-diff">
+ <div class="controls">
+ <label>Tỷ số $a/\lambda$ = <output id="ratioOut">2.0</output> <input type="range" id="ratioSlider" min="0.5" max="5.0" step="0.5" value="2.0"></label>
+ <button type="button" class="btn" id="diffBtn">Tạm dừng / Chạy</button>
+ </div>
+ <canvas id="diffCanvas" width="660" height="205" aria-label="Mô phỏng nhiễu xạ sóng qua khe đơn theo tỷ số a/lambda"></canvas>
+ <div class="readout" id="diffOut"></div>
+ <figcaption><strong>Hình 15.1 (tương tác):</strong> Mặt sóng tới từ trái qua khe hẹp độ rộng $a$ và cường độ nhiễu xạ trên màn quan sát. <em>Đang thấy gì:</em> khi $a/\lambda$ nhỏ, chùm sóng tỏa rộng mạnh và các vân cực tiểu giãn xa. <em>Hãy thử:</em> kéo $a/\lambda$ từ $0.5$ lên $5.0$. <em>Rút ra điều gì:</em> nhiễu xạ chi phối mạnh khi $a \lesssim \lambda$, còn khi $a \gg \lambda$ tiến gần chùm tia thẳng.</figcaption>
+ </figure>
+ </section>
+
+ <!-- MỤC 2 -->
+ <section id="sec2">
+ <h2>2. Trở kháng Âm, Phản xạ &amp; Truyền qua Ranh giới</h2>
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: vì sao gel siêu âm lại bắt buộc phải bôi lên da khi khám thai?</span>
+ <p>Không khí có trở kháng âm rất nhỏ so với mô mềm cơ thể; nếu không có lớp gel trung gian, gần như toàn bộ năng lượng siêu âm bị phản xạ ngay tại bề mặt da, khiến đầu dò không thể "nhìn" sâu vào bên trong.</p>
+ </div>
+ <p><strong>Trở kháng âm đặc trưng (specific acoustic impedance, $Z$)</strong> đo mức độ "chống lại" dao động hạt của môi trường dưới tác dụng của áp suất âm, định nghĩa bằng tích khối lượng riêng $\rho$ và tốc độ âm $v$ ($\text{Pa}\cdot\text{s/m} = \text{kg}/(\text{m}^2\cdot\text{s})$, hay đơn vị Rayl):</p>
+ <div class="formula-block">
+ $$Z = \rho v$$
+ </div>
+ <p>Khi sóng âm tới <strong>vuông góc</strong> mặt phân cách giữa môi trường 1 ($Z_1$) và môi trường 2 ($Z_2$), hệ số phản xạ biên độ $r$ và hệ số truyền qua biên độ $t$ là:</p>
+ <div class="formula-block">
+ $$r = \frac{Z_2 - Z_1}{Z_2 + Z_1}, \qquad t = \frac{2Z_2}{Z_2 + Z_1}$$
+ </div>
+ <p>Tương ứng, <strong>hệ số phản xạ năng lượng (reflection coefficient, $R$)</strong> và <strong>hệ số truyền qua năng lượng (transmission coefficient, $T$)</strong> thỏa mãn $R + T = 1$:</p>
+ <div class="formula-block">
+ $$R = r^2 = \left(\frac{Z_2 - Z_1}{Z_2 + Z_1}\right)^2, \qquad T = \frac{4Z_1 Z_2}{(Z_1 + Z_2)^2}$$
+ </div>
+
+ <table>
+ <thead>
+ <tr>
+ <th>Môi trường (ở điều kiện chuẩn gần đúng)</th>
+ <th>$\rho$ ($\text{kg/m}^3$)</th>
+ <th>$v$ ($\text{m/s}$)</th>
+ <th>$Z = \rho v$ ($\text{MRayl}$)</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td><strong>Không khí</strong> ($20^\circ\text{C}$)</td>
+ <td>$1.20$</td>
+ <td>$343$</td>
+ <td>$\approx 0.00041$</td>
+ </tr>
+ <tr>
+ <td><strong>Nước / Mô mềm</strong></td>
+ <td>$\approx 1000$</td>
+ <td>$\approx 1500$</td>
+ <td>$\approx 1.50$</td>
+ </tr>
+ <tr>
+ <td><strong>Thép</strong></td>
+ <td>$\approx 7850$</td>
+ <td>$\approx 5900$</td>
+ <td>$\approx 46.3$</td>
+ </tr>
+ </tbody>
+ </table>
+
+ <div class="callout callout-example">
+ <span class="callout-title">Ví dụ minh họa: ghép trở kháng trong siêu âm y khoa</span>
+ <p><strong>Giả thiết:</strong> So sánh phản xạ năng lượng tại ranh giới Không khí → Mô mềm ($Z_1 = 0.00041\text{ MRayl}$, $Z_2 = 1.50\text{ MRayl}$) với Gel/Nước → Mô mềm ($Z_1' \approx Z_2 = 1.50\text{ MRayl}$).</p>
+ <ol>
+ <li><strong>Không khí → Mô mềm:</strong> $R \approx \left(\frac{1.50 - 0.00041}{1.50 + 0.00041}\right)^2 \approx 0.9989$ ($99.89\%$ phản xạ).</li>
+ <li><strong>Khớp trở kháng lý tưởng:</strong> Khi $Z_1 = Z_2$, $R = 0$ và $T = 1$ (truyền toàn bộ năng lượng).</li>
+ </ol>
+ </div>
+ </section>
+
+ <!-- MỤC 3 -->
+ <section id="sec3">
+ <h2>3. Tiêu âm, Âm học Phòng &amp; Bản đồ Mức Âm</h2>
+ <p>Trong thực tế kỹ thuật, ngoài suy giảm hình học $1/r^2$, sóng âm còn mất năng lượng do độ nhớt, dẫn nhiệt và hấp thụ của vật liệu (hệ số hấp thụ $\alpha$ theo khoảng cách hoặc hệ số hút âm $\bar{\alpha}$ của bề mặt phòng). Với phòng có thể tích $V$ ($\text{m}^3$) và tổng diện tích hút âm tương đương $A_{\text{abs}} = \sum S_i \alpha_i$ ($\text{m}^2$), <strong>thời gian vang Sabine ($RT_{60}$)</strong> — thời gian mức âm giảm $60\text{ dB}$ sau khi tắt nguồn — được ước lượng bởi:</p>
+ <div class="formula-block">
+ $$RT_{60} \approx 0.161 \frac{V}{A_{\text{abs}}}$$
+ </div>
+ <ul>
+ <li><strong>Phòng hòa nhạc giao hưởng:</strong> Thường nhắm tới $RT_{60} \approx 1.8\text{–}2.2\text{ s}$ để âm thanh có độ hòa quyện mà không bị nhòe.</li>
+ <li><strong>Phòng thu âm / phòng hội thảo:</strong> Cần $RT_{60}$ ngắn ($\approx 0.4\text{–}0.8\text{ s}$) để tăng độ rõ lời.</li>
+ <li><strong>Cộng gộp nguồn ồn không tương quan:</strong> Mức tổng của $N$ nguồn có mức $\beta_i$ là $\beta_{\text{tổng}} = 10\log_{10}\left(\sum_{i=1}^{N} 10^{\beta_i/10}\right)$.</li>
+ </ul>
+
+ <figure class="widget" id="w15-imp">
+ <div class="controls">
+ <label>Tỷ số $Z_2 / Z_1$ = <output id="zOut">3.0</output> <input type="range" id="zSlider" min="0.1" max="20.0" step="0.1" value="3.0"></label>
+ </div>
+ <canvas id="impCanvas" width="660" height="175" aria-label="Biểu đồ hệ số phản xạ và truyền qua năng lượng theo tỷ số trở kháng"></canvas>
+ <div class="readout" id="impOut"></div>
+ <figcaption><strong>Hình 15.2 (tương tác):</strong> Hệ số phản xạ năng lượng $R$ (cam) và truyền qua $T$ (xanh) theo tỷ số trở kháng $Z_2/Z_1$. <em>Đang thấy gì:</em> khi $Z_2/Z_1 \to 1$, $T \to 1$ và $R \to 0$. <em>Hãy thử:</em> kéo $Z_2/Z_1$ về $1.0$ rồi lên $20.0$. <em>Rút ra điều gì:</em> chênh lệch trở kháng càng lớn thì cách âm/phản xạ càng mạnh.</figcaption>
+ </figure>
+ </section>
+
+ <!-- MỤC 4 -->
+ <section id="sec4">
+ <h2>4. Sóng Dừng 2D, Màng Rung &amp; Hình Chladni</h2>
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: vì sao cát rắc trên mặt tấm kim loại rung lại tự xếp thành hoa văn hình học?</span>
+ <p>Khi kích thích một bản mỏng 2D ở tần số cộng hưởng, các hạt cát bị hất tung khỏi vùng bụng dao động và tích tụ dọc theo các <strong>đường nút (nodal lines)</strong> — nơi biên độ dao động bằng $0$.</p>
+ </div>
+ <p>Trên màng chữ nhật kích thước $L_x \times L_y$ cố định chu vi, các mode dao động riêng có dạng:</p>
+ <div class="formula-block">
+ $$z_{m,n}(x,y,t) = C_{mn}\sin\left(\frac{m\pi x}{L_x}\right)\sin\left(\frac{n\pi y}{L_y}\right)\cos(\omega_{mn} t), \qquad f_{mn} = \frac{v}{2}\sqrt{\left(\frac{m}{L_x}\right)^2 + \left(\frac{n}{L_y}\right)^2}$$
+ </div>
+ <p>Khác với dây 1D có dãy họa âm cách đều $f_n = n f_1$, phổ tần số của màng 2D <strong>không còn tỉ lệ nguyên đơn giản</strong> (ví dụ trên màng vuông, $f_{12} = f_{21} = \sqrt{5}\,f_{11}$), tạo nên âm sắc phong phú và hiện tượng suy biến mode.</p>
+
+ <figure class="widget" id="w15-chladni">
+ <div class="controls">
+ <label>Mode $(m, n)$:
+ <select id="modeSelect">
+ <option value="1,1">(1, 1)</option>
+ <option value="1,2">(1, 2)</option>
+ <option value="2,3" selected>(2, 3)</option>
+ <option value="3,4">(3, 4)</option>
+ </select>
+ </label>
+ </div>
+ <canvas id="chladniCanvas" width="340" height="220" aria-label="Mô phỏng đường nút sóng dừng 2D kiểu Chladni trên màng vuông"></canvas>
+ <figcaption><strong>Hình 15.3 (tương tác):</strong> Bản đồ biên độ $|z_{m,n}(x,y)|$ và đường nút trên màng vuông. <em>Đang thấy gì:</em> các dải tối là đường nút nơi cát Chladni tập trung. <em>Hãy thử:</em> chuyển từ $(1,1)$ sang $(2,3)$ và $(3,4)$. <em>Rút ra điều gì:</em> số ô dao động tăng theo tích $m\cdot n$.</figcaption>
+ </figure>
+ </section>
+
+ <!-- MỤC 5 -->
+ <section id="sec5">
+ <h2>5. Phách Nâng cao, Điều chế &amp; Tán sắc Nhóm</h2>
+ <p>Mở rộng từ hai sóng thuần túy cùng biên độ, khi chồng chất hai sóng có tần số gần nhau nhưng biên độ khác nhau hoặc truyền trong <strong>môi trường tán sắc</strong> ($v_{\text{pha}} = \omega/k$ phụ thuộc $k$), gói sóng (wave packet) di chuyển với <strong>tốc độ nhóm (group velocity)</strong>:</p>
+ <div class="formula-block">
+ $$v_g = \frac{d\omega}{dk} = v_p + k\frac{dv_p}{dk}$$
+ </div>
+ <ul>
+ <li><strong>Môi trường không tán sắc:</strong> $v_g = v_p$ (gói sóng giữ nguyên hình dạng).</li>
+ <li><strong>Điều chế biên độ (AM) &amp; phách kỹ thuật:</strong> Trong cảm biến rung động và định vị sonar, độ sâu điều chế quyết định độ rõ của tần số phách $f_m = |f_2 - f_1|$ để tách tín hiệu khỏi nhiễu nền.</li>
+ </ul>
+ <div class="callout callout-deep">
+ <span class="callout-title">Phân tích sâu: tín hiệu truyền thông tin nằm ở $v_g$, không phải $v_p$</span>
+ Mặt pha đơn sắc có thể dịch chuyển nhanh hơn hoặc chậm hơn vận tốc nhóm tùy theo độ dốc $\omega(k)$, nhưng năng lượng và thông tin của gói sóng gắn với $v_g$ (giới hạn bởi tính nhân quả).
+ </div>
+ </section>
+
+ <!-- MỤC 6 -->
+ <section id="sec6">
+ <h2>6. Sóng Xung kích, Số Mach &amp; Ứng dụng Kỹ thuật</h2>
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: vì sao máy bay siêu thanh tạo tiếng nổ đôi (sonic boom) khi bay ngang qua?</span>
+ <p>Khi tốc độ nguồn $v_S$ vượt quá tốc độ âm $v$, các mặt sóng không còn đi trước nguồn mà xếp chồng lên nhau dọc theo một hình nón áp suất cao — gọi là <strong>sóng xung kích (shock wave)</strong>.</p>
+ </div>
+ <p>Định nghĩa <strong>số Mach</strong> là tỷ số giữa tốc độ vật thể $v_S$ và tốc độ âm trong môi trường $v$:</p>
+ <div class="formula-block">
+ $$M = \frac{v_S}{v}, \qquad \sin\theta_M = \frac{1}{M} = \frac{v}{v_S} \quad (M \ge 1)$$
+ </div>
+ <p>trong đó $\theta_M$ là <strong>nửa góc mở nón Mach (Mach angle)</strong>. Khi $M > 1$, áp suất khí quyển nhảy vọt gần như tức thời tại mặt nón, gây biến dạng phi tuyến mà phương trình sóng tuyến tính không còn mô tả đủ chính xác.</p>
+
+ <div class="callout callout-example">
+ <span class="callout-title">Ví dụ minh họa: góc nón Mach</span>
+ <p><strong>Giả thiết:</strong> Máy bay đạt $M = 2.0$ trong không khí có $v = 340\text{ m/s}$ ($v_S = 680\text{ m/s}$).</p>
+ <ol>
+ <li><strong>Nửa góc nón Mach:</strong> $\theta_M = \arcsin(1/2.0) = 30^\circ$.</li>
+ <li><strong>Ý nghĩa:</strong> Sóng xung kích lan tỏa về phía sau theo nón góc $60^\circ$ ở đỉnh.</li>
+ </ol>
+ </div>
+
+ <h3>6.1. Nguyên lý hoạt động của một số ứng dụng</h3>
+ <div class="callout callout-deep">
+ <span class="callout-title">(1) Ghép trở kháng trong đầu dò siêu âm &amp; NDT</span>
+ Lớp khớp trở kháng $\lambda/4$ giúp giảm phản xạ tại bề mặt, tăng tỷ số tín hiệu/nhiễu khi dò khuyết tật kim loại (NDT) hoặc chẩn đoán y sinh.
+ </div>
+ <div class="callout callout-deep">
+ <span class="callout-title">(2) Thiết kế acoustic kiến trúc &amp; kiểm soát rung động</span>
+ Kết hợp vật liệu xốp/cộng hưởng Helmholtz để chỉnh $RT_{60}$ và hạn chế cộng hưởng mode phòng ở dải tần số thấp.
+ </div>
+ </section>
+
+</div>
+
+<footer>
+ Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Phần II, Chương 15 (Bản mở rộng ứng dụng) • Tài liệu học tập &amp; tra cứu chuẩn hóa
+</footer>
+
+<script>
+(function () {
+ /* Nhiễu xạ khe đơn */
+ (function () {
+ const c = document.getElementById('diffCanvas');
+ if (!c) return;
+ const ctx = c.getContext('2d');
+ const slider = document.getElementById('ratioSlider'), outLbl = document.getElementById('ratioOut');
+ const btn = document.getElementById('diffBtn'), out = document.getElementById('diffOut');
+ let running = true, t = 0;
+ btn.addEventListener('click', () => { running = !running; });
+ function draw() {
+ const ratio = parseFloat(slider.value);
+ outLbl.textContent = ratio.toFixed(1);
+ ctx.clearRect(0, 0, c.width, c.height);
+ const slitX = 160, midY = 102, halfGap = Math.max(12, Math.min(54, ratio * 12));
+ // Sóng tới
+ ctx.strokeStyle = '#93c5fd'; ctx.lineWidth = 1.6;
+ for (let x = 20; x < slitX; x += 18) {
+ const shift = (x + t * 24) % 18;
+ ctx.beginPath(); ctx.moveTo(x + shift * 0.2, 20); ctx.lineTo(x + shift * 0.2, c.height - 20); ctx.stroke();
+ }
+ // Thành chắn
+ ctx.fillStyle = '#334155';
+ ctx.fillRect(slitX - 5, 16, 10, midY - halfGap - 16);
+ ctx.fillRect(slitX - 5, midY + halfGap, 10, c.height - 16 - (midY + halfGap));
+ // Quạt nhiễu xạ
+ const spread = Math.min(82, 24 + 90 / ratio);
+ ctx.strokeStyle = '#2b6cb0'; ctx.lineWidth = 1.5;
+ for (let r = 24; r <= 270; r += 26) {
+ const rad = (r + t * 26) % 26 + r;
+ const a0 = -spread * Math.PI / 180, a1 = spread * Math.PI / 180;
+ ctx.beginPath(); ctx.arc(slitX + 5, midY, rad * 0.85, a0, a1); ctx.stroke();
+ }
+ // Đường cường độ bên phải
+ const screenX = 560;
+ ctx.strokeStyle = '#dd6b20'; ctx.lineWidth = 2.4; ctx.beginPath();
+ for (let py = 20; py <= c.height - 20; py += 2) {
+ const u = (py - midY) / 58;
+ const beta = Math.PI * ratio * u;
+ const inten = Math.abs(beta) < 1e-4 ? 1 : Math.pow(Math.sin(beta) / beta, 2);
+ const x = screenX + inten * 78;
+ if (py === 20) ctx.moveTo(x, py); else ctx.lineTo(x, py);
+ }
+ ctx.stroke();
+ const theta1Deg = (Math.asin(Math.min(1, 1 / ratio)) * 180 / Math.PI);
+ out.innerHTML = `Cực tiểu bậc 1: sin(θ₁) = λ/a = <b>${(1/ratio).toFixed(2)}</b> &nbsp;|&nbsp; θ₁ ≈ <b>${ratio >= 1 ? theta1Deg.toFixed(1) + '°' : 'không có cực tiểu (a < λ)'}</b>`;
+ if (running) t += 0.05;
+ requestAnimationFrame(draw);
+ }
+ draw();
+ })();
+
+ /* Trở kháng âm */
+ (function () {
+ const c = document.getElementById('impCanvas');
+ if (!c) return;
+ const ctx = c.getContext('2d');
+ const s = document.getElementById('zSlider'), o = document.getElementById('zOut'), out = document.getElementById('impOut');
+ function draw() {
+ const zRatio = parseFloat(s.value);
+ o.textContent = zRatio.toFixed(1);
+ const padL = 55, padR = 30, w = c.width - padL - padR, baseY = 142, h = 105;
+ ctx.clearRect(0, 0, c.width, c.height);
+ ctx.strokeStyle = '#94a3b8'; ctx.beginPath(); ctx.moveTo(padL, baseY); ctx.lineTo(padL + w, baseY); ctx.stroke();
+ function plot(fn, color) {
+ ctx.strokeStyle = color; ctx.lineWidth = 2.4; ctx.beginPath();
+ for (let i = 0; i <= 100; i++) {
+ const zr = 0.1 + (i / 100) * 19.9;
+ const val = fn(zr);
+ const x = padL + (i / 100) * w;
+ const y = baseY - val * h;
+ if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+ }
+ ctx.stroke();
+ }
+ plot(zr => Math.pow((zr - 1) / (zr + 1), 2), '#dd6b20');
+ plot(zr => (4 * zr) / Math.pow(zr + 1, 2), '#2b6cb0');
+ const R = Math.pow((zRatio - 1) / (zRatio + 1), 2);
+ const T = (4 * zRatio) / Math.pow(zRatio + 1, 2);
+ const curX = padL + ((zRatio - 0.1) / 19.9) * w;
+ ctx.fillStyle = '#dd6b20'; ctx.beginPath(); ctx.arc(curX, baseY - R * h, 5, 0, Math.PI * 2); ctx.fill();
+ ctx.fillStyle = '#2b6cb0'; ctx.beginPath(); ctx.arc(curX, baseY - T * h, 5, 0, Math.PI * 2); ctx.fill();
+ ctx.fillStyle = '#1e293b'; ctx.font = '12px sans-serif';
+ ctx.fillText('R (cam)', padL + 8, 26); ctx.fillStyle = '#2b6cb0'; ctx.fillText('T (xanh)', padL + 80, 26);
+ out.innerHTML = `R = <b>${(R * 100).toFixed(1)}%</b> &nbsp;|&nbsp; T = <b>${(T * 100).toFixed(1)}%</b> &nbsp;|&nbsp; Kiểm tra: R + T = <b>${(R + T).toFixed(3)}</b>`;
+ }
+ s.addEventListener('input', draw);
+ draw();
+ })();
+
+ /* Chladni 2D */
+ (function () {
+ const c = document.getElementById('chladniCanvas');
+ if (!c) return;
+ const ctx = c.getContext('2d');
+ const sel = document.getElementById('modeSelect');
+ const N = 120, img = ctx.createImageData(N, N);
+ function draw() {
+ const [m, n] = sel.value.split(',').map(Number);
+ const data = img.data;
+ for (let j = 0; j < N; j++) {
+ const y = (j + 0.5) / N;
+ for (let i = 0; i < N; i++) {
+ const x = (i + 0.5) / N;
+ const val = Math.abs(Math.sin(m * Math.PI * x) * Math.sin(n * Math.PI * y));
+ const idx = (j * N + i) * 4;
+ if (val < 0.08) {
+ data[idx] = 221; data[idx + 1] = 107; data[idx + 2] = 32; data[idx + 3] = 255;
+ } else {
+ const lum = Math.round(248 - val * 165);
+ data[idx] = Math.round(lum * 0.72); data[idx + 1] = Math.round(lum * 0.86); data[idx + 2] = lum; data[idx + 3] = 255;
+ }
+ }
+ }
+ const tmp = document.createElement('canvas');
+ tmp.width = N; tmp.height = N;
+ tmp.getContext('2d').putImageData(img, 0, 0);
+ ctx.clearRect(0, 0, c.width, c.height);
+ ctx.drawImage(tmp, 60, 10, 200, 200);
+ }
+ sel.addEventListener('change', draw);
+ draw();
+ })();
+})();
+</script>
+
+</body>
+</html>

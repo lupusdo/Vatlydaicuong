@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chương 06 (Phần 2): Bài tập &amp; Lời giải Chi tiết — Tĩnh học &amp; Chuyển động Quay của Vật rắn</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlClass: 'tex2jax_ignore',
+        processHtmlClass: 'tex2jax_process'
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --primary: #1a365d;
+      --secondary: #2b6cb0;
+      --accent: #dd6b20;
+      --green: #2f855a;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --sol-bg: #f0fdf4;
+      --sol-border: #38a169;
+      --concept-bg: #ebf8ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.72;
+      color: var(--text);
+      background-color: var(--bg);
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2b6cb0);
+      color: #fff;
+      padding: 2.1rem 1.5rem;
+      border-bottom: 4px solid var(--accent);
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 1.2rem 1.2rem 3rem;
+    }
+    header .container { padding: 0; }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.6rem;
+    }
+    h1 {
+      margin: 0.2rem 0 0.6rem;
+      font-size: 1.9rem;
+      line-height: 1.3;
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 1.02rem;
+      opacity: 0.92;
+    }
+    nav.toc {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.4rem;
+      margin: 1.4rem 0 2rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    nav.toc h2 {
+      margin: 0 0 0.6rem;
+      font-size: 1.08rem;
+      color: var(--primary);
+      border: none;
+      padding: 0;
+    }
+    nav.toc ul {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+    nav.toc li { margin-bottom: 0.35rem; }
+    nav.toc a {
+      color: var(--secondary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav.toc a:hover { text-decoration: underline; }
+    section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.6rem 1.8rem;
+      margin-bottom: 1.6rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    h2 {
+      color: var(--primary);
+      font-size: 1.4rem;
+      margin-top: 0;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    .problem-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 1.25rem 1.4rem;
+      margin: 1.3rem 0;
+      background: #ffffff;
+    }
+    .problem-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.7rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+    .problem-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--primary);
+    }
+    .tag {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      background: var(--concept-bg);
+      color: var(--secondary);
+    }
+    .tag-adv {
+      background: #fffaf0;
+      color: #c05621;
+    }
+    details.solution {
+      margin-top: 0.9rem;
+      background: var(--sol-bg);
+      border-left: 4px solid var(--sol-border);
+      border-radius: 0 8px 8px 0;
+      padding: 0.85rem 1.15rem;
+    }
+    details.solution summary {
+      font-weight: 700;
+      color: #22543d;
+      cursor: pointer;
+      user-select: none;
+      padding: 0.2rem 0;
+    }
+    details.solution[open] summary {
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid #bbf7d0;
+    }
+    .formula-inline-box {
+      background: #ffffff;
+      border: 1px solid #bbf7d0;
+      border-radius: 6px;
+      padding: 0.65rem 0.95rem;
+      margin: 0.7rem 0;
+      overflow-x: auto;
+    }
+    figure {
+      margin: 1.2rem 0;
+      padding: 0.9rem;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-align: center;
+    }
+    figcaption {
+      margin-top: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: left;
+    }
+    svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 1.5rem 1rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+    @media (max-width: 680px) {
+      section { padding: 1.2rem 1.1rem; }
+      .problem-card { padding: 1rem 1.05rem; }
+      h1 { font-size: 1.52rem; }
+    }
+  </style>
+</head>
+<body class="tex2jax_process">
+
+<header>
+  <div class="container">
+    <span class="badge">PHẦN I: CƠ HỌC CỔ ĐIỂN &amp; VẬT RẮN • CHƯƠNG 06 (BÀI TẬP &amp; LỜI GIẢI)</span>
+    <h1>Bài tập &amp; Lời giải Chi tiết: Tĩnh học &amp; Chuyển động Quay của Vật rắn</h1>
+    <p class="subtitle">Hệ thống câu hỏi định tính và 6 bài toán phân hóa từ cơ bản đến nâng cao về động học quay, cân bằng tĩnh của vật rắn, mômen quán tính, định lý trục song song, hệ ròng rọc có khối lượng và lăn không trượt.</p>
+  </div>
+</header>
+
+<div class="container">
+
+  <nav class="toc">
+    <h2>Mục lục Hệ thống Bài tập Chương 06</h2>
+    <ul>
+      <li><a href="#phan-a">Phần A: Câu hỏi Định tính &amp; Kiểm tra Bản chất Chuyển động Quay (4 câu)</a></li>
+      <li><a href="#phan-b">Phần B: Bài tập Cơ bản &amp; Trung bình (Bài 6.1 – 6.4)</a></li>
+      <li><a href="#phan-c">Phần C: Bài tập Nâng cao &amp; Tích hợp Giải tích (Bài 6.5 – 6.6)</a></li>
+    </ul>
+  </nav>
+
+  <!-- PHẦN A -->
+  <section id="phan-a">
+    <h2>Phần A: Câu hỏi Định tính &amp; Kiểm tra Bản chất Chuyển động Quay</h2>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 6.1: So sánh Vận tốc góc &amp; Vận tốc dài trên Đĩa Quay</span>
+        <span class="tag">Động học Quay</span>
+      </div>
+      <p>Hai con kiến $A$ và $B$ đậu trên một đĩa tròn phẳng đang quay đều quanh trục thẳng đứng đi qua tâm đĩa. Con kiến $A$ đậu cách tâm đĩa một khoảng $r_A = R/2$, còn con kiến $B$ đậu ở mép ngoài cùng cách tâm $r_B = R$. Hãy so sánh vận tốc góc ($\omega_A, \omega_B$), tốc độ dài ($v_A, v_B$) và gia tốc hướng tâm ($a_{cA}, a_{cB}$) của hai con kiến.</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <ul>
+          <li><strong>Vận tốc góc: Bằng nhau ($\omega_A = \omega_B = \omega$).</strong> Mọi điểm trên cùng một vật rắn quay quanh trục cố định đều quét cùng một góc $\Delta\theta$ trong cùng khoảng thời gian $\Delta t$.</li>
+          <li><strong>Tốc độ dài: Con kiến $B$ ở mép đĩa nhanh gấp đôi ($v_B = 2v_A$).</strong> Vì $v = r\omega$, nên $v_B = R\omega = 2\left(\frac{R}{2}\omega\right) = 2v_A$.</li>
+          <li><strong>Gia tốc hướng tâm: Con kiến $B$ chịu gia tốc hướng tâm lớn gấp đôi ($a_{cB} = 2a_{cA}$).</strong> Vì $a_c = r\omega^2$, nên $a_{cB} = R\omega^2 = 2a_{cA}$ (con kiến ở mép ngoài cần lực ma sát nghỉ lớn gấp đôi để không bị văng trượt khỏi đĩa).</li>
+        </ul>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 6.2: Cân bằng Tĩnh &amp; Quy tắc Chọn Tâm Quay</span>
+        <span class="tag">Cân bằng Tĩnh</span>
+      </div>
+      <p>Khi giải bài toán cân bằng tĩnh của một thanh dầm cứng đặt nằm ngang chịu nhiều lực tác dụng (trọng lực, phản lực tại hai gối tựa, lực căng dây...), tại sao ta thường chọn điểm quy chiếu $O$ để viết phương trình $\sum \tau_O = 0$ trùng ngay với điểm đặt của một lực chưa biết?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Giải thích:</strong> Vì cánh tay đòn của lực đi qua tâm quay $O$ bằng không ($d_\perp = 0$), mômen của lực chưa biết đó đối với $O$ tự động triệt tiêu ($\tau = 0$). Nhờ vậy, phương trình cân bằng mômen $\sum \tau_O = 0$ loại bỏ được một ẩn số ngay lập tức, giúp giải trực tiếp các lực còn lại.</p>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 6.3: Đĩa đặc và Vành tròn mỏng cùng khối lượng – cùng bán kính</span>
+        <span class="tag">Mômen Quán tính</span>
+      </div>
+      <p>Một đĩa đặc đồng chất và một vành tròn mỏng đồng chất có cùng tổng khối lượng $M$ và cùng bán kính $R$. Vật nào có mômen quán tính đối với trục đối xứng qua tâm lớn hơn? Nếu tác dụng cùng một mômen lực không đổi $\tau$ lên cả hai vật ban đầu đứng yên, vật nào tăng tốc góc nhanh hơn?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <ul>
+          <li><strong>Mômen quán tính: Vành tròn mỏng lớn gấp đôi đĩa đặc.</strong> Toàn bộ khối lượng của vành nằm ở khoảng cách xa trục nhất ($r = R \implies I_{\text{vành}} = MR^2$), trong khi đĩa đặc có khối lượng phân bố đều từ $0$ đến $R$ ($I_{\text{đĩa}} = \frac{1}{2}MR^2$).</li>
+          <li><strong>Gia tốc góc: Đĩa đặc tăng tốc góc nhanh gấp đôi vành mỏng.</strong> Từ $\alpha = \tau / I$, với cùng $\tau$, $\alpha_{\text{đĩa}} = \frac{\tau}{\frac{1}{2}MR^2} = 2\frac{\tau}{MR^2} = 2\alpha_{\text{vành}}$.</li>
+        </ul>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 6.4: Cuộc đua Xuống dốc giữa Ba vật Lăn không trượt</span>
+        <span class="tag">Lăn không trượt</span>
+      </div>
+      <p>Thả đồng thời từ trạng thái nghỉ tại đỉnh một mặt phẳng nghiêng góc $\theta$ ba vật đồng chất có cùng khối lượng $M$ và cùng bán kính $R$: (1) quả cầu đặc ($I_{\text{cm}} = \frac{2}{5}MR^2$), (2) hình trụ đặc ($I_{\text{cm}} = \frac{1}{2}MR^2$) và (3) vành tròn mỏng ($I_{\text{cm}} = MR^2$). Giả sử cả ba đều lăn không trượt. Thứ tự về tới chân dốc từ sớm nhất đến muộn nhất là gì?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Thứ tự về đích sớm nhất đến muộn nhất: (1) Quả cầu đặc $\to$ (2) Hình trụ đặc $\to$ (3) Vành tròn mỏng.</strong></p>
+        <p><strong>Giải thích:</strong> Gia tốc khối tâm của vật lăn không trượt xuống dốc góc $\theta$ là $a_{\text{cm}} = \frac{g\sin\theta}{1 + I_{\text{cm}}/(MR^2)}$. Vật có tỉ số $c = I_{\text{cm}}/(MR^2)$ càng nhỏ thì phần thế năng chuyển thành động năng tịnh tiến càng lớn nên gia tốc $a_{\text{cm}}$ càng lớn: $c_{\text{cầu}} = 0.40 < c_{\text{trụ}} = 0.50 < c_{\text{vành}} = 1.00$.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- PHẦN B -->
+  <section id="phan-b">
+    <h2>Phần B: Bài tập Cơ bản &amp; Trung bình</h2>
+
+    <!-- BÀI 6.1 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 6.1: Động học Bánh đà Tăng tốc &amp; Hãm phanh</span>
+        <span class="tag">Động học Quay</span>
+      </div>
+      <p>Một bánh đà trong động cơ bắt đầu quay từ trạng thái nghỉ ($\omega_0 = 0$) với gia tốc góc không đổi $\alpha_1 = 4.0\text{ rad/s}^2$ trong thời gian $t_1 = 10.0\text{ s}$. Sau đó người ta ngắt động cơ và hãm phanh đều đặn làm bánh đà dừng hẳn sau thêm $t_2 = 20.0\text{ s}$.</p>
+      <ol>
+        <li>Tính tốc độ góc cực đại $\omega_{\max}$ (theo $\text{rad/s}$ và $\text{vòng/phút}$) mà bánh đà đạt được ở cuối giai đoạn tăng tốc.</li>
+        <li>Tính gia tốc góc $\alpha_2$ trong giai đoạn hãm phanh và tổng số vòng bánh đà quay được trong toàn bộ quá trình $30.0\text{ s}$.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 6.1</summary>
+        <p><strong>1. Tốc độ góc cực đại $\omega_{\max}$:</strong></p>
+        <div class="formula-inline-box">
+          $$\omega_{\max} = \omega_0 + \alpha_1 t_1 = 0 + 4.0 \times 10.0 = 40.0\text{ rad/s}$$
+          $$n_{\max} = \frac{40.0}{2\pi} \times 60 \approx 382\text{ vòng/phút (rpm)}$$
+        </div>
+        <p><strong>2. Gia tốc góc hãm phanh $\alpha_2$ và tổng số vòng quay:</strong></p>
+        <ul>
+          <li>Giai đoạn hãm phanh ($\omega_{\text{cuối}} = 0$): $\alpha_2 = \frac{0 - \omega_{\max}}{t_2} = \frac{-40.0}{20.0} = -2.0\text{ rad/s}^2$.</li>
+          <li>Tổng góc quay $\Delta\theta = \Delta\theta_1 + \Delta\theta_2 = \frac{1}{2}\alpha_1 t_1^2 + \left(\omega_{\max} t_2 + \frac{1}{2}\alpha_2 t_2^2\right) = \frac{1}{2}(4.0)(100) + \left(40.0 \times 20.0 - \frac{1}{2}(2.0)(400)\right) = 200 + 400 = 600\text{ rad}$.</li>
+          <li>Tổng số vòng quay: $N = \frac{\Delta\theta}{2\pi} = \frac{600}{2\pi} \approx 95.5\text{ vòng}$.</li>
+        </ul>
+      </details>
+    </div>
+
+    <!-- BÀI 6.2 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 6.2: Cân bằng Tĩnh của Thanh Dầm Treo Dây Nghiêng</span>
+        <span class="tag">Cân bằng Tĩnh</span>
+      </div>
+      <p>Một thanh dầm đồng chất $AB$ dài $L = 4.0\text{ m}$, khối lượng $M_b = 20.0\text{ kg}$ được gắn bản lề vào tường thẳng đứng tại đầu $A$ và giữ nằm ngang nhờ một sợi dây nhẹ không dãn buộc từ đầu $B$ lên tường tại điểm $C$ sao cho dây hợp với thanh ngang góc $\theta = 30^\circ$ (như Hình 6.2). Treo thêm một vật nặng khối lượng $m = 30.0\text{ kg}$ tại điểm $D$ cách bản lề $A$ một đoạn $x = 3.0\text{ m}$ (lấy $g = 9.80\text{ m/s}^2$).</p>
+
+      <figure>
+        <svg viewBox="0 0 640 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Thanh ngang AB gắn bản lề A vào tường, treo dây BC hợp góc 30 độ và treo vật nặng m tại D">
+          <defs>
+            <marker id="eq-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#dd6b20"/>
+            </marker>
+          </defs>
+          <!-- Wall -->
+          <rect x="115" y="25" width="16" height="175" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+          <!-- Hinge A at (131, 135) -->
+          <circle cx="131" cy="135" r="6" fill="#1e3a8a"/>
+          <text x="142" y="126" font-size="13" font-weight="bold" fill="#1a365d">A</text>
+
+          <!-- Horizontal Beam AB from (131,135) to (491,135) -->
+          <rect x="131" y="131" width="360" height="8" fill="#93c5fd" stroke="#1e3a8a" stroke-width="1.8"/>
+          <text x="498" y="140" font-size="13" font-weight="bold" fill="#1a365d">B</text>
+
+          <!-- Cable BC from (491,131) to (131, 35) -->
+          <line x1="491" y1="131" x2="131" y2="35" stroke="#2f855a" stroke-width="2.2"/>
+          <text x="142" y="34" font-size="13" font-weight="bold" fill="#22543d">C</text>
+          <text x="320" y="75" font-size="13" font-weight="bold" fill="#22543d">T</text>
+          <!-- Angle 30 deg at B -->
+          <path d="M 435 131 A 56 56 0 0 1 437 116" fill="none" stroke="#22543d" stroke-width="1.5"/>
+          <text x="398" y="124" font-size="12" font-weight="bold" fill="#22543d">θ = 30°</text>
+
+          <!-- Beam weight M_b g at midpoint x = 2.0m -> (311, 139) -->
+          <line x1="311" y1="139" x2="311" y2="188" stroke="#dd6b20" stroke-width="2.2" marker-end="url(#eq-arr)"/>
+          <text x="275" y="203" font-size="12" font-weight="bold" fill="#c05621">M_b g (L/2)</text>
+
+          <!-- Hanging load mg at x = 3.0m -> (401, 139) -->
+          <line x1="401" y1="139" x2="401" y2="172" stroke="#1e3a8a" stroke-width="1.8"/>
+          <rect x="387" y="172" width="28" height="24" rx="3" fill="#fed7aa" stroke="#9a3412" stroke-width="1.8"/>
+          <text x="395" y="188" font-size="12" font-weight="bold" fill="#7c2d12">m</text>
+          <text x="395" y="124" font-size="12" font-weight="bold" fill="#1a365d">D</text>
+        </svg>
+        <figcaption><strong>Hình 6.2:</strong> Sơ đồ phân tích lực tác dụng lên thanh dầm ngang $AB$ cân bằng tĩnh: trọng lực dầm $M_b g$ đặt tại trung điểm $L/2$, trọng lực vật $mg$ đặt tại $D$ cách $A$ đoạn $x$, lực căng dây $T$ tại $B$ và phản lực bản lề $\vec{R}_A$ tại $A$.</figcaption>
+      </figure>
+
+      <ol>
+        <li>Tính lực căng $T$ của sợi dây $BC$.</li>
+        <li>Tính hai thành phần nằm ngang $R_{Ax}$ và thẳng đứng $R_{Ay}$ của phản lực bản lề tại $A$.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 6.2</summary>
+        <p><strong>1. Lực căng dây $T$:</strong></p>
+        <p>Chọn trục quay đi qua bản lề $A$ để triệt tiêu mômen của phản lực bản lề $\vec{R}_A$. Điều kiện cân bằng mômen $\sum \tau_A = 0$ (chiều ngược kim đồng hồ là dương):</p>
+        <div class="formula-inline-box">
+          $$(T\sin 30^\circ)L - M_b g \left(\frac{L}{2}\right) - m g x = 0$$
+          $$T(0.50)(4.0) = (20.0 \times 9.80)(2.0) + (30.0 \times 9.80)(3.0) = 392 + 882 = 1274\text{ N}\cdot\text{m}$$
+          $$T = \frac{1274}{2.0} = 637\text{ N}$$
+        </div>
+        <p><strong>2. Phản lực bản lề tại $A$:</strong></p>
+        <ul>
+          <li>Cân bằng lực theo phương ngang ($\sum F_x = 0$): $R_{Ax} - T\cos 30^\circ = 0 \implies R_{Ax} = 637 \times \frac{\sqrt{3}}{2} \approx 551.7\text{ N}$ (hướng sang phải).</li>
+          <li>Cân bằng lực theo phương thẳng đứng ($\sum F_y = 0$): $R_{Ay} + T\sin 30^\circ - M_b g - mg = 0 \implies R_{Ay} = (20.0 + 30.0)(9.80) - 637(0.50) = 490 - 318.5 = 171.5\text{ N}$ (hướng lên trên).</li>
+        </ul>
+      </details>
+    </div>
+
+    <!-- BÀI 6.3 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 6.3: Áp dụng Định lý Trục Song song (Huygens – Steiner)</span>
+        <span class="tag">Mômen Quán tính</span>
+      </div>
+      <p>Một thanh đồng chất thẳng dài $L = 1.20\text{ m}$, khối lượng $M = 3.00\text{ kg}$ được gắn cố định một quả cầu đặc nhỏ đồng chất có khối lượng $m = 1.50\text{ kg}$ và bán kính $R = 0.10\text{ m}$ vào một đầu của thanh (tâm quả cầu nằm cách trục quay ở đầu kia của thanh một khoảng $d = L + R = 1.30\text{ m}$). Tính tổng mômen quán tính $I$ của hệ đối với trục quay vuông góc với thanh tại đầu tự do của thanh.</p>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 6.3</summary>
+        <ul>
+          <li><strong>Mômen quán tính của thanh quanh đầu thanh:</strong>
+          $$I_{\text{thanh}} = \frac{1}{3}M L^2 = \frac{1}{3}(3.00)(1.20)^2 = 1.440\text{ kg}\cdot\text{m}^2$$</li>
+          <li><strong>Mômen quán tính của quả cầu đặc đối với trục quay</strong> (dùng Định lý Trục Song song với $I_{\text{cm, cầu}} = \frac{2}{5}m R^2$ và khoảng cách giữa hai trục song song $d = 1.30\text{ m}$):
+          $$I_{\text{cầu}} = \frac{2}{5}m R^2 + m d^2 = \frac{2}{5}(1.50)(0.10)^2 + (1.50)(1.30)^2 = 0.006 + 2.535 = 2.541\text{ kg}\cdot\text{m}^2$$</li>
+          <li><strong>Tổng mômen quán tính của hệ:</strong>
+          $$I_{\text{tổng}} = I_{\text{thanh}} + I_{\text{cầu}} = 1.440 + 2.541 = 3.981\text{ kg}\cdot\text{m}^2$$</li>
+        </ul>
+      </details>
+    </div>
+
+    <!-- BÀI 6.4 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 6.4: Ròng rọc Có Khối lượng Kéo Vật Rơi (Động lực học Quay)</span>
+        <span class="tag">$\sum \tau = I\alpha$</span>
+      </div>
+      <p>Một ròng rọc dạng đĩa tròn đặc đồng chất có khối lượng $M = 4.0\text{ kg}$ và bán kính $R = 0.20\text{ m}$ có thể quay không ma sát quanh trục ngang cố định đi qua tâm của nó ($I = \frac{1}{2}MR^2$). Một sợi dây nhẹ không dãn quấn nhiều vòng quanh ròng rọc, đầu tự do treo một vật nặng khối lượng $m = 2.0\text{ kg}$. Thả vật nặng từ trạng thái nghỉ (dây không trượt trên ròng rọc, lấy $g = 9.80\text{ m/s}^2$).</p>
+      <ol>
+        <li>Tính gia tốc đi xuống $a$ của vật nặng và gia tốc góc $\alpha$ của ròng rọc.</li>
+        <li>Tính lực căng dây $T$ và tốc độ của vật sau khi rơi được quãng đường $h = 1.50\text{ m}$.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 6.4</summary>
+        <p><strong>1. Gia tốc $a$ và gia tốc góc $\alpha$:</strong></p>
+        <ul>
+          <li>Phương trình Định luật II Newton cho vật $m$ đi xuống: $mg - T = ma \quad (1)$</li>
+          <li>Phương trình quay cho ròng rọc: $\tau = T R = I\alpha = \left(\frac{1}{2}MR^2\right)\left(\frac{a}{R}\right) \implies T = \frac{1}{2}Ma \quad (2)$</li>
+        </ul>
+        <p>Thay $(2)$ vào $(1)$:</p>
+        <div class="formula-inline-box">
+          $$mg = \left(m + \frac{1}{2}M\right)a \implies a = \frac{mg}{m + \frac{1}{2}M} = \frac{2.0 \times 9.80}{2.0 + 2.0} = 4.90\text{ m/s}^2$$
+          $$\alpha = \frac{a}{R} = \frac{4.90}{0.20} = 24.5\text{ rad/s}^2$$
+        </div>
+        <p><strong>2. Lực căng dây $T$ và tốc độ sau khi rơi $h = 1.50\text{ m}$:</strong></p>
+        <ul>
+          <li>Lực căng dây: $T = \frac{1}{2}Ma = 2.0 \times 4.90 = 9.80\text{ N}$ (nhỏ hơn trọng lượng $mg = 19.6\text{ N}$).</li>
+          <li>Tốc độ vật: $v = \sqrt{2ah} = \sqrt{2 \times 4.90 \times 1.50} = \sqrt{14.7} \approx 3.83\text{ m/s}$.</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <!-- PHẦN C -->
+  <section id="phan-c">
+    <h2>Phần C: Bài tập Nâng cao &amp; Tích hợp Giải tích</h2>
+
+    <!-- BÀI 6.5 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 6.5: Tính Mômen Quán tính của Thanh Không Đồng chất bằng Tích phân</span>
+        <span class="tag tag-adv">Nâng cao • Giải tích $I = \int r^2\,dm$</span>
+      </div>
+      <p>Một thanh mảnh thẳng chiều dài $L$ có mật độ khối lượng dài tăng tuyến tính dọc theo chiều dài thanh theo quy luật $\lambda(x) = \lambda_0\left(1 + \frac{x}{L}\right)$, trong đó $x \in [0, L]$ là khoảng cách tính từ đầu trái $O$ của thanh và $\lambda_0$ là hằng số dương.</p>
+      <ol>
+        <li>Tính tổng khối lượng $M$ của thanh theo $\lambda_0$ và $L$.</li>
+        <li>Tính mômen quán tính $I_O$ của thanh đối với trục vuông góc với thanh tại đầu trái $O$ theo $M$ và $L$.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 6.5</summary>
+        <p><strong>1. Tổng khối lượng $M$ của thanh:</strong></p>
+        <p>Chia thanh thành các phần tử vi phân dài $dx$ có khối lượng $dm = \lambda(x)\,dx$:</p>
+        <div class="formula-inline-box">
+          $$M = \int_{0}^{L} \lambda_0\left(1 + \frac{x}{L}\right)dx = \lambda_0 \left[x + \frac{x^2}{2L}\right]_{0}^{L} = \frac{3}{2}\lambda_0 L \implies \lambda_0 = \frac{2M}{3L}$$
+        </div>
+        <p><strong>2. Mômen quán tính $I_O$:</strong></p>
+        <div class="formula-inline-box">
+          $$I_O = \int_{0}^{L} x^2\,dm = \int_{0}^{L} x^2 \lambda_0\left(1 + \frac{x}{L}\right)dx = \lambda_0 \int_{0}^{L} \left(x^2 + \frac{x^3}{L}\right)dx = \lambda_0 \left[\frac{x^3}{3} + \frac{x^4}{4L}\right]_{0}^{L} = \frac{7}{12}\lambda_0 L^3$$
+        </div>
+        <p>Thay $\lambda_0 = \frac{2M}{3L}$ vào biểu thức trên:</p>
+        <p>$$I_O = \frac{7}{12}\left(\frac{2M}{3L}\right)L^3 = \frac{7}{18}ML^2 \approx 0.389\,ML^2$$</p>
+        <p>(Lớn hơn giá trị $\frac{1}{3}ML^2 \approx 0.333\,ML^2$ của thanh đồng chất vì khối lượng tập trung nhiều hơn về phía đầu xa $x = L$).</p>
+      </details>
+    </div>
+
+    <!-- BÀI 6.6 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 6.6: Hình trụ Đặc Lăn Không Trượt Xuống Mặt Phẳng Nghiêng</span>
+        <span class="tag tag-adv">Nâng cao • Lăn không trượt &amp; Ma sát nghỉ</span>
+      </div>
+      <p>Một hình trụ đặc đồng chất khối lượng $M = 5.0\text{ kg}$, bán kính $R = 0.15\text{ m}$ ($I_{\text{cm}} = \frac{1}{2}MR^2$) được thả không vận tốc đầu từ độ cao $h = 1.20\text{ m}$ trên một mặt phẳng nghiêng góc $\theta = 30^\circ$ so với phương ngang. Hình trụ lăn không trượt xuống dốc (lấy $g = 9.80\text{ m/s}^2$).</p>
+      <ol>
+        <li>Dùng Định luật Bảo toàn Cơ năng để tính tốc độ khối tâm $v_{\text{cm}}$ của hình trụ tại chân dốc.</li>
+        <li>Dùng phương trình động lực học tịnh tiến và quay để tìm gia tốc khối tâm $a_{\text{cm}}$, độ lớn lực ma sát nghỉ $f_s$ và hệ số ma sát nghỉ tối thiểu $\mu_{s,\min}$ để hình trụ không bị trượt.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 6.6</summary>
+        <p><strong>1. Tốc độ khối tâm $v_{\text{cm}}$ tại chân dốc:</strong></p>
+        <p>Vì lăn không trượt, điểm tiếp xúc đứng yên tức thời nên lực ma sát nghỉ không sinh công ($W_f = 0$). Với $v_{\text{cm}} = R\omega$, bảo toàn cơ năng cho ta:</p>
+        <div class="formula-inline-box">
+          $$Mgh = \frac{1}{2}M v_{\text{cm}}^2 + \frac{1}{2}\left(\frac{1}{2}MR^2\right)\left(\frac{v_{\text{cm}}}{R}\right)^2 = \frac{3}{4}M v_{\text{cm}}^2$$
+          $$v_{\text{cm}} = \sqrt{\frac{4}{3}gh} = \sqrt{\frac{4}{3} \times 9.80 \times 1.20} = \sqrt{15.68} \approx 3.96\text{ m/s}$$
+        </div>
+        <p><strong>2. Gia tốc $a_{\text{cm}}$, lực ma sát nghỉ $f_s$ và hệ số $\mu_{s,\min}$:</strong></p>
+        <ul>
+          <li>Tịnh tiến dọc dốc: $Mg\sin\theta - f_s = M a_{\text{cm}} \quad (1)$</li>
+          <li>Quay quanh khối tâm (lực ma sát nghỉ $f_s$ hướng ngược lên dốc tạo mômen làm trụ lăn xuôi dốc): $f_s R = I_{\text{cm}}\alpha = \left(\frac{1}{2}MR^2\right)\left(\frac{a_{\text{cm}}}{R}\right) \implies f_s = \frac{1}{2}M a_{\text{cm}} \quad (2)$</li>
+        </ul>
+        <p>Thay $(2)$ vào $(1)$: $Mg\sin\theta = \frac{3}{2}M a_{\text{cm}} \implies a_{\text{cm}} = \frac{2}{3}g\sin 30^\circ = \frac{2}{3}(9.80)(0.50) \approx 3.27\text{ m/s}^2$.</p>
+        <p>Lực ma sát nghỉ: $f_s = \frac{1}{2}(5.0)(3.27) \approx 8.17\text{ N}$.</p>
+        <p>Điều kiện không trượt $f_s \le \mu_s N = \mu_s Mg\cos\theta$: vì $f_s = \frac{1}{3}Mg\sin\theta$, ta thu được:</p>
+        <p>$$\mu_{s,\min} = \frac{f_s}{Mg\cos\theta} = \frac{\frac{1}{3}Mg\sin 30^\circ}{Mg\cos 30^\circ} = \frac{1}{3}\tan 30^\circ = \frac{1}{3\sqrt{3}} \approx 0.192$$</p>
+      </details>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Phần I, Chương 06 (Bài tập &amp; Lời giải)
+</footer>
+
+</body>
+</html>

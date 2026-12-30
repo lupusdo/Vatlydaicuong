@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chương 35 (Phần 2): Bài tập &amp; Lời giải Chi tiết — Vật Lý Hạt Cơ Bản &amp; Vũ Trụ Học</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlClass: 'tex2jax_ignore',
+        processHtmlClass: 'tex2jax_process'
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --primary: #1a365d;
+      --secondary: #2b6cb0;
+      --accent: #dd6b20;
+      --green: #2f855a;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --sol-bg: #f0fdf4;
+      --sol-border: #38a169;
+      --concept-bg: #ebf8ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.72;
+      color: var(--text);
+      background-color: var(--bg);
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2b6cb0);
+      color: #fff;
+      padding: 2.1rem 1.5rem;
+      border-bottom: 4px solid var(--accent);
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 1.2rem 1.2rem 3rem;
+    }
+    header .container { padding: 0; }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.6rem;
+    }
+    h1 {
+      margin: 0.2rem 0 0.6rem;
+      font-size: 1.9rem;
+      line-height: 1.3;
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 1.02rem;
+      opacity: 0.92;
+    }
+    nav.toc {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.4rem;
+      margin: 1.4rem 0 2rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    nav.toc h2 {
+      margin: 0 0 0.6rem;
+      font-size: 1.08rem;
+      color: var(--primary);
+      border: none;
+      padding: 0;
+    }
+    nav.toc ul {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+    nav.toc li { margin-bottom: 0.35rem; }
+    nav.toc a {
+      color: var(--secondary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav.toc a:hover { text-decoration: underline; }
+    section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.6rem 1.8rem;
+      margin-bottom: 1.6rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    h2 {
+      color: var(--primary);
+      font-size: 1.4rem;
+      margin-top: 0;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    .problem-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 1.25rem 1.4rem;
+      margin: 1.3rem 0;
+      background: #ffffff;
+    }
+    .problem-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.7rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+    .problem-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--primary);
+    }
+    .tag {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      background: var(--concept-bg);
+      color: var(--secondary);
+    }
+    .tag-adv {
+      background: #fffaf0;
+      color: #c05621;
+    }
+    details.solution {
+      margin-top: 0.9rem;
+      background: var(--sol-bg);
+      border-left: 4px solid var(--sol-border);
+      border-radius: 0 8px 8px 0;
+      padding: 0.85rem 1.15rem;
+    }
+    details.solution summary {
+      font-weight: 700;
+      color: #22543d;
+      cursor: pointer;
+      user-select: none;
+      padding: 0.2rem 0;
+    }
+    details.solution[open] summary {
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid #bbf7d0;
+    }
+    .formula-inline-box {
+      background: #ffffff;
+      border: 1px solid #bbf7d0;
+      border-radius: 6px;
+      padding: 0.65rem 0.95rem;
+      margin: 0.7rem 0;
+      overflow-x: auto;
+    }
+    figure {
+      margin: 1.2rem 0;
+      padding: 0.9rem;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-align: center;
+    }
+    figcaption {
+      margin-top: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: left;
+    }
+    svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 1.5rem 1rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+    @media (max-width: 680px) {
+      section { padding: 1.2rem 1.1rem; }
+      .problem-card { padding: 1rem 1.05rem; }
+      h1 { font-size: 1.52rem; }
+    }
+  </style>
+</head>
+<body class="tex2jax_process">
+
+<header>
+  <div class="container">
+    <span class="badge">PHẦN IV: QUANG HỌC &amp; VẬT LÝ HIỆN ĐẠI • CHƯƠNG 35 (BÀI TẬP &amp; LỜI GIẢI)</span>
+    <h1>Bài tập &amp; Lời giải Chi tiết: Vật Lý Hạt Cơ Bản &amp; Vũ Trụ Học</h1>
+    <p class="subtitle">Hệ thống câu hỏi định tính và 6 bài toán phân hóa từ cơ bản đến nâng cao về bốn lực cơ bản và tầm tác dụng theo nguyên lý bất định Heisenberg, tổ hợp quark của baryon và meson, kiểm tra các định luật bảo toàn điện tích – số baryon – số lepton – số lạ, hủy cặp electron – positron, định luật Hubble và tuổi vũ trụ, cùng bước sóng cực đại của bức xạ phông vi ba vũ trụ (CMB).</p>
+  </div>
+</header>
+
+<div class="container">
+
+  <nav class="toc">
+    <h2>Mục lục Hệ thống Bài tập Chương 35</h2>
+    <ul>
+      <li><a href="#phan-a">Phần A: Câu hỏi Định tính &amp; Kiểm tra Bản chất Mô hình Chuẩn – Vũ trụ học (4 câu)</a></li>
+      <li><a href="#phan-b">Phần B: Bài tập Cơ bản &amp; Trung bình (Bài 35.1 – 35.4)</a></li>
+      <li><a href="#phan-c">Phần C: Bài tập Nâng cao &amp; Lượng Tử Trường – Vũ Trụ Học (Bài 35.5 – 35.6)</a></li>
+    </ul>
+  </nav>
+
+  <!-- PHẦN A -->
+  <section id="phan-a">
+    <h2>Phần A: Câu hỏi Định tính &amp; Kiểm tra Bản chất Mô hình Chuẩn – Vũ trụ học</h2>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 35.1: Tại Sao Không Bao Giờ Quan Sát Thấy Một Quark Độc Lập Trong Máy Dò?</span>
+        <span class="tag">Sắc động lực học lượng tử (QCD)</span>
+      </div>
+      <p>Mặc dù electron mang điện tích $-e$ có thể dễ dàng tách khỏi nguyên tử để tạo thành chùm electron tự do, chưa có thí nghiệm nào cô lập được một quark mang điện tích phân số $+\frac{2}{3}e$ hay $-\frac{1}{3}e$. Khi bắn phá proton ở năng lượng cực cao để cố kéo một quark ra ngoài, điều gì thực sự xảy ra?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Đáp án: Lực tương tác mạnh giữa các quark (truyền qua gluon mang điện tích màu) không giảm theo khoảng cách như lực điện từ $1/r^2$, mà giữ nguyên cường độ (như một sợi dây cao su căng với lực $\sim 16\text{ tấn}$) khi kéo hai quark ra xa nhau — hiện tượng giam cầm màu (color confinement).</strong></p>
+        <p><strong>Giải thích:</strong> Khi khoảng cách giữa các quark tăng lên cỡ $\sim 1\text{ fm}$, năng lượng thế tích lũy trong ống thông lượng gluon trở nên đủ lớn để tạo ra một cặp quark – phản quark mới ($E = mc^2$) từ chân không. Sợi dây đứt thành hai đoạn và mỗi đầu đứt gắn ngay với quark/phản quark mới sinh ra, kết quả là ta thu được một chùm hadron trung hòa màu (như các meson pion) chứ không bao giờ thu được quark trần.</p>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 35.2: Vì Sao Phân Rã $\beta^-$ Có Thể Biến Đổi Neutron Thành Proton Dù Làm Thay Đổi Hương Quark?</span>
+        <span class="tag">Tương tác yếu &amp; Hương quark</span>
+      </div>
+      <p>Ở cấp độ quark, neutron có cấu tạo $udd$ còn proton có cấu tạo $uud$. Phản ứng phân rã $n \to p + e^- + \bar{\nu}_e$ thực chất là quá trình một quark $d$ biến đổi thành một quark $u$. Tại sao tương tác mạnh và tương tác điện từ không thể thực hiện biến đổi này, mà bắt buộc phải nhờ tương tác yếu?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Đáp án: Gluon (hạt truyền tương tác mạnh) và photon (hạt truyền tương tác điện từ) đều trung hòa điện và bảo toàn hương quark (quark $u$ mãi là $u$, quark $d$ mãi là $d$); chỉ có boson mang điện $W^\pm$ của tương tác yếu mới có khả năng đổi hương quark kèm thay đổi điện tích một đơn vị ($\Delta Q = \pm 1e$).</strong></p>
+        <p><strong>Giải thích:</strong> Trong phân rã $\beta^-$, một quark $d$ (điện tích $-\frac{1}{3}e$) phát ra một boson ảo $W^-$ (điện tích $-1e$) và biến thành quark $u$ (điện tích $+\frac{2}{3}e$); ngay sau đó boson $W^-$ cực nặng ($\sim 80.4\text{ GeV}/c^2$) phân rã tức thời thành cặp $e^- + \bar{\nu}_e$.</p>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 35.3: Tại Sao Mọi Thiên Hà Đều Lùi Xa Chúng Ta Mà Trái Đất Không Phải Tâm Vũ Trụ?</span>
+        <span class="tag">Nguyên lý vũ trụ học</span>
+      </div>
+      <p>Quan sát từ Trái Đất cho thấy hầu hết các thiên hà xa xôi đều dịch chuyển đỏ và chạy ra xa ta theo định luật $v = H_0 d$. Điều này có mâu thuẫn với Nguyên lý Vũ trụ học (vũ trụ đồng nhất và đẳng hướng, không có điểm trung tâm đặc biệt) hay không? Giải thích.</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Đáp án: Không mâu thuẫn. Trong một không gian giãn nở đồng đều (mọi khoảng cách đều nhân với cùng một hệ số tỉ lệ $a(t)$), người quan sát đứng trên BẤT KỲ thiên hà nào cũng sẽ thấy mọi thiên hà khác chạy ra xa mình với vận tốc tỉ lệ thuận với khoảng cách.</strong></p>
+        <p><strong>Giải thích:</strong> Xét ba thiên hà $A, B, C$ thẳng hàng cách đều nhau $d_0$ ở thời điểm $t_1$; sau thời gian $\Delta t$, không gian giãn gấp đôi nên khoảng cách $AB = BC = 2d_0$ và $AC = 4d_0$. Từ $A$ nhìn thấy $B$ dịch thêm $d_0$ và $C$ dịch thêm $2d_0$; từ $B$ nhìn sang trái thấy $A$ dịch thêm $d_0$ và sang phải thấy $C$ dịch thêm $d_0$. Mọi vị trí đều bình đẳng như các chấm trên bề mặt một quả bóng cao su đang được thổi phồng.</p>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 35.4: Bằng Chứng Vật Lý Nào Cho Thấy Vũ Trụ Chứa Nhiều Vật Chất Tối Không Phát Sáng?</span>
+        <span class="tag">Vật chất tối</span>
+      </div>
+      <p>Nếu vật chất tối (dark matter) không phát ra, không hấp thụ và không phản xạ ánh sáng hay sóng vô tuyến, làm thế nào các nhà vật lý thiên văn biết chắc sự tồn tại và tỉ lệ khối lượng áp đảo của nó trong các thiên hà?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Đáp án: Thông qua tác dụng hấp dẫn của vật chất tối lên chuyển động của vật chất nhìn thấy được và lên đường truyền của ánh sáng, thể hiện qua ba bằng chứng độc lập chính:</strong></p>
+        <p><strong>Giải thích:</strong> (1) <em>Đường cong quay thiên hà (Vera Rubin):</em> tốc độ quay của các ngôi sao và đám mây khí ở vùng rìa thiên hà xoắn ốc giữ nguyên ở mức cao ($\sim 200\text{ km/s}$) thay vì giảm theo quy luật Kepler $v \propto 1/\sqrt{r}$, chứng tỏ có một quầng vật chất không nhìn thấy bao trùm toàn bộ thiên hà; (2) <em>Thấu kính hấp dẫn:</em> ánh sáng từ các chuẩn tinh/thiên hà nền bị bẻ cong mạnh hơn nhiều so với khối lượng sao nhìn thấy của cụm thiên hà chắn trước; (3) <em>Phổ dao động âm baryon trong bức xạ phông vi ba vũ trụ (CMB)</em>.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- PHẦN B -->
+  <section id="phan-b">
+    <h2>Phần B: Bài tập Cơ bản &amp; Trung bình</h2>
+
+    <!-- BÀI 35.1 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 35.1: Thành Phần Quark &amp; Kiểm Tra Số Lượng Tử Của Các Hadron</span>
+        <span class="tag">Mô hình Quark</span>
+      </div>
+      <p>Cho bảng điện tích và số lạ (<em>strangeness</em>, $S$) của ba quark nhẹ nhất:
+      <ul>
+        <li>Quark $u$: $Q = +\frac{2}{3}e$, $S = 0$ (phản quark $\bar{u}$: $Q = -\frac{2}{3}e$, $S = 0$)</li>
+        <li>Quark $d$: $Q = -\frac{1}{3}e$, $S = 0$ (phản quark $\bar{d}$: $Q = +\frac{1}{3}e$, $S = 0$)</li>
+        <li>Quark $s$: $Q = -\frac{1}{3}e$, $S = -1$ (phản quark $\bar{s}$: $Q = +\frac{1}{3}e$, $S = +1$)</li>
+      </ul>
+      Xác định điện tích toàn phần $Q$ (theo $e$), số baryon $B$ và số lạ $S$ của mỗi hạt sau đây, đồng thời phân loại chúng là <strong>baryon</strong> hay <strong>meson</strong>:</p>
+      <ol>
+        <li>Hạt $\Lambda^0$ có cấu tạo quark $uds$.</li>
+        <li>Hạt kaon dương $K^+$ có cấu tạo quark $u\bar{s}$.</li>
+        <li>Hạt $\Omega^-$ có cấu tạo quark $sss$.</li>
+        <li>Hạt pion âm $\pi^-$ có cấu tạo quark $d\bar{u}$.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 35.1</summary>
+        <p>Mỗi quark có số baryon $B = +\frac{1}{3}$ và mỗi phản quark có $B = -\frac{1}{3}$:</p>
+        <ol>
+          <li><strong>Hạt $\Lambda^0 (uds)$:</strong> Gồm $3$ quark $\implies$ <strong>Baryon</strong> ($B = \frac{1}{3}+\frac{1}{3}+\frac{1}{3} = +1$); điện tích $Q = +\frac{2}{3} - \frac{1}{3} - \frac{1}{3} = 0$; số lạ $S = 0 + 0 - 1 = -1$.</li>
+          <li><strong>Hạt $K^+ (u\bar{s})$:</strong> Gồm $1$ quark và $1$ phản quark $\implies$ <strong>Meson</strong> ($B = \frac{1}{3} - \frac{1}{3} = 0$); điện tích $Q = +\frac{2}{3} + \frac{1}{3} = +1e$; số lạ $S = 0 + 1 = +1$.</li>
+          <li><strong>Hạt $\Omega^- (sss)$:</strong> Gồm $3$ quark $\implies$ <strong>Baryon</strong> ($B = +1$); điện tích $Q = -\frac{1}{3} - \frac{1}{3} - \frac{1}{3} = -1e$; số lạ $S = -1 - 1 - 1 = -3$.</li>
+          <li><strong>Hạt $\pi^- (d\bar{u})$:</strong> Gồm $1$ quark và $1$ phản quark $\implies$ <strong>Meson</strong> ($B = 0$); điện tích $Q = -\frac{1}{3} - \frac{2}{3} = -1e$; số lạ $S = 0 + 0 = 0$.</li>
+        </ol>
+      </details>
+    </div>
+
+    <!-- BÀI 35.2 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 35.2: Kiểm Tra Tính Khả Thi Của Các Phản Ứng Hạt Cơ Bản</span>
+        <span class="tag">Định luật bảo toàn hạt cơ bản</span>
+      </div>
+      <p>Sử dụng các định luật bảo toàn điện tích $Q$, số baryon $B$ và các số lepton thế hệ ($L_e, L_\mu, L_\tau$), hãy xác định phản ứng nào dưới đây <strong>có thể xảy ra</strong> và phản ứng nào <strong>bị cấm</strong> (nêu rõ định luật bảo toàn bị vi phạm):</p>
+      <ol>
+        <li>$p + \bar{p} \to \pi^+ + \pi^- + \pi^0$</li>
+        <li>$\mu^- \to e^- + \gamma$</li>
+        <li>$\mu^- \to e^- + \bar{\nu}_e + \nu_\mu$</li>
+        <li>$p + n \to p + p + \bar{p}$</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 35.2</summary>
+        <ol>
+          <li><strong>$p + \bar{p} \to \pi^+ + \pi^- + \pi^0$: CÓ THỂ XẢY RA.</strong>
+            <br>Điện tích: $(+1) + (-1) = 0 \to (+1) + (-1) + 0 = 0$ (bảo toàn). Số baryon: $(+1) + (-1) = 0 \to 0 + 0 + 0 = 0$ (bảo toàn). Số lepton đều bằng $0$.</li>
+          <li><strong>$\mu^- \to e^- + \gamma$: BỊ CẤM.</strong>
+            <br>Vi phạm bảo toàn số lepton thế hệ: vế trái có $L_\mu = +1, L_e = 0$, trong khi vế phải có $L_\mu = 0, L_e = +1$.</li>
+          <li><strong>$\mu^- \to e^- + \bar{\nu}_e + \nu_\mu$: CÓ THỂ XẢY RA (đây là kênh phân rã chính của muon).</strong>
+            <br>Điện tích: $-1 \to (-1) + 0 + 0 = -1$. Số lepton muon: $L_\mu = +1 \to 0 + 0 + (+1) = +1$. Số lepton electron: $L_e = 0 \to (+1) + (-1) + 0 = 0$. Tất cả đều bảo toàn!</li>
+          <li><strong>$p + n \to p + p + \bar{p}$: BỊ CẤM.</strong>
+            <br>Vi phạm bảo toàn số baryon: vế trái có $B = (+1) + (+1) = +2$, trong khi vế phải chỉ có $B = (+1) + (+1) + (-1) = +1$.</li>
+        </ol>
+      </details>
+    </div>
+
+    <!-- BÀI 35.3 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 35.3: Hủy Cặp Electron – Positron Trong Chụp Cắt Lớp Phát Xạ Positron (PET)</span>
+        <span class="tag">Phản vật chất &amp; Năng lượng</span>
+      </div>
+      <p>Trong kỹ thuật chẩn đoán hình ảnh y học PET (<em>Positron Emission Tomography</em>), một positron ($e^+$) sau khi giảm tốc trong mô cơ thể sẽ gặp một electron ($e^-$) gần như đứng yên và xảy ra quá trình hủy cặp tạo thành hai photon tia $\gamma$ bay ngược chiều nhau:
+      $$e^- + e^+ \to \gamma + \gamma$$
+      Cho khối lượng nghỉ của electron và positron là $m_e = 9.109 \times 10^{-31}\text{ kg} \leftrightarrow 0.511\text{ MeV}/c^2$, hằng số Planck $h = 6.626 \times 10^{-34}\text{ J}\cdot\text{s}$, $c = 2.998 \times 10^8\text{ m/s}$ và $1\text{ MeV} = 1.602 \times 10^{-13}\text{ J}$.</p>
+      <ol>
+        <li>Tính năng lượng $E_\gamma$ (theo $\text{MeV}$ và $\text{J}$) của mỗi photon tia $\gamma$ phát ra.</li>
+        <li>Tính bước sóng $\lambda$ và tần số $f$ của mỗi photon tia $\gamma$ này.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 35.3</summary>
+        <p><strong>1. Năng lượng của mỗi photon $\gamma$:</strong></p>
+        <p>Vì hệ ban đầu đứng yên ($\vec{p}_{\text{đầu}} = 0$), hai photon bay ngược chiều với độ lớn động lượng bằng nhau nên chia đều tổng năng lượng nghỉ $2m_e c^2$:</p>
+        <div class="formula-inline-box">
+          $$E_\gamma = \frac{2m_e c^2}{2} = m_e c^2 = 0.511\text{ MeV} = (0.511)(1.602 \times 10^{-13}\text{ J}) = 8.186 \times 10^{-14}\text{ J}$$
+        </div>
+        <p><strong>2. Bước sóng $\lambda$ và tần số $f$:</strong></p>
+        <div class="formula-inline-box">
+          $$\lambda = \frac{hc}{E_\gamma} = \frac{(6.626 \times 10^{-34}\text{ J}\cdot\text{s})(2.998 \times 10^8\text{ m/s})}{8.186 \times 10^{-14}\text{ J}} = 2.427 \times 10^{-12}\text{ m} = 2.43\text{ pm}$$
+          $$f = \frac{c}{\lambda} = \frac{2.998 \times 10^8\text{ m/s}}{2.427 \times 10^{-12}\text{ m}} = 1.235 \times 10^{20}\text{ Hz}$$
+        </div>
+      </details>
+    </div>
+
+    <!-- BÀI 35.4 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 35.4: Định Luật Hubble, Dịch Chuyển Đỏ Thiên Hà &amp; Thời Gian Hubble</span>
+        <span class="tag">Vũ trụ học giãn nở</span>
+      </div>
+      <p>Một thiên hà xa xôi trong cụm thiên hà Coma có tốc độ lùi xa đo được từ dịch chuyển đỏ quang phổ là $v = 7000\text{ km/s}$. Lấy hằng số Hubble $H_0 = 70.0\text{ (km/s)/Mpc}$, với $1\text{ Mpc} = 3.26 \times 10^6\text{ năm ánh sáng} = 3.086 \times 10^{22}\text{ m}$ và $1\text{ năm} = 3.156 \times 10^7\text{ s}$.</p>
+      <ol>
+        <li>Tính khoảng cách $d$ từ Trái Đất tới thiên hà này theo đơn vị $\text{Mpc}$ và theo năm ánh sáng.</li>
+        <li>Tính thời gian Hubble $t_H = 1/H_0$ (theo đơn vị $\text{s}$ và tỉ năm) để ước lượng bậc nhất tuổi của vũ trụ.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 35.4</summary>
+        <p><strong>1. Khoảng cách $d$ tới thiên hà:</strong></p>
+        <div class="formula-inline-box">
+          $$d = \frac{v}{H_0} = \frac{7000\text{ km/s}}{70.0\text{ (km/s)/Mpc}} = 100\text{ Mpc}$$
+          $$d = 100 \times (3.26 \times 10^6\text{ năm ánh sáng}) = 3.26 \times 10^8\text{ năm ánh sáng}\ (326\text{ triệu năm ánh sáng})$$
+        </div>
+        <p><strong>2. Thời gian Hubble $t_H$:</strong></p>
+        <div class="formula-inline-box">
+          $$H_0 = \frac{70.0 \times 10^3\text{ m/s}}{3.086 \times 10^{22}\text{ m}} = 2.268 \times 10^{-18}\text{ s}^{-1}$$
+          $$t_H = \frac{1}{H_0} = \frac{1}{2.268 \times 10^{-18}\text{ s}^{-1}} = 4.409 \times 10^{17}\text{ s} = \frac{4.409 \times 10^{17}}{3.156 \times 10^7\text{ s/năm}} \approx 1.397 \times 10^{10}\text{ năm} \approx 14.0\text{ tỉ năm}$$
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- PHẦN C -->
+  <section id="phan-c">
+    <h2>Phần C: Bài tập Nâng cao &amp; Lượng Tử Trường – Vũ Trụ Học</h2>
+
+    <!-- BÀI 35.5 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 35.5: Ước Lượng Tầm Tác Dụng Của Lực Hạt Nhân Yếu Từ Khối Lượng Boson $W^\pm$</span>
+        <span class="tag tag-adv">Nâng cao • Lý thuyết trường lượng tử</span>
+      </div>
+      <p>Theo lý thuyết của Hideki Yukawa và cơ học lượng tử, một hạt truyền tương tác ảo có khối lượng nghỉ $m$ có thể "mượn" năng lượng $\Delta E \approx mc^2$ trong khoảng thời gian tối đa $\Delta t \approx \frac{\hbar}{2\Delta E}$ cho phép bởi nguyên lý bất định Heisenberg ($\Delta E\,\Delta t \gtrsim \hbar/2$), do đó chỉ di chuyển được một tầm tác dụng đặc trưng $R \approx c\,\Delta t = \frac{\hbar}{2mc}$.</p>
+
+      <figure>
+        <svg viewBox="0 0 580 145" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ Feynman phân rã beta trừ ở cấp độ quark qua trao đổi hạt truyền tương tác ảo W trừ">
+          <!-- Incoming down quark -->
+          <line x1="70" y1="105" x2="210" y2="75" stroke="#2b6cb0" stroke-width="2.4"/>
+          <polygon points="145,89 136,86 138,94" fill="#2b6cb0"/>
+          <text x="120" y="112" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e3a8a">Quark d (-1/3 e)</text>
+
+          <!-- Outgoing up quark -->
+          <line x1="210" y1="75" x2="360" y2="115" stroke="#2b6cb0" stroke-width="2.4"/>
+          <polygon points="290,96 283,90 280,98" fill="#2b6cb0"/>
+          <text x="305" y="122" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e3a8a">Quark u (+2/3 e)</text>
+
+          <!-- Virtual W- boson (wavy/dashed) -->
+          <line x1="210" y1="75" x2="345" y2="45" stroke="#dd6b20" stroke-width="2.4" stroke-dasharray="6,4"/>
+          <text x="275" y="48" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#c05621">Boson ảo W⁻ (80.4 GeV)</text>
+
+          <!-- Decay products e- and anti-nu_e -->
+          <line x1="345" y1="45" x2="495" y2="22" stroke="#2f855a" stroke-width="2.2"/>
+          <text x="515" y="25" font-size="10" font-weight="bold" fill="#22543d">e⁻</text>
+
+          <line x1="345" y1="45" x2="495" y2="72" stroke="#2f855a" stroke-width="2.2"/>
+          <text x="518" y="75" font-size="10" font-weight="bold" fill="#22543d">ν̄ₑ</text>
+
+          <!-- Vertices -->
+          <circle cx="210" cy="75" r="4.5" fill="#1e3a8a"/>
+          <circle cx="345" cy="45" r="4.5" fill="#dd6b20"/>
+        </svg>
+        <figcaption><strong>Hình 35.5:</strong> Giản đồ Feynman bậc nhất của phân rã $\beta^-$ ở cấp độ quark: quark $d$ phát ra boson truyền tương tác ảo $W^-$ cực nặng ($80.4\text{ GeV}/c^2$) và biến đổi thành quark $u$; tầm tác dụng của boson ảo $W^-$ chỉ cỡ $R_W \sim 10^{-18}\text{ m}$.</figcaption>
+      </figure>
+
+      <ol>
+        <li>Biết boson $W^\pm$ truyền tương tác yếu có năng lượng nghỉ $m_W c^2 = 80.4\text{ GeV}$ ($8.04 \times 10^{10}\text{ eV}$). Tính tầm tác dụng đặc trưng $R_W = \frac{\hbar c}{2 m_W c^2}$ (theo đơn vị $\text{m}$ và $\text{fm}$, với $\hbar c = 197.3\text{ MeV}\cdot\text{fm} = 0.1973\text{ GeV}\cdot\text{fm}$).</li>
+        <li>So sánh tầm tác dụng $R_W$ của lực yếu với bán kính hạt nhân proton ($r_p \approx 0.84\text{ fm}$) và giải thích vì sao ở năng lượng thấp, tương tác yếu lại yếu hơn lực điện từ tới nhiều bậc độ lớn.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 35.5</summary>
+        <p><strong>1. Tầm tác dụng đặc trưng $R_W$ của lực hạt nhân yếu:</strong></p>
+        <div class="formula-inline-box">
+          $$R_W = \frac{\hbar c}{2 m_W c^2} = \frac{0.1973\text{ GeV}\cdot\text{fm}}{2(80.4\text{ GeV})} = 1.227 \times 10^{-3}\text{ fm} = 1.23 \times 10^{-18}\text{ m}$$
+        </div>
+        <p><strong>2. So sánh với kích thước proton và ý nghĩa vật lý:</strong></p>
+        <div class="formula-inline-box">
+          $$\frac{R_W}{r_p} = \frac{1.23 \times 10^{-3}\text{ fm}}{0.84\text{ fm}} \approx 1.46 \times 10^{-3} \ (\text{nhỏ hơn bán kính proton gần } 700\text{ lần})$$
+        </div>
+        <p>Vì khối lượng của boson $W^\pm$ và $Z^0$ quá lớn ($\sim 80\text{–}91\text{ GeV}/c^2$), việc tạo ra một boson ảo ở năng lượng thấp bị ức chế mạnh bởi số hạng truyền lan $1/(q^2 + m_W^2 c^2) \propto 1/m_W^2$, làm xác suất xảy ra tương tác yếu cực nhỏ. Khi năng lượng va chạm đạt cỡ $\sim 100\text{ GeV}$ (như tại máy gia tốc LHC), lực yếu và lực điện từ hợp nhất thành một lực duy nhất là <strong>tương tác điện – yếu (electroweak interaction)</strong> với cường độ tương đương nhau.</p>
+      </details>
+    </div>
+
+    <!-- BÀI 35.6 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 35.6: Bức Xạ Phông Vi Ba Vũ Trụ (CMB) &amp; Sự Nguội Lạnh Của Vũ Trụ Từ Thời Kỳ Tái Hợp</span>
+        <span class="tag tag-adv">Nâng cao • Nhiệt động lực học vũ trụ</span>
+      </div>
+      <p>Bức xạ phông vi ba vũ trụ (CMB) hiện nay có phổ bức xạ vật đen tuyệt đối ứng với nhiệt độ $T_0 = 2.725\text{ K}$. Trong một vũ trụ giãn nở đoạn nhiệt, bước sóng của mọi photon tự do giãn tỉ lệ thuận với hệ số tỉ lệ vũ trụ $a(t)$ ($\lambda \propto a$), còn nhiệt độ bức xạ tỉ lệ nghịch với $a(t)$ ($T \propto 1/a$). Cho hằng số dịch chuyển Wien $b = 2.898 \times 10^{-3}\text{ m}\cdot\text{K}$ và hằng số bức xạ $a_{\text{rad}} = \frac{4\sigma}{c} = 7.566 \times 10^{-16}\text{ J/(m}^3\cdot\text{K}^4)$.</p>
+      <ol>
+        <li>Tính bước sóng cực đại $\lambda_{\text{peak},0}$ (theo $\text{mm}$) và mật độ năng lượng bức xạ $u_{\text{rad},0}$ (theo $\text{J/m}^3$) của bức xạ CMB ở thời điểm hiện tại.</li>
+        <li>Vào thời kỳ tái hợp (<em>recombination</em>, khoảng $380\,000$ năm sau Big Bang), nhiệt độ vũ trụ là $T_{\text{rec}} \approx 3000\text{ K}$. Tính dịch chuyển đỏ $z_{\text{rec}} = \frac{T_{\text{rec}}}{T_0} - 1$ của thời kỳ này và tỉ số mật độ năng lượng bức xạ khi đó so với hiện tại ($u_{\text{rec}}/u_{\text{rad},0}$).</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 35.6</summary>
+        <p><strong>1. Bước sóng cực đại và mật độ năng lượng bức xạ CMB hiện tại:</strong></p>
+        <div class="formula-inline-box">
+          $$\lambda_{\text{peak},0} = \frac{b}{T_0} = \frac{2.898 \times 10^{-3}\text{ m}\cdot\text{K}}{2.725\text{ K}} = 1.063 \times 10^{-3}\text{ m} = 1.06\text{ mm}\ (\text{vùng vi ba})$$
+          $$u_{\text{rad},0} = a_{\text{rad}} T_0^4 = (7.566 \times 10^{-16}\text{ J/(m}^3\cdot\text{K}^4))(2.725\text{ K})^4 = 4.172 \times 10^{-14}\text{ J/m}^3$$
+        </div>
+        <p><strong>2. Dịch chuyển đỏ và tỉ số mật độ năng lượng ở thời kỳ tái hợp ($T_{\text{rec}} = 3000\text{ K}$):</strong></p>
+        <div class="formula-inline-box">
+          $$z_{\text{rec}} = \frac{T_{\text{rec}}}{T_0} - 1 = \frac{3000}{2.725} - 1 = 1100.9 - 1 \approx 1100$$
+          $$\frac{u_{\text{rec}}}{u_{\text{rad},0}} = \left(\frac{T_{\text{rec}}}{T_0}\right)^4 = (1100.9)^4 \approx 1.47 \times 10^{12}$$
+        </div>
+        <p><em>Nhận xét:</em> Kể từ khi bức xạ CMB tách rời khỏi vật chất nguyên thủy ở $z \approx 1100$, không gian vũ trụ đã giãn nở gấp $1101$ lần theo mỗi chiều dài, khiến bước sóng ánh sáng giãn từ vùng hồng ngoại gần ($\sim 0.97\ \mu\text{m}$) sang vùng vi ba ($1.06\text{ mm}$) và mật độ năng lượng bức xạ giảm đi gần $1.5\text{ nghìn tỉ}$ lần.</p>
+      </details>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Phần IV, Chương 35 (Bài tập &amp; Lời giải)
+</footer>
+
+</body>
+</html>

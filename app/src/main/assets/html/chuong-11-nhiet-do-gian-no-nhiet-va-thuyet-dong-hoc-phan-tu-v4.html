@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Chương 11: Nhiệt độ, Giãn nở Nhiệt &amp; Thuyết Động học Phân tử Chất khí | Giáo trình Vật lý Đại cương 36 Chương</title>
+ <script>
+ window.MathJax = {
+ tex: {
+ inlineMath: [['$', '$'], ['\\(', '\\)']],
+ displayMath: [['$$', '$$'], ['\\[', '\\]']],
+ processEscapes: true
+ },
+ options: {
+ skipHtmlClass: 'tex2jax_ignore',
+ processHtmlClass: 'tex2jax_process'
+ }
+ };
+ </script>
+ <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+ <style>
+ :root {
+ --primary: #1a365d;
+ --secondary: #2b6cb0;
+ --accent: #dd6b20;
+ --bg: #f8fafc;
+ --card-bg: #ffffff;
+ --text: #1e293b;
+ --muted: #475569;
+ --border: #cbd5e1;
+ --box-info: #ebf8ff;
+ --box-warn: #fffaf0;
+ --box-proof: #f0fdf4;
+ --box-deep: #faf5ff;
+ --box-example: #fffbeb;
+ --box-discover: #ecfeff;
+ }
+ * { box-sizing: border-box; }
+ body {
+ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+ line-height: 1.72;
+ color: var(--text);
+ background-color: var(--bg);
+ margin: 0;
+ padding: 0;
+ }
+ header {
+ background: linear-gradient(135deg, #1e3a8a, #2b6cb0);
+ color: #fff;
+ padding: 2.2rem 1.5rem;
+ border-bottom: 4px solid var(--accent);
+ }
+ .container {
+ max-width: 920px;
+ margin: 0 auto;
+ padding: 1.2rem 1.2rem 3rem;
+ }
+ header .container { padding: 0; }
+ .badge {
+ display: inline-block;
+ background: rgba(255,255,255,0.18);
+ padding: 0.25rem 0.75rem;
+ border-radius: 999px;
+ font-size: 0.85rem;
+ font-weight: 600;
+ letter-spacing: 0.03em;
+ margin-bottom: 0.6rem;
+ }
+ h1 {
+ margin: 0.2rem 0 0.6rem;
+ font-size: 1.92rem;
+ line-height: 1.3;
+ }
+ .subtitle {
+ margin: 0;
+ font-size: 1.02rem;
+ opacity: 0.92;
+ }
+ nav.toc {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 10px;
+ padding: 1.1rem 1.4rem;
+ margin: 1.4rem 0 2rem;
+ box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+ }
+ nav.toc h2 {
+ margin: 0 0 0.6rem;
+ font-size: 1.08rem;
+ color: var(--primary);
+ border: none;
+ padding: 0;
+ }
+ nav.toc ul {
+ margin: 0;
+ padding-left: 1.2rem;
+ columns: 2;
+ column-gap: 2rem;
+ }
+ nav.toc li { margin-bottom: 0.35rem; }
+ nav.toc a {
+ color: var(--secondary);
+ text-decoration: none;
+ font-weight: 500;
+ }
+ nav.toc a:hover { text-decoration: underline; }
+ section {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 12px;
+ padding: 1.6rem 1.8rem;
+ margin-bottom: 1.6rem;
+ box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+ }
+ h2 {
+ color: var(--primary);
+ font-size: 1.42rem;
+ margin-top: 0;
+ padding-bottom: 0.45rem;
+ border-bottom: 2px solid #e2e8f0;
+ }
+ h3 {
+ color: var(--secondary);
+ font-size: 1.16rem;
+ margin-top: 1.4rem;
+ margin-bottom: 0.5rem;
+ }
+ .formula-block {
+ background: #f1f5f9;
+ border-left: 4px solid var(--secondary);
+ padding: 0.85rem 1.1rem;
+ margin: 1rem 0;
+ border-radius: 0 8px 8px 0;
+ overflow-x: auto;
+ }
+ .callout {
+ padding: 1rem 1.2rem;
+ border-radius: 8px;
+ margin: 1.1rem 0;
+ border-left: 4px solid;
+ }
+ .callout-info { background: var(--box-info); border-color: #3182ce; }
+ .callout-warn { background: var(--box-warn); border-color: var(--accent); }
+ .callout-proof { background: var(--box-proof); border-color: #2f855a; }
+ .callout-deep { background: var(--box-deep); border-color: #805ad5; }
+ .callout-example { background: var(--box-example); border-color: #d69e0e; }
+ .callout-discover { background: var(--box-discover); border-color: #0891b2; }
+ .callout-title {
+ font-weight: 700;
+ margin-bottom: 0.35rem;
+ display: block;
+ color: var(--primary);
+ }
+ .callout-deep .callout-title { color: #553c9a; }
+ .callout-example .callout-title { color: #744210; }
+ .callout-discover .callout-title { color: #0e7490; }
+ .callout ol, .callout ul { margin: 0.4rem 0; padding-left: 1.3rem; }
+ .callout li { margin-bottom: 0.3rem; }
+ .callout p { margin: 0.5rem 0; }
+ .callout .formula-block { background: rgba(255,255,255,0.75); }
+ table {
+ width: 100%;
+ border-collapse: collapse;
+ margin: 1.1rem 0;
+ font-size: 0.95rem;
+ }
+ th, td {
+ border: 1px solid var(--border);
+ padding: 0.65rem 0.8rem;
+ text-align: left;
+ vertical-align: top;
+ }
+ th {
+ background: #edf2f7;
+ color: var(--primary);
+ font-weight: 700;
+ }
+ tr:nth-child(even) td { background: #f8fafc; }
+ figure {
+ margin: 1.4rem 0;
+ padding: 1rem;
+ background: #f8fafc;
+ border: 1px solid var(--border);
+ border-radius: 10px;
+ text-align: center;
+ }
+ figure.widget {
+ background: #f0f9ff;
+ border-color: #7dd3fc;
+ }
+ figcaption {
+ margin-top: 0.7rem;
+ font-size: 0.92rem;
+ color: var(--muted);
+ text-align: left;
+ }
+ .controls {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 0.6rem 1.3rem;
+ justify-content: center;
+ align-items: center;
+ margin: 0.8rem 0 0.4rem;
+ font-size: 0.92rem;
+ }
+ .controls label {
+ display: flex;
+ align-items: center;
+ gap: 0.4rem;
+ font-weight: 600;
+ color: var(--primary);
+ }
+ .controls input[type=range] { width: 150px; accent-color: #2b6cb0; }
+ .controls select { padding: 0.22rem 0.4rem; border: 1px solid var(--border); border-radius: 6px; background: #fff; }
+ .btn {
+ padding: 0.35rem 0.9rem;
+ border: 1px solid #2b6cb0;
+ background: #2b6cb0;
+ color: #fff;
+ border-radius: 6px;
+ cursor: pointer;
+ font-size: 0.92rem;
+ }
+ .btn:hover { background: #1e4e8c; }
+ .readout {
+ background: #fff;
+ border: 1px solid #bae6fd;
+ border-radius: 8px;
+ padding: 0.55rem 0.85rem;
+ margin: 0.45rem auto 0;
+ font-size: 0.93rem;
+ text-align: left;
+ line-height: 1.6;
+ }
+ canvas, svg {
+ max-width: 100%;
+ height: auto;
+ display: block;
+ margin: 0 auto;
+ }
+ footer {
+ text-align: center;
+ color: var(--muted);
+ font-size: 0.9rem;
+ padding: 1.5rem 1rem;
+ border-top: 1px solid var(--border);
+ margin-top: 2rem;
+ }
+ @media print {
+ body { background: #fff; }
+ section, figure, .callout, table { break-inside: avoid; box-shadow: none; }
+ .controls { display: none; }
+ }
+ @media (max-width: 680px) {
+ nav.toc ul { columns: 1; }
+ section { padding: 1.2rem 1.1rem; }
+ h1 { font-size: 1.55rem; }
+ }
+ </style>
+</head>
+<body class="tex2jax_process">
+
+<header>
+ <div class="container">
+ <span class="badge">PHẦN II: DAO ĐỘNG, SÓNG &amp; NHIỆT HỌC • CHƯƠNG 11</span>
+ <h1>Chương 11: Nhiệt độ, Giãn nở Nhiệt &amp; Thuyết Động học Phân tử Chất khí</h1>
+ <p class="subtitle">Nguyên lý thứ không của Nhiệt động lực học, các thang nhiệt độ, giãn nở nhiệt dài và giãn nở nhiệt khối, phương trình trạng thái khí lý tưởng, áp suất và động năng phân tử, định luật phân đều năng lượng và phân bố Maxwell – Boltzmann.</p>
+ </div>
+</header>
+
+<div class="container">
+
+ <nav class="toc">
+ <h2>Mục lục nội dung Chương 11</h2>
+ <ul>
+ <li><a href="#sec1">1. Cân bằng Nhiệt, Nguyên lý 0 &amp; Các Thang Nhiệt độ</a></li>
+ <li><a href="#sec2">2. Giãn nở Nhiệt Dài &amp; Giãn nở Nhiệt Khối</a></li>
+ <li><a href="#sec3">3. Phương trình Trạng thái Khí Lý tưởng</a></li>
+ <li><a href="#sec4">4. Mô hình Động học Phân tử, Áp suất &amp; Động năng Trung bình</a></li>
+ <li><a href="#sec5">5. Bậc tự do, Định luật Phân đều Năng lượng &amp; Nội năng Khí Lý tưởng</a></li>
+ <li><a href="#sec6">6. Phân bố Tốc độ Maxwell – Boltzmann &amp; Quãng đường Tự do Trung bình</a></li>
+ </ul>
+ </nav>
+
+ <!-- MỤC 1 -->
+ <section id="sec1">
+ <h2>1. Cân bằng Nhiệt, Nguyên lý 0 &amp; Các Thang Nhiệt độ</h2>
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: vì sao một chiếc nhiệt kế thủy ngân đặt trong cốc nước lại cho biết "nhiệt độ" của nước?</span>
+ <p>Khi chạm tay vào thanh nhôm và khối gỗ cùng để trong phòng, nhôm có vẻ lạnh hơn dù hai vật đã ở chung một căn phòng hàng giờ. Nếu dùng nhiệt kế đo, cả hai đều chỉ cùng một giá trị. Điều này buộc ta tách bạch cảm giác nhiệt (chủ quan, phụ thuộc độ dẫn nhiệt) khỏi trạng thái <strong>cân bằng nhiệt (thermal equilibrium)</strong> — khi hai hệ tiếp xúc nhiệt qua vách dẫn nhiệt (nhưng cách ly với phần còn lại) mà mọi tính chất vĩ mô không còn đổi theo thời gian.</p>
+ </div>
+ <p><strong>Nguyên lý thứ không của Nhiệt động lực học (zeroth law of thermodynamics):</strong> Nếu hệ $A$ cân bằng nhiệt với hệ $B$, và hệ $B$ cũng cân bằng nhiệt với hệ $C$, thì hệ $A$ và hệ $C$ cũng ở trạng thái cân bằng nhiệt với nhau. Nguyên lý này đặt cơ sở vật lý cho việc định nghĩa <strong>nhiệt độ (temperature)</strong> và hiệu chuẩn nhiệt kế.</p>
+
+ <div class="formula-block">
+ $$T_K = t(^\circ\text{C}) + 273.15, \qquad T_F = \frac{9}{5}t(^\circ\text{C}) + 32, \qquad \Delta T_K = \Delta t(^\circ\text{C}) = \frac{5}{9}\Delta T_F$$
+ </div>
+ <p>Trong hệ $\text{SI}$, đơn vị nhiệt độ nhiệt động lực học là <strong>kelvin ($\text{K}$)</strong>; độ chênh nhiệt độ $\Delta T_K$ có độ lớn bằng đúng độ chênh nhiệt độ Celsius $\Delta t(^\circ\text{C})$.</p>
+
+ <div class="callout callout-deep">
+ <span class="callout-title">Phân tích sâu: thang đo, điểm chuẩn và giới hạn</span>
+ <ul>
+ <li><strong>Ý nghĩa &amp; điều kiện:</strong> Thang Kelvin là thang tuyệt đối ($T_K \ge 0$), không phụ thuộc riêng chất đo nhiệt trong giới hạn nhiệt động lực học chuẩn.</li>
+ <li><strong>Lưu ý chuyển đổi:</strong> Không dùng công thức cộng $273.15$ cho <em>độ chênh</em> nhiệt độ ($\Delta T_K = \Delta t$).</li>
+ </ul>
+ </div>
+ </section>
+
+ <!-- MỤC 2 -->
+ <section id="sec2">
+ <h2>2. Giãn nở Nhiệt Dài &amp; Giãn nở Nhiệt Khối</h2>
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: vì sao đường ray xe lửa và cầu bê tông luôn có khe hở giãn nở?</span>
+ <p>Dưới nắng hè, thanh thép dài hàng trăm mét có thể dài thêm vài xentimét. Nếu bị giữ chặt hai đầu, ứng suất nhiệt sinh ra có thể làm cong vênh ray hoặc nứt kết cấu.</p>
+ </div>
+ <p><strong>Nguồn gốc vi mô:</strong> Thế tương tác giữa hai nguyên tử trong chất rắn/lỏng bất đối xứng (lực đẩy tăng rất nhanh khi lại gần, lực hút giảm dần khi ra xa). Khi nhiệt độ tăng, biên độ dao động nhiệt tăng làm khoảng cách trung bình giữa các nguyên tử lớn hơn, dẫn đến <strong>giãn nở nhiệt (thermal expansion)</strong>:</p>
+ <ul>
+ <li><strong>Giãn nở nhiệt dài (linear thermal expansion, chiều dài ban đầu $L_0$):</strong>
+ $$\Delta L = \alpha L_0 \Delta T \quad \Longleftrightarrow \quad L(T) = L_0(1 + \alpha \Delta T)$$
+ trong đó $\alpha$ là <em>hệ số giãn nở dài</em> ($\text{K}^{-1}$).</li>
+ <li><strong>Giãn nở nhiệt khối (volumetric thermal expansion, thể tích ban đầu $V_0$):</strong>
+ $$\Delta V = \beta_V V_0 \Delta T \quad \Longleftrightarrow \quad V(T) = V_0(1 + \beta_V \Delta T)$$
+ trong đó $\beta_V$ là <em>hệ số giãn nở khối</em> ($\text{K}^{-1}$). Với vật rắn đẳng hướng có giãn nở nhỏ ($\alpha \Delta T \ll 1$), khai triển $(1 + \alpha\Delta T)^3 \approx 1 + 3\alpha\Delta T$ cho $\beta_V \approx 3\alpha$.</li>
+ </ul>
+
+ <figure>
+ <svg viewBox="0 0 660 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ giãn nở nhiệt dài của thanh rắn và bất thường khối lượng riêng của nước quanh 4°C">
+ <!-- Panel 1: Linear expansion -->
+ <rect x="16" y="10" width="302" height="170" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+ <text x="167" y="30" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1a365d">Giãn nở dài thanh rắn</text>
+ <rect x="44" y="54" width="140" height="24" rx="3" fill="#93c5fd" stroke="#2b6cb0" stroke-width="1.6"/>
+ <text x="188" y="70" font-size="11" fill="#1e3a8a">L₀ (ở T₀)</text>
+ <rect x="44" y="96" width="140" height="24" rx="3" fill="#93c5fd" stroke="#2b6cb0" stroke-width="1.6"/>
+ <rect x="184" y="96" width="46" height="24" rx="3" fill="#fed7aa" stroke="#dd6b20" stroke-width="1.6"/>
+ <line x1="184" y1="50" x2="184" y2="146" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3,3"/>
+ <text x="207" y="140" text-anchor="middle" font-size="11" font-weight="bold" fill="#c05621">ΔL = αL₀ΔT</text>
+ <text x="167" y="164" text-anchor="middle" font-size="11" fill="#475569">L(T) = L₀(1 + αΔT)</text>
+
+ <!-- Panel 2: Water density anomaly -->
+ <rect x="342" y="10" width="302" height="170" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+ <text x="493" y="30" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1a365d">Dị thường khối lượng riêng nước</text>
+ <line x1="382" y1="146" x2="616" y2="146" stroke="#1e293b" stroke-width="1.6"/>
+ <line x1="382" y1="146" x2="382" y2="44" stroke="#1e293b" stroke-width="1.6"/>
+ <path d="M 392 92 Q 436 52 468 52 Q 528 56 608 124" fill="none" stroke="#2b6cb0" stroke-width="2.6"/>
+ <circle cx="468" cy="52" r="4" fill="#dd6b20"/>
+ <text x="468" y="45" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#c05621">4°C (ρ max)</text>
+ <text x="392" y="162" font-size="10.5" fill="#334155">0°C</text>
+ <text x="592" y="162" font-size="10.5" fill="#334155">20°C</text>
+ <text x="352" y="56" font-size="11" font-weight="bold" fill="#1a365d">ρ</text>
+ </svg>
+ <figcaption><strong>Hình 11.1:</strong> Giãn nở nhiệt dài của thanh rắn (trái) và dị thường khối lượng riêng của nước quanh $4^\circ\text{C}$ (phải). <em>Đang thấy gì:</em> thanh rắn dài thêm $\Delta L$ khi tăng nhiệt độ, còn nước đạt khối lượng riêng cực đại ở $4^\circ\text{C}$. <em>Hãy thử:</em> đối chiếu khoảng $0^\circ\text{C}\to 4^\circ\text{C}$ với nhận xét về $\beta_V < 0$. <em>Rút ra điều gì:</em> nước co lại khi nóng lên nhẹ từ $0^\circ\text{C}$ đến $4^\circ\text{C}$, giúp băng nổi trên mặt hồ.</figcaption>
+ </figure>
+
+ <div class="callout callout-warn">
+ <span class="callout-title">Điều kiện áp dụng &amp; trường hợp đặc biệt</span>
+ Các công thức tuyến tính trên là xấp xỉ bậc nhất cho $\Delta T$ vừa phải. Ở nước trong khoảng $0^\circ\text{C}$ đến $4^\circ\text{C}$, cấu trúc mạng liên kết hydro làm nước <em>co lại</em> khi nóng lên ($\beta_V < 0$), đạt khối lượng riêng cực đại quanh $4^\circ\text{C}$.
+ </div>
+ </section>
+
+ <!-- MỤC 3 -->
+ <section id="sec3">
+ <h2>3. Phương trình Trạng thái Khí Lý tưởng</h2>
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: vì sao lốp xe căng hơn sau chuyến chạy dài trên cao tốc?</span>
+ <p>Ma sát làm nhiệt độ không khí trong lốp tăng lên; do thể tích lốp gần như không đổi, áp suất khí bên trong tăng tỉ lệ thuận với nhiệt độ tuyệt đối.</p>
+ </div>
+ <p><strong>Khí lý tưởng (ideal gas)</strong> là mô hình chất khí gồm các phân tử chuyển động hỗn loạn không tương tác lực tầm xa (trừ va chạm đàn hồi tức thời) và có kích thước riêng không đáng kể so với khoảng cách trung bình. Trạng thái cân bằng của $n$ mol khí ($N = n N_A$ phân tử, hằng số Avogadro $N_A \approx 6.022 \times 10^{23}\text{ mol}^{-1}$) thỏa mãn:</p>
+
+ <div class="formula-block">
+ $$P V = n R T = N k_B T$$
+ </div>
+ <p>trong đó $R \approx 8.314\text{ J/(mol}\cdot\text{K)}$ là hằng số khí phổ quát và $k_B = R/N_A \approx 1.381 \times 10^{-23}\text{ J/K}$ là hằng số Boltzmann. Định luật Boyle ($T = \text{const}$), Charles ($P = \text{const}$) và Gay-Lussac ($V = \text{const}$) là các trường hợp riêng.</p>
+ </section>
+
+ <!-- MỤC 4 -->
+ <section id="sec4">
+ <h2>4. Mô hình Động học Phân tử, Áp suất &amp; Động năng Trung bình</h2>
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: áp suất mà ta đo bằng áp kế thực chất là "mưa va chạm" của phân tử?</span>
+ <p>Mỗi phân tử khí va chạm đàn hồi với thành bình truyền một xung lượng nhỏ; với $\sim 10^{23}$ phân tử mỗi giây, tổng xung lượng tạo ra lực đều đặn mà vĩ mô ta gọi là áp suất.</p>
+ </div>
+ <p><strong>Chuỗi lập luận:</strong> Xét $N$ phân tử khối lượng $m_0$ trong thể tích $V$. Một phân tử có vận tốc $\vec{v}$ va chạm đàn hồi với thành vuông góc trục $Ox$ làm đổi động lượng $\Delta p_x = -2 m_0 v_x$. Tính số va chạm trong $\Delta t$ và lấy trung bình đẳng hướng $\overline{v_x^2} = \overline{v_y^2} = \overline{v_z^2} = \frac{1}{3}\overline{v^2}$, ta thu được:</p>
+
+ <div class="formula-block">
+ $$P = \frac{1}{3}\frac{N}{V}m_0\overline{v^2} = \frac{2}{3}\left(\frac{N}{V}\right)\overline{K_{\text{tr}}}, \qquad \overline{K_{\text{tr}}} = \frac{1}{2}m_0\overline{v^2} = \frac{3}{2}k_B T$$
+ </div>
+
+ <div class="callout callout-info">
+ <span class="callout-title">Tốc độ Căn quân phương (root-mean-square speed, $v_{\text{rms}}$)</span>
+ Từ $\frac{1}{2}m_0 v_{\text{rms}}^2 = \frac{3}{2}k_B T$ và khối lượng mol $M = m_0 N_A$ ($\text{kg/mol}$):
+ $$v_{\text{rms}} = \sqrt{\frac{3k_B T}{m_0}} = \sqrt{\frac{3RT}{M}}$$
+ Ở cùng nhiệt độ $T$, phân tử nhẹ ($\text{H}_2, \text{He}$) có $v_{\text{rms}}$ lớn hơn phân tử nặng ($\text{O}_2, \text{N}_2$).
+ </div>
+
+ <div class="callout callout-example">
+ <span class="callout-title">Ví dụ minh họa: so sánh tốc độ căn quân phương của $\text{He}$ và $\text{N}_2$</span>
+ <p><strong>Giả thiết:</strong> Khí $\text{He}$ ($M = 4.0\times 10^{-3}\text{ kg/mol}$) và $\text{N}_2$ ($M = 28.0\times 10^{-3}\text{ kg/mol}$) ở $T = 300\text{ K}$, $R = 8.314\text{ J/(mol}\cdot\text{K)}$.</p>
+ <ol>
+ <li><strong>Với $\text{He}$:</strong> $v_{\text{rms}} = \sqrt{\frac{3(8.314)(300)}{4.0\times 10^{-3}}} \approx 1.37\times 10^3\text{ m/s}$.</li>
+ <li><strong>Với $\text{N}_2$:</strong> $v_{\text{rms}} = \sqrt{\frac{3(8.314)(300)}{28.0\times 10^{-3}}} \approx 5.17\times 10^2\text{ m/s}$.</li>
+ </ol>
+ <p><strong>Nhận xét:</strong> Tỉ số $v_{\text{rms,He}}/v_{\text{rms,N}_2} = \sqrt{7} \approx 2.65$, đúng với quy luật $\propto M^{-1/2}$.</p>
+ </div>
+ </section>
+
+ <!-- MỤC 5 -->
+ <section id="sec5">
+ <h2>5. Bậc tự do, Định luật Phân đều Năng lượng &amp; Nội năng Khí Lý tưởng</h2>
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: vì sao làm nóng $1\text{ mol}$ $\text{O}_2$ cần nhiều nhiệt hơn $1\text{ mol}$ $\text{He}$ cùng một độ tăng nhiệt?</span>
+ <p>Khí lưỡng nguyên tử ngoài chuyển động tịnh tiến còn có chuyển động quay, nên nhiệt lượng cấp vào phải chia sẻ cho nhiều bậc tự do hơn.</p>
+ </div>
+ <p><strong>Bậc tự do (degrees of freedom, $f_{\text{df}}$)</strong> là số tọa độ độc lập xác định cấu hình động học của phân tử. Theo <strong>Định luật Phân đều Năng lượng (equipartition theorem)</strong>, ở cân bằng nhiệt, mỗi bậc tự do bậc hai đóng góp trung bình $\frac{1}{2}k_B T$ cho mỗi phân tử ($\frac{1}{2}RT$ cho mỗi mol):</p>
+
+ <table>
+ <thead>
+ <tr>
+ <th>Loại phân tử khí lý tưởng</th>
+ <th>Số bậc tự do ($f_{\text{df}}$) ở nhiệt độ thường</th>
+ <th>Nội năng toàn phần của $n$ mol khí ($U_{\text{int}}$)</th>
+ <th>Nhiệt dung mol đẳng tích ($C_V = \frac{1}{n}\frac{dU_{\text{int}}}{dT}$)</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td><strong>Khí đơn nguyên tử</strong> ($\text{He, Ne, Ar}$)</td>
+ <td>$f_{\text{df}} = 3$ (3 tịnh tiến)</td>
+ <td>$U_{\text{int}} = \frac{3}{2}nRT$</td>
+ <td>$C_V = \frac{3}{2}R \approx 12.47\text{ J/(mol}\cdot\text{K)}$</td>
+ </tr>
+ <tr>
+ <td><strong>Khí lưỡng nguyên tử</strong> ($\text{N}_2, \text{O}_2, \text{H}_2$)</td>
+ <td>$f_{\text{df}} = 5$ (3 tịnh tiến + 2 quay)</td>
+ <td>$U_{\text{int}} = \frac{5}{2}nRT$</td>
+ <td>$C_V = \frac{5}{2}R \approx 20.79\text{ J/(mol}\cdot\text{K)}$</td>
+ </tr>
+ </tbody>
+ </table>
+
+ <figure>
+ <svg viewBox="0 0 660 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="So sánh nhiệt dung mol đẳng tích CV/R của khí đơn nguyên tử và lưỡng nguyên tử theo nhiệt độ">
+ <line x1="82" y1="154" x2="615" y2="154" stroke="#1e293b" stroke-width="1.8"/>
+ <line x1="82" y1="154" x2="82" y2="26" stroke="#1e293b" stroke-width="1.8"/>
+ <text x="530" y="175" font-size="12" font-weight="bold" fill="#1a365d">Nhiệt độ T</text>
+ <text x="18" y="36" font-size="12" font-weight="bold" fill="#1a365d">C_V / R</text>
+ <!-- Reference lines -->
+ <line x1="82" y1="120" x2="605" y2="120" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4,3"/>
+ <line x1="82" y1="84" x2="605" y2="84" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4,3"/>
+ <line x1="82" y1="48" x2="605" y2="48" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4,3"/>
+ <text x="42" y="124" font-size="11" fill="#334155">3/2</text>
+ <text x="42" y="88" font-size="11" fill="#334155">5/2</text>
+ <text x="42" y="52" font-size="11" fill="#334155">7/2</text>
+ <!-- Monoatomic -->
+ <line x1="82" y1="120" x2="605" y2="120" stroke="#2b6cb0" stroke-width="2.6"/>
+ <text x="535" y="114" font-size="11" font-weight="bold" fill="#2b6cb0">Đơn nguyên tử</text>
+ <!-- Diatomic quantum steps -->
+ <polyline points="82,120 155,120 225,84 425,84 505,48 605,48" fill="none" stroke="#dd6b20" stroke-width="2.6"/>
+ <text x="275" y="78" font-size="11" font-weight="bold" fill="#c05621">Lưỡng nguyên tử (nhiệt độ phòng)</text>
+ </svg>
+ <figcaption><strong>Hình 11.2:</strong> Nhiệt dung mol đẳng tích $C_V/R$ theo nhiệt độ. <em>Đang thấy gì:</em> khí đơn nguyên tử giữ ở $3/2$, còn khí lưỡng nguyên tử bậc thang từ $3/2$ lên $5/2$ (quay) rồi $7/2$ (dao động ở nhiệt độ rất cao). <em>Hãy thử:</em> so sánh mức $5/2$ với bảng bậc tự do ở trên. <em>Rút ra điều gì:</em> hiệu ứng lượng tử giải thích vì sao các bậc tự do chỉ "mở khóa" dần theo $T$.</figcaption>
+ </figure>
+
+ <div class="callout callout-proof">
+ <span class="callout-title">Giới hạn lượng tử của định luật phân đều</span>
+ Ở nhiệt độ rất thấp, các bậc tự do quay bị "đóng băng" (khí lưỡng nguyên tử tiến về $C_V \to \frac{3}{2}R$); ở nhiệt độ rất cao, dao động nội phân tử kích hoạt làm $C_V$ tăng thêm.
+ </div>
+ </section>
+
+ <!-- MỤC 6 -->
+ <section id="sec6">
+ <h2>6. Phân bố Tốc độ Maxwell – Boltzmann &amp; Quãng đường Tự do Trung bình</h2>
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: vì sao nước vẫn bay hơi ở $25^\circ\text{C}$ dù chưa đạt $100^\circ\text{C}$?</span>
+ <p>Dù nhiệt độ trung bình tương ứng tốc độ vừa phải, đuôi phân bố luôn có một bộ phận phân tử đủ động năng để thoát khỏi lực hút bề mặt.</p>
+ </div>
+ <p><strong>Hàm phân bố tốc độ Maxwell – Boltzmann (Maxwell – Boltzmann speed distribution)</strong> $f(v)$ cho xác suất tìm thấy phân tử có tốc độ trong $[v, v + dv]$ là $dP(v) = f(v)\,dv$:</p>
+
+ <figure class="widget" id="w11">
+ <div class="controls">
+ <label>Tỉ số nhiệt độ $T/T_0$ = <output id="w11To">1.0</output> <input type="range" id="w11T" min="0.5" max="2.5" step="0.1" value="1.0"></label>
+ <label>Khí: <select id="w11g"><option value="28">N₂ (M = 28 g/mol)</option><option value="4">He (M = 4 g/mol)</option><option value="32">O₂ (M = 32 g/mol)</option></select></label>
+ </div>
+ <canvas id="mbCanvas" width="660" height="235" aria-label="Đồ thị tương tác hàm phân bố tốc độ Maxwell-Boltzmann"></canvas>
+ <div class="readout" id="w11out"></div>
+ <figcaption><strong>Hình 11.3 (tương tác):</strong> Phân bố tốc độ Maxwell – Boltzmann ở nhiệt độ tham chiếu (xanh đứt) và nhiệt độ điều chỉnh (cam). <em>Đang thấy gì:</em> khi tăng $T$, đỉnh phân bố hạ thấp và dịch sang phải. <em>Hãy thử:</em> đổi sang $\text{He}$ ($M = 4\text{ g/mol}$) rồi tăng $T/T_0$. <em>Rút ra điều gì:</em> tốc độ đặc trưng tăng theo $\sqrt{T/M}$ và luôn thỏa mãn $v_{\text{mp}} < v_{\text{avg}} < v_{\text{rms}}$.</figcaption>
+ </figure>
+
+ <p>Ba tốc độ đặc trưng đều tỉ lệ với $\sqrt{T/m_0}$: tốc độ xác suất lớn nhất $v_{\text{mp}} = \sqrt{\frac{2k_B T}{m_0}}$, tốc độ trung bình $v_{\text{avg}} = \sqrt{\frac{8k_B T}{\pi m_0}}$ và tốc độ căn quân phương $v_{\text{rms}} = \sqrt{\frac{3k_B T}{m_0}}$ ($v_{\text{mp}} < v_{\text{avg}} < v_{\text{rms}}$). <strong>Quãng đường tự do trung bình (mean free path, $\lambda_{\text{mfp}}$)</strong> — quãng đường trung bình giữa hai va chạm liên tiếp với phân tử đường kính hiệu dụng $d$ và mật độ phân tử $n_V = N/V$ — là:</p>
+
+ <div class="formula-block">
+ $$\lambda_{\text{mfp}} = \frac{1}{\sqrt{2}\,\pi d^2 (N/V)}$$
+ </div>
+
+ <figure class="widget" id="w11-mfp">
+ <div class="controls">
+ <label>Mật độ tương đối $(N/V)/(N_0/V_0)$ = <output id="mNo">1.0</output> <input type="range" id="mN" min="0.1" max="5.0" step="0.1" value="1.0"></label>
+ <label>Đường kính hiệu dụng $d/d_0$ = <output id="mdo">1.0</output> <input type="range" id="md" min="0.5" max="2.0" step="0.1" value="1.0"></label>
+ </div>
+ <canvas id="mfpCanvas" width="660" height="185" aria-label="Đồ thị tương tác quãng đường tự do trung bình theo mật độ phân tử"></canvas>
+ <div class="readout" id="mOut"></div>
+ <figcaption><strong>Hình 11.4 (tương tác):</strong> Quãng đường tự do trung bình chuẩn hóa $\lambda_{\text{mfp}}/\lambda_0 = 1 / [(d/d_0)^2 (N/V)/(N_0/V_0)]$. <em>Đang thấy gì:</em> đường cong nghịch đảo giữa $\lambda_{\text{mfp}}$ và mật độ hạt. <em>Hãy thử:</em> giảm mật độ xuống $0.1\times$ (mô phỏng chân không) rồi tăng $d/d_0$. <em>Rút ra điều gì:</em> giảm mật độ làm $\lambda_{\text{mfp}}$ tăng mạnh, còn tăng đường kính va chạm làm $\lambda_{\text{mfp}}$ giảm theo bình phương.</figcaption>
+ </figure>
+
+ <h3>6.1. Nguyên lý hoạt động của một số ứng dụng</h3>
+ <div class="callout callout-deep">
+ <span class="callout-title">(1) Băng kép nhiệt &amp; rơ-le bảo vệ</span>
+ Hai kim loại có $\alpha$ khác nhau ghép chặt uốn cong khi đổi nhiệt độ, đóng/ngắt mạch điều khiển tự động.
+ </div>
+ <div class="callout callout-deep">
+ <span class="callout-title">(2) Chân không siêu cao &amp; động học plasma</span>
+ Giảm mật độ $N/V$ làm $\lambda_{\text{mfp}}$ tăng từ vài chục nanômét (khí quyển) lên hàng mét, ngăn va chạm làm nhiễu chùm hạt trong máy gia tốc hoặc kính hiển vi điện tử.
+ </div>
+ </section>
+
+</div>
+
+<footer>
+ Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Phần II, Chương 11 • Tài liệu học tập &amp; tra cứu chuẩn hóa
+</footer>
+
+<script>
+(function () {
+ const canvas = document.getElementById('mbCanvas');
+ if (canvas) {
+ const ctx = canvas.getContext('2d');
+ const sT = document.getElementById('w11T'), sG = document.getElementById('w11g');
+ const oT = document.getElementById('w11To'), out = document.getElementById('w11out');
+
+ function fv(v, a) {
+ return 4 * Math.PI * Math.pow(a / Math.PI, 1.5) * v * v * Math.exp(-a * v * v);
+ }
+
+ function draw() {
+ const ratio = parseFloat(sT.value);
+ const M = parseFloat(sG.value);
+ oT.textContent = ratio.toFixed(1);
+ const T0 = 300, T = T0 * ratio, R = 8.314, Mkg = M * 1e-3;
+ const vmp = Math.sqrt(2 * R * T / Mkg);
+ const vavg = Math.sqrt(8 * R * T / (Math.PI * Mkg));
+ const vrms = Math.sqrt(3 * R * T / Mkg);
+
+ const x0 = 60, y0 = 195, w = 570, h = 165, vMaxPlot = 2600;
+ const a0 = Mkg / (2 * R * T0), a1 = Mkg / (2 * R * T);
+
+ let peak = 0;
+ for (let i = 0; i <= 300; i++) {
+ const v = (i / 300) * vMaxPlot;
+ peak = Math.max(peak, fv(v, a0), fv(v, a1));
+ }
+
+ ctx.clearRect(0, 0, canvas.width, canvas.height);
+ ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1.8;
+ ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x0 + w, y0); ctx.moveTo(x0, y0); ctx.lineTo(x0, 22); ctx.stroke();
+
+ function plotCurve(a, color, dashed) {
+ ctx.save();
+ ctx.strokeStyle = color; ctx.lineWidth = 2.4;
+ if (dashed) ctx.setLineDash([6, 4]);
+ ctx.beginPath();
+ for (let i = 0; i <= 260; i++) {
+ const v = (i / 260) * vMaxPlot;
+ const px = x0 + (v / vMaxPlot) * w;
+ const py = y0 - (fv(v, a) / (peak * 1.12)) * h;
+ if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+ }
+ ctx.stroke();
+ ctx.restore();
+ }
+
+ plotCurve(a0, '#2b6cb0', true);
+ plotCurve(a1, '#dd6b20', false);
+
+ ctx.fillStyle = '#1a365d'; ctx.font = 'bold 12px sans-serif';
+ ctx.fillText('Tốc độ v (m/s)', x0 + w - 95, y0 + 24);
+ ctx.fillText('f(v)', 22, 34);
+ ctx.fillStyle = '#22543d';
+ ctx.fillText('v_mp < v_avg < v_rms', x0 + w - 165, 44);
+
+ out.innerHTML = `T = <b>${Math.round(T)} K</b> &nbsp;|&nbsp; v<sub>mp</sub> = <b>${Math.round(vmp)} m/s</b> &nbsp;|&nbsp; v<sub>avg</sub> = <b>${Math.round(vavg)} m/s</b> &nbsp;|&nbsp; v<sub>rms</sub> = <b>${Math.round(vrms)} m/s</b>`;
+ }
+
+ sT.addEventListener('input', draw);
+ sG.addEventListener('change', draw);
+ draw();
+ }
+
+ const mc = document.getElementById('mfpCanvas');
+ if (mc) {
+ const ctx = mc.getContext('2d');
+ const sN = document.getElementById('mN'), sd = document.getElementById('md');
+ const oN = document.getElementById('mNo'), od = document.getElementById('mdo'), out = document.getElementById('mOut');
+
+ function drawMfp() {
+ const nRel = parseFloat(sN.value), dRel = parseFloat(sd.value);
+ oN.textContent = nRel.toFixed(1); od.textContent = dRel.toFixed(1);
+ const lamRel = 1 / (dRel * dRel * nRel);
+
+ const x0 = 64, y0 = 152, w = 562, h = 122, nMax = 5.0, lamCap = 10.0;
+ ctx.clearRect(0, 0, mc.width, mc.height);
+ ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1.6;
+ ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x0 + w, y0); ctx.moveTo(x0, y0); ctx.lineTo(x0, 22); ctx.stroke();
+
+ ctx.strokeStyle = '#2b6cb0'; ctx.lineWidth = 2.4;
+ ctx.beginPath();
+ for (let i = 1; i <= 200; i++) {
+ const n = 0.1 + (i / 200) * (nMax - 0.1);
+ const l = Math.min(lamCap, 1 / (dRel * dRel * n));
+ const px = x0 + (n / nMax) * w;
+ const py = y0 - (l / lamCap) * h;
+ if (i === 1) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+ }
+ ctx.stroke();
+
+ const curL = Math.min(lamCap, lamRel);
+ ctx.fillStyle = '#dd6b20';
+ ctx.beginPath();
+ ctx.arc(x0 + (nRel / nMax) * w, y0 - (curL / lamCap) * h, 5.5, 0, Math.PI * 2);
+ ctx.fill();
+
+ ctx.fillStyle = '#1a365d'; ctx.font = 'bold 12px sans-serif';
+ ctx.fillText('(N/V) / (N₀/V₀)', x0 + w - 125, y0 + 24);
+ ctx.fillText('λ / λ₀', 18, 34);
+
+ out.innerHTML = `λ<sub>mfp</sub> / λ<sub>0</sub> = <b>${lamRel.toFixed(2)}</b> &nbsp;|&nbsp; Mật độ tương đối: <b>${nRel.toFixed(1)}×</b> &nbsp;|&nbsp; Đường kính: <b>${dRel.toFixed(1)}×</b>`;
+ }
+ sN.addEventListener('input', drawMfp);
+ sd.addEventListener('input', drawMfp);
+ drawMfp();
+ }
+})();
+</script>
+
+</body>
+</html>

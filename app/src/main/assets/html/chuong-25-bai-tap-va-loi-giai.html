@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chương 25 (Phần 2): Bài tập &amp; Lời giải Chi tiết — Sóng Điện từ &amp; Phương trình Maxwell</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlClass: 'tex2jax_ignore',
+        processHtmlClass: 'tex2jax_process'
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --primary: #1a365d;
+      --secondary: #2b6cb0;
+      --accent: #dd6b20;
+      --green: #2f855a;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --sol-bg: #f0fdf4;
+      --sol-border: #38a169;
+      --concept-bg: #ebf8ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.72;
+      color: var(--text);
+      background-color: var(--bg);
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2b6cb0);
+      color: #fff;
+      padding: 2.1rem 1.5rem;
+      border-bottom: 4px solid var(--accent);
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 1.2rem 1.2rem 3rem;
+    }
+    header .container { padding: 0; }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.6rem;
+    }
+    h1 {
+      margin: 0.2rem 0 0.6rem;
+      font-size: 1.9rem;
+      line-height: 1.3;
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 1.02rem;
+      opacity: 0.92;
+    }
+    nav.toc {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.4rem;
+      margin: 1.4rem 0 2rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    nav.toc h2 {
+      margin: 0 0 0.6rem;
+      font-size: 1.08rem;
+      color: var(--primary);
+      border: none;
+      padding: 0;
+    }
+    nav.toc ul {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+    nav.toc li { margin-bottom: 0.35rem; }
+    nav.toc a {
+      color: var(--secondary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav.toc a:hover { text-decoration: underline; }
+    section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.6rem 1.8rem;
+      margin-bottom: 1.6rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    h2 {
+      color: var(--primary);
+      font-size: 1.4rem;
+      margin-top: 0;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    .problem-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 1.25rem 1.4rem;
+      margin: 1.3rem 0;
+      background: #ffffff;
+    }
+    .problem-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.7rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+    .problem-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--primary);
+    }
+    .tag {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      background: var(--concept-bg);
+      color: var(--secondary);
+    }
+    .tag-adv {
+      background: #fffaf0;
+      color: #c05621;
+    }
+    details.solution {
+      margin-top: 0.9rem;
+      background: var(--sol-bg);
+      border-left: 4px solid var(--sol-border);
+      border-radius: 0 8px 8px 0;
+      padding: 0.85rem 1.15rem;
+    }
+    details.solution summary {
+      font-weight: 700;
+      color: #22543d;
+      cursor: pointer;
+      user-select: none;
+      padding: 0.2rem 0;
+    }
+    details.solution[open] summary {
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid #bbf7d0;
+    }
+    .formula-inline-box {
+      background: #ffffff;
+      border: 1px solid #bbf7d0;
+      border-radius: 6px;
+      padding: 0.65rem 0.95rem;
+      margin: 0.7rem 0;
+      overflow-x: auto;
+    }
+    figure {
+      margin: 1.2rem 0;
+      padding: 0.9rem;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-align: center;
+    }
+    figcaption {
+      margin-top: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: left;
+    }
+    svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 1.5rem 1rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+    @media (max-width: 680px) {
+      section { padding: 1.2rem 1.1rem; }
+      .problem-card { padding: 1rem 1.05rem; }
+      h1 { font-size: 1.52rem; }
+    }
+  </style>
+</head>
+<body class="tex2jax_process">
+
+<header>
+  <div class="container">
+    <span class="badge">PHẦN III: ĐIỆN HỌC &amp; TỪ HỌC • CHƯƠNG 25 (BÀI TẬP &amp; LỜI GIẢI)</span>
+    <h1>Bài tập &amp; Lời giải Chi tiết: Sóng Điện từ &amp; Phương trình Maxwell</h1>
+    <p class="subtitle">Hệ thống câu hỏi định tính và 6 bài toán phân hóa từ cơ bản đến nâng cao về dòng điện dịch trong tụ điện đang nạp, hệ phương trình Maxwell, sóng điện từ phẳng ngang, cường độ bức xạ laser, buồm mặt trời và áp suất bức xạ cân bằng trọng lực hấp dẫn.</p>
+  </div>
+</header>
+
+<div class="container">
+
+  <nav class="toc">
+    <h2>Mục lục Hệ thống Bài tập Chương 25</h2>
+    <ul>
+      <li><a href="#phan-a">Phần A: Câu hỏi Định tính &amp; Kiểm tra Bản chất Sóng Điện từ (4 câu)</a></li>
+      <li><a href="#phan-b">Phần B: Bài tập Cơ bản &amp; Trung bình (Bài 25.1 – 25.4)</a></li>
+      <li><a href="#phan-c">Phần C: Bài tập Nâng cao &amp; Ứng dụng Vật lý Thiên văn – Laser (Bài 25.5 – 25.6)</a></li>
+    </ul>
+  </nav>
+
+  <!-- PHẦN A -->
+  <section id="phan-a">
+    <h2>Phần A: Câu hỏi Định tính &amp; Kiểm tra Bản chất Sóng Điện từ</h2>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 25.1: Vai Trò Của Dòng Điện Dịch Giữa Hai Bản Tụ Điện Đang Nạp</span>
+        <span class="tag">Dòng điện dịch</span>
+      </div>
+      <p>Khi một tụ điện phẳng đang được nạp điện bởi một dòng điện dẫn $i_c(t)$ chạy trong dây nối, giữa hai bản tụ là chân không nên không có điện tích chuyển dời (dòng dẫn bằng không). Tại sao la bàn đặt gần khoảng không gian giữa hai bản tụ vẫn bị lệch như khi đặt cạnh dây dẫn? Mối liên hệ định lượng giữa dòng điện dịch $i_d(t)$ giữa hai bản tụ và dòng điện dẫn $i_c(t)$ trong dây nối là gì?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Đáp án: Điện trường biến thiên giữa hai bản tụ tạo ra dòng điện dịch $i_d(t) = i_c(t)$, sinh ra từ trường hoàn toàn tương đương với dây dẫn mang dòng $i_c(t)$.</strong></p>
+        <p><strong>Giải thích:</strong> Theo định luật Gauss, thông lượng điện trường giữa hai bản tụ diện tích $A$ là $\Phi_E = E A = \frac{q}{\varepsilon_0}$. Lấy đạo hàm theo thời gian, ta được dòng điện dịch $i_d = \varepsilon_0 \frac{d\Phi_E}{dt} = \frac{dq}{dt} = i_c(t)$. Nhờ dòng điện dịch này, tổng dòng điện $(i_c + i_d)$ luôn liên tục dọc theo toàn mạch kín, bảo đảm tính nhất quán của định luật Ampère–Maxwell.</p>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 25.2: Xác Định Phương Truyền Sóng Từ Hướng Của $\vec{E}$ và $\vec{B}$</span>
+        <span class="tag">Sóng phẳng ngang</span>
+      </div>
+      <p>Tại một điểm trong chân không và tại một thời điểm xác định, vectơ điện trường $\vec{E}$ của một sóng điện từ phẳng hướng thẳng đứng lên trên (chiều $+y$) và vectơ cảm ứng từ $\vec{B}$ hướng về phía Bắc (chiều $-z$). Hỏi sóng điện từ này đang truyền theo hướng nào?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Đáp án: Sóng truyền về phía Tây (chiều $-x$).</strong></p>
+        <p><strong>Giải thích:</strong> Hướng truyền sóng trùng với hướng của vectơ Poynting $\vec{S} = \frac{1}{\mu_0}(\vec{E} \times \vec{B})$. Sử dụng quy tắc bàn tay phải (hoặc tích có hướng hệ trục tọa độ thuận: $\hat{j} \times (-\hat{k}) = -\hat{i}$), khi $\vec{E}$ hướng lên trên ($+y$) và $\vec{B}$ hướng về phía Bắc ($-z$), tích có hướng $\vec{E} \times \vec{B}$ hướng về phía Tây ($-x$).</p>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 25.3: So Sánh Mật Độ Năng Lượng Điện Trường và Từ Trường Trong Sóng Điện Từ</span>
+        <span class="tag">Năng lượng Sóng</span>
+      </div>
+      <p>Trong sóng điện từ phẳng truyền trong chân không, biên độ điện trường $E_{\max}$ lớn hơn biên độ cảm ứng từ $B_{\max}$ một thừa số $c \approx 3.00 \times 10^8\text{ m/s}$ về mặt giá trị số theo đơn vị $\text{SI}$. Liệu điều này có nghĩa là năng lượng của sóng điện từ chủ yếu tập trung ở thành phần điện trường hay không?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Đáp án: Không — mật độ năng lượng điện trường $u_E$ và mật độ năng lượng từ trường $u_B$ luôn bằng nhau chính xác ($u_E = u_B$).</strong></p>
+        <p><strong>Giải thích:</strong> Giá trị số khác nhau là do hệ đơn vị $\text{SI}$ quy ước khác nhau cho $\text{V/m}$ và $\text{T}$. Khi tính mật độ năng lượng với $B = E/c$ và $c^2 = \frac{1}{\mu_0\varepsilon_0}$, ta có $u_B = \frac{B^2}{2\mu_0} = \frac{E^2}{2\mu_0 c^2} = \frac{1}{2}\varepsilon_0 E^2 = u_E$. Do đó, năng lượng sóng điện từ luôn chia đều $50\%$ cho điện trường và $50\%$ cho từ trường tại mọi điểm và mọi thời điểm.</p>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 25.4: Nguyên Lý Hoạt Động Của Buồm Mặt Trời (Solar Sail)</span>
+        <span class="tag">Áp suất Bức xạ</span>
+      </div>
+      <p>Các tàu vũ trụ sử dụng công nghệ "buồm mặt trời" thường được chế tạo từ màng polymer siêu mỏng phủ lớp nhôm phản xạ sáng bóng như gương thay vì phủ vật liệu đen hấp thụ ánh sáng. Hãy giải thích cơ sở vật lý của thiết kế này.</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Đáp án: Bề mặt phản xạ hoàn toàn tạo ra áp suất bức xạ và lực đẩy lớn gấp đôi so với bề mặt hấp thụ hoàn toàn ($p_{\text{phản xạ}} = \frac{2I}{c} = 2 p_{\text{hấp thụ}}$).</strong></p>
+        <p><strong>Giải thích:</strong> Khi photon bị hấp thụ hoàn toàn, động lượng của nó giảm từ $p$ về $0$ (độ biến thiên động lượng $\Delta p = p$). Khi photon bị phản xạ ngược trở lại trên bề mặt gương, động lượng đổi chiều từ $+p$ thành $-p$ (độ biến thiên động lượng $\Delta p = 2p$), do đó truyền xung lực và lực đẩy lớn gấp đôi cho cánh buồm mà không làm buồm bị nung nóng quá mức.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- PHẦN B -->
+  <section id="phan-b">
+    <h2>Phần B: Bài tập Cơ bản &amp; Trung bình</h2>
+
+    <!-- BÀI 25.1 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 25.1: Dòng Điện Dịch và Cảm Ứng Từ Bên Trong Tụ Điện Phẳng Tròn Đang Nạp</span>
+        <span class="tag">Ampère–Maxwell</span>
+      </div>
+      <p>Một tụ điện phẳng gồm hai bản cực tròn bán kính $R = 5.00\text{ cm}$ ($0.0500\text{ m}$) đặt cách nhau $d = 2.00\text{ mm}$ trong chân không, đang được nạp điện bởi một dòng điện không đổi $I = 2.00\text{ A}$. Lấy $\varepsilon_0 = 8.85 \times 10^{-12}\text{ C}^2/(\text{N}\cdot\text{m}^2)$ và $\mu_0 = 4\pi \times 10^{-7}\text{ T}\cdot\text{m/A}$.</p>
+      <ol>
+        <li>Tính tốc độ biến thiên của cường độ điện trường $\frac{dE}{dt}$ trong khoảng không gian giữa hai bản tụ.</li>
+        <li>Áp dụng định luật Ampère–Maxwell cho vòng tròn đồng tâm bán kính $r = 3.00\text{ cm}$ ($r < R$) nằm giữa hai bản tụ để tính độ lớn cảm ứng từ $B$ tại khoảng cách $r$ này.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 25.1</summary>
+        <p><strong>1. Tốc độ biến thiên điện trường $\frac{dE}{dt}$ giữa hai bản tụ:</strong></p>
+        <p>Điện trường giữa hai bản tụ diện tích $A = \pi R^2$ là $E = \frac{q}{\varepsilon_0 A}$. Lấy đạo hàm theo thời gian với $\frac{dq}{dt} = I = 2.00\text{ A}$:</p>
+        <div class="formula-inline-box">
+          $$\frac{dE}{dt} = \frac{I}{\varepsilon_0 \pi R^2} = \frac{2.00}{(8.85 \times 10^{-12})\pi (0.0500)^2} \approx 2.88 \times 10^{13}\text{ V/(m}\cdot\text{s)}$$
+        </div>
+        <p><strong>2. Cảm ứng từ $B$ tại bán kính $r = 0.0300\text{ m} < R$:</strong></p>
+        <p>Giữa hai bản tụ không có dòng dẫn ($I_c = 0$), dòng điện dịch xuyên qua hình tròn bán kính $r$ là $i_d(r) = I \frac{r^2}{R^2}$. Theo định luật Ampère–Maxwell:</p>
+        <div class="formula-inline-box">
+          $$B(2\pi r) = \mu_0 i_d(r) = \mu_0 I \frac{r^2}{R^2} \implies B = \frac{\mu_0 I r}{2\pi R^2} = \frac{(4\pi \times 10^{-7})(2.00)(0.0300)}{2\pi (0.0500)^2} = 4.80 \times 10^{-6}\text{ T} = 4.80\ \mu\text{T}$$
+        </div>
+      </details>
+    </div>
+
+    <!-- BÀI 25.2 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 25.2: Các Thông Số Của Sóng Điện Từ Phẳng Điều Hòa Trong Chân Không</span>
+        <span class="tag">Sóng Điện từ Phẳng</span>
+      </div>
+      <p>Một sóng điện từ phẳng điều hòa truyền trong chân không dọc theo trục $+x$ có thành phần điện trường được mô tả bởi phương trình:
+      $$E_y(x, t) = 60.0 \cos\big[(1.20 \times 10^7\text{ m}^{-1})x - \omega t\big]\ \text{(V/m)}$$
+      Lấy $c = 3.00 \times 10^8\text{ m/s}$ và $\mu_0 = 4\pi \times 10^{-7}\text{ T}\cdot\text{m/A}$.</p>
+      <ol>
+        <li>Tính bước sóng $\lambda$, tần số $f$ và tần số góc $\omega$ của sóng điện từ này.</li>
+        <li>Xác định biên độ cảm ứng từ $B_{\max}$, phương dao động của vectơ $\vec{B}$ và cường độ bức xạ trung bình $I$ của sóng.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 25.2</summary>
+        <p><strong>1. Bước sóng $\lambda$, tần số $f$ và tần số góc $\omega$:</strong></p>
+        <p>Từ số sóng $k = 1.20 \times 10^7\text{ rad/m}$:</p>
+        <div class="formula-inline-box">
+          $$\lambda = \frac{2\pi}{k} = \frac{2\pi}{1.20 \times 10^7} \approx 5.24 \times 10^{-7}\text{ m} = 524\text{ nm} \quad (\text{ánh sáng xanh lục})$$
+          $$\omega = c k = (3.00 \times 10^8)(1.20 \times 10^7) = 3.60 \times 10^{15}\text{ rad/s}, \qquad f = \frac{\omega}{2\pi} \approx 5.73 \times 10^{14}\text{ Hz}$$
+        </div>
+        <p><strong>2. Biên độ cảm ứng từ $B_{\max}$, phương của $\vec{B}$ và cường độ bức xạ $I$:</strong></p>
+        <p>Vì $\vec{E}$ dao động theo phương $+y$ và sóng truyền theo phương $+x$, để $\vec{E}\times\vec{B}$ hướng theo $+x$ thì $\vec{B}$ phải dao động theo phương <strong>$+z$</strong>:</p>
+        <div class="formula-inline-box">
+          $$B_{\max} = \frac{E_{\max}}{c} = \frac{60.0\text{ V/m}}{3.00 \times 10^8\text{ m/s}} = 2.00 \times 10^{-7}\text{ T} = 0.200\ \mu\text{T}$$
+          $$I = \frac{E_{\max} B_{\max}}{2\mu_0} = \frac{(60.0)(2.00 \times 10^{-7})}{2(4\pi \times 10^{-7})} = \frac{6.00}{\pi} \approx 4.77\text{ W/m}^2$$
+        </div>
+      </details>
+    </div>
+
+    <!-- BÀI 25.3 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 25.3: Cường Độ Bức Xạ, Biên Độ Trường &amp; Áp Suất Bức Xạ Của Chùm Tia Laser</span>
+        <span class="tag">Vectơ Poynting &amp; Laser</span>
+      </div>
+      <p>Một chùm tia laser liên tục có công suất trung bình $\mathcal{P} = 15.0\text{ mW}$ ($1.50 \times 10^{-2}\text{ W}$) và tiết diện ngang hình tròn bán kính $r = 1.00\text{ mm}$ ($1.00 \times 10^{-3}\text{ m}$) chiếu vuông góc lên một bề mặt phẳng hấp thụ hoàn toàn bức xạ trong chân không. Lấy $c = 3.00 \times 10^8\text{ m/s}$ và $\mu_0 = 4\pi \times 10^{-7}\text{ T}\cdot\text{m/A}$.</p>
+      <ol>
+        <li>Tính cường độ bức xạ trung bình $I$ của chùm tia laser.</li>
+        <li>Tính biên độ điện trường $E_{\max}$ của chùm tia laser và độ lớn lực bức xạ $F_{\text{rad}}$ tác dụng lên bề mặt hấp thụ.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 25.3</summary>
+        <p><strong>1. Cường độ bức xạ trung bình $I$:</strong></p>
+        <p>Tiết diện chùm tia $A = \pi r^2 = \pi (1.00 \times 10^{-3})^2 = \pi \times 10^{-6}\text{ m}^2$:</p>
+        <div class="formula-inline-box">
+          $$I = \frac{\mathcal{P}}{A} = \frac{1.50 \times 10^{-2}\text{ W}}{\pi \times 10^{-6}\text{ m}^2} \approx 4.77 \times 10^3\text{ W/m}^2$$
+        </div>
+        <p><strong>2. Biên độ điện trường $E_{\max}$ và lực bức xạ $F_{\text{rad}}$:</strong></p>
+        <div class="formula-inline-box">
+          $$E_{\max} = \sqrt{2\mu_0 c I} = \sqrt{2(4\pi \times 10^{-7})(3.00 \times 10^8)(4774.6)} \approx 1.90 \times 10^3\text{ V/m}$$
+          $$F_{\text{rad}} = p_{\text{rad}} A = \left(\frac{I}{c}\right) A = \frac{\mathcal{P}}{c} = \frac{1.50 \times 10^{-2}\text{ W}}{3.00 \times 10^8\text{ m/s}} = 5.00 \times 10^{-11}\text{ N}$$
+        </div>
+      </details>
+    </div>
+
+    <!-- BÀI 25.4 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 25.4: Bức Xạ Mặt Trời Tại Quỹ Đạo Trái Đất</span>
+        <span class="tag">Bức xạ Mặt Trời</span>
+      </div>
+      <p>Tại khoảng cách trung bình từ Mặt Trời đến Trái Đất, cường độ bức xạ điện từ của Mặt Trời đo được ở tầng ngoài khí quyển (gọi là <em>hằng số Mặt Trời</em>) có giá trị $I = 1360\text{ W/m}^2$. Lấy $c = 3.00 \times 10^8\text{ m/s}$ và $\mu_0 = 4\pi \times 10^{-7}\text{ T}\cdot\text{m/A}$.</p>
+      <ol>
+        <li>Tính giá trị hiệu dụng của điện trường $E_{\text{rms}}$ và cảm ứng từ $B_{\text{rms}}$ trong ánh sáng Mặt Trời tại quỹ đạo Trái Đất.</li>
+        <li>Tính tổng lực bức xạ ánh sáng Mặt Trời tác dụng lên một tấm pin mặt trời phẳng có diện tích $A = 40.0\text{ m}^2$ đặt vuông góc với tia nắng, giả sử tấm pin hấp thụ $85\%$ năng lượng tới và phản xạ $15\%$ năng lượng tới.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 25.4</summary>
+        <p><strong>1. Giá trị hiệu dụng $E_{\text{rms}}$ và $B_{\text{rms}}$:</strong></p>
+        <p>Vì $E_{\text{rms}} = E_{\max}/\sqrt{2}$, ta có $I = \frac{E_{\text{rms}}^2}{\mu_0 c}$:</p>
+        <div class="formula-inline-box">
+          $$E_{\text{rms}} = \sqrt{\mu_0 c I} = \sqrt{(4\pi \times 10^{-7})(3.00 \times 10^8)(1360)} \approx 716\text{ V/m}$$
+          $$B_{\text{rms}} = \frac{E_{\text{rms}}}{c} = \frac{716}{3.00 \times 10^8} \approx 2.39 \times 10^{-6}\text{ T} = 2.39\ \mu\text{T}$$
+        </div>
+        <p><strong>2. Lực bức xạ lên tấm pin mặt trời ($85\%$ hấp thụ, $15\%$ phản xạ):</strong></p>
+        <p>Hệ số truyền động lượng hiệu dụng là $(0.85 \times 1 + 0.15 \times 2) = 1.15$, nên $p_{\text{rad}} = \frac{1.15 I}{c}$:</p>
+        <div class="formula-inline-box">
+          $$F_{\text{rad}} = p_{\text{rad}} A = \frac{1.15 (1360)(40.0)}{3.00 \times 10^8} \approx 2.09 \times 10^{-4}\text{ N}$$
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- PHẦN C -->
+  <section id="phan-c">
+    <h2>Phần C: Bài tập Nâng cao &amp; Ứng dụng Vật lý Thiên văn – Laser</h2>
+
+    <!-- BÀI 25.5 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 25.5: Giới Hạn Kích Thước Hạt Bụi Vũ Trụ Trong Hệ Mặt Trời (Áp Suất Bức Xạ vs. Hấp Dẫn)</span>
+        <span class="tag tag-adv">Nâng cao • Vật lý Thiên văn</span>
+      </div>
+      <p>Xét một hạt bụi vũ trụ hình cầu bán kính $R$, khối lượng riêng $\rho$, hấp thụ hoàn toàn ánh sáng Mặt Trời, nằm cách tâm Mặt Trời một khoảng $r$ rất lớn ($r \gg R_{\odot}$). Gọi $\mathcal{P}_{\odot}$ là tổng công suất bức xạ phát ra đẳng hướng từ Mặt Trời và $M_{\odot}$ là khối lượng của Mặt Trời (hằng số hấp dẫn $G$, tốc độ ánh sáng $c$).</p>
+
+      <figure>
+        <svg viewBox="0 0 560 175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cân bằng giữa lực hấp dẫn kéo vào Mặt Trời và lực áp suất bức xạ đẩy ra ngoài lên hạt bụi vũ trụ">
+          <!-- Sun -->
+          <circle cx="95" cy="88" r="34" fill="#fef08a" stroke="#dd6b20" stroke-width="2.5"/>
+          <text x="95" y="92" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#9c4221">Mặt Trời (M⊙, P⊙)</text>
+
+          <!-- Distance line -->
+          <line x1="129" y1="88" x2="315" y2="88" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,4"/>
+          <text x="220" y="80" text-anchor="middle" font-size="11" fill="#475569">Khoảng cách r</text>
+
+          <!-- Dust grain -->
+          <circle cx="322" cy="88" r="7" fill="#1e293b"/>
+          <text x="322" y="70" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">Hạt bụi (R, ρ)</text>
+
+          <!-- Gravitational force inward -->
+          <line x1="315" y1="88" x2="252" y2="88" stroke="#c53030" stroke-width="2.5"/>
+          <polygon points="252,88 261,83 261,93" fill="#c53030"/>
+          <text x="275" y="106" text-anchor="middle" font-size="11" font-weight="bold" fill="#9b2c2c">F_g ∝ R³ / r²</text>
+
+          <!-- Radiation force outward -->
+          <line x1="329" y1="88" x2="395" y2="88" stroke="#2b6cb0" stroke-width="2.5"/>
+          <polygon points="395,88 386,83 386,93" fill="#2b6cb0"/>
+          <text x="372" y="106" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e3a8a">F_rad ∝ R² / r²</text>
+
+          <!-- Critical radius note -->
+          <text x="415" y="65" font-size="11.5" font-weight="bold" fill="#1a365d">Độc lập với khoảng cách r!</text>
+          <text x="415" y="88" font-size="11" fill="#22543d">R_c = 3 P⊙ / (16π c G M⊙ ρ)</text>
+          <text x="415" y="110" font-size="10.5" fill="#475569">Hạt có R &lt; R_c bị thổi bay</text>
+          <text x="415" y="126" font-size="10.5" fill="#475569">khỏi Hệ Mặt Trời.</text>
+        </svg>
+        <figcaption><strong>Hình 25.5:</strong> Cân bằng giữa lực hấp dẫn hướng tâm $F_g \propto R^3/r^2$ và lực đẩy áp suất bức xạ hướng ra ngoài $F_{\text{rad}} \propto R^2/r^2$: bán kính tới hạn $R_c$ hoàn toàn không phụ thuộc khoảng cách $r$ tới Mặt Trời.</figcaption>
+      </figure>
+
+      <ol>
+        <li>Chứng minh rằng tỉ số giữa lực đẩy bức xạ $F_{\text{rad}}$ và lực hút hấp dẫn $F_g$ tác dụng lên hạt bụi không phụ thuộc vào khoảng cách $r$, và tìm biểu thức bán kính tới hạn $R_c$ để hai lực này cân bằng nhau ($F_{\text{rad}} = F_g$).</li>
+        <li>Tính giá trị số của bán kính tới hạn $R_c$ với $\mathcal{P}_{\odot} = 3.85 \times 10^{26}\text{ W}$, $M_{\odot} = 1.99 \times 10^{30}\text{ kg}$, $\rho = 2.50 \times 10^3\text{ kg/m}^3$, $G = 6.67 \times 10^{-11}\text{ N}\cdot\text{m}^2/\text{kg}^2$ và $c = 3.00 \times 10^8\text{ m/s}$.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 25.5</summary>
+        <p><strong>1. Thiết lập biểu thức bán kính tới hạn $R_c$:</strong></p>
+        <p>Cường độ bức xạ Mặt Trời tại khoảng cách $r$ là $I(r) = \frac{\mathcal{P}_{\odot}}{4\pi r^2}$. Tiết diện hứng sáng của hạt cầu là $\pi R^2$, và khối lượng hạt cầu là $m = \frac{4}{3}\pi R^3 \rho$:</p>
+        <div class="formula-inline-box">
+          $$F_{\text{rad}} = \frac{I(r)}{c} (\pi R^2) = \frac{\mathcal{P}_{\odot} R^2}{4 c r^2}, \qquad F_g = \frac{G M_{\odot} m}{r^2} = \frac{4\pi G M_{\odot} \rho R^3}{3 r^2}$$
+          $$\frac{F_{\text{rad}}}{F_g} = \frac{3 \mathcal{P}_{\odot}}{16\pi c G M_{\odot} \rho R} \quad (\text{triệt tiêu } r^2) \implies F_{\text{rad}} = F_g \iff R_c = \frac{3 \mathcal{P}_{\odot}}{16\pi c G M_{\odot} \rho}$$
+        </div>
+        <p><strong>2. Tính giá trị số của $R_c$:</strong></p>
+        <div class="formula-inline-box">
+          $$R_c = \frac{3 (3.85 \times 10^{26})}{16\pi (3.00 \times 10^8)(6.67 \times 10^{-11})(1.99 \times 10^{30})(2.50 \times 10^3)} = \frac{1.155 \times 10^{27}}{5.004 \times 10^{33}} \approx 2.31 \times 10^{-7}\text{ m} = 0.231\ \mu\text{m}$$
+        </div>
+        <p><em>Ý nghĩa vật lý:</em> Các hạt bụi vũ trụ nhỏ hơn cỡ $0.23\ \mu\text{m}$ bị áp suất bức xạ Mặt Trời thổi bay ra khỏi Hệ Mặt Trời (đây chính là nguyên nhân tạo nên đuôi bụi của sao chổi luôn hướng ra xa Mặt Trời).</p>
+      </details>
+    </div>
+
+    <!-- BÀI 25.6 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 25.6: Sóng Điện Từ Truyền Trong Môi Trường Điện Môi &amp; Năng Lượng Xung Laser</span>
+        <span class="tag tag-adv">Nâng cao • Điện môi &amp; Xung Bức xạ</span>
+      </div>
+      <p>Một xung laser công suất cao có năng lượng tổng cộng $E_{\text{xung}} = 0.600\text{ J}$ và thời gian kéo dài xung $\Delta t = 20.0\text{ ns}$ ($2.00 \times 10^{-8}\text{ s}$), có tiết diện hình tròn diện tích $A = 5.00\text{ mm}^2$ ($5.00 \times 10^{-6}\text{ m}^2$), truyền từ chân không đi thẳng vào một khối thủy tinh quang học không từ tính ($\mu_r = 1$) có hằng số điện môi $\kappa = 2.25$ (bỏ qua phản xạ tại mặt phân cách). Lấy $c = 3.00 \times 10^8\text{ m/s}$ và $\varepsilon_0 = 8.85 \times 10^{-12}\text{ C}^2/(\text{N}\cdot\text{m}^2)$.</p>
+      <ol>
+        <li>Tính chiết suất $n$ của thủy tinh, tốc độ truyền xung $v$ và chiều dài không gian $\Delta L$ của xung laser khi truyền bên trong khối thủy tinh.</li>
+        <li>Tính công suất tức thời của xung $\mathcal{P}_{\text{xung}}$, mật độ năng lượng trung bình $u$ của xung bên trong thủy tinh và biên độ điện trường $E_{\max}$ của xung laser bên trong thủy tinh (với $u = \frac{1}{2}\kappa \varepsilon_0 E_{\max}^2$).</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 25.6</summary>
+        <p><strong>1. Chiết suất, tốc độ truyền và chiều dài không gian của xung trong thủy tinh:</strong></p>
+        <div class="formula-inline-box">
+          $$n = \sqrt{\kappa \mu_r} = \sqrt{2.25 \times 1} = 1.50, \qquad v = \frac{c}{n} = \frac{3.00 \times 10^8}{1.50} = 2.00 \times 10^8\text{ m/s}$$
+          $$\Delta L = v \Delta t = (2.00 \times 10^8\text{ m/s})(2.00 \times 10^{-8}\text{ s}) = 4.00\text{ m}$$
+        </div>
+        <p><strong>2. Công suất xung, mật độ năng lượng và biên độ điện trường trong thủy tinh:</strong></p>
+        <p>Thể tích không gian mà xung chiếm giữ bên trong thủy tinh là $V = A \Delta L = (5.00 \times 10^{-6})(4.00) = 2.00 \times 10^{-5}\text{ m}^3$:</p>
+        <div class="formula-inline-box">
+          $$\mathcal{P}_{\text{xung}} = \frac{E_{\text{xung}}}{\Delta t} = \frac{0.600\text{ J}}{2.00 \times 10^{-8}\text{ s}} = 3.00 \times 10^7\text{ W} = 30.0\text{ MW}$$
+          $$u = \frac{E_{\text{xung}}}{V} = \frac{0.600\text{ J}}{2.00 \times 10^{-5}\text{ m}^3} = 3.00 \times 10^4\text{ J/m}^3$$
+          $$E_{\max} = \sqrt{\frac{2u}{\kappa \varepsilon_0}} = \sqrt{\frac{2(3.00 \times 10^4)}{(2.25)(8.85 \times 10^{-12})}} \approx 5.49 \times 10^7\text{ V/m}$$
+        </div>
+      </details>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Phần III, Chương 25 (Bài tập &amp; Lời giải)
+</footer>
+
+</body>
+</html>

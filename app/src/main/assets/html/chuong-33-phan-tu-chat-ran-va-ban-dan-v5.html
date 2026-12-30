@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Chương 33: Phân Tử, Chất Rắn &amp; Vật Lý Bán Dẫn | Giáo trình Vật lý Đại cương 36 Chương</title>
+ <script>
+ window.MathJax = {
+ tex: {
+ inlineMath: [['$', '$'], ['\\(', '\\)']],
+ displayMath: [['$$', '$$'], ['\\[', '\\]']],
+ processEscapes: true
+ },
+ options: {
+ skipHtmlClass: 'tex2jax_ignore',
+ processHtmlClass: 'tex2jax_process'
+ }
+ };
+ </script>
+ <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+ <style>
+ :root {
+ --primary: #1a365d;
+ --secondary: #2b6cb0;
+ --accent: #dd6b20;
+ --bg: #f8fafc;
+ --card-bg: #ffffff;
+ --text: #1e293b;
+ --muted: #475569;
+ --border: #cbd5e1;
+ --box-info: #ebf8ff;
+ --box-warn: #fffaf0;
+ --box-proof: #f0fdf4;
+ --box-deep: #faf5ff;
+ --box-example: #fffbeb;
+ --box-discover: #ecfeff;
+ }
+ * { box-sizing: border-box; }
+ body {
+ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+ line-height: 1.72;
+ color: var(--text);
+ background-color: var(--bg);
+ margin: 0;
+ padding: 0;
+ }
+ header {
+ background: linear-gradient(135deg, #1e3a8a, #2b6cb0);
+ color: #fff;
+ padding: 2.2rem 1.5rem;
+ border-bottom: 4px solid var(--accent);
+ }
+ .container {
+ max-width: 920px;
+ margin: 0 auto;
+ padding: 1.2rem 1.2rem 3rem;
+ }
+ header .container { padding: 0; }
+ .badge {
+ display: inline-block;
+ background: rgba(255,255,255,0.18);
+ padding: 0.25rem 0.75rem;
+ border-radius: 999px;
+ font-size: 0.85rem;
+ font-weight: 600;
+ letter-spacing: 0.03em;
+ margin-bottom: 0.6rem;
+ }
+ h1 {
+ margin: 0.2rem 0 0.6rem;
+ font-size: 1.92rem;
+ line-height: 1.3;
+ }
+ .subtitle {
+ margin: 0;
+ font-size: 1.02rem;
+ opacity: 0.92;
+ }
+ nav.toc {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 10px;
+ padding: 1.1rem 1.4rem;
+ margin: 1.4rem 0 2rem;
+ box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+ }
+ nav.toc h2 {
+ margin: 0 0 0.6rem;
+ font-size: 1.08rem;
+ color: var(--primary);
+ border: none;
+ padding: 0;
+ }
+ nav.toc ul {
+ margin: 0;
+ padding-left: 1.2rem;
+ columns: 2;
+ column-gap: 2rem;
+ }
+ nav.toc li { margin-bottom: 0.35rem; }
+ nav.toc a {
+ color: var(--secondary);
+ text-decoration: none;
+ font-weight: 500;
+ }
+ nav.toc a:hover { text-decoration: underline; }
+ section {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 12px;
+ padding: 1.6rem 1.8rem;
+ margin-bottom: 1.6rem;
+ box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+ }
+ h2 {
+ color: var(--primary);
+ font-size: 1.42rem;
+ margin-top: 0;
+ padding-bottom: 0.45rem;
+ border-bottom: 2px solid #e2e8f0;
+ }
+ h3 {
+ color: var(--secondary);
+ font-size: 1.15rem;
+ margin-top: 1.35rem;
+ margin-bottom: 0.5rem;
+ }
+ .formula-block {
+ background: #f1f5f9;
+ border-left: 4px solid var(--secondary);
+ padding: 0.85rem 1.1rem;
+ margin: 1rem 0;
+ border-radius: 0 8px 8px 0;
+ overflow-x: auto;
+ }
+ .callout {
+ padding: 0.95rem 1.15rem;
+ border-radius: 8px;
+ margin: 1rem 0;
+ border-left: 4px solid;
+ }
+ .callout-info { background: var(--box-info); border-color: #3182ce; }
+ .callout-warn { background: var(--box-warn); border-color: var(--accent); }
+ .callout-proof { background: var(--box-proof); border-color: #2f855a; }
+ .callout-deep { background: var(--box-deep); border-color: #805ad5; }
+ .callout-example { background: var(--box-example); border-color: #d69e0e; }
+ .callout-discover { background: var(--box-discover); border-color: #0891b2; }
+ .callout-title {
+ font-weight: 700;
+ margin-bottom: 0.35rem;
+ display: block;
+ color: var(--primary);
+ }
+ .callout-proof .callout-title { color: #22543d; }
+ .callout-deep .callout-title { color: #553c9a; }
+ .callout-example .callout-title { color: #744210; }
+ .callout-discover .callout-title { color: #0e7490; }
+ .callout ol, .callout ul { margin: 0.4rem 0; padding-left: 1.3rem; }
+ .callout li { margin-bottom: 0.35rem; }
+ .callout p { margin: 0.5rem 0; }
+ .callout .formula-block { background: rgba(255,255,255,0.75); }
+ table {
+ width: 100%;
+ border-collapse: collapse;
+ margin: 1rem 0;
+ font-size: 0.94rem;
+ }
+ th, td {
+ border: 1px solid var(--border);
+ padding: 0.6rem 0.75rem;
+ text-align: left;
+ }
+ th {
+ background: #edf2f7;
+ color: var(--primary);
+ font-weight: 700;
+ }
+ figure {
+ margin: 1.4rem 0;
+ padding: 1rem;
+ background: #f8fafc;
+ border: 1px solid var(--border);
+ border-radius: 10px;
+ text-align: center;
+ }
+ figure.widget {
+ background: #f0f9ff;
+ border-color: #7dd3fc;
+ }
+ figcaption {
+ margin-top: 0.7rem;
+ font-size: 0.92rem;
+ color: var(--muted);
+ text-align: left;
+ }
+ .controls {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 0.6rem 1.3rem;
+ justify-content: center;
+ align-items: center;
+ margin: 0.8rem 0 0.4rem;
+ font-size: 0.92rem;
+ }
+ .controls label {
+ display: flex;
+ align-items: center;
+ gap: 0.4rem;
+ font-weight: 600;
+ color: var(--primary);
+ }
+ .controls input[type=range] { width: 160px; accent-color: #2b6cb0; }
+ .readout {
+ background: #fff;
+ border: 1px solid #bae6fd;
+ border-radius: 8px;
+ padding: 0.55rem 0.85rem;
+ margin: 0.45rem auto 0;
+ font-size: 0.93rem;
+ text-align: left;
+ line-height: 1.6;
+ }
+ canvas, svg {
+ max-width: 100%;
+ height: auto;
+ display: block;
+ margin: 0 auto;
+ }
+ svg text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+ footer {
+ text-align: center;
+ color: var(--muted);
+ font-size: 0.9rem;
+ padding: 1.5rem 1rem;
+ border-top: 1px solid var(--border);
+ margin-top: 2rem;
+ }
+ @media print {
+ body { background: #fff; }
+ section, figure, .callout { break-inside: avoid; box-shadow: none; }
+ .controls { display: none; }
+ }
+ @media (max-width: 680px) {
+ nav.toc ul { columns: 1; }
+ section { padding: 1.2rem 1.1rem; }
+ h1 { font-size: 1.55rem; }
+ }
+ </style>
+</head>
+<body class="tex2jax_process">
+
+<header>
+ <div class="container">
+ <span class="badge">PHẦN IV: QUANG HỌC &amp; VẬT LÝ HIỆN ĐẠI • CHƯƠNG 33</span>
+ <h1>Chương 33: Phân Tử, Chất Rắn &amp; Vật Lý Bán Dẫn</h1>
+ <p class="subtitle">Liên kết hóa học (ion, cộng hóa trị, kim loại, van der Waals) và phổ quay – dao động phân tử; mô hình khí electron tự do trong kim loại, phân bố Fermi–Dirac và năng lượng Fermi; lý thuyết vùng năng lượng phân biệt chất dẫn điện, chất cách điện và chất bán dẫn; bán dẫn pha tạp loại $n$, loại $p$, chuyển tiếp $p\text{–}n$ và hiện tượng siêu dẫn.</p>
+ </div>
+</header>
+
+<div class="container">
+
+ <nav class="toc">
+ <h2>Mục lục nội dung Chương 33</h2>
+ <ul>
+ <li><a href="#sec1">1. Liên Kết Phân Tử &amp; Phổ Quay – Dao Động</a></li>
+ <li><a href="#sec2">2. Khí Electron Tự Do Trong Kim Loại &amp; Năng Lượng Fermi</a></li>
+ <li><a href="#sec3">3. Lý Thuyết Vùng Năng Lượng Của Chất Rắn</a></li>
+ <li><a href="#sec4">4. Vật Lý Bán Dẫn Pha Tạp &amp; Chuyển Tiếp $p\text{–}n$</a></li>
+ <li><a href="#sec5">5. Hiện Tượng Siêu Dẫn &amp; Hiệu Ứng Meissner</a></li>
+ </ul>
+ </nav>
+
+ <!-- MỤC 1 -->
+ <section id="sec1">
+ <h2>1. Liên Kết Phân Tử &amp; Phổ Quay – Dao Động</h2>
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: vì sao phân tử hấp thụ bức xạ ở cả vùng vi sóng lẫn hồng ngoại?</span>
+ <p>Ngoài chuyển mức electron, phân tử hai nguyên tử còn có năng lượng quay (bậc vi sóng) và dao động (bậc hồng ngoại) đều bị lượng tử hóa theo các số lượng tử riêng.</p>
+ </div>
+ <p>Các nguyên tử liên kết với nhau thành phân tử và chất rắn nhằm hạ thấp tổng thế năng tĩnh điện của hệ hạt nhân – electron theo nguyên lý năng lượng cực tiểu, cân bằng giữa lực hút Coulomb ở khoảng cách xa và lực đẩy Pauli do chồng lấp đám mây electron ở khoảng cách gần:</p>
+ <ul>
+ <li><strong>Liên kết ion (Ionic bond):</strong> Electron hóa trị chuyển hẳn từ nguyên tử kim loại sang nguyên tử phi kim (ví dụ $\text{Na}^+\text{Cl}^-$), tạo lực hút tĩnh điện giữa hai ion trái dấu.</li>
+ <li><strong>Liên kết cộng hóa trị (Covalent bond):</strong> Hai nguyên tử dùng chung một hoặc nhiều cặp electron có spin đối song (ví dụ $\text{H}_2$, $\text{O}_2$, tinh thể $\text{Si}$, kim cương $\text{C}$).</li>
+ <li><strong>Liên kết kim loại &amp; Liên kết van der Waals:</strong> Trong kim loại, các electron hóa trị tách khỏi nguyên tử tạo thành "biển" electron tự do bao quanh mạng ion dương; liên kết van der Waals là tương tác lưỡng cực – lưỡng cực cảm ứng yếu giữa các phân tử trung hòa.</li>
+ </ul>
+
+ <h3>Phổ Quay và Dao Động Của Phân Tử Hai Nguyên Tử</h3>
+ <p>Ngoài các mức năng lượng kích thích electron ($\Delta E_e \sim 1\text{–}10\text{ eV}$, vùng khả kiến/tử ngoại), phân tử hai nguyên tử có mômen quán tính $I = \mu r_0^2$ (với khối lượng rút gọn $\mu = \frac{m_1 m_2}{m_1 + m_2}$) và tần số dao động riêng $\omega = \sqrt{k/\mu}$ còn sở hữu hai bậc tự do lượng tử hóa ở vùng năng lượng thấp hơn:</p>
+
+ <div class="formula-block">
+ $$E_{\text{quay}}(\ell) = \frac{\hbar^2}{2I}\ell(\ell + 1) \quad (\ell = 0, 1, 2, \dots; \ \Delta E_{\text{quay}} \sim 10^{-4}\text{–}10^{-2}\text{ eV, vi sóng})$$
+ $$E_{\text{dao động}}(v) = \left(v + \frac{1}{2}\right)\hbar\omega \quad (v = 0, 1, 2, \dots; \ \Delta E_{\text{dao động}} \sim 0.05\text{–}0.5\text{ eV, hồng ngoại})$$
+ </div>
+ </section>
+
+ <!-- MỤC 2 -->
+ <section id="sec2">
+ <h2>2. Khí Electron Tự Do Trong Kim Loại &amp; Năng Lượng Fermi</h2>
+ <p>Trong mô hình khí electron tự do lượng tử (Sommerfeld), $N$ electron dẫn trong khối kim loại thể tích $V$ (mật độ $n = N/V$) tuân theo <strong>thống kê Fermi–Dirac</strong> và <strong>nguyên lý loại trừ Pauli</strong>. Xác suất chiếm giữ trạng thái năng lượng $E$ ở nhiệt độ tuyệt đối $T$ được cho bởi <strong>hàm phân bố Fermi–Dirac</strong>:</p>
+
+ <div class="formula-block">
+ $$f(E) = \frac{1}{e^{(E - E_F)/(k_B T)} + 1}$$
+ </div>
+
+ <div class="callout callout-proof">
+ <span class="callout-title">Chứng minh: Giới hạn $T \to 0\text{ K}$ và đóng góp nhiệt dung nhỏ của electron</span>
+ Khi $T \to 0\text{ K}$, số mũ $(E - E_F)/(k_B T)$ tiến tới $-\infty$ nếu $E < E_F$ nên $f(E) = 1$, và tiến tới $+\infty$ nếu $E > E_F$ nên $f(E) = 0$. Ở nhiệt độ phòng ($k_B T \ll E_F$), chỉ các electron trong dải $\sim k_B T$ sát mức Fermi mới có trạng thái trống lân cận để hấp thụ nhiệt, nên nhiệt dung riêng điện tử nhỏ hơn nhiều so với ước lượng cổ điển $\frac{3}{2}n k_B$.
+ </div>
+
+ <p>Ở nhiệt độ không tuyệt đối ($T = 0\text{ K}$), các electron lấp đầy mọi trạng thái lượng tử từ đáy vùng dẫn lên tới một mức năng lượng cắt sắc nét gọi là <strong>năng lượng Fermi $E_F$</strong>. Mật độ trạng thái lượng tử $g(E)$ và năng lượng Fermi phụ thuộc vào mật độ electron dẫn $n$:</p>
+
+ <div class="formula-block">
+ $$g(E) = \frac{8\sqrt{2}\pi m_e^{3/2}}{h^3}\sqrt{E}, \qquad E_F = \frac{h^2}{8m_e}\left(\frac{3n}{\pi}\right)^{2/3} = \frac{\hbar^2}{2m_e}(3\pi^2 n)^{2/3}$$
+ </div>
+
+ <figure class="widget" id="w33-fd">
+ <div class="controls">
+ <label>Nhiệt độ $T$ (K) = <output id="tO">300</output> <input type="range" id="tS" min="100" max="3000" step="50" value="300"></label>
+ <label>Năng lượng Fermi $E_F$ (eV) = <output id="efO">5.0</output> <input type="range" id="efS" min="2.0" max="10.0" step="0.5" value="5.0"></label>
+ </div>
+ <canvas id="fdCanvas" width="660" height="150" aria-label="Mô phỏng tương tác hàm phân bố Fermi-Dirac theo nhiệt độ"></canvas>
+ <div class="readout" id="fdOut"></div>
+ <figcaption><strong>Hình 33.1 (tương tác):</strong> Hàm phân bố Fermi–Dirac $f(E) = [e^{(E - E_F)/(k_B T)} + 1]^{-1}$. <em>Đang thấy gì:</em> bậc chuyển từ $1$ sang $0$ quanh $E_F$ ngày càng "mềm" khi $T$ tăng. <em>Hãy thử:</em> tăng $T$ từ $300\text{ K}$ lên $2500\text{ K}$. <em>Rút ra điều gì:</em> độ rộng vùng chuyển tiếp tỉ lệ với $k_B T$.</figcaption>
+ </figure>
+
+ <p>Vì $E_F$ của kim loại thường vào khoảng $2\text{–}10\text{ eV}$ (tương ứng nhiệt độ Fermi $T_F = E_F/k_B \sim 10^4\text{–}10^5\text{ K}$), ở nhiệt độ phòng ($k_B T \approx 0.0258\text{ eV} \ll E_F$), chỉ một phần rất nhỏ electron trong dải hẹp $\sim k_B T$ quanh $E_F$ mới có thể nhận nhiệt năng.</p>
+ </section>
+
+ <!-- MỤC 3 -->
+ <section id="sec3">
+ <h2>3. Lý Thuyết Vùng Năng Lượng Của Chất Rắn</h2>
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: vì sao độ dẫn điện của chất bán dẫn lại tăng mạnh khi nung nóng?</span>
+ <p>Khác với kim loại (bị tán xạ mạnh hơn khi $T$ tăng), ở bán dẫn độ rộng vùng cấm $E_g$ nhỏ nên nhiệt độ tăng làm mật độ hạt tải $n_i \propto T^{3/2}e^{-E_g/(2k_B T)}$ tăng vọt.</p>
+ </div>
+ <p>Khi $N \sim 10^{23}$ nguyên tử tiến lại gần nhau tạo thành mạng tinh thể tuần hoàn, sự chồng lấp hàm sóng tách mỗi mức năng lượng nguyên tử rời rạc thành một <strong>vùng năng lượng (energy band)</strong> gồm $N$ mức sít nhau, ngăn cách bởi các <strong>vùng cấm (band gap)</strong> có độ rộng $E_g$ mà electron không thể tồn tại. Mức năng lượng cao nhất bị electron lấp đầy ở $0\text{ K}$ là <strong>vùng hóa trị (valence band)</strong>, và vùng năng lượng trống kế tiếp phía trên là <strong>vùng dẫn (conduction band)</strong>.</p>
+
+ <figure>
+ <svg viewBox="0 0 600 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ cấu trúc vùng năng lượng của kim loại, chất bán dẫn và chất cách điện">
+ <rect x="20" y="15" width="170" height="160" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+ <text x="105" y="34" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1e3a8a">a) Kim loại (Dẫn điện)</text>
+ <rect x="45" y="50" width="120" height="45" fill="#dbeafe" stroke="#2b6cb0"/>
+ <rect x="45" y="95" width="120" height="60" fill="#2b6cb0"/>
+ <line x1="38" y1="95" x2="172" y2="95" stroke="#dd6b20" stroke-width="2" stroke-dasharray="4,2"/>
+ <text x="105" y="75" text-anchor="middle" font-size="9.5" fill="#1e3a8a">Vùng dẫn trống một phần</text>
+ <text x="105" y="130" text-anchor="middle" font-size="9.5" fill="#ffffff" font-weight="bold">Electron lấp đầy</text>
+ <text x="158" y="90" text-anchor="end" font-size="9" font-weight="bold" fill="#c05621">E_F</text>
+ <rect x="215" y="15" width="170" height="160" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+ <text x="300" y="34" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1e3a8a">b) Chất bán dẫn</text>
+ <rect x="240" y="45" width="120" height="35" fill="#dbeafe" stroke="#2b6cb0"/>
+ <text x="300" y="66" text-anchor="middle" font-size="9.5" fill="#1e3a8a">Vùng dẫn (E_c)</text>
+ <text x="300" y="97" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#c05621">E_g ≈ 0.5 – 2 eV</text>
+ <rect x="240" y="110" width="120" height="45" fill="#2b6cb0"/>
+ <text x="300" y="136" text-anchor="middle" font-size="9.5" fill="#ffffff" font-weight="bold">Vùng hóa trị (E_v)</text>
+ <rect x="410" y="15" width="170" height="160" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+ <text x="495" y="34" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1e3a8a">c) Chất cách điện</text>
+ <rect x="435" y="42" width="120" height="25" fill="#dbeafe" stroke="#2b6cb0"/>
+ <text x="495" y="58" text-anchor="middle" font-size="9.5" fill="#1e3a8a">Vùng dẫn trống</text>
+ <text x="495" y="95" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#9b2c2c">E_g &gt; 4 – 9 eV</text>
+ <rect x="435" y="122" width="120" height="35" fill="#2b6cb0"/>
+ <text x="495" y="143" text-anchor="middle" font-size="9.5" fill="#ffffff" font-weight="bold">Vùng hóa trị đầy</text>
+ </svg>
+ <figcaption><strong>Hình 33.2:</strong> Phân loại chất rắn theo cấu trúc vùng năng lượng: (a) Kim loại có vùng dẫn lấp đầy một phần hoặc chồng lấp với vùng hóa trị; (b) Chất bán dẫn có vùng cấm hẹp ($E_g \approx 1.12\text{ eV}$ với $\text{Si}$, $0.67\text{ eV}$ với $\text{Ge}$); (c) Chất cách điện có vùng cấm rất rộng ($E_g \approx 5.5\text{ eV}$ với kim cương). <em>Đang thấy gì:</em> độ rộng khe cấm $E_g$ tăng dần từ trái sang phải. <em>Hãy thử:</em> so sánh mức $E_F$ ở kim loại với khe trống ở bán dẫn. <em>Rút ra điều gì:</em> khe cấm quyết định khả năng kích thích hạt tải.</figcaption>
+ </figure>
+ </section>
+
+ <!-- MỤC 4 -->
+ <section id="sec4">
+ <h2>4. Vật Lý Bán Dẫn Pha Tạp &amp; Chuyển Tiếp $p\text{–}n$</h2>
+ <p>Trong <strong>bán dẫn tinh khiết (intrinsic semiconductor)</strong> như Silic ($\text{Si}$), kích thích nhiệt chuyển một số electron từ vùng hóa trị lên vùng dẫn, đồng thời để lại các <strong>lỗ trống (holes)</strong> mang điện tích hiệu dụng $+e$ trong vùng hóa trị, với mật độ hạt tải cân bằng $n_e = n_h = n_i \propto T^{3/2}e^{-E_g/(2k_B T)}$. Để điều khiển độ dẫn điện theo ý muốn, người ta thực hiện <strong>pha tạp (doping)</strong>:</p>
+ <ul>
+ <li><strong>Bán dẫn loại $n$ (n-type):</strong> Pha tạp nguyên tố nhóm V (như $\text{P}$, $\text{As}$, $\text{Sb}$ — nguyên tử <em>donor</em> cho electron) tạo ra các mức năng lượng cho nằm ngay dưới đáy vùng dẫn ($\sim 0.045\text{ eV}$), khiến electron là hạt tải điện đa số ($n_e \gg n_h$).</li>
+ <li><strong>Bán dẫn loại $p$ (p-type):</strong> Pha tạp nguyên tố nhóm III (như $\text{B}$, $\text{Al}$, $\text{Ga}$ — nguyên tử <em>acceptor</em> nhận electron) tạo ra các mức nhận nằm ngay trên đỉnh vùng hóa trị, khiến lỗ trống là hạt tải điện đa số ($n_h \gg n_e$).</li>
+ </ul>
+
+ <div class="callout callout-info">
+ <span class="callout-title">Chuyển Tiếp $p\text{–}n$ (Điốt Bán Dẫn, LED &amp; Pin Mặt Trời)</span>
+ <p>Khi ghép bán dẫn loại $p$ và loại $n$, sự khuếch tán của lỗ trống sang miền $n$ và electron sang miền $p$ tạo ra một <strong>vùng nghèo (depletion region)</strong> tích điện trái dấu hai bên mặt ghép, hình thành hàng rào thế tiếp xúc $V_0$ ($\approx 0.6\text{–}0.7\text{ V}$ với $\text{Si}$). Khi <strong>phân cực thuận</strong> (cực dương nối với miền $p$), hàng rào thế giảm xuống $V_0 - V$, cho dòng điện lớn chạy qua theo phương trình Shockley $I = I_0(e^{eV/(k_B T)} - 1)$; khi <strong>phân cực ngược</strong>, hàng rào thế tăng lên $V_0 + V$ và dòng điện gần như bị chặn hoàn toàn.</p>
+ </div>
+
+ <div class="callout callout-example">
+ <span class="callout-title">Ví dụ minh họa: Bước sóng phát xạ ước lượng của LED bán dẫn</span>
+ <p><strong>Giả thiết:</strong> Một LED dùng vật liệu có độ rộng vùng cấm $E_g = 2.0\text{ eV}$. Bước sóng photon phát ra khi tái hợp electron – lỗ trống xấp xỉ $\lambda \approx \frac{hc}{E_g} \approx \frac{1240}{2.0} = 620\text{ nm}$ (vùng đỏ–cam).</p>
+ </div>
+ </section>
+
+ <!-- MỤC 5 -->
+ <section id="sec5">
+ <h2>5. Hiện Tượng Siêu Dẫn &amp; Hiệu Ứng Meissner</h2>
+ <p>Năm 1911, Heike Kamerlingh Onnes phát hiện điện trở suất của thủy ngân ($\text{Hg}$) giảm đột ngột về <strong>bằng không tuyệt đối ($\rho = 0$)</strong> khi làm lạnh xuống dưới <strong>nhiệt độ tới hạn $T_c = 4.15\text{ K}$</strong>. Bên cạnh điện trở bằng không, một chất <strong>siêu dẫn (superconductor)</strong> ở trạng thái siêu dẫn ($T < T_c$ và từ trường ngoài $B < B_c$) còn thể hiện <strong>hiệu ứng Meissner (1933)</strong>: đẩy hoàn toàn từ thông ra khỏi phần bên trong của nó ($B_{\text{trong}} = 0$), tức là một chất nghịch từ lý tưởng ($\chi_m = -1$).</p>
+
+ <p>Theo <strong>lý thuyết BCS (Bardeen–Cooper–Schrieffer, 1957)</strong>, ở nhiệt độ thấp dưới $T_c$, tương tác hút gián tiếp thông qua dao động mạng tinh thể (<em>phonon</em>) kết cặp hai electron có động lượng và spin đối nhau ($\vec{k}\uparrow, -\vec{k}\downarrow$) thành một <strong>cặp Cooper (Cooper pair)</strong> hoạt động như một boson, ngưng tụ vào cùng một trạng thái lượng tử vĩ mô có khe năng lượng siêu dẫn $\Delta$ ngăn cản sự tán xạ mất năng lượng.</p>
+
+ <h3>5.1. Nguyên lý hoạt động của một số ứng dụng</h3>
+ <div class="callout callout-deep">
+ <span class="callout-title">(1) Cuộn dây siêu dẫn trong MRI &amp; máy gia tốc hạt</span>
+ <p>Dòng điện không suy hao trong cuộn dây siêu dẫn duy trì từ trường tĩnh mạnh và ổn định cao mà không sinh nhiệt Joule, giúp giảm chi phí vận hành dài hạn.</p>
+ </div>
+ <div class="callout callout-deep">
+ <span class="callout-title">(2) MOSFET &amp; mạch tích hợp bán dẫn</span>
+ <p>Điện áp cổng điều khiển độ dẫn kênh giữa cực máng và cực nguồn thông qua hiệu ứng trường, cho phép đóng/ngắt tốc độ cao và tích hợp hàng tỉ bóng bán dẫn trên một vi mạch.</p>
+ </div>
+ </section>
+
+</div>
+
+<footer>
+ Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Phần IV, Chương 33 • Tài liệu học tập &amp; tra cứu chuẩn hóa
+</footer>
+
+<script>
+(function () {
+ const c = document.getElementById('fdCanvas');
+ if (!c) return;
+ const ctx = c.getContext('2d');
+ const sT = document.getElementById('tS'), sEf = document.getElementById('efS');
+ const oT = document.getElementById('tO'), oEf = document.getElementById('efO');
+ const out = document.getElementById('fdOut');
+ const kB = 8.617333e-5; // eV/K
+ function draw() {
+ const T = parseFloat(sT.value), ef = parseFloat(sEf.value);
+ oT.textContent = Math.round(T); oEf.textContent = ef.toFixed(1);
+ ctx.clearRect(0, 0, c.width, c.height);
+ const padL = 55, padR = 25, w = c.width - padL - padR, topY = 18, baseY = c.height - 26;
+ ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1.8;
+ ctx.beginPath(); ctx.moveTo(padL, topY); ctx.lineTo(padL, baseY); ctx.lineTo(padL + w, baseY); ctx.stroke();
+ const eMax = 12.0;
+ const efX = padL + (ef / eMax) * w;
+ ctx.strokeStyle = '#dd6b20'; ctx.setLineDash([4, 3]);
+ ctx.beginPath(); ctx.moveTo(efX, topY); ctx.lineTo(efX, baseY); ctx.stroke();
+ ctx.setLineDash([]);
+ ctx.strokeStyle = '#2b6cb0'; ctx.lineWidth = 2.4;
+ ctx.beginPath();
+ const kt = kB * T;
+ for (let i = 0; i <= 240; i++) {
+ const u = i / 240;
+ const E = u * eMax;
+ const x = (E - ef) / kt;
+ const f = x > 60 ? 0 : (x < -60 ? 1 : 1 / (Math.exp(x) + 1));
+ const px = padL + u * w;
+ const py = baseY - f * (baseY - topY - 8);
+ if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+ }
+ ctx.stroke();
+ ctx.fillStyle = '#334155'; ctx.font = 'bold 11px sans-serif';
+ ctx.fillText('f(E)', 18, topY + 10);
+ ctx.fillText('E_F', efX + 4, topY + 12);
+ out.innerHTML = `k<sub>B</sub>T ≈ <b>${kt.toFixed(3)} eV</b> &nbsp;|&nbsp; Tỉ số k<sub>B</sub>T / E<sub>F</sub> = <b>${(kt / ef).toFixed(4)}</b> &nbsp;|&nbsp; Nhiệt độ Fermi tương đương T<sub>F</sub> ≈ <b>${Math.round(ef / kB)} K</b>`;
+ }
+ sT.addEventListener('input', draw); sEf.addEventListener('input', draw);
+ draw();
+})();
+</script>
+
+</body>
+</html>

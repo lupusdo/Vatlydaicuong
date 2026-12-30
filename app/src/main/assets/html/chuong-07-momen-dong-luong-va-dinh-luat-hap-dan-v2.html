@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chương 07: Mômen Động lượng &amp; Định luật Hấp dẫn | Giáo trình Vật lý Đại cương 36 Chương</title>
+  <meta name="claude:search" content="Chương 7 của giáo trình Vật lý đại cương bằng tiếng Việt: mômen động lượng và bảo toàn mômen động lượng, định luật vạn vật hấp dẫn Newton, trường hấp dẫn và định lý vỏ cầu, thế năng hấp dẫn, quỹ đạo và vận tốc thoát, ba định luật Kepler. Có mục lục, nhiều hình minh họa SVG, sáu mô phỏng tương tác như viên bi buộc dây, ghế quay, đại bác Newton, quỹ đạo Kepler, con quay, ví dụ có lời giải và nguyên lý hoạt động của vệ tinh địa tĩnh, trợ lực hấp dẫn, thủy triều. Giao diện sáng kiểu sách giáo khoa, công thức bằng MathJax.">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlClass: 'tex2jax_ignore',
+        processHtmlClass: 'tex2jax_process'
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --primary: #1a365d;
+      --secondary: #2b6cb0;
+      --accent: #dd6b20;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --box-info: #ebf8ff;
+      --box-warn: #fffaf0;
+      --box-proof: #f0fdf4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.72;
+      color: var(--text);
+      background-color: var(--bg);
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2b6cb0);
+      color: #fff;
+      padding: 2.2rem 1.5rem;
+      border-bottom: 4px solid var(--accent);
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 1.2rem 1.2rem 3rem;
+    }
+    header .container { padding: 0; }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.6rem;
+    }
+    h1 {
+      margin: 0.2rem 0 0.6rem;
+      font-size: 1.92rem;
+      line-height: 1.3;
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 1.02rem;
+      opacity: 0.92;
+    }
+    nav.toc {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.4rem;
+      margin: 1.4rem 0 2rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    nav.toc h2 {
+      margin: 0 0 0.6rem;
+      font-size: 1.08rem;
+      color: var(--primary);
+      border: none;
+      padding: 0;
+    }
+    nav.toc ul {
+      margin: 0;
+      padding-left: 1.2rem;
+      columns: 2;
+      column-gap: 2rem;
+    }
+    nav.toc li { margin-bottom: 0.35rem; }
+    nav.toc a {
+      color: var(--secondary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav.toc a:hover { text-decoration: underline; }
+    section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.6rem 1.8rem;
+      margin-bottom: 1.6rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    h2 {
+      color: var(--primary);
+      font-size: 1.42rem;
+      margin-top: 0;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    h3 {
+      color: var(--secondary);
+      font-size: 1.16rem;
+      margin-top: 1.4rem;
+      margin-bottom: 0.5rem;
+    }
+    .formula-block {
+      background: #f1f5f9;
+      border-left: 4px solid var(--secondary);
+      padding: 0.85rem 1.1rem;
+      margin: 1rem 0;
+      border-radius: 0 8px 8px 0;
+      overflow-x: auto;
+    }
+    .callout {
+      padding: 1rem 1.2rem;
+      border-radius: 8px;
+      margin: 1.1rem 0;
+      border-left: 4px solid;
+    }
+    .callout-info {
+      background: var(--box-info);
+      border-color: #3182ce;
+    }
+    .callout-warn {
+      background: var(--box-warn);
+      border-color: var(--accent);
+    }
+    .callout-proof {
+      background: var(--box-proof);
+      border-color: #2f855a;
+    }
+    .callout-title {
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      display: block;
+      color: var(--primary);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.1rem 0;
+      font-size: 0.95rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.65rem 0.8rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #edf2f7;
+      color: var(--primary);
+      font-weight: 700;
+    }
+    tr:nth-child(even) td { background: #f8fafc; }
+    figure {
+      margin: 1.4rem 0;
+      padding: 1rem;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-align: center;
+    }
+    figcaption {
+      margin-top: 0.7rem;
+      font-size: 0.92rem;
+      color: var(--muted);
+      text-align: left;
+    }
+    svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 1.5rem 1rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+    @media (max-width: 680px) {
+      nav.toc ul { columns: 1; }
+      section { padding: 1.2rem 1.1rem; }
+      h1 { font-size: 1.55rem; }
+    }
+  '
+    :root { --box-deep: #faf5ff; --box-example: #fffbeb; --box-discover: #ecfeff; }
+    .callout-deep { background: var(--box-deep); border-color: #805ad5; }
+    .callout-example { background: var(--box-example); border-color: #d69e0e; }
+    .callout-discover { background: var(--box-discover); border-color: #0891b2; }
+    .callout-deep .callout-title { color: #553c9a; }
+    .callout-example .callout-title { color: #744210; }
+    .callout-discover .callout-title { color: #0e7490; }
+    .callout ol, .callout ul { margin: 0.4rem 0 0.4rem; padding-left: 1.3rem; }
+    .callout li { margin-bottom: 0.3rem; }
+    .callout p { margin: 0.5rem 0; }
+    .callout .formula-block { background: rgba(255,255,255,0.7); }
+    svg text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+    .sr-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+    figure { margin: 1.4rem 0; padding: 1rem; background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; text-align: center; }
+    figcaption { margin-top: 0.7rem; font-size: 0.92rem; color: var(--muted); text-align: left; }
+    svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+    figure.widget { background: #f0f9ff; border-color: #7dd3fc; }
+    .controls { display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; justify-content: center; align-items: center; margin: 0.8rem 0 0.4rem; font-size: 0.92rem; }
+    .controls label { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; justify-content: center; }
+    .controls input[type=range] { width: 170px; accent-color: #2b6cb0; }
+    .controls select { padding: 0.2rem 0.3rem; border: 1px solid var(--border); border-radius: 6px; }
+    .btn { padding: 0.35rem 0.9rem; border: 1px solid #2b6cb0; background: #2b6cb0; color: #fff; border-radius: 6px; cursor: pointer; font-size: 0.92rem; }
+    .btn:hover { background: #1e4e8c; }
+    .readout { background: #fff; border: 1px solid #bae6fd; border-radius: 8px; padding: 0.55rem 0.8rem; margin: 0.4rem auto; font-size: 0.93rem; text-align: left; line-height: 1.6; }
+    @media print { body { background: #fff; } section, figure, .callout, table { break-inside: avoid; box-shadow: none; } .controls { display: none; } }
+  </style>
+</head>
+<body class="tex2jax_process">
+
+<!-- Mũi tên dùng chung cho các hình SVG mới -->
+<svg class="sr-defs" aria-hidden="true" focusable="false">
+  <defs>
+    <marker id="m-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2b6cb0"/></marker>
+    <marker id="m-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2f855a"/></marker>
+    <marker id="m-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#dd6b20"/></marker>
+    <marker id="m-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/></marker>
+    <marker id="m-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#6b46c1"/></marker>
+    <marker id="m-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/></marker>
+    <marker id="m-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1a365d"/></marker>
+  </defs>
+</svg>
+
+<header>
+  <div class="container">
+    <span class="badge">PHẦN I: CƠ HỌC CỔ ĐIỂN &amp; VẬT RẮN • CHƯƠNG 07</span>
+    <h1>Chương 07: Mômen Động lượng &amp; Định luật Hấp dẫn</h1>
+    <p class="subtitle">Mômen động lượng của chất điểm và vật rắn, định luật bảo toàn mômen động lượng, định luật vạn vật hấp dẫn Newton, thế năng hấp dẫn và các định luật Kepler.</p>
+  </div>
+</header>
+
+<div class="container">
+
+  <nav class="toc">
+    <h2>Mục lục nội dung Chương 07</h2>
+    <ul>
+      <li><a href="#sec1">1. Mômen Động lượng (Angular Momentum) của Chất điểm &amp; Vật rắn</a></li>
+      <li><a href="#sec2">2. Định luật Bảo toàn Mômen Động lượng</a></li>
+      <li><a href="#sec3">3. Định luật Vạn vật Hấp dẫn Newton &amp; Trường Hấp dẫn</a></li>
+      <li><a href="#sec4">4. Thế năng Hấp dẫn, Chuyển động Quỹ đạo &amp; Vận tốc Vũ trụ</a></li>
+      <li><a href="#sec5">5. Ba Định luật Kepler về Chuyển động Hành tinh</a></li>
+      <li><a href="#sec6">6. Bối cảnh Lịch sử &amp; Ứng dụng Kỹ thuật</a></li>
+    </ul>
+  </nav>
+
+  <!-- MỤC 1 -->
+  <section id="sec1">
+    <h2>1. Mômen Động lượng (Angular Momentum) của Chất điểm &amp; Vật rắn</h2>
+    <div class="callout callout-discover">
+      <span class="callout-title">Khám phá: kéo dây cho viên bi quay nhanh lên</span>
+      <p>Một viên bi $0.2\text{ kg}$ buộc dây luồn qua lỗ nhỏ giữa mặt bàn nhẵn, quay đều ở bán kính $r_1=0.5\text{ m}$ với $v_1=1\text{ m/s}$. Từ dưới bàn, ta từ từ <em>kéo dây</em> để bán kính giảm còn $r_2=0.25\text{ m}$. Đo tốc độ, ta thấy $v_2=2\text{ m/s}$: vật quay nhanh gấp đôi.</p>
+      <p>Có đại lượng nào không đổi trong quá trình này? Không phải vận tốc, cũng không phải động năng ($K$ tăng từ $0.1$ lên $0.4\text{ J}$, vì tay đã sinh công $0.3\text{ J}$). Nhưng tích $m\,v\,r$ thì không đổi: $0.2\times1\times0.5=0.1$ và $0.2\times2\times0.25=0.1$ (đơn vị $\text{kg·m}^2/\text{s}$). Có lý do vật lý rõ ràng: lực căng luôn hướng về lỗ, nên mômen lực của nó quanh lỗ $\vec r\times\vec T=\vec 0$, và đại lượng $mvr$ không thể thay đổi. Ta gọi đại lượng đó là <strong>mômen động lượng</strong> $L$, và khoảng "xoay" này là phiên bản quay của bảo toàn động lượng.</p>
+    </div>
+    <p>Đối với một chất điểm có vectơ vị trí $\vec{r}$ (tính từ điểm quy chiếu hoặc trục quay $O$) và động lượng tuyến tính $\vec{p} = m\vec{v}$, <strong>mômen động lượng (Angular Momentum, $\vec{L}$)</strong> đối với $O$ được định nghĩa là tích vectơ:</p>
+    <div class="formula-block">
+      $$\vec{L} = \vec{r} \times \vec{p} = m(\vec{r} \times \vec{v})$$
+    </div>
+    <p>Độ lớn của mômen động lượng là $L = r p \sin\varphi = m v r_\perp$, có đơn vị trong hệ SI là $\text{kg}\cdot\text{m}^2/\text{s}$ (tương đương $\text{J}\cdot\text{s}$). Lấy đạo hàm theo thời gian và sử dụng $\frac{d\vec{r}}{dt} = \vec{v}$ cùng $\vec{v} \times m\vec{v} = \vec{0}$, ta thu được dạng quay của Định luật II Newton:</p>
+    <div class="formula-block">
+      $$\frac{d\vec{L}}{dt} = \frac{d\vec{r}}{dt} \times \vec{p} + \vec{r} \times \frac{d\vec{p}}{dt} = \vec{0} + \vec{r} \times \sum \vec{F} = \sum \vec{\tau}_O$$
+    </div>
+
+    <p>Với một <strong>vật rắn quay quanh trục cố định $z$</strong> có mômen quán tính $I$, thành phần mômen động lượng dọc theo trục quay là:</p>
+    <div class="formula-block">
+      $$L_z = I\omega, \qquad \frac{dL_z}{dt} = I\frac{d\omega}{dt} = I\alpha = \sum \tau_{\text{ext}, z}$$
+    </div>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">Phân tích sâu: mômen động lượng là gì và phụ thuộc vào cái gì?</span>
+      <ul>
+        <li><strong>Dạng thành phần:</strong> trong mặt phẳng $Oxy$, $L_z=m(xv_y-yv_x)$; trong tọa độ cực $L_z=mr^2\dot\varphi$, nghĩa là $L$ đo "tốc độ quay quanh $O$" nhân với $mr^2$ (so sánh với $I\omega$ ở Chương 06).</li>
+        <li><strong>Phụ thuộc điểm gốc:</strong> $\vec L=\vec r\times\vec p$ đổi khi dời gốc $O$ (giống $\vec\tau$). Nên luôn phải nói "mômen động lượng <em>đối với điểm</em> $O$".</li>
+        <li><strong>Chuyển động thẳng đều cũng có $L$:</strong> hạt chuyển động thẳng đều qua $O$ với khoảng cách $d$ (cánh tay đòn) có $L=mvd$ <em>không đổi</em> (Hình 7.1). Vì mômen lực bằng $0$ nên $L$ không đổi, và đây là gợi ý đầu tiên của định luật Kepler II.</li>
+        <li><strong>Dẫn xuất $\dfrac{d\vec L}{dt}=\sum\vec\tau$</strong> (như ở phần trên): hai số hạng, $\vec v\times m\vec v=\vec 0$ và $\vec r\times\vec F$. Đây là dạng quay của $\dfrac{d\vec p}{dt}=\sum\vec F$.</li>
+        <li><strong>Vật rắn quay quanh trục cố định:</strong> $L_z=\sum m_ir_iv_i=\sum m_ir_i^2\,\omega=I\omega$. (Với vật bất kỳ, $\vec L$ nói chung không song song với $\vec\omega$; chúng chỉ song song khi trục quay là trục đối xứng. Sự lệch này tạo ra hiện tượng tiến động của con quay ở mục 6.)</li>
+        <li><strong>Tách thành hai phần (dạng König):</strong> $\vec L=\vec R_{\text{cm}}\times M\vec V_{\text{cm}}+\vec L_{\text{quanh cm}}$: "quỹ đạo" của khối tâm cộng "tự quay" quanh khối tâm. Hành tinh vừa có $L$ quỹ đạo vừa có $L$ tự quay.</li>
+        <li><strong>Đơn vị:</strong> $\text{kg·m}^2/\text{s}=\text{J·s}$, cùng thứ nguyên với hằng số Planck $h$; trong cơ học lượng tử, mômen động lượng của electron bị lượng tử hóa theo bội của $\hbar=h/2\pi$.</li>
+      </ul>
+    </div>
+
+    <figure>
+      <svg viewBox="0 0 680 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hạt chuyển động thẳng đều có mômen động lượng không đổi và quét diện tích bằng nhau">
+        <line x1="30" y1="104" x2="650" y2="104" stroke="#2b6cb0" stroke-width="3" marker-end="url(#m-blue)"/>
+        <circle cx="340" cy="220" r="6" fill="#1a365d"/><text x="326" y="240" font-size="14" font-weight="bold" fill="#1a365d">O</text>
+        <g fill="#fb923c" stroke="#9a3412" stroke-width="1.8"><circle cx="100" cy="104" r="7"/><circle cx="180" cy="104" r="7"/><circle cx="260" cy="104" r="7"/><circle cx="340" cy="104" r="7"/><circle cx="420" cy="104" r="7"/><circle cx="500" cy="104" r="7"/><circle cx="580" cy="104" r="7"/></g>
+        <polygon points="340,220 260,104 340,104" fill="#2b6cb0" fill-opacity="0.22" stroke="#2b6cb0" stroke-width="1.4"/>
+        <polygon points="340,220 500,104 580,104" fill="#dd6b20" fill-opacity="0.22" stroke="#dd6b20" stroke-width="1.4"/>
+        <g stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4,3"><line x1="340" y1="220" x2="100" y2="104"/><line x1="340" y1="220" x2="180" y2="104"/><line x1="340" y1="220" x2="420" y2="104"/></g>
+        <line x1="340" y1="220" x2="340" y2="106" stroke="#1e293b" stroke-width="1.6" marker-start="url(#m-dark)" marker-end="url(#m-dark)"/>
+        <text x="348" y="168" font-size="13" font-weight="bold" fill="#1a365d">d (cánh tay đòn)</text>
+        <text x="470" y="84" font-size="13" font-weight="bold" fill="#2b6cb0">v không đổi</text>
+        <text x="20" y="24" font-size="13" font-weight="bold" fill="#1a365d">Hạt chuyển động thẳng đều, không có lực nào (mômen lực quanh O bằng 0):</text>
+        <text x="20" y="46" font-size="13" fill="#1e293b">L = m·v·d = hằng số; mỗi khoảng thời gian bằng nhau, bán kính vectơ quét diện tích ½·(vΔt)·d bằng nhau.</text>
+        <text x="20" y="66" font-size="12" fill="#475569">(hai tam giác tô màu có cùng đáy vΔt và cùng chiều cao d nên có cùng diện tích)</text>
+      </svg>
+      <figcaption><strong>Hình 7.1:</strong> Ngay cả chuyển động thẳng đều (không có lực) cũng có mômen động lượng $L=mvd$ đối với một điểm $O$ nằm ngoài đường đi, và $L$ không đổi. Hệ quả: bán kính vectơ quét những diện tích bằng nhau trong những khoảng thời gian bằng nhau. Định luật Kepler II có cùng bản chất hình học này, chỉ khác lực hấp dẫn bẻ cong đường đi.</figcaption>
+    </figure>
+
+    <figure class="widget" id="h1">
+      <svg viewBox="0 0 680 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Viên bi buộc dây qua lỗ: kéo dây làm bán kính giảm và tốc độ tăng theo L=mvr">
+        <text x="14" y="20" font-size="13" font-weight="bold" fill="#1a365d">A. Nhìn từ trên xuống</text>
+        <text x="392" y="20" font-size="13" font-weight="bold" fill="#1a365d">B. v theo r (L không đổi)</text>
+        <line x1="368" y1="28" x2="368" y2="262" stroke="#cbd5e1" stroke-dasharray="4,4"/>
+        <circle cx="190" cy="140" r="130" fill="none" stroke="#e2e8f0" stroke-width="1.5" stroke-dasharray="4,4"/>
+        <circle cx="190" cy="140" r="5" fill="#1a365d"/>
+        <line id="h1str" x1="190" y1="140" x2="190" y2="140" stroke="#6b46c1" stroke-width="2.4"/>
+        <line id="h1v" x1="0" y1="0" x2="0" y2="0" stroke="#2f855a" stroke-width="3.6" marker-end="url(#m-green)"/>
+        <circle id="h1puck" r="9" fill="#fb923c" stroke="#9a3412" stroke-width="2"/>
+        <text x="14" y="258" font-size="12" fill="#475569">Mũi tên xanh lá: vận tốc (độ dài tỉ lệ với v); đường tím: dây căng</text>
+        <line x1="410" y1="236" x2="410" y2="36" stroke="#1e293b" stroke-width="1.6" marker-end="url(#m-dark)"/>
+        <line x1="410" y1="236" x2="650" y2="236" stroke="#1e293b" stroke-width="1.6" marker-end="url(#m-dark)"/>
+        <text x="380" y="42" font-size="11" fill="#475569">v (m/s)</text><text x="618" y="254" font-size="11" fill="#475569">r (m)</text>
+        <text id="h1vm" x="404" y="52" font-size="11" fill="#475569" text-anchor="end"></text>
+        <text x="410" y="252" font-size="11" fill="#475569" text-anchor="middle">0.1</text><text x="620" y="228" font-size="11" fill="#475569" text-anchor="middle">0.6</text>
+        <path id="h1curve" d="" fill="none" stroke="#2b6cb0" stroke-width="3"/>
+        <circle id="h1pt" r="6" fill="#b91c1c"/>
+      </svg>
+      <div class="controls">
+        <label>Bán kính r = <output id="h1ro">0.3</output> m <input type="range" id="h1r" min="0.1" max="0.6" step="0.01" value="0.3"></label>
+        <label>Tốc độ ban đầu v₀ (ở r = 0.6 m) = <output id="h1vo">1</output> m/s <input type="range" id="h1v0" min="0.5" max="2" step="0.1" value="1"></label>
+      </div>
+      <div class="readout" id="h1out"></div>
+      <figcaption><strong>Hình 7.2 (tương tác):</strong> Viên bi $0.2\text{ kg}$ xuất phát ở $r_0=0.6\text{ m}$ với $v_0$. Kéo dây (giảm $r$): $v=L/(mr)$ tăng tỉ lệ nghịch với $r$, động năng $K=\dfrac{L^2}{2mr^2}$ tăng, và công do tay sinh ra đúng bằng độ tăng động năng (vì lực căng sinh công khi dây dịch chuyển dọc theo chính nó). <em>Hãy thử:</em> giảm $r$ một nửa và đếm xem $v$, $K$ và lực căng $T=mv^2/r$ tăng mấy lần.</figcaption>
+    </figure>
+  </section>
+
+  <!-- MỤC 2 -->
+  <section id="sec2">
+    <h2>2. Định luật Bảo toàn Mômen Động lượng</h2>
+    <div class="callout callout-discover">
+      <span class="callout-title">Khám phá: vì sao người trượt băng thu tay lại thì quay nhanh hơn?</span>
+      <p>Ngồi trên ghế quay, tay cầm hai quả tạ dang rộng và được đẩy cho quay chậm. Khi kéo hai quả tạ vào sát ngực, bạn quay <em>nhanh hẳn</em> lên; duỗi tay ra lại chậm. Không ai tác dụng mômen lực bên ngoài lên bạn (ổ trục trơn), nên $L=I\omega$ không đổi. Khi $I$ giảm, $\omega$ buộc phải tăng. Ví dụ $I_1=3.0\to I_2=1.0\text{ kg·m}^2$: $\omega$ tăng gấp ba, trong khi động năng $K=\dfrac{L^2}{2I}$ cũng tăng gấp ba, vì cơ bắp đã sinh công để kéo tạ vào.</p>
+      <p><em>Câu hỏi để suy nghĩ:</em> động năng tăng, nhưng ngoại lực bằng $0$; năng lượng này từ đâu ra? (Câu trả lời: từ công của nội lực, tức công của cơ bắp, mô phỏng bên dưới cho số liệu cụ thể.)</p>
+    </div>
+    <p>Đối với một hệ gồm nhiều chất điểm hoặc vật rắn, tổng ngoại mômen lực $\sum \vec{\tau}_{\text{ext}, O}$ quyết định tốc độ biến thiên tổng mômen động lượng $\vec{L}_{\text{hệ}} = \sum \vec{L}_i$ (vì nội mômen lực tương tác giữa các phần tử bên trong hệ triệt tiêu từng cặp theo Định luật III Newton):</p>
+    <div class="formula-block">
+      $$\frac{d\vec{L}_{\text{hệ}}}{dt} = \sum \vec{\tau}_{\text{ext}, O}$$
+    </div>
+
+    <div class="callout callout-info">
+      <span class="callout-title">Định luật Bảo toàn Mômen Động lượng</span>
+      Khi tổng ngoại mômen lực tác dụng lên hệ đối với một điểm hoặc trục cố định bằng không ($\sum \vec{\tau}_{\text{ext}, O} = \vec{0}$), mômen động lượng toàn phần của hệ được <strong>bảo toàn</strong>:
+      $$\vec{L}_{\text{hệ}} = \text{const} \iff \vec{L}_{\text{đầu}} = \vec{L}_{\text{cuối}}$$
+      Với vật rắn quay quanh trục cố định không có ngoại mômen lực: $I_1\omega_1 = I_2\omega_2$.
+    </div>
+
+    <p>Khi mômen quán tính $I$ thay đổi (như diễn viên ba-lê thu tay vào sát thân hoặc người ngồi ghế quay kéo hai quả tạ vào gần trục quay), tốc độ góc $\omega$ tăng lên tương ứng ($\omega_2 = \frac{I_1}{I_2}\omega_1$), đồng thời động năng quay $K_{\text{rot}} = \frac{L_z^2}{2I}$ tăng lên do công cơ học của nội lực bên trong khi kéo các khối lượng lại gần trục quay.</p>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">Phân tích sâu: khi nào dùng bảo toàn $L$, và nó khác gì bảo toàn động lượng?</span>
+      <ol>
+        <li><strong>Điều kiện:</strong> $\sum\vec\tau_{\text{ext},O}=\vec 0$ <em>đối với điểm $O$ đã chọn</em>. Lực ngoài có thể khác $0$ miễn là mômen của nó quanh $O$ bằng $0$ (lực hướng tâm, hoặc lực đi qua $O$). Đó là điểm khác với động lượng.</li>
+        <li><strong>Chọn trục khéo léo:</strong> trong va chạm với một vật quay quanh bản lề, lực của bản lề tác dụng ngay lúc va chạm rất lớn và <em>chưa biết</em>, nên động lượng của hệ không bảo toàn. Nhưng lực đó đi qua trục nên mômen quanh bản lề bằng $0$, do đó $L$ quanh bản lề bảo toàn (ví dụ ở dưới).</li>
+        <li><strong>Bảo toàn từng thành phần:</strong> chỉ cần một thành phần của $\sum\vec\tau_{\text{ext}}$ bằng $0$ thì thành phần $L$ tương ứng bảo toàn (ví dụ người nhảy cầu: trọng lực làm $L$ quanh trục ngang qua khối tâm không đổi dù $\vec P$ biến thiên).</li>
+        <li><strong>Mèo luôn tiếp đất bằng chân:</strong> thả một con mèo ngửa từ trạng thái nghỉ thì $L=0$ và vẫn là $0$; nhưng con mèo vẫn xoay được một nửa vòng bằng cách <em>đổi hình dạng</em>: dang chi trước thu chi sau rồi đổi ngược lại, làm hai nửa thân quay ngược chiều nhau với $I$ khác nhau để hiệu ứng không triệt tiêu hoàn toàn. Tổng $L$ vẫn bằng $0$, nhưng hướng thân đã đổi.</li>
+        <li><strong>Nguồn gốc sâu xa:</strong> theo định lý Noether, bảo toàn mômen động lượng là hệ quả của tính đối xứng quay của không gian (không có hướng nào ưu tiên), như bảo toàn động lượng đến từ đối xứng tịnh tiến. Vì vậy nó vẫn đúng trong cơ học lượng tử và tương đối.</li>
+      </ol>
+    </div>
+
+    <figure>
+      <svg viewBox="0 0 680 232" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Viên đạn găm vào cánh cửa: bảo toàn mômen động lượng quanh bản lề">
+        <rect x="40" y="108" width="14" height="28" fill="#475569"/><text x="22" y="156" font-size="12" font-weight="bold" fill="#334155">bản lề</text>
+        <rect x="54" y="114" width="340" height="16" fill="#fde68a" stroke="#92400e" stroke-width="2"/>
+        <text x="180" y="108" font-size="12" font-weight="bold" fill="#78350f">cửa: M = 15 kg, bề rộng w = 0.9 m</text>
+        <line x1="394" y1="40" x2="394" y2="108" stroke="#b91c1c" stroke-width="3.6" marker-end="url(#m-red)"/><circle cx="394" cy="36" r="5" fill="#b91c1c"/>
+        <text x="404" y="62" font-size="12" font-weight="bold" fill="#b91c1c">đạn 10 g, v = 400 m/s (theo phương vuông góc cửa)</text>
+        <path d="M 330 160 A 285 285 0 0 0 398 170" fill="none" stroke="#2f855a" stroke-width="2.6" marker-end="url(#m-green)"/>
+        <text x="300" y="194" font-size="12" font-weight="bold" fill="#22543d">sau va chạm: cửa + đạn quay ω</text>
+        <text x="20" y="22" font-size="13" font-weight="bold" fill="#1a365d">Nhìn từ trên xuống</text>
+        <text x="440" y="130" font-size="13" font-weight="bold" fill="#1a365d">Bảo toàn L quanh bản lề:</text>
+        <text x="440" y="152" font-size="13" fill="#1e293b">m·v·w = (I_cửa + m·w²)·ω</text>
+        <text x="440" y="174" font-size="13" fill="#1e293b">3.6 = (4.05 + 0.008)·ω ⇒ ω ≈ 0.89 rad/s</text>
+        <text x="440" y="196" font-size="13" font-weight="bold" fill="#b91c1c">Động năng: 800 J → 1.6 J (mất 99.8%)</text>
+        <text x="440" y="218" font-size="12" fill="#475569">Động lượng KHÔNG bảo toàn (bản lề tác dụng xung lực)</text>
+      </svg>
+      <figcaption><strong>Hình 7.3:</strong> Viên đạn găm vào mép cánh cửa $(I_{\text{cửa}}=\tfrac13Mw^2=4.05\text{ kg·m}^2)$. Lực bản lề chưa biết nên bỏ qua động lượng, nhưng mômen của nó quanh bản lề bằng $0$ nên dùng được bảo toàn $L$ quanh bản lề. Gần như toàn bộ động năng ban đầu của đạn bị chuyển thành nhiệt và biến dạng.</figcaption>
+    </figure>
+
+    <figure class="widget" id="h2">
+      <svg viewBox="0 0 680 262" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Người ngồi ghế quay cầm hai quả tạ: kéo tạ vào thì tốc độ góc tăng">
+        <text x="14" y="20" font-size="13" font-weight="bold" fill="#1a365d">A. Nhìn từ trên xuống (đang quay)</text>
+        <text x="392" y="20" font-size="13" font-weight="bold" fill="#1a365d">B. Bảo toàn L, động năng thay đổi</text>
+        <line x1="368" y1="28" x2="368" y2="254" stroke="#cbd5e1" stroke-dasharray="4,4"/>
+        <circle cx="190" cy="140" r="104" fill="none" stroke="#e2e8f0" stroke-width="1.5" stroke-dasharray="4,4"/>
+        <circle cx="190" cy="140" r="22" fill="#bfdbfe" stroke="#1e3a8a" stroke-width="2.4"/>
+        <line id="h2arm" x1="0" y1="0" x2="0" y2="0" stroke="#64748b" stroke-width="5" stroke-linecap="round"/>
+        <circle id="h2w1" r="12" fill="#fb923c" stroke="#9a3412" stroke-width="2"/><circle id="h2w2" r="12" fill="#fb923c" stroke="#9a3412" stroke-width="2"/>
+        <text x="14" y="250" font-size="12" fill="#475569">Mỗi quả tạ 3 kg; thân người: I = 1.5 kg·m² (không đổi)</text>
+        <line x1="400" y1="226" x2="650" y2="226" stroke="#1e293b" stroke-width="1.6"/>
+        <rect id="h2bw" x="430" y="226" width="44" height="0" fill="#2b6cb0"/><rect id="h2bk" x="520" y="226" width="44" height="0" fill="#dd6b20"/><rect id="h2bi" x="610" y="226" width="30" height="0" fill="#6b46c1"/>
+        <g font-size="12" font-weight="bold" text-anchor="middle"><text x="452" y="244" fill="#2b6cb0">ω</text><text x="542" y="244" fill="#c05621">K</text><text x="625" y="244" fill="#6b46c1">I</text></g>
+        <g font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle"><text id="h2tw" x="452" y="46"></text><text id="h2tk" x="542" y="46"></text><text id="h2ti" x="625" y="46"></text></g>
+      </svg>
+      <div class="controls">
+        <button type="button" id="h2run" class="btn">Quay</button>
+        <label>Tay duỗi ra cách trục r = <output id="h2ro">0.8</output> m <input type="range" id="h2r" min="0.2" max="0.8" step="0.02" value="0.8"></label>
+      </div>
+      <div class="readout" id="h2out"></div>
+      <figcaption><strong>Hình 7.4 (tương tác):</strong> Bắt đầu với $r_0=0.8\text{ m}$ và $\omega_0=1.5\text{ rad/s}$, $L=I_0\omega_0$. Thu tay vào ($r$ giảm) làm $I$ giảm, $\omega$ tăng tỉ lệ nghịch; cột $K$ tăng, vì công cơ bắp $W=\Delta K=K-K_0$ được cộng thêm vào. <em>Hãy thử:</em> bấm "Quay", rồi kéo $r$ về $0.2\text{ m}$ và đếm tốc độ quay; kéo ngược lại và để ý động năng giảm (cơ bắp phải thắng "lực ly tâm" khi duỗi tay, công âm).</figcaption>
+    </figure>
+  </section>
+
+  <!-- MỤC 3 -->
+  <section id="sec3">
+    <h2>3. Định luật Vạn vật Hấp dẫn Newton &amp; Trường Hấp dẫn</h2>
+    <div class="callout callout-discover">
+      <span class="callout-title">Khám phá: Mặt Trăng có "rơi" như quả táo không? Phép thử của Newton</span>
+      <p>Quả táo rơi với gia tốc $g=9.8\text{ m/s}^2$. Mặt Trăng cách tâm Trái Đất $r=3.84\times10^8\text{ m}$ (khoảng $60$ lần bán kính Trái Đất) và quay một vòng hết $T=27.3$ ngày. Chuyển động tròn của Mặt Trăng có gia tốc hướng tâm $a=\dfrac{4\pi^2r}{T^2}=\dfrac{4\pi^2\times3.84\times10^8}{(2.36\times10^6)^2}\approx0.00272\text{ m/s}^2$.</p>
+      <p>Nếu lực hút giảm theo bình phương khoảng cách thì ở khoảng cách $60$ lần, gia tốc phải bằng $\dfrac{9.8}{60.3^2}\approx0.00270\text{ m/s}^2$. Hai con số khớp nhau tới khoảng $1\%$: Mặt Trăng "rơi" về Trái Đất bằng cùng loại lực với quả táo, và lực đó giảm theo $1/r^2$. Đây là ý tưởng thống nhất trời và đất của Newton. Phần còn lại của mục này giải thích dạng đầy đủ $F=G\dfrac{m_1m_2}{r^2}$.</p>
+    </div>
+    <p>Mọi hạt vật chất trong vũ trụ đều hút nhau dọc theo đường nối tâm hai hạt với lực tỉ lệ thuận với tích khối lượng và tỉ lệ nghịch với bình phương khoảng cách giữa chúng. Ở dạng vectơ, lực hấp dẫn do hạt $m_1$ tác dụng lên hạt $m_2$ có vectơ vị trí tương đối $\vec{r}_{12} = \vec{r}_2 - \vec{r}_1$ (độ lớn $r = |\vec{r}_{12}|$, vectơ đơn vị $\hat{r}_{12} = \vec{r}_{12}/r$) là:</p>
+    <div class="formula-block">
+      $$\vec{F}_{12} = -G\frac{m_1 m_2}{r^2}\,\hat{r}_{12}$$
+    </div>
+    <p>trong đó $G \approx 6.674 \times 10^{-11}\text{ N}\cdot\text{m}^2/\text{kg}^2$ là <strong>hằng số hấp dẫn vũ trụ (Gravitational Constant)</strong>, và dấu trừ thể hiện lực luôn có tính chất <strong>hút</strong>.</p>
+    <p><strong>Cường độ trường hấp dẫn ($\vec{g}$):</strong> Lực hấp dẫn trên một đơn vị khối lượng thử $m_0$ đặt tại điểm có vectơ vị trí $\vec{r}$ (từ tâm khối cầu đồng chất khối lượng $M$) là $\vec{g}(\vec{r}) = \frac{\vec{F}_g}{m_0}$:</p>
+    <div class="formula-block">
+      $$\vec{g}(\vec{r}) = -G\frac{M}{r^2}\,\hat{r} \quad (r \ge R_{\text{cầu}})$$
+    </div>
+    <p>Ở gần bề mặt Trái Đất ($r \approx R_E$), gia tốc rơi tự do có độ lớn $g_0 = \frac{GM_E}{R_E^2} \approx 9.80\text{ m/s}^2$. Bên trong một vỏ cầu đồng chất rỗng, lực hấp dẫn triệt tiêu ($\vec{g} = \vec{0}$); bên trong quả cầu đặc đồng chất bán kính $R$ ở khoảng cách $r < R$ tính từ tâm, chỉ phần khối lượng nằm trong bán kính $r$ ($M_{\text{trong}} = M\frac{r^3}{R^3}$) gây lực hút, nên độ lớn gia tốc trường giảm tuyến tính theo $r$: $g(r) = \frac{GM}{R^3}\,r$.</p>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">Phân tích sâu: từ định luật hấp dẫn đến $g$, "cân" Trái Đất và định lý vỏ cầu</span>
+      <ul>
+        <li><strong>Vì sao tỉ lệ $m_1m_2$ và $1/r^2$?</strong> Định luật III đòi hỏi lực lên $m_2$ do $m_1$ gây ra bằng lực lên $m_1$ do $m_2$ gây ra, nên biểu thức phải đối xứng theo hai khối lượng (tích $m_1m_2$). Dạng $1/r^2$ có thể hiểu hình học: "thông lượng" từ một nguồn điểm lan ra mặt cầu diện tích $4\pi r^2$ nên cường độ giảm theo $1/r^2$ (Hình 7.5).</li>
+        <li><strong>Từ $F$ đến $g$:</strong> $g=\dfrac{GM}{R^2}$; ngược lại biết $g=9.82\text{ m/s}^2$, $R=6.371\times10^6\text{ m}$ và $G$ ta "cân" được Trái Đất: $M=\dfrac{gR^2}{G}\approx\dfrac{9.82\times(6.371\times10^6)^2}{6.674\times10^{-11}}\approx5.97\times10^{24}\text{ kg}$. Cavendish chính là người đã đo $G$, nên về nghĩa nào đó cũng "cân Trái Đất" lần đầu.</li>
+        <li><strong>Lực hấp dẫn rất yếu giữa các vật nhỏ:</strong> hai người $70\text{ kg}$ cách nhau $1\text{ m}$ hút nhau với $F=G\dfrac{70\times70}{1^2}\approx3.3\times10^{-7}\text{ N}$, nhỏ hơn trọng lượng của một hạt bụi vài lần. Ta chỉ cảm nhận được lực này khi một trong hai vật là cả hành tinh.</li>
+        <li><strong>Khối lượng hấp dẫn và khối lượng quán tính:</strong> trong $F=mg$ thì $m$ là khối lượng hấp dẫn, trong $F=ma$ thì $m$ là khối lượng quán tính. Chúng bằng nhau (đến độ chính xác thí nghiệm rất cao), nên mọi vật rơi cùng gia tốc: sự trùng hợp mà thuyết tương đối rộng sau này giải thích như nguyên lý tương đương.</li>
+        <li><strong>Định lý vỏ cầu (Newton):</strong> một vỏ cầu đồng chất tác dụng lên vật bên ngoài như thể toàn bộ khối lượng dồn ở tâm, và <em>không</em> tác dụng lực lên vật ở bên trong vỏ. Từ đó: bên ngoài quả cầu đặc, $g=GM/r^2$; bên trong ở bán kính $r\lt R$ chỉ phần "lõi" $M\dfrac{r^3}{R^3}$ hút, nên $g(r)=\dfrac{GM}{R^3}\,r$, tăng tuyến tính từ $0$ ở tâm đến $g_0$ ở mặt (với giả thiết đồng chất; Trái Đất thật có lõi đặc hơn nên $g$ ở độ sâu vừa phải thậm chí hơi tăng).</li>
+      </ul>
+    </div>
+
+    <figure>
+      <svg viewBox="0 0 680 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cường độ trường hấp dẫn giảm theo bình phương khoảng cách vì cùng một thông lượng lan ra diện tích tăng theo bình phương">
+        <circle cx="50" cy="120" r="12" fill="#f59e0b" stroke="#b45309" stroke-width="2"/><text x="34" y="150" font-size="12" font-weight="bold" fill="#92400e">nguồn M</text>
+        <g stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5,3">
+          <line x1="50" y1="120" x2="660" y2="30"/><line x1="50" y1="120" x2="660" y2="210"/><line x1="50" y1="120" x2="660" y2="120" stroke-dasharray="2,6"/>
+        </g>
+        <!-- squares at r, 2r, 3r: sides s, 2s, 3s with s=40 at x=170 -->
+        <rect x="168" y="100" width="4" height="40" fill="#2b6cb0"/>
+        <rect x="288" y="80" width="4" height="80" fill="#2b6cb0"/>
+        <rect x="408" y="60" width="4" height="120" fill="#2b6cb0"/>
+        <g stroke="#2b6cb0" stroke-width="1.6" fill="#bfdbfe" fill-opacity="0.55">
+          <rect x="196" y="100" width="40" height="40"/>
+          <rect x="300" y="80" width="80" height="80"/><rect x="440" y="60" width="120" height="120"/>
+        </g>
+        <g stroke="#2b6cb0" stroke-width="1"><line x1="340" y1="80" x2="340" y2="160"/><line x1="300" y1="120" x2="380" y2="120"/><line x1="480" y1="60" x2="480" y2="180"/><line x1="520" y1="60" x2="520" y2="180"/><line x1="440" y1="100" x2="560" y2="100"/><line x1="440" y1="140" x2="560" y2="140"/></g>
+        <g font-size="13" font-weight="bold" fill="#1a365d" text-anchor="middle"><text x="216" y="164">r: 1 ô</text><text x="340" y="180">2r: 4 ô</text><text x="500" y="204">3r: 9 ô</text></g>
+        <text x="20" y="24" font-size="13" font-weight="bold" fill="#1a365d">Cùng một "dòng" từ nguồn phủ lên diện tích tăng theo r²:</text>
+        <text x="20" y="46" font-size="12" fill="#1e293b">cường độ g ∝ 1/r²: ở 2r còn 1/4, ở 3r còn 1/9</text>
+      </svg>
+      <figcaption><strong>Hình 7.5:</strong> Lý do hình học của định luật nghịch đảo bình phương: các tia từ nguồn điểm mở rộng thành các hình vuông có cạnh $s$, $2s$, $3s$, diện tích $1$, $4$, $9$ ô vuông ở khoảng cách $r$, $2r$, $3r$. Cùng một "lượng" phân bố trên diện tích lớn hơn thì mỗi ô nhận được ít hơn.</figcaption>
+    </figure>
+
+    <figure class="widget" id="h3">
+      <svg viewBox="0 0 680 262" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cường độ trường hấp dẫn bên trong và bên ngoài một quả cầu đồng chất">
+        <line x1="80" y1="224" x2="80" y2="26" stroke="#1e293b" stroke-width="1.6" marker-end="url(#m-dark)"/>
+        <line x1="80" y1="224" x2="650" y2="224" stroke="#1e293b" stroke-width="1.6" marker-end="url(#m-dark)"/>
+        <text x="42" y="30" font-size="12" fill="#1e293b">g / g₀</text><text x="600" y="244" font-size="12" fill="#1e293b">r / R</text>
+        <g font-size="11" fill="#475569" text-anchor="middle"><text x="220" y="240">1</text><text x="360" y="240">2</text><text x="500" y="240">3</text><text x="640" y="240">4</text></g>
+        <g font-size="11" fill="#475569" text-anchor="end"><text x="74" y="228">0</text><text x="74" y="127">0.5</text><text x="74" y="46">1.0</text></g>
+        <line x1="220" y1="224" x2="220" y2="46" stroke="#cbd5e1" stroke-dasharray="4,3"/><text x="226" y="72" font-size="11" fill="#475569">mặt cầu (r = R)</text>
+        <path id="h3curve" d="" fill="none" stroke="#2b6cb0" stroke-width="3.4"/>
+        <circle id="h3pt" r="6.5" fill="#b91c1c"/>
+        <text x="100" y="64" font-size="12" font-weight="bold" fill="#c05621">bên trong: g tăng tuyến tính theo r</text>
+        <text x="380" y="106" font-size="12" font-weight="bold" fill="#1a5276">bên ngoài: g ∝ 1/r²</text>
+      </svg>
+      <div class="controls">
+        <label>Thiên thể: <select id="h3b"><option value="earth">Trái Đất</option><option value="moon">Mặt Trăng</option><option value="mars">Sao Hỏa</option><option value="sun">Mặt Trời</option></select></label>
+        <label>Khoảng cách tới tâm r = <output id="h3ro">1.0</output> R <input type="range" id="h3r" min="0" max="400" step="5" value="100"></label>
+      </div>
+      <div class="readout" id="h3out"></div>
+      <figcaption><strong>Hình 7.6 (tương tác):</strong> Cường độ trường hấp dẫn của quả cầu đồng chất (coi mật độ đều). <em>Hãy thử:</em> (a) kéo $r$ từ $0$ lên $R$ rồi ra xa: đồ thị đạt đỉnh ở mặt cầu; (b) với Trái Đất, ở $r=4R$ (khoảng $25\,500\text{ km}$ từ tâm) $g\approx0.61\text{ m/s}^2$; ngoại suy theo $1/r^2$ tới $60.3R$ cho $\approx0.0027\text{ m/s}^2$, chính là gia tốc của Mặt Trăng ở phép thử Newton; (c) đổi thiên thể để so sánh trọng lượng của người $70\text{ kg}$.</figcaption>
+    </figure>
+  </section>
+
+  <!-- MỤC 4 -->
+  <section id="sec4">
+    <h2>4. Thế năng Hấp dẫn, Chuyển động Quỹ đạo &amp; Vận tốc Vũ trụ</h2>
+    <div class="callout callout-discover">
+      <span class="callout-title">Khám phá: khẩu đại bác của Newton bắn mạnh dần lên</span>
+      <p>Newton hình dung một khẩu đại bác đặt trên đỉnh núi rất cao, bắn viên đạn theo phương ngang. Với tốc độ nhỏ, đạn rơi xuống đất không xa. Bắn nhanh hơn thì đạn đi xa hơn, nhưng Trái Đất <em>cong</em>, nên mặt đất cũng "tụt xuống" phía dưới đường bay. Có một tốc độ mà độ cong của quỹ đạo đạn đúng bằng độ cong của Trái Đất: đạn rơi mãi mà không bao giờ chạm đất. Đó là quỹ đạo tròn.</p>
+      <p>Tính thử: sau $1\text{ s}$ đạn rơi $\tfrac12gt^2=4.9\text{ m}$. Mặt đất tụt xuống $\dfrac{d^2}{2R}$ so với đường tiếp tuyến sau khi đi ngang một đoạn $d$; để tụt $4.9\text{ m}$ cần $d=\sqrt{2\times6.371\times10^6\times4.9}\approx7.9\text{ km}$, tức tốc độ $v\approx7.9\text{ km/s}$. Kết quả này chính là $v=\sqrt{gR}=\sqrt{GM/R}$ của công thức quỹ đạo tròn. Hãy thử trực tiếp bằng mô phỏng bên dưới.</p>
+    </div>
+    <p>Vì lực hấp dẫn là lực bảo toàn, khi đưa hai khối lượng $m_1, m_2$ từ khoảng cách vô cực ($r \to \infty$, chọn mốc thế năng $U(\infty) = 0$) về khoảng cách $r$, thế năng tương tác hấp dẫn là:</p>
+    <div class="formula-block">
+      $$U(r) = -G\frac{m_1 m_2}{r}$$
+    </div>
+    <p><strong>Chuyển động tròn đều dưới tác dụng của lực hấp dẫn:</strong> Với vệ tinh khối lượng $m$ chuyển động tròn bán kính $r$ quanh thiên thể khối lượng $M \gg m$, lực hấp dẫn đóng vai trò lực hướng tâm: $G\frac{Mm}{r^2} = \frac{mv^2}{r}$, suy ra tốc độ quỹ đạo tròn và cơ năng toàn phần ($E = K + U$):</p>
+    <div class="formula-block">
+      $$v_{\text{tròn}} = \sqrt{\frac{GM}{r}}, \qquad E_{\text{tròn}} = \frac{1}{2}mv^2 - G\frac{Mm}{r} = -\frac{GMm}{2r}$$
+    </div>
+    <p><strong>Vận tốc thoát (Escape Speed, $v_{\text{esc}}$):</strong> Tốc độ tối thiểu cần truyền cho vật (bỏ qua lực cản khí quyển) để nó thoát khỏi trường hấp dẫn của thiên thể đến vô cực với vận tốc tiến tới $0$ ($E = 0$ tại $r \to \infty$, từ bề mặt bán kính $R$):</p>
+    <div class="formula-block">
+      $$\frac{1}{2}m v_{\text{esc}}^2 - G\frac{Mm}{R} = 0 \implies v_{\text{esc}} = \sqrt{\frac{2GM}{R}} = \sqrt{2}\,v_{\text{tròn}}(R)$$
+    </div>
+    <p>Đối với Trái Đất, $v_{\text{esc}} \approx 11.2\text{ km/s}$ (so với tốc độ quỹ đạo sát mặt đất $v_1 \approx 7.91\text{ km/s}$).</p>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">Phân tích sâu: năng lượng quỹ đạo, vận tốc thoát và ba loại quỹ đạo</span>
+      <ol>
+        <li><strong>Nghịch lý quỹ đạo cao:</strong> từ $v=\sqrt{GM/r}$, vệ tinh ở quỹ đạo cao thì <em>chậm hơn</em>, nhưng muốn nâng nó lên ta phải <em>cho thêm năng lượng</em>. Giải thích: $E=-\dfrac{GMm}{2r}$ tăng (bớt âm) khi $r$ tăng; thế năng $U=-\dfrac{GMm}{r}$ tăng gấp đôi lượng động năng $K=\dfrac{GMm}{2r}$ mất đi. Với lực $1/r^2$: $K=-E$ và $U=2E$.</li>
+        <li><strong>Quỹ đạo elip tổng quát:</strong> cơ năng chỉ phụ thuộc bán trục lớn: $E=-\dfrac{GMm}{2a}$; từ đây suy ra hệ thức <strong>vis-viva</strong> $v^2=GM\left(\dfrac2r-\dfrac1a\right)$, cho tốc độ ở mọi điểm của quỹ đạo.</li>
+        <li><strong>Phân loại theo $E$:</strong> $E\lt0$: elip (vật bị giam trong vùng hữu hạn); $E=0$: parabol (vừa đủ thoát, tốc độ ở vô cực bằng $0$); $E>0$: hyperbol (thoát và còn tốc độ dư ở vô cực). Độ lệch tâm $e=\sqrt{1+\dfrac{2\varepsilon h^2}{(GM)^2}}$ với $\varepsilon=E/m$ và $h=L/m$; vật bắn ngang tại bán kính $r_0$ với tốc độ $v_0$ có $e=\left|\dfrac{r_0v_0^2}{GM}-1\right|$.</li>
+        <li><strong>Vận tốc thoát:</strong> đặt $E=0$ tại bề mặt: $\tfrac12mv^2=\dfrac{GMm}{R}$, nên $v_{\text{esc}}=\sqrt{2}\,v_{\text{tròn}}$. Nó không phụ thuộc khối lượng vật và hướng bắn (miễn không cắt mặt đất).</li>
+        <li><strong>Ba "vận tốc vũ trụ":</strong> $v_1\approx7.9\text{ km/s}$ (quỹ đạo tròn sát mặt đất), $v_2\approx11.2\text{ km/s}$ (thoát khỏi Trái Đất) và $v_3\approx16.7\text{ km/s}$ (thoát khỏi Hệ Mặt Trời từ vùng quanh Trái Đất, tận dụng cả chuyển động $29.8\text{ km/s}$ của Trái Đất quanh Mặt Trời).</li>
+        <li><strong>Hố đen (gợi ý, theo cách tính Newton):</strong> đặt $v_{\text{esc}}=c$ ta được bán kính $r_s=\dfrac{2GM}{c^2}$: $\approx8.9\text{ mm}$ cho Trái Đất, $2.95\text{ km}$ cho Mặt Trời. Trùng hợp là cách tính sơ bộ này cho đúng bán kính Schwarzschild của thuyết tương đối rộng.</li>
+      </ol>
+      <table>
+        <thead><tr><th>Thiên thể</th><th>$v_{\text{tròn}}$ sát mặt (km/s)</th><th>$v_{\text{esc}}$ (km/s)</th></tr></thead>
+        <tbody>
+          <tr><td>Mặt Trăng</td><td>1.68</td><td>2.38</td></tr>
+          <tr><td>Sao Hỏa</td><td>3.56</td><td>5.03</td></tr>
+          <tr><td>Trái Đất</td><td>7.91</td><td>11.19</td></tr>
+          <tr><td>Sao Mộc</td><td>42.1</td><td>59.5</td></tr>
+          <tr><td>Mặt Trời</td><td>437</td><td>617.5</td></tr>
+        </tbody>
+      </table>
+      Bảng cho thấy lý do khí quyển của Mặt Trăng mất: $v_{\text{esc}}$ thấp so với tốc độ nhiệt của phân tử khí; còn Sao Mộc giữ được cả hydro.
+    </div>
+
+    <figure class="widget" id="h4">
+      <svg viewBox="0 0 680 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Khẩu đại bác Newton: quỹ đạo của vật bắn ngang với các tốc độ khác nhau">
+        <circle cx="340" cy="165" r="60" fill="#bfdbfe" stroke="#1e3a8a" stroke-width="2.4"/>
+        <text x="306" y="170" font-size="13" font-weight="bold" fill="#1a365d">Trái Đất</text>
+        <polyline id="h4path" points="" fill="none" stroke="#dd6b20" stroke-width="2.6"/>
+        <circle id="h4start" r="6" fill="#1a365d"/>
+        <circle id="h4end" r="6" fill="#b91c1c" visibility="hidden"/>
+        <text x="14" y="22" font-size="13" font-weight="bold" fill="#1a365d">Vật bắn ngang từ đỉnh núi (chấm đen), bỏ qua khí quyển</text>
+        <text id="h4st" x="14" y="46" font-size="15" font-weight="bold" fill="#1e293b"></text>
+        <text x="14" y="314" font-size="11" fill="#475569">Tỉ lệ: bán kính Trái Đất = 60 px; quỹ đạo vẽ theo mô phỏng số (lực hấp dẫn thật, không phải xấp xỉ mgh)</text>
+      </svg>
+      <div class="controls">
+        <label>Tốc độ bắn v₀ = <output id="h4vo">7.0</output> km/s <input type="range" id="h4v" min="2" max="13" step="0.1" value="7"></label>
+        <label>Độ cao điểm bắn h = <output id="h4ho">500</output> km <input type="range" id="h4h" min="0" max="3000" step="100" value="500"></label>
+      </div>
+      <div class="readout" id="h4out"></div>
+      <figcaption><strong>Hình 7.7 (tương tác):</strong> Mô phỏng khẩu đại bác của Newton. <em>Hãy thử:</em> (a) với $h=0$, tăng $v_0$ từ $2$ lên $7.9\text{ km/s}$ để thấy điểm rơi dịch xa dần rồi biến thành quỹ đạo tròn; (b) đặt $v_0$ giữa $v_{\text{tròn}}$ và $v_{\text{esc}}$ để có elip; (c) vượt $v_{\text{esc}}$ để quỹ đạo thành hyperbol bay ra vô cực.</figcaption>
+    </figure>
+
+    <figure>
+      <svg viewBox="0 0 680 272" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Giếng thế năng hấp dẫn với các mức cơ năng">
+      <line x1="80" y1="256" x2="80" y2="24" stroke="#1e293b" stroke-width="1.6" marker-end="url(#m-dark)"/><line x1="80" y1="256" x2="650" y2="256" stroke="#1e293b" stroke-width="1.6" marker-end="url(#m-dark)"/>
+      <text x="30" y="30" font-size="12" fill="#1e293b">E, U</text><text x="600" y="270" font-size="12" fill="#1e293b">r / R</text>
+      <line x1="91.0" y1="252" x2="91.0" y2="260" stroke="#1e293b"/><text x="91.0" y="270" font-size="11" fill="#475569" text-anchor="middle">1</text>
+      <line x1="200.8" y1="252" x2="200.8" y2="260" stroke="#1e293b"/><text x="200.8" y="270" font-size="11" fill="#475569" text-anchor="middle">2</text>
+      <line x1="310.6" y1="252" x2="310.6" y2="260" stroke="#1e293b"/><text x="310.6" y="270" font-size="11" fill="#475569" text-anchor="middle">3</text>
+      <line x1="420.4" y1="252" x2="420.4" y2="260" stroke="#1e293b"/><text x="420.4" y="270" font-size="11" fill="#475569" text-anchor="middle">4</text>
+      <line x1="530.2" y1="252" x2="530.2" y2="260" stroke="#1e293b"/><text x="530.2" y="270" font-size="11" fill="#475569" text-anchor="middle">5</text>
+      <line x1="640.0" y1="252" x2="640.0" y2="260" stroke="#1e293b"/><text x="640.0" y="270" font-size="11" fill="#475569" text-anchor="middle">6</text>
+      <text x="74" y="100.3" font-size="11" fill="#475569" text-anchor="end">0</text>
+      <text x="74" y="162.8" font-size="11" fill="#475569" text-anchor="end">−0.5</text>
+      <text x="74" y="225.2" font-size="11" fill="#475569" text-anchor="end">−1.0</text>
+      <path d="M80.0 235.1 L83.7 230.1 L87.5 225.4 L91.2 221.0 L94.9 216.9 L98.7 213.1 L102.4 209.5 L106.1 206.1 L109.9 202.9 L113.6 199.9 L117.3 197.1 L121.1 194.4 L124.8 191.8 L128.5 189.4 L132.3 187.1 L136.0 184.9 L139.7 182.8 L143.5 180.8 L147.2 178.9 L150.9 177.1 L154.7 175.4 L158.4 173.7 L162.1 172.1 L165.9 170.6 L169.6 169.1 L173.3 167.7 L177.1 166.3 L180.8 165.0 L184.5 163.7 L188.3 162.5 L192.0 161.4 L195.7 160.2 L199.5 159.1 L203.2 158.1 L206.9 157.0 L210.7 156.1 L214.4 155.1 L218.1 154.2 L221.9 153.3 L225.6 152.4 L229.3 151.6 L233.1 150.7 L236.8 149.9 L240.5 149.2 L244.3 148.4 L248.0 147.7 L251.7 147.0 L255.5 146.3 L259.2 145.6 L262.9 145.0 L266.7 144.3 L270.4 143.7 L274.1 143.1 L277.9 142.5 L281.6 141.9 L285.3 141.4 L289.1 140.8 L292.8 140.3 L296.5 139.8 L300.3 139.3 L304.0 138.8 L307.7 138.3 L311.5 137.8 L315.2 137.3 L318.9 136.9 L322.7 136.4 L326.4 136.0 L330.1 135.6 L333.9 135.2 L337.6 134.8 L341.3 134.4 L345.1 134.0 L348.8 133.6 L352.5 133.2 L356.3 132.8 L360.0 132.5 L363.7 132.1 L367.5 131.8 L371.2 131.4 L374.9 131.1 L378.7 130.8 L382.4 130.5 L386.1 130.1 L389.9 129.8 L393.6 129.5 L397.3 129.2 L401.1 128.9 L404.8 128.7 L408.5 128.4 L412.3 128.1 L416.0 127.8 L419.7 127.5 L423.5 127.3 L427.2 127.0 L430.9 126.8 L434.7 126.5 L438.4 126.3 L442.1 126.0 L445.9 125.8 L449.6 125.6 L453.3 125.3 L457.1 125.1 L460.8 124.9 L464.5 124.6 L468.3 124.4 L472.0 124.2 L475.7 124.0 L479.5 123.8 L483.2 123.6 L486.9 123.4 L490.7 123.2 L494.4 123.0 L498.1 122.8 L501.9 122.6 L505.6 122.4 L509.3 122.2 L513.1 122.1 L516.8 121.9 L520.5 121.7 L524.3 121.5 L528.0 121.4 L531.7 121.2 L535.5 121.0 L539.2 120.8 L542.9 120.7 L546.7 120.5 L550.4 120.4 L554.1 120.2 L557.9 120.1 L561.6 119.9 L565.3 119.7 L569.1 119.6 L572.8 119.4 L576.5 119.3 L580.3 119.2 L584.0 119.0 L587.7 118.9 L591.5 118.7 L595.2 118.6 L598.9 118.5 L602.7 118.3 L606.4 118.2 L610.1 118.1 L613.9 117.9 L617.6 117.8 L621.3 117.7 L625.1 117.6 L628.8 117.4 L632.5 117.3 L636.3 117.2 L640.0 117.1" fill="none" stroke="#1d4ed8" stroke-width="3.4"/>
+      <line x1="90.98039215686275" y1="221.2" x2="90.98039215686275" y2="256" stroke="#94a3b8" stroke-dasharray="4,3"/><text x="96.0" y="250" font-size="11" fill="#475569">mặt đất (r = R)</text>
+      <line x1="80" y1="96.3" x2="640" y2="96.3" stroke="#dd6b20" stroke-width="2" stroke-dasharray="7,4"/><text x="500" y="90.3" font-size="12" font-weight="bold" fill="#c05621">E = 0: vừa đủ thoát (parabol)</text>
+      <line x1="80" y1="65.0" x2="640" y2="65.0" stroke="#2f855a" stroke-width="2" stroke-dasharray="2,5"/><text x="500" y="59.0" font-size="12" font-weight="bold" fill="#22543d">E &gt; 0: thoát (hyperbol)</text>
+      <line x1="80.0" y1="158.8" x2="200.8" y2="158.8" stroke="#6b46c1" stroke-width="2.4"/><circle cx="200.8" cy="158.8" r="5" fill="#6b46c1"/>
+      <text x="210.8" y="152.8" font-size="12" font-weight="bold" fill="#553c9a">E = −0.5: bị giam, quay đầu ở r = 2R</text>
+      <line x1="105.0" y1="219.2" x2="105.0" y2="160.8" stroke="#2f855a" stroke-width="2.6" marker-start="url(#m-green)" marker-end="url(#m-green)"/><text x="111.0" y="194.0" font-size="11" font-weight="bold" fill="#22543d">K</text>
+      <line x1="200.78431372549022" y1="166.8" x2="200.78431372549022" y2="125.5" stroke="none"/>
+      <line x1="80" y1="127.5" x2="200.8" y2="127.5" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="3,4"/><text x="90" y="122.5" font-size="11" fill="#475569">quỹ đạo tròn r = 2R: E = −0.25 (= ½U)</text>
+      </svg>
+      <figcaption><strong>Hình 7.8:</strong> Giếng thế năng hấp dẫn $U=-GMm/r$ (đơn vị $GMm/R$). Với $E<0$ vật bị giam trong vùng $U\le E$; $E=0$ là mức vừa đủ thoát (parabol); $E>0$ vật thoát với động năng dư. Khoảng cách theo phương thẳng đứng giữa đường $E$ và đường $U$ chính là động năng $K$ tại bán kính đó.</figcaption>
+    </figure>
+  </section>
+
+  <!-- MỤC 5 -->
+  <section id="sec5">
+    <h2>5. Ba Định luật Kepler về Chuyển động Hành tinh</h2>
+    <div class="callout callout-discover">
+      <span class="callout-title">Khám phá: Trái Đất đi nhanh nhất vào mùa nào?</span>
+      <p>Số liệu thiên văn: Trái Đất ở gần Mặt Trời nhất ($147.1$ triệu km) vào đầu tháng 1 và xa nhất ($152.1$ triệu km) vào đầu tháng 7; tốc độ tương ứng khoảng $30.29$ và $29.29\text{ km/s}$. Điều đáng chú ý: tích $r\times v$ hầu như bằng nhau, $147.1\times30.29\approx152.1\times29.29\approx4456$ (đơn vị triệu km·km/s). Kepler đã thấy quy luật này trong dữ liệu quan sát của Tycho Brahe và phát biểu nó thành định luật diện tích: bán kính vectơ quét diện tích như nhau trong thời gian như nhau.</p>
+      <p>Với kiến thức Chương này, ta nhận ra ngay "tích $r\times v$" là $L/m$: định luật II của Kepler chính là <em>bảo toàn mômen động lượng</em>, vì lực hấp dẫn hướng về Mặt Trời nên mômen của nó quanh Mặt Trời bằng $0$ (giống như viên bi buộc dây). Còn định luật I và III đến từ tính chất $1/r^2$ của lực.</p>
+    </div>
+    <p>Dựa trên các quan sát thiên văn chính xác của Tycho Brahe và phân tích của Johannes Kepler, sau đó được Isaac Newton chứng minh từ Định luật Hấp dẫn và bảo toàn mômen động lượng, chuyển động của các hành tinh quanh Mặt Trời tuân theo ba định luật:</p>
+
+    <figure>
+      <svg viewBox="0 0 680 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Quỹ đạo elip của hành tinh quanh Mặt Trời tại một tiêu điểm và định luật diện tích Kepler">
+      <ellipse cx="340" cy="170" rx="210.0" ry="150.0" fill="none" stroke="#1e3a8a" stroke-width="2.2"/>
+      <line x1="130.0" y1="170" x2="550.0" y2="170" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,4"/>
+      <line x1="340" y1="170" x2="550.0" y2="170" stroke="#475569" stroke-width="1.6"/><text x="400" y="186" font-size="12.5" font-weight="bold" fill="#475569">a (bán trục lớn)</text>
+      <polygon points="487.0,170.0 479.8,281.9 488.3,276.1 496.9,269.7 505.3,262.5 513.6,254.4 521.6,245.3 529.1,235.2 535.9,224.0 541.7,211.8 546.2,198.5 549.0,184.5 550.0,170.0 549.0,155.5 546.2,141.5 541.7,128.2 535.9,116.0 529.1,104.8 521.6,94.7 513.6,85.6 505.3,77.5 496.9,70.3 488.3,63.9 479.8,58.1" fill="#2b6cb0" fill-opacity="0.3" stroke="#2b6cb0" stroke-width="1.6"/>
+      <polygon points="487.0,170.0 133.7,141.9 133.1,144.4 132.5,147.0 132.0,149.5 131.5,152.1 131.1,154.6 130.8,157.2 130.5,159.7 130.3,162.3 130.1,164.9 130.0,167.4 130.0,170.0 130.0,172.6 130.1,175.1 130.3,177.7 130.5,180.3 130.8,182.8 131.1,185.4 131.5,187.9 132.0,190.5 132.5,193.0 133.1,195.6 133.7,198.1" fill="#dd6b20" fill-opacity="0.3" stroke="#dd6b20" stroke-width="1.6"/>
+      <circle cx="487.0" cy="170" r="13" fill="#f59e0b" stroke="#b45309" stroke-width="2"/><text x="447.0" y="204" font-size="12.5" font-weight="bold" fill="#92400e">Mặt Trời (tiêu điểm)</text>
+      <circle cx="193.0" cy="170" r="4" fill="#94a3b8"/><text x="153.0" y="192" font-size="11" fill="#64748b">tiêu điểm thứ hai (trống)</text>
+      <circle cx="479.8" cy="281.9" r="5" fill="#1e3a8a"/>
+      <circle cx="479.8" cy="58.1" r="5" fill="#1e3a8a"/>
+      <circle cx="133.7" cy="141.9" r="5" fill="#c05621"/>
+      <circle cx="133.7" cy="198.1" r="5" fill="#c05621"/>
+      <text x="430.0" y="110" font-size="12.5" font-weight="bold" fill="#1a365d">ΔA (gần Mặt Trời: quét nhanh)</text>
+      <text x="140.0" y="106" font-size="12.5" font-weight="bold" fill="#c05621">ΔA (xa Mặt Trời: quét chậm)</text>
+      <text x="310" y="30" font-size="12" fill="#475569">hành tinh chuyển động ngược chiều kim đồng hồ</text>
+      </svg>
+      <figcaption><strong>Hình 7.9:</strong> Quỹ đạo elip với Mặt Trời ở một tiêu điểm (Định luật I Kepler); bán kính vectơ quét các diện tích bằng nhau $\Delta A$ trong những khoảng thời gian bằng nhau $\Delta t$ (Định luật II Kepler), nên hành tinh chuyển động nhanh hơn khi gần Mặt Trời hơn. Độ lệch tâm được vẽ cường điệu ($e=0.7$) để thấy rõ; quỹ đạo thật của các hành tinh gần tròn hơn nhiều (Trái Đất $e=0.017$).</figcaption>
+    </figure>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Định luật Kepler</th>
+          <th>Phát biểu &amp; Biểu thức toán học</th>
+          <th>Ý nghĩa vật lý theo Cơ học Newton</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Định luật I</strong><br>(Quỹ đạo)</td>
+          <td>Mỗi hành tinh chuyển động trên một quỹ đạo <strong>elip</strong> với Mặt Trời nằm tại một tiêu điểm.</td>
+          <td>Hệ quả của lực hấp dẫn xuyên tâm tỉ lệ nghịch với $r^2$ và cơ năng âm ($E < 0$).</td>
+        </tr>
+        <tr>
+          <td><strong>Định luật II</strong><br>(Diện tích)</td>
+          <td>Đoạn thẳng nối Mặt Trời với hành tinh quét những <strong>diện tích bằng nhau trong những khoảng thời gian bằng nhau</strong>: $\frac{dA}{dt} = \frac{L}{2m} = \text{const}$.</td>
+          <td>Hệ quả trực tiếp của <strong>bảo toàn mômen động lượng</strong> vì lực hấp dẫn là lực hướng tâm ($\vec{\tau}_O = \vec{r} \times \vec{F}_g = \vec{0}$).</td>
+        </tr>
+        <tr>
+          <td><strong>Định luật III</strong><br>(Chu kỳ)</td>
+          <td>Bình phương chu kỳ quỹ đạo $T$ tỉ lệ thuận với lập phương bán trục lớn $a$ của elip:
+          $$T^2 = \left(\frac{4\pi^2}{GM_{\text{tt}}}\right)a^3$$</td>
+          <td>Với quỹ đạo tròn bán kính $r$: $\frac{4\pi^2 r^2}{T^2} = \frac{GM_{\text{tt}}}{r} \implies T^2 = \frac{4\pi^2}{GM_{\text{tt}}}r^3$, dùng để xác định khối lượng thiên thể trung tâm.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">Phân tích sâu: Newton chứng minh ba định luật Kepler như thế nào?</span>
+      <ol>
+        <li><strong>Định luật II (diện tích):</strong> trong khoảng $dt$, bán kính vectơ quét tam giác diện tích $dA=\tfrac12r\cdot r\,d\varphi$, nên $\dfrac{dA}{dt}=\tfrac12r^2\dot\varphi=\dfrac{L}{2m}$. Vì $L=\text{const}$ (lực hướng tâm) nên $\dfrac{dA}{dt}$ không đổi. Kết quả đúng với <em>mọi</em> lực hướng tâm, không chỉ hấp dẫn.</li>
+        <li><strong>Định luật I (elip):</strong> dùng bảo toàn $E$ và $L$ cho phương trình quỹ đạo $r(\varphi)$ (phương trình Binet); nghiệm là đường cônic $r=\dfrac{p}{1+e\cos\varphi}$ với $p=\dfrac{L^2}{GMm^2}$. Khi $E<0$ ta có $e<1$: elip với Mặt Trời ở một tiêu điểm. Tính chất "quỹ đạo kín" đặc biệt: chỉ có lực $1/r^2$ và lực tỉ lệ $r$ (lò xo) cho mọi quỹ đạo giam đều kín (định lý Bertrand).</li>
+        <li><strong>Định luật III (chu kỳ):</strong> diện tích elip $\pi ab$ được quét trong một chu kỳ với tốc độ diện tích $\dfrac{L}{2m}$, nên $T=\dfrac{2\pi ab\,m}{L}$. Thay $b=a\sqrt{1-e^2}$ và $L^2=GMm^2\,a(1-e^2)$ ta được $T^2=\dfrac{4\pi^2}{GM}a^3$. Với quỹ đạo tròn đã thấy ở bảng. Chính xác hơn, $T^2=\dfrac{4\pi^2a^3}{G(M+m)}$ vì cả hai vật cùng quay quanh khối tâm chung; với hành tinh $m\ll M$ sai khác nhỏ.</li>
+        <li><strong>Hệ quả hay dùng:</strong> đo $T$ và $a$ của một vệ tinh cho phép "cân" thiên thể trung tâm: $M=\dfrac{4\pi^2a^3}{GT^2}$. Từ Trái Đất quanh Mặt Trời ($a=1.496\times10^{11}\text{ m}$, $T=3.156\times10^7\text{ s}$): $M_\odot\approx1.99\times10^{30}\text{ kg}$; từ Mặt Trăng quanh Trái Đất ($a=3.84\times10^8\text{ m}$, $T=2.36\times10^6\text{ s}$): $M_E\approx6.0\times10^{24}\text{ kg}$. Cùng phương pháp dùng cho sao đôi và ngoại hành tinh.</li>
+      </ol>
+      <table>
+        <thead><tr><th>Hành tinh</th><th>$a$ (AU)</th><th>$T$ (năm)</th><th>$T^2$</th><th>$a^3$</th></tr></thead>
+        <tbody>
+          <tr><td>Sao Thủy</td><td>0.387</td><td>0.241</td><td>0.058</td><td>0.058</td></tr>
+          <tr><td>Trái Đất</td><td>1.000</td><td>1.000</td><td>1.000</td><td>1.000</td></tr>
+          <tr><td>Sao Hỏa</td><td>1.524</td><td>1.881</td><td>3.54</td><td>3.54</td></tr>
+          <tr><td>Sao Mộc</td><td>5.203</td><td>11.86</td><td>140.7</td><td>140.9</td></tr>
+          <tr><td>Sao Thổ</td><td>9.537</td><td>29.46</td><td>867.9</td><td>867.5</td></tr>
+        </tbody>
+      </table>
+      Với $a$ đo bằng đơn vị thiên văn (AU) và $T$ bằng năm thì $T^2=a^3$ (hằng số $4\pi^2/GM_\odot=1$ trong hệ đơn vị đó).
+    </div>
+
+    <figure class="widget" id="h5">
+      <svg viewBox="0 0 680 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mô phỏng quỹ đạo elip Kepler với các diện tích quét bằng nhau">
+        <ellipse id="h5ell" cx="300" cy="165" rx="200" ry="160" fill="none" stroke="#1e3a8a" stroke-width="2"/>
+        <polygon id="h5s1" points="" fill="#2b6cb0" fill-opacity="0.28" stroke="#2b6cb0" stroke-width="1.4"/>
+        <polygon id="h5s2" points="" fill="#dd6b20" fill-opacity="0.28" stroke="#dd6b20" stroke-width="1.4"/>
+        <circle id="h5sun" r="11" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+        <circle id="h5pl" r="7" fill="#2b6cb0" stroke="#1e3a8a" stroke-width="2"/>
+        <circle id="h5pl2" r="6" fill="#dd6b20" stroke="#9a3412" stroke-width="2" fill-opacity="0.7"/>
+        <text x="14" y="22" font-size="12" font-weight="bold" fill="#2b6cb0">■ hành tinh và diện tích quét (xanh)</text>
+        <text x="14" y="42" font-size="12" font-weight="bold" fill="#c05621">■ cùng khoảng thời gian, ở phía đối diện quỹ đạo (cam)</text>
+      </svg>
+      <div class="controls">
+        <button type="button" id="h5run" class="btn">Chạy</button>
+        <label>Hành tinh mẫu: <select id="h5p"><option value="custom">tùy chỉnh</option><option value="earth">Trái Đất (e≈0.02, a=1)</option><option value="mars">Sao Hỏa (e≈0.09, a=1.52)</option><option value="mercury">Sao Thủy (e≈0.21, a=0.39)</option><option value="halley">Sao chổi Halley (e≈0.97, a=17.8)</option></select></label>
+        <label>Độ lệch tâm e = <output id="h5eo">0.6</output> <input type="range" id="h5e" min="0" max="0.97" step="0.01" value="0.6"></label>
+        <label>Bán trục lớn a = <output id="h5ao">1.0</output> AU <input type="range" id="h5a" min="0.3" max="20" step="0.1" value="1"></label>
+        <label>Khoảng thời gian quét = <output id="h5fo">10</output>% chu kỳ <input type="range" id="h5f" min="5" max="25" step="1" value="10"></label>
+        <label>Vị trí = <output id="h5mo">0</output>% chu kỳ <input type="range" id="h5m" min="0" max="100" step="1" value="0"></label>
+      </div>
+      <div class="readout" id="h5out"></div>
+      <figcaption><strong>Hình 7.10 (tương tác):</strong> Hai tam giác cong xanh và cam được quét trong cùng một khoảng thời gian ở hai vị trí khác nhau: diện tích bằng nhau dù hình dạng khác hẳn (gần Mặt Trời thì ngắn và rộng, xa Mặt Trời thì dài và hẹp). <em>Hãy thử:</em> (a) tăng $e$ để thấy khác biệt tốc độ rõ rệt; (b) chạy với $e\approx0$ để thấy quỹ đạo gần tròn, tốc độ gần không đổi; (c) đổi $a$ và kiểm tra $T^2/a^3$ luôn bằng $1$.</figcaption>
+    </figure>
+  </section>
+
+  <!-- MỤC 6 -->
+  <section id="sec6">
+    <h2>6. Bối cảnh Lịch sử &amp; Ứng dụng Kỹ thuật</h2>
+    <p>Việc Isaac Newton thống nhất cơ học trên mặt đất (táo rơi) và cơ học thiên thể (chuyển động của Mặt Trăng và các hành tinh) trong tác phẩm <em>Principia</em> (1687) là bước ngoặt lớn của vật lý cổ điển, tiếp nối bởi thí nghiệm cân xoắn của Henry Cavendish (1798) đo giá trị $G$. Ngày nay, các nguyên lý về mômen động lượng và hấp dẫn là cơ sở cho thiết kế quỹ đạo vệ tinh địa tĩnh/viễn thám, điều khiển con quay hồi chuyển (gyroscope), tính toán chuyển động liên hành tinh và nghiên cứu hệ sao đôi – ngoại hành tinh.</p>
+
+    <h3>6.1. Nguyên lý hoạt động của một số ứng dụng</h3>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">(1) Vệ tinh địa tĩnh</span>
+      <p>Vệ tinh địa tĩnh luôn "đứng yên" trên bầu trời nên cần chu kỳ bằng chu kỳ tự quay của Trái Đất ($T=86164\text{ s}$, ngày thiên văn). Từ định luật Kepler III: $r=\left(\dfrac{GMT^2}{4\pi^2}\right)^{1/3}\approx4.216\times10^7\text{ m}$, tức độ cao $h\approx35\,786\text{ km}$ và tốc độ $v=\sqrt{GM/r}\approx3.07\text{ km/s}$. Hai điều kiện khác để vệ tinh <em>cố định</em> trên một điểm: quỹ đạo phải tròn và nằm trong mặt phẳng xích đạo (vì lực hấp dẫn hướng về tâm Trái Đất nên quỹ đạo luôn nằm trong mặt phẳng qua tâm).</p>
+      <p>Hệ quả đáng nhớ: tín hiệu đi lên rồi xuống ($\approx71\,500\text{ km}$) mất $\approx0.24\text{ s}$ ở tốc độ ánh sáng, đó là độ trễ trong cuộc gọi qua vệ tinh địa tĩnh.</p>
+    </div>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">(2) Con quay hồi chuyển: vì sao nó không ngã mà tiến động</span>
+      <p>Con quay quay nhanh có mômen động lượng $\vec L=I\vec\omega$ lớn dọc theo trục. Trọng lực đặt tại khối tâm cách điểm tựa $d$ tạo mômen $\tau=mgd$ nằm <em>ngang</em> và vuông góc với $\vec L$. Theo $d\vec L=\vec\tau\,dt$, mômen này không làm $L$ tăng hay giảm mà chỉ <em>xoay hướng</em> của $\vec L$ trong mặt phẳng ngang: đầu trục vẽ vòng tròn gọi là <strong>tiến động</strong>, với tốc độ góc $\Omega=\dfrac{\tau}{L}=\dfrac{mgd}{I\omega}$. Vì $\Omega\propto1/\omega$, con quay quay càng nhanh thì tiến động càng chậm và càng vững.</p>
+      <p><strong>Ứng dụng:</strong> khi không có mômen ngoài, $\vec L$ giữ nguyên hướng trong không gian nên con quay dùng làm chuẩn phương (la bàn con quay, thiết bị chân trời nhân tạo, hệ dẫn đường máy bay và tàu thủy). Cũng vì thế xe đạp đang chạy dễ giữ thăng bằng hơn khi đứng yên, nhờ $L$ của hai bánh và hiệu ứng điều khiển.</p>
+    </div>
+
+    <figure class="widget" id="h6">
+      <svg viewBox="0 0 680 262" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tiến động của con quay nhìn từ trên xuống">
+        <circle cx="190" cy="135" r="94" fill="none" stroke="#e2e8f0" stroke-width="1.6" stroke-dasharray="5,4"/>
+        <circle cx="190" cy="135" r="5" fill="#1a365d"/>
+        <line id="h6L" x1="190" y1="135" x2="190" y2="135" stroke="#2b6cb0" stroke-width="4" marker-end="url(#m-blue)"/>
+        <line id="h6t" x1="0" y1="0" x2="0" y2="0" stroke="#b91c1c" stroke-width="3.4" marker-end="url(#m-red)"/>
+        <circle id="h6tip" r="7" fill="#fb923c" stroke="#9a3412" stroke-width="2"/>
+        <text x="14" y="22" font-size="13" font-weight="bold" fill="#1a365d">Hình chiếu ngang của trục con quay (nhìn từ trên xuống)</text>
+        <text x="330" y="60" font-size="13" font-weight="bold" fill="#2b6cb0">■ L (dọc trục, xoay quanh vòng tròn)</text>
+        <text x="330" y="82" font-size="13" font-weight="bold" fill="#b91c1c">■ τ = mgd (tiếp tuyến, vuông góc L): dL = τ dt</text>
+        <text id="h6st" x="330" y="130" font-size="14" font-weight="bold" fill="#1e293b"></text>
+        <text id="h6st2" x="330" y="154" font-size="13" fill="#1e293b"></text>
+        <text id="h6st3" x="330" y="176" font-size="13" fill="#1e293b"></text>
+      </svg>
+      <div class="controls">
+        <button type="button" id="h6run" class="btn">Chạy</button>
+        <label>Tốc độ quay ω = <output id="h6wo">100</output> rad/s <input type="range" id="h6w" min="20" max="200" step="5" value="100"></label>
+        <label>Khoảng cách d = <output id="h6do">0.03</output> m <input type="range" id="h6d" min="0.01" max="0.06" step="0.01" value="0.03"></label>
+        <label>Khối lượng m = <output id="h6mo">0.10</output> kg <input type="range" id="h6m" min="0.05" max="0.3" step="0.05" value="0.1"></label>
+      </div>
+      <div class="readout" id="h6out"></div>
+      <figcaption><strong>Hình 7.11 (tương tác):</strong> Con quay có $I=1.0\times10^{-4}\text{ kg·m}^2$. Tiến động chậm khi $\omega\gg\Omega$. <em>Hãy thử:</em> tăng $\omega$ và để ý $\Omega$ giảm tỉ lệ nghịch; tăng $m$ hoặc $d$ làm mômen lớn hơn nên tiến động nhanh hơn. (Hoạt họa giới hạn tốc độ vẽ ở khoảng $12\text{ rad/s}$ để dễ quan sát.)</figcaption>
+    </figure>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">(3) Trợ lực hấp dẫn (gravity assist): tăng tốc không tốn nhiên liệu</span>
+      <p>Tàu thăm dò bay sát một hành tinh đang chuyển động quanh Mặt Trời sẽ "mượn" một chút động năng của hành tinh. Xét lý tưởng một chiều: hành tinh chuyển động với tốc độ $V$ theo $+x$, tàu bay ngược chiều với tốc độ $v$ trong hệ Mặt Trời. Trong hệ gắn với hành tinh, tàu tới với tốc độ $v+V$; do tương tác hấp dẫn là đàn hồi (như va chạm đàn hồi ở Chương 05), tàu quay đầu và đi ra với đúng tốc độ đó theo $+x$. Quay về hệ Mặt Trời: $v_{\text{sau}}=V+(v+V)=v+2V$. Tàu <em>tăng tốc thêm $2V$</em>; còn hành tinh mất đi một lượng động lượng cực nhỏ (vì $M\gg m$). Thực tế góc lệch nhỏ hơn $180^\circ$ nên mức tăng nhỏ hơn, nhưng với hành tinh khổng lồ như Sao Mộc ($V\approx13\text{ km/s}$) vẫn đủ để các tàu Voyager bay tới tận rìa Hệ Mặt Trời.</p>
+    </div>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">(4) Thủy triều: lực hấp dẫn không đều</span>
+      <p>Mặt Trăng hút phần Trái Đất gần nó mạnh hơn phần xa nó vì $g\propto1/r^2$. Phần chênh lệch (so với gia tốc của tâm Trái Đất) kéo nước dồn thành hai bầu: một bầu ở phía Mặt Trăng và một bầu ở phía đối diện. Độ chênh gia tốc xấp xỉ $\Delta g\approx\dfrac{2GMR}{d^3}$ (tỉ lệ $1/d^3$, không phải $1/d^2$). Với Mặt Trăng, $\Delta g\approx1.1\times10^{-6}\text{ m/s}^2\approx10^{-7}g$; với Mặt Trời xấp xỉ $5.1\times10^{-7}\text{ m/s}^2$. Vì lực thủy triều tỉ lệ $M/d^3$, Mặt Trăng (gần hơn) gây ra thủy triều mạnh hơn Mặt Trời khoảng $2.2$ lần, mặc dù Mặt Trời hút Trái Đất mạnh hơn.</p>
+    </div>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">(5) "Cân" thiên thể bằng chu kỳ quay</span>
+      Từ $M=\dfrac{4\pi^2a^3}{GT^2}$ ta xác định khối lượng mà không cần cân: Mặt Trời từ quỹ đạo Trái Đất, Trái Đất từ quỹ đạo Mặt Trăng (hoặc từ vệ tinh nhân tạo), sao đôi từ chu kỳ và khoảng cách giữa hai sao, và khối lượng hố đen từ quỹ đạo của các sao lân cận. Nhờ định luật Kepler III và hấp dẫn, chỉ cần quan sát chuyển động là đo được khối lượng.
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Phần I, Chương 07 • Tài liệu học tập &amp; tra cứu chuẩn hóa
+</footer>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  function setL(id,x1,y1,x2,y2){var e=$(id);e.setAttribute('x1',x1);e.setAttribute('y1',y1);e.setAttribute('x2',x2);e.setAttribute('y2',y2);}
+  function on(ids,fn){ids.forEach(function(i){$(i).addEventListener('input',fn);});fn();}
+  function d1(x){return (Math.round(x*10)/10).toFixed(1);}
+  function d2(x){return (Math.round(x*100)/100).toFixed(2);}
+  function d3(x){return (Math.round(x*1000)/1000).toFixed(3);}
+  var g=9.8,PI=Math.PI,raf=(typeof requestAnimationFrame==='function')?requestAnimationFrame:function(){};
+
+  /* H1: viên bi buộc dây qua lỗ */
+  function h1(){
+    var r=+$('h1r').value,v0=+$('h1v0').value,m=0.2,r0=0.6;
+    $('h1ro').textContent=r;$('h1vo').textContent=v0;
+    var L=m*v0*r0,v=L/(m*r),K=0.5*m*v*v,K0=0.5*m*v0*v0,T=m*v*v/r,px=190+200*r,py=140;
+    $('h1puck').setAttribute('cx',px);$('h1puck').setAttribute('cy',py);setL('h1str',190,140,px,py);
+    setL('h1v',px,py,px,py-Math.min(100,10*v));
+    var vmax=v0*6,p='';
+    for(var i=0;i<=50;i++){var rr=0.1+0.5*i/50;p+=(i?'L':'M')+(410+(rr-0.1)/0.5*210).toFixed(1)+' '+(236-(L/(m*rr))/vmax*190).toFixed(1)+' ';}
+    $('h1curve').setAttribute('d',p);$('h1vm').textContent=d1(vmax)+' m/s';
+    $('h1pt').setAttribute('cx',410+(r-0.1)/0.5*210);$('h1pt').setAttribute('cy',236-v/vmax*190);
+    $('h1out').innerHTML='L = m·v·r = '+m+' × '+d2(v)+' × '+r+' = <b>'+d3(L)+' kg·m²/s</b> (không đổi) &nbsp;|&nbsp; v = L/(mr) = <b>'+d2(v)+' m/s</b><br>Động năng K = '+d2(K)+' J (ban đầu '+d2(K0)+' J) ⇒ công của tay W = ΔK = <b>'+d2(K-K0)+' J</b> &nbsp;|&nbsp; Lực căng T = mv²/r = '+d1(T)+' N';
+  }
+  on(['h1r','h1v0'],h1);
+
+  /* H2: ghế quay, thu tay */
+  var Ib=1.5,mw=3,r0w=0.8,w0=1.5,th2=0,run2=false,last2=null;
+  function Iof(r){return Ib+2*mw*r*r;}
+  function h2draw(){
+    var r=+$('h2r').value,L=Iof(r0w)*w0,I=Iof(r),w=L/I,K=L*L/(2*I),K0=L*L/(2*Iof(r0w));
+    $('h2ro').textContent=r.toFixed(2);
+    var cx=190,cy=140,px=120*r,c=Math.cos(th2),s=Math.sin(th2);
+    $('h2w1').setAttribute('cx',cx+px*c);$('h2w1').setAttribute('cy',cy-px*s);$('h2w2').setAttribute('cx',cx-px*c);$('h2w2').setAttribute('cy',cy+px*s);
+    setL('h2arm',cx+px*c,cy-px*s,cx-px*c,cy+px*s);
+    function bar(id,x,val,sc,txt,tid){var h=val*sc;$(id).setAttribute('y',226-h);$(id).setAttribute('height',h);$(tid).textContent=txt;$(tid).setAttribute('y',226-h-6);}
+    bar('h2bw',0,w,30,d2(w)+' rad/s','h2tw');bar('h2bk',0,K,8,d1(K)+' J','h2tk');bar('h2bi',0,I,25,d2(I),'h2ti');
+    $('h2out').innerHTML='I = I<sub>thân</sub> + 2m<sub>tạ</sub>r² = '+d2(I)+' kg·m² &nbsp;|&nbsp; L = Iω = <b>'+d2(L)+' kg·m²/s</b> (không đổi) &nbsp;|&nbsp; ω = L/I = <b>'+d2(w)+' rad/s</b><br>K = L²/(2I) = '+d1(K)+' J (ban đầu '+d1(K0)+' J) ⇒ công của cơ bắp W = ΔK = <b>'+d1(K-K0)+' J</b>';
+  }
+  function loop2(ts){if(!run2)return;if(last2===null)last2=ts;var el=Math.min(0.05,(ts-last2)/1000);last2=ts;var r=+$('h2r').value,L=Iof(r0w)*w0;th2+=el*L/Iof(r);h2draw();raf(loop2);}
+  $('h2r').addEventListener('input',h2draw);
+  $('h2run').addEventListener('click',function(){run2=!run2;$('h2run').textContent=run2?'Dừng':'Quay';if(run2){last2=null;raf(loop2);}});
+  h2draw();
+
+  /* H3: cường độ trường hấp dẫn */
+  var BODY={earth:[3.986004e14,6.371e6,'Trái Đất'],moon:[4.9028e12,1.7374e6,'Mặt Trăng'],mars:[4.2828e13,3.3895e6,'Sao Hỏa'],sun:[1.32712e20,6.957e8,'Mặt Trời']};
+  function gr(rho){return rho<=1?rho:1/(rho*rho);}
+  (function(){var p='';for(var i=0;i<=200;i++){var rho=4*i/200;p+=(i?'L':'M')+(80+140*rho).toFixed(1)+' '+(224-180*gr(rho)).toFixed(1)+' ';}$('h3curve').setAttribute('d',p);})();
+  function h3(){
+    var b=BODY[$('h3b').value],rho=+$('h3r').value/100,g0=b[0]/(b[1]*b[1]),gg=g0*gr(rho);
+    $('h3ro').textContent=rho.toFixed(1);
+    $('h3pt').setAttribute('cx',80+140*rho);$('h3pt').setAttribute('cy',224-180*gr(rho));
+    $('h3out').innerHTML=b[2]+': g₀ = GM/R² = <b>'+d2(g0)+' m/s²</b> &nbsp;|&nbsp; Tại r = '+rho.toFixed(2)+'R: g = '+(rho<1?'g₀·(r/R)':'g₀/(r/R)²')+' = <b>'+(gg<0.01?gg.toExponential(2):d2(gg))+' m/s²</b> ('+d3(gr(rho))+'g₀)<br>Trọng lượng người 70 kg ở đó: <b>'+Math.round(70*gg)+' N</b> (trên Trái Đất ở mặt đất: 687 N)';
+  }
+  $('h3b').addEventListener('input',h3);$('h3b').addEventListener('change',h3);
+  on(['h3r'],h3);
+
+  /* H4: khẩu đại bác Newton */
+  function h4(){
+    var v0=+$('h4v').value*1000,hh=+$('h4h').value*1000,GM=3.986004e14,R=6.371e6,r0=R+hh;
+    $('h4vo').textContent=(+$('h4v').value).toFixed(1);$('h4ho').textContent=+$('h4h').value;
+    var x=0,y=r0,vx=v0,vy=0,dt=10,sc=60/R,pts=[],hit=false;
+    function acc(px,py){var r2=px*px+py*py,k=-GM/(r2*Math.sqrt(r2));return [k*px,k*py];}
+    var a=acc(x,y),k0=r0*v0*v0/GM,eps=v0*v0/2-GM/r0,steps=20000;
+    if(eps<0){var asm=-GM/(2*eps),T=2*PI*Math.sqrt(asm*asm*asm/GM);steps=Math.min(20000,Math.ceil(1.05*T/dt));}
+    for(var i=0;i<steps;i++){
+      x+=vx*dt+0.5*a[0]*dt*dt;y+=vy*dt+0.5*a[1]*dt*dt;var a2=acc(x,y);vx+=0.5*(a[0]+a2[0])*dt;vy+=0.5*(a[1]+a2[1])*dt;a=a2;
+      var r=Math.sqrt(x*x+y*y);
+      if(r<R){hit=true;pts.push([x*R/r,y*R/r]);break;}
+      if(i%3===0)pts.push([x,y]);
+      if(r>14*R)break;
+    }
+    var s=['340,'+(165-sc*r0).toFixed(1)];
+    s=[];pts.unshift([0,r0]);
+    for(var j=0;j<pts.length;j++){s.push((340+sc*pts[j][0]).toFixed(1)+','+(165-sc*pts[j][1]).toFixed(1));}
+    $('h4path').setAttribute('points',s.join(' '));
+    $('h4start').setAttribute('cx',340);$('h4start').setAttribute('cy',165-sc*r0);
+    var en=$('h4end');if(hit){en.setAttribute('cx',340+sc*pts[pts.length-1][0]);en.setAttribute('cy',165-sc*pts[pts.length-1][1]);en.setAttribute('visibility','visible');}else{en.setAttribute('visibility','hidden');}
+    var vc=Math.sqrt(GM/r0),ve=Math.sqrt(2)*vc,type,col='#1e293b';
+    if(Math.abs(k0-1)<0.005){type='Quỹ đạo TRÒN';col='#22543d';}
+    else if(Math.abs(k0-2)<0.01){type='Quỹ đạo PARABOL (vừa đủ thoát)';col='#1a5276';}
+    else if(k0>2){type='Quỹ đạo HYPERBOL (thoát khỏi Trái Đất)';col='#1a5276';}
+    else{var ro=r0*k0/(2-k0),rp=Math.min(r0,ro);type=rp<R?'ELIP nhưng cắt mặt đất: vật RƠI XUỐNG':'Quỹ đạo ELIP';col=rp<R?'#991b1b':'#22543d';}
+    $('h4st').textContent=type;$('h4st').setAttribute('fill',col);
+    var e=Math.abs(k0-1),info='v<sub>tròn</sub> tại độ cao này = '+d2(vc/1000)+' km/s, v<sub>thoát</sub> = '+d2(ve/1000)+' km/s &nbsp;|&nbsp; Cơ năng riêng ε = '+d2(eps/1e6)+' MJ/kg &nbsp;|&nbsp; Độ lệch tâm e = '+d2(e);
+    if(eps<0){var as=-GM/(2*eps);var ro2=r0*k0/(2-k0);info+='<br>Bán trục lớn a = '+Math.round(as/1000)+' km, chu kỳ T = 2π√(a³/GM) = '+Math.round(2*PI*Math.sqrt(as*as*as/GM))+' s ('+d1(2*PI*Math.sqrt(as*as*as/GM)/60)+' phút)';}
+    $('h4out').innerHTML=info;
+  }
+  on(['h4v','h4h'],h4);
+
+  /* H5: Kepler */
+  function kep(M){var E=M;for(var i=0;i<30;i++){E=E-(E-$K.e*Math.sin(E)-M)/(1-$K.e*Math.cos(E));}return E;}
+  var $K={e:0.6},run5=false,last5=null,frac5=0;
+  function pos(M,a,b,cx,cy){var E=kep(M);return [cx+a*Math.cos(E),cy-b*Math.sin(E),E];}
+  function area(P){var A=0;for(var i=0;i<P.length;i++){var j=(i+1)%P.length;A+=P[i][0]*P[j][1]-P[j][0]*P[i][1];}return Math.abs(A)/2;}
+  function h5(){
+    var e=+$('h5e').value,aau=+$('h5a').value,f=+$('h5f').value/100,m=frac5;
+    $K.e=e;
+    $('h5eo').textContent=e.toFixed(2);$('h5ao').textContent=aau.toFixed(1);$('h5fo').textContent=Math.round(f*100);$('h5mo').textContent=Math.round(m*100);
+    var apx=200,bpx=apx*Math.sqrt(1-e*e),cx=300,cy=165,sx=cx+apx*e,sy=cy;
+    var el=$('h5ell');el.setAttribute('ry',bpx);
+    $('h5sun').setAttribute('cx',sx);$('h5sun').setAttribute('cy',sy);
+    var M0=2*PI*m,dM=2*PI*f,p1=[[sx,sy]],p2=[[sx,sy]];
+    for(var i=0;i<=24;i++){var q=pos(M0+dM*i/24,apx,bpx,cx,cy);p1.push([q[0],q[1]]);var q2=pos(M0+PI+dM*i/24,apx,bpx,cx,cy);p2.push([q2[0],q2[1]]);}
+    $('h5s1').setAttribute('points',p1.map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1);}).join(' '));
+    $('h5s2').setAttribute('points',p2.map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1);}).join(' '));
+    var a1=pos(M0,apx,bpx,cx,cy),a2=pos(M0+PI,apx,bpx,cx,cy);
+    $('h5pl').setAttribute('cx',a1[0]);$('h5pl').setAttribute('cy',a1[1]);$('h5pl2').setAttribute('cx',a2[0]);$('h5pl2').setAttribute('cy',a2[1]);
+    var Atot=PI*apx*bpx,A1=area(p1)/Atot,A2=area(p2)/Atot;
+    function spd(E){var r=aau*(1-e*Math.cos(E));return {r:r,v:4.74047*Math.sqrt(4*PI*PI*(2/r-1/aau))};}
+    var s1=spd(a1[2]),s2=spd(a2[2]),T=Math.pow(aau,1.5);
+    $('h5out').innerHTML='Diện tích quét: xanh = '+d1(A1*100)+'% , cam = '+d1(A2*100)+'% tổng diện tích elip (cùng bằng '+Math.round(f*100)+'% theo Kepler II)<br>Vị trí xanh: r = '+d2(s1.r)+' AU, v = <b>'+d1(s1.v)+' km/s</b> &nbsp;|&nbsp; Vị trí cam: r = '+d2(s2.r)+' AU, v = <b>'+d1(s2.v)+' km/s</b><br>Chu kỳ T = a^(3/2) = <b>'+d2(T)+' năm</b> ⇒ T²/a³ = '+d2(T*T/(aau*aau*aau));
+  }
+  $('h5m').addEventListener('input',function(){frac5=+$('h5m').value/100;h5();});
+  ['h5e','h5a','h5f'].forEach(function(id){$(id).addEventListener('input',h5);});
+  var PRE={earth:[0.02,1],mars:[0.09,1.5],mercury:[0.21,0.4],halley:[0.97,17.8]};
+  function pre(){var v=$('h5p').value;if(PRE[v]){$('h5e').value=PRE[v][0];$('h5a').value=PRE[v][1];}h5();}
+  $('h5p').addEventListener('input',pre);$('h5p').addEventListener('change',pre);
+  function loop5(ts){if(!run5)return;if(last5===null)last5=ts;var el=Math.min(0.05,(ts-last5)/1000);last5=ts;frac5=(frac5+el/10)%1;$('h5m').value=Math.round(frac5*100);h5();raf(loop5);}
+  $('h5run').addEventListener('click',function(){run5=!run5;$('h5run').textContent=run5?'Tạm dừng':'Chạy';if(run5){last5=null;raf(loop5);}});
+  h5();
+
+  /* H6: tiến động của con quay */
+  var psi=0,run6=false,last6=null,I6=1e-4;
+  function h6(){
+    var w=+$('h6w').value,d=+$('h6d').value,m=+$('h6m').value;
+    $('h6wo').textContent=w;$('h6do').textContent=d.toFixed(2);$('h6mo').textContent=m.toFixed(2);
+    var L=I6*w,tau=m*g*d,Om=tau/L,cx=190,cy=135,R=90,px=cx+R*Math.cos(psi),py=cy-R*Math.sin(psi);
+    setL('h6L',cx,cy,px,py);$('h6tip').setAttribute('cx',px);$('h6tip').setAttribute('cy',py);
+    var tx=-Math.sin(psi),ty=-Math.cos(psi);setL('h6t',px,py,px+50*tx,py+50*ty);
+    $('h6st').textContent='Ω = τ/L = mgd/(Iω) = '+d2(Om)+' rad/s';
+    $('h6st2').textContent='Chu kỳ tiến động: '+d2(2*PI/Om)+' s';
+    $('h6st3').textContent='L = Iω = '+(L*1000).toFixed(1)+' mJ·s (g·m²/s ×10⁻³), τ = '+d3(tau)+' N·m';
+    $('h6out').innerHTML='ω/Ω = '+Math.round(w/Om)+(w/Om>=10?' ≫ 1: tiến động chậm, xấp xỉ có hiệu lực':' (nhỏ: tiến động quá nhanh, công thức Ω = τ/L kém chính xác)')+' &nbsp;|&nbsp; Ω tỉ lệ nghịch với ω: tăng ω gấp đôi thì Ω giảm một nửa';
+  }
+  function loop6(ts){if(!run6)return;if(last6===null)last6=ts;var el=Math.min(0.05,(ts-last6)/1000);last6=ts;var w=+$('h6w').value,d=+$('h6d').value,m=+$('h6m').value,Om=m*g*d/(I6*w);psi+=el*Math.min(Om,12);h6();raf(loop6);}
+  $('h6run').addEventListener('click',function(){run6=!run6;$('h6run').textContent=run6?'Tạm dừng':'Chạy';if(run6){last6=null;raf(loop6);}});
+  on(['h6w','h6d','h6m'],h6);
+})();
+</script>
+</body>
+</html>

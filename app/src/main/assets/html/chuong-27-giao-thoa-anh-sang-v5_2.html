@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Chương 27: Quang học sóng — Giao thoa ánh sáng | Giáo trình Vật lý Đại cương 36 Chương</title>
+ <script>
+ window.MathJax = {
+ tex: {
+ inlineMath: [['$', '$'], ['\\(', '\\)']],
+ displayMath: [['$$', '$$'], ['\\[', '\\]']],
+ processEscapes: true
+ },
+ options: {
+ skipHtmlClass: 'tex2jax_ignore',
+ processHtmlClass: 'tex2jax_process'
+ }
+ };
+ </script>
+ <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+ <style>
+ :root {
+ --primary: #1a365d;
+ --secondary: #2b6cb0;
+ --accent: #dd6b20;
+ --bg: #f8fafc;
+ --card-bg: #ffffff;
+ --text: #1e293b;
+ --muted: #475569;
+ --border: #cbd5e1;
+ --box-info: #ebf8ff;
+ --box-warn: #fffaf0;
+ --box-proof: #f0fdf4;
+ --box-deep: #faf5ff;
+ --box-example: #fffbeb;
+ --box-discover: #ecfeff;
+ }
+ * { box-sizing: border-box; }
+ body {
+ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+ line-height: 1.72;
+ color: var(--text);
+ background-color: var(--bg);
+ margin: 0;
+ padding: 0;
+ }
+ header {
+ background: linear-gradient(135deg, #1e3a8a, #2b6cb0);
+ color: #fff;
+ padding: 2.2rem 1.5rem;
+ border-bottom: 4px solid var(--accent);
+ }
+ .container {
+ max-width: 920px;
+ margin: 0 auto;
+ padding: 1.2rem 1.2rem 3rem;
+ }
+ header .container { padding: 0; }
+ .badge {
+ display: inline-block;
+ background: rgba(255,255,255,0.18);
+ padding: 0.25rem 0.75rem;
+ border-radius: 999px;
+ font-size: 0.85rem;
+ font-weight: 600;
+ letter-spacing: 0.03em;
+ margin-bottom: 0.6rem;
+ }
+ h1 {
+ margin: 0.2rem 0 0.6rem;
+ font-size: 1.92rem;
+ line-height: 1.3;
+ }
+ .subtitle {
+ margin: 0;
+ font-size: 1.02rem;
+ opacity: 0.92;
+ }
+ nav.toc {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 10px;
+ padding: 1.1rem 1.4rem;
+ margin: 1.4rem 0 2rem;
+ box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+ }
+ nav.toc h2 {
+ margin: 0 0 0.6rem;
+ font-size: 1.08rem;
+ color: var(--primary);
+ border: none;
+ padding: 0;
+ }
+ nav.toc ul {
+ margin: 0;
+ padding-left: 1.2rem;
+ columns: 2;
+ column-gap: 2rem;
+ }
+ nav.toc li { margin-bottom: 0.35rem; }
+ nav.toc a {
+ color: var(--secondary);
+ text-decoration: none;
+ font-weight: 500;
+ }
+ nav.toc a:hover { text-decoration: underline; }
+ section {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 12px;
+ padding: 1.6rem 1.8rem;
+ margin-bottom: 1.6rem;
+ box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+ }
+ h2 {
+ color: var(--primary);
+ font-size: 1.42rem;
+ margin-top: 0;
+ padding-bottom: 0.45rem;
+ border-bottom: 2px solid #e2e8f0;
+ }
+ h3 {
+ color: var(--secondary);
+ font-size: 1.15rem;
+ margin-top: 1.35rem;
+ margin-bottom: 0.5rem;
+ }
+ .formula-block {
+ background: #f1f5f9;
+ border-left: 4px solid var(--secondary);
+ padding: 0.85rem 1.1rem;
+ margin: 1rem 0;
+ border-radius: 0 8px 8px 0;
+ overflow-x: auto;
+ }
+ .callout {
+ padding: 0.95rem 1.15rem;
+ border-radius: 8px;
+ margin: 1rem 0;
+ border-left: 4px solid;
+ }
+ .callout-info { background: var(--box-info); border-color: #3182ce; }
+ .callout-warn { background: var(--box-warn); border-color: var(--accent); }
+ .callout-proof { background: var(--box-proof); border-color: #2f855a; }
+ .callout-deep { background: var(--box-deep); border-color: #805ad5; }
+ .callout-example { background: var(--box-example); border-color: #d69e0e; }
+ .callout-discover { background: var(--box-discover); border-color: #0891b2; }
+ .callout-title {
+ font-weight: 700;
+ margin-bottom: 0.35rem;
+ display: block;
+ color: var(--primary);
+ }
+ .callout-proof .callout-title { color: #22543d; }
+ .callout-deep .callout-title { color: #553c9a; }
+ .callout-example .callout-title { color: #744210; }
+ .callout-discover .callout-title { color: #0e7490; }
+ .callout ol, .callout ul { margin: 0.4rem 0; padding-left: 1.3rem; }
+ .callout li { margin-bottom: 0.35rem; }
+ .callout p { margin: 0.5rem 0; }
+ .callout .formula-block { background: rgba(255,255,255,0.75); }
+ table {
+ width: 100%;
+ border-collapse: collapse;
+ margin: 1rem 0;
+ font-size: 0.94rem;
+ }
+ th, td {
+ border: 1px solid var(--border);
+ padding: 0.6rem 0.75rem;
+ text-align: left;
+ }
+ th {
+ background: #edf2f7;
+ color: var(--primary);
+ font-weight: 700;
+ }
+ figure {
+ margin: 1.4rem 0;
+ padding: 1rem;
+ background: #f8fafc;
+ border: 1px solid var(--border);
+ border-radius: 10px;
+ text-align: center;
+ }
+ figure.widget {
+ background: #f0f9ff;
+ border-color: #7dd3fc;
+ }
+ figcaption {
+ margin-top: 0.7rem;
+ font-size: 0.92rem;
+ color: var(--muted);
+ text-align: left;
+ }
+ .controls {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 0.6rem 1.3rem;
+ justify-content: center;
+ align-items: center;
+ margin: 0.8rem 0 0.4rem;
+ font-size: 0.92rem;
+ }
+ .controls label {
+ display: flex;
+ align-items: center;
+ gap: 0.4rem;
+ font-weight: 600;
+ color: var(--primary);
+ }
+ .controls input[type=range] { width: 150px; accent-color: #2b6cb0; }
+ .readout {
+ background: #fff;
+ border: 1px solid #bae6fd;
+ border-radius: 8px;
+ padding: 0.55rem 0.85rem;
+ margin: 0.45rem auto 0;
+ font-size: 0.93rem;
+ text-align: left;
+ line-height: 1.6;
+ }
+ canvas, svg {
+ max-width: 100%;
+ height: auto;
+ display: block;
+ margin: 0 auto;
+ }
+ svg text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+ footer {
+ text-align: center;
+ color: var(--muted);
+ font-size: 0.9rem;
+ padding: 1.5rem 1rem;
+ border-top: 1px solid var(--border);
+ margin-top: 2rem;
+ }
+ @media print {
+ body { background: #fff; }
+ section, figure, .callout { break-inside: avoid; box-shadow: none; }
+ .controls { display: none; }
+ }
+ @media (max-width: 680px) {
+ nav.toc ul { columns: 1; }
+ section { padding: 1.2rem 1.1rem; }
+ h1 { font-size: 1.55rem; }
+ }
+ </style>
+</head>
+<body class="tex2jax_process">
+
+<header>
+ <div class="container">
+ <span class="badge">PHẦN IV: QUANG HỌC &amp; VẬT LÝ HIỆN ĐẠI • CHƯƠNG 27</span>
+ <h1>Chương 27: Quang học sóng — Giao thoa ánh sáng</h1>
+ <p class="subtitle">Nguyên lý chồng chất và điều kiện giao thoa kết hợp; thí nghiệm khe đôi Young và phân bố cường độ sáng; hiệu quang lộ, lật pha khi phản xạ, giao thoa màng mỏng, nêm không khí, vân tròn Newton và giao thoa kế Michelson.</p>
+ </div>
+</header>
+
+<div class="container">
+
+ <nav class="toc">
+ <h2>Mục lục nội dung Chương 27</h2>
+ <ul>
+ <li><a href="#sec1">1. Nguyên Lý Chồng Chất Sóng &amp; Nguồn Sáng Kết Hợp</a></li>
+ <li><a href="#sec2">2. Thí Nghiệm Khe Đôi Young &amp; Phân Bố Cường Độ Sáng</a></li>
+ <li><a href="#sec3">3. Hiệu Quang Lộ, Đổi Pha Khi Phản Xạ &amp; Màng Mỏng</a></li>
+ <li><a href="#sec4">4. Nêm Không Khí &amp; Vân Tròn Newton</a></li>
+ <li><a href="#sec5">5. Giao Thoa Kế Michelson &amp; Ứng Dụng Đo Lường</a></li>
+ </ul>
+ </nav>
+
+ <!-- MỤC 1 -->
+ <section id="sec1">
+ <h2>1. Nguyên Lý Chồng Chất Sóng &amp; Nguồn Sáng Kết Hợp</h2>
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: vì sao hai đèn pin đặt cạnh nhau không tạo vân giao thoa ổn định?</span>
+ <p>Giao thoa không gian đòi hỏi hiệu pha ban đầu $\Delta\varphi_0$ giữa hai chùm sáng giữ ổn định trong thời gian quan sát; các nguồn độc lập ngẫu nhiên làm trung bình cường độ $I = I_1 + I_2 + 2\sqrt{I_1 I_2}\cos\Delta\varphi$ trở nên đồng đều.</p>
+ </div>
+ <p>Trong <strong>quang học sóng (wave optics)</strong>, ánh sáng được mô tả như một sóng điện từ ngang với vectơ cường độ điện trường $\mathbf{E}(\mathbf{r}, t)$. Theo <strong>nguyên lý chồng chất (superposition principle)</strong>, khi hai hay nhiều sóng ánh sáng gặp nhau tại cùng một điểm trong không gian tuyến tính, điện trường tổng hợp bằng tổng vectơ các điện trường thành phần: $\mathbf{E} = \mathbf{E}_1 + \mathbf{E}_2 + \cdots$.</p>
+
+ <p><strong>Giao thoa ánh sáng (optical interference)</strong> là hiện tượng hai hay nhiều chùm sóng ánh sáng chồng chất lên nhau tạo nên sự phân bố cường độ sáng (sáng cực đại và tối cực tiểu) ổn định theo không gian. Để quan sát được vân giao thoa ổn định, các nguồn sáng phải là <strong>nguồn kết hợp (coherent sources)</strong>:</p>
+
+ <ul>
+ <li><strong>Cùng tần số (hoặc cùng bước sóng trong cùng môi trường):</strong> $\omega_1 = \omega_2 = \omega$, $k_1 = k_2 = k$.</li>
+ <li><strong>Hiệu pha ban đầu $\Delta \varphi_0 = \varphi_2 - \varphi_1$ không đổi theo thời gian:</strong> Nếu hai nguồn phát xạ độc lập ngẫu nhiên (như hai bóng đèn dây tóc riêng biệt), hiệu pha biến thiên hỗn loạn trên thang thời gian cỡ $10^{-8}\text{ s}$, làm cường độ trung bình trên màn quan sát trở nên đồng đều.</li>
+ </ul>
+
+ <div class="callout callout-warn">
+ <span class="callout-title">Cường độ sáng tổng hợp của hai sóng cùng phương phân cực</span>
+ Xét hai sóng kết hợp cùng phương dao động với biên độ $E_{01}, E_{02}$ và hiệu pha tổng hợp tại điểm khảo sát là $\Delta\varphi$: cường độ sáng tỉ lệ với trung bình bình phương điện trường ($I \propto \langle E^2 \rangle$). Khi hai sóng có cùng biên độ $E_{01} = E_{02}$ và cường độ riêng lẻ $I_1 = I_2 = I_0$, cường độ tổng hợp là:
+ $$I = 4I_0 \cos^2\!\left(\frac{\Delta\varphi}{2}\right)$$
+ <strong>Giao thoa tăng cường (vân sáng cực đại):</strong> $\Delta\varphi = 2m\pi$ ($m = 0, \pm 1, \pm 2, \dots$) $\implies I_{\max} = 4I_0$.<br>
+ <strong>Giao thoa triệt tiêu (vân tối cực tiểu):</strong> $\Delta\varphi = (2m + 1)\pi$ ($m = 0, \pm 1, \pm 2, \dots$) $\implies I_{\min} = 0$.
+ </div>
+ </section>
+
+ <!-- MỤC 2 -->
+ <section id="sec2">
+ <h2>2. Thí Nghiệm Khe Đôi Young &amp; Phân Bố Cường Độ Sáng</h2>
+ <p>Trong <strong>thí nghiệm khe đôi Young (1801)</strong>, ánh sáng đơn sắc bước sóng $\lambda$ (trong môi trường chiết suất $n$) đi qua hai khe hẹp $S_1, S_2$ cách nhau một khoảng $d$, chiếu tới màn quan sát đặt cách mặt phẳng hai khe một khoảng $L \gg d$. Trong phép gần đúng góc nhỏ ($\theta \ll 1$, khoảng cách $y$ từ tâm màn $O$ thỏa mãn $y \ll L$ và $d \ll L$), hiệu đường đi hình học giữa hai tia từ $S_2$ và $S_1$ tới điểm $M$ trên màn là $\Delta r = r_2 - r_1 \approx d\sin\theta \approx \frac{dy}{L}$.</p>
+
+ <figure>
+ <svg viewBox="0 0 640 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ thí nghiệm giao thoa khe đôi Young và phân bố cường độ sáng trên màn">
+ <line x1="110" y1="20" x2="110" y2="75" stroke="#1e293b" stroke-width="4"/>
+ <line x1="110" y1="95" x2="110" y2="125" stroke="#1e293b" stroke-width="4"/>
+ <line x1="110" y1="145" x2="110" y2="195" stroke="#1e293b" stroke-width="4"/>
+ <circle cx="110" cy="85" r="2.5" fill="#dd6b20"/>
+ <circle cx="110" cy="135" r="2.5" fill="#dd6b20"/>
+ <text x="92" y="88" text-anchor="end" font-size="11" font-weight="bold" fill="#1e3a8a">S₁</text>
+ <text x="92" y="138" text-anchor="end" font-size="11" font-weight="bold" fill="#1e3a8a">S₂</text>
+ <line x1="97" y1="85" x2="97" y2="135" stroke="#64748b" stroke-width="1.2"/>
+ <text x="86" y="114" text-anchor="end" font-size="10.5" font-weight="bold" fill="#475569">d</text>
+ <line x1="110" y1="110" x2="430" y2="110" stroke="#64748b" stroke-width="1.2" stroke-dasharray="5,4"/>
+ <line x1="430" y1="20" x2="430" y2="195" stroke="#0f172a" stroke-width="3"/>
+ <circle cx="430" cy="62" r="3" fill="#c53030"/>
+ <text x="438" y="65" font-size="10.5" font-weight="bold" fill="#9b2c2c">M (y)</text>
+ <text x="438" y="114" font-size="10.5" font-weight="bold" fill="#334155">O</text>
+ <line x1="110" y1="85" x2="430" y2="62" stroke="#2b6cb0" stroke-width="1.6"/>
+ <line x1="110" y1="135" x2="430" y2="62" stroke="#dd6b20" stroke-width="1.6"/>
+ <line x1="110" y1="184" x2="430" y2="184" stroke="#2f855a" stroke-width="1.4"/>
+ <text x="270" y="198" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#22543d">L (L ≫ d)</text>
+ <line x1="465" y1="110" x2="625" y2="110" stroke="#64748b" stroke-width="1"/>
+ <line x1="465" y1="20" x2="465" y2="195" stroke="#64748b" stroke-width="1"/>
+ <path d="M 465,110 Q 545,102 465,94 Q 545,86 465,78 Q 545,70 465,62 Q 545,54 465,46 Q 545,38 465,30" fill="none" stroke="#2b6cb0" stroke-width="2"/>
+ <path d="M 465,110 Q 545,118 465,126 Q 545,134 465,142 Q 545,150 465,158 Q 545,166 465,174 Q 545,182 465,190" fill="none" stroke="#2b6cb0" stroke-width="2"/>
+ <text x="545" y="34" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1e3a8a">I(y) = 4I₀ cos²(πdy / λL)</text>
+ <text x="545" y="212" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1a365d">Khoảng vân i = λL / d</text>
+ </svg>
+ <figcaption><strong>Hình 27.1:</strong> Sơ đồ giao thoa khe đôi Young (trái) và phân bố cường độ sáng $I(y)$ đều đặn trên màn quan sát (phải) khi hai nguồn $S_1, S_2$ đồng pha và đặt trong không khí ($n = 1$). <em>Đang thấy gì:</em> các vân sáng cực đại xen kẽ đều đặn với các vân tối trên màn. <em>Hãy thử:</em> tăng khoảng cách khe $d$ hoặc giảm bước sóng $\lambda$. <em>Rút ra điều gì:</em> khoảng vân $i = \lambda L/d$ thu hẹp lại.</figcaption>
+ </figure>
+
+ <p>Khi hai khe $S_1, S_2$ phát sóng đồng pha trong môi trường chiết suất $n$ (bước sóng trong môi trường là $\lambda_n = \lambda_0 / n$), hiệu quang lộ là $\Delta\mathcal{L} = n(r_2 - r_1) \approx \frac{n dy}{L}$. Điều kiện vị trí các <strong>vân sáng</strong> và <strong>vân tối</strong> trên màn (trong không khí $n = 1$) là:</p>
+
+ <div class="formula-block">
+ $$\text{Vân sáng bậc } m: \quad y_m = m\,\frac{\lambda L}{d} = m\,i \quad (m = 0, \pm 1, \pm 2, \dots)$$
+ $$\text{Vân tối thứ } (m + 1): \quad y_{m,\text{tối}} = \left(m + \frac{1}{2}\right)\frac{\lambda L}{d} = \left(m + \frac{1}{2}\right)i \quad (m = 0, \pm 1, \pm 2, \dots)$$
+ </div>
+
+ <p><strong>Khoảng vân $i$</strong> (khoảng cách giữa hai vân sáng liên tiếp hoặc hai vân tối liên tiếp) là hằng số trên màn quan sát: $i = \frac{\lambda L}{d}$.</p>
+
+ <div class="callout callout-proof">
+ <span class="callout-title">Chứng minh: Khoảng vân giao thoa Young $i = \lambda L/d$</span>
+ Từ hiệu pha $\Delta\varphi = \frac{2\pi}{\lambda}\Delta r \approx \frac{2\pi dy}{\lambda L}$, vân sáng bậc $m$ thỏa mãn $\Delta\varphi = 2m\pi \implies y_m = m\frac{\lambda L}{d}$. Hiệu giữa hai bậc liên tiếp cho $i = y_{m+1} - y_m = \frac{\lambda L}{d}$.
+ </div>
+
+ <div class="callout callout-example">
+ <span class="callout-title">Ví dụ minh họa: khoảng vân trong thí nghiệm Young</span>
+ <p><strong>Giả thiết:</strong> Ánh sáng đơn sắc $\lambda = 600\text{ nm}$, khoảng cách hai khe $d = 0.40\text{ mm}$, khoảng cách đến màn $L = 2.0\text{ m}$.</p>
+ <p>Khoảng vân là $i = \frac{(600\times 10^{-9})(2.0)}{0.40\times 10^{-3}} = 3.0\times 10^{-3}\text{ m} = 3.0\text{ mm}$; vân sáng bậc $2$ cách tâm màn $y_2 = 6.0\text{ mm}$.</p>
+ </div>
+
+ <figure class="widget" id="w27-young">
+ <div class="controls">
+ <label>Bước sóng $\lambda$ (nm) = <output id="lamO">600</output> <input type="range" id="lamS" min="420" max="700" step="10" value="600"></label>
+ <label>Khoảng cách khe $d$ (mm) = <output id="dO">0.40</output> <input type="range" id="dS" min="0.20" max="1.00" step="0.05" value="0.40"></label>
+ </div>
+ <canvas id="youngCanvas" width="660" height="145" aria-label="Mô phỏng tương tác phân bố cường độ giao thoa khe đôi Young"></canvas>
+ <div class="readout" id="youngOut"></div>
+ <figcaption><strong>Hình 27.2 (tương tác):</strong> Phân bố cường độ $I(y) = 4I_0\cos^2(\pi dy/\lambda L)$ trên màn (cố định $L = 2.0\text{ m}$). <em>Đang thấy gì:</em> các đỉnh sáng cách đều nhau một khoảng $i = \lambda L/d$. <em>Hãy thử:</em> chuyển $\lambda$ từ đỏ ($680\text{ nm}$) sang lam ($450\text{ nm}$). <em>Rút ra điều gì:</em> khoảng vân giảm tỉ lệ thuận với bước sóng.</figcaption>
+ </figure>
+ </section>
+
+ <!-- MỤC 3 -->
+ <section id="sec3">
+ <h2>3. Hiệu Quang Lộ, Đổi Pha Khi Phản Xạ &amp; Màng Mỏng</h2>
+ <p>Khi ánh sáng tới vuông góc hoặc gần vuông góc một <strong>màng mỏng (thin film)</strong> có độ dày $t$ và chiết suất $n_2$, nằm giữa hai môi trường có chiết suất $n_1$ (phía trên) và $n_3$ (phía dưới), hai chùm tia phản xạ chính (từ mặt trên và mặt dưới màng) giao thoa với nhau.</p>
+
+ <figure>
+ <svg viewBox="0 0 600 175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Giao thoa hai tia phản xạ trên màng mỏng độ dày t">
+ <rect x="40" y="25" width="520" height="45" fill="#f8fafc"/>
+ <rect x="40" y="70" width="520" height="46" fill="#bae6fd"/>
+ <rect x="40" y="116" width="520" height="40" fill="#e2e8f0"/>
+ <line x1="40" y1="70" x2="560" y2="70" stroke="#1e293b" stroke-width="2"/>
+ <line x1="40" y1="116" x2="560" y2="116" stroke="#1e293b" stroke-width="2"/>
+ <line x1="160" y1="25" x2="230" y2="70" stroke="#dd6b20" stroke-width="2.2"/>
+ <line x1="230" y1="70" x2="300" y2="25" stroke="#dd6b20" stroke-width="2.2" stroke-dasharray="4,2"/>
+ <line x1="230" y1="70" x2="320" y2="116" stroke="#2b6cb0" stroke-width="2"/>
+ <line x1="320" y1="116" x2="410" y2="70" stroke="#2b6cb0" stroke-width="2"/>
+ <line x1="410" y1="70" x2="480" y2="25" stroke="#2b6cb0" stroke-width="2"/>
+ <text x="54" y="45" font-size="11" font-weight="bold" fill="#334155">n₁</text>
+ <text x="54" y="97" font-size="11" font-weight="bold" fill="#1e3a8a">n₂ (bề dày t)</text>
+ <text x="54" y="142" font-size="11" font-weight="bold" fill="#334155">n₃</text>
+ <text x="395" y="45" font-size="11" font-weight="bold" fill="#1e3a8a">ΔL ≈ 2n₂t + lật pha</text>
+ </svg>
+ <figcaption><strong>Hình 27.3:</strong> Giao thoa giữa tia phản xạ ở mặt trên (cam) và tia ló ra sau khi đi qua lại màng mỏng (xanh). <em>Đang thấy gì:</em> tia thứ hai đi thêm quang lộ xấp xỉ $2n_2 t$. <em>Hãy thử:</em> so sánh trường hợp $n_1 < n_2 < n_3$ và $n_2 > n_1, n_3$. <em>Rút ra điều gì:</em> số lần lật pha $N_{\text{lật}}$ quyết định điều kiện sáng/tối.</figcaption>
+ </figure>
+
+ <p><strong>Sự đổi pha $\pi$ khi phản xạ (lật pha):</strong> Khi ánh sáng truyền trong môi trường chiết suất $n_{\text{tới}}$ và phản xạ tại mặt phân cách sang môi trường có chiết suất $n_{\text{phản xạ}}$:</p>
+
+ <ul>
+ <li>Nếu $n_{\text{phản xạ}} > n_{\text{tới}}$ (phản xạ trên môi trường chiết quang mạnh hơn): sóng phản xạ bị <strong>đổi pha thêm $\pi$ rad</strong>, tương đương với việc cộng thêm một đoạn quang lộ $\frac{\lambda_0}{2}$ vào hiệu quang lộ.</li>
+ <li>Nếu $n_{\text{phản xạ}} \le n_{\text{tới}}$ (phản xạ trên môi trường chiết quang kém hơn): sóng phản xạ <strong>không bị đổi pha</strong> ($\Delta\varphi_{\text{px}} = 0$).</li>
+ </ul>
+
+ <p>Gọi $N_{\text{lật}}$ ($N_{\text{lật}} \in \{0, 1, 2\}$) là số lần tia phản xạ bị đổi pha $\pi$ giữa hai tia giao thoa (với tia tới gần vuông góc màng dày $t$, hiệu quang lộ hình học – chiết suất do đi qua lại màng là $2n_2 t$): hiệu quang lộ hiệu dụng là $\Delta\mathcal{L}_{\text{hiệu}} = 2n_2 t + N_{\text{lật}}\,\frac{\lambda_0}{2}$.</p>
+
+ <div class="formula-block">
+ $$\text{Giao thoa tăng cường (sáng):} \quad 2n_2 t + N_{\text{lật}}\frac{\lambda_0}{2} = m\lambda_0 \quad (m = 1, 2, 3, \dots)$$
+ $$\text{Giao thoa triệt tiêu (tối):} \quad 2n_2 t + N_{\text{lật}}\frac{\lambda_0}{2} = \left(m + \frac{1}{2}\right)\lambda_0 \quad (m = 0, 1, 2, \dots)$$
+ </div>
+
+ <p><em>Ví dụ ứng dụng:</em> <strong>Lớp phủ chống phản xạ (anti-reflective coating)</strong> trên thấu kính máy ảnh/kính mắt thường dùng lớp mỏng có chiết suất trung gian $n_{\text{không khí}} < n_{\text{lớp phủ}} < n_{\text{thủy tinh}}$ (cả hai mặt đều phản xạ trên môi trường chiết quang mạnh hơn, nên $N_{\text{lật}} = 2$ và hiệu pha do lật pha triệt tiêu nhau). Để triệt tiêu phản xạ ánh sáng bước sóng $\lambda_0$ tới gần vuông góc, độ dày tối thiểu của lớp phủ là $t_{\min} = \frac{\lambda_0}{4n_{\text{lớp phủ}}}$.</p>
+ </section>
+
+ <!-- MỤC 4 -->
+ <section id="sec4">
+ <h2>4. Nêm Không Khí &amp; Vân Tròn Newton</h2>
+ <p><strong>Nêm không khí (air wedge):</strong> Gồm hai bản phẳng thủy tinh chiết suất $n$ tiếp xúc nhau tại một cạnh và hợp với nhau một góc nhỏ $\alpha$ (tạo lớp không khí chiết suất $n_{\text{kk}} \approx 1$ có bề dày thay đổi theo khoảng cách $x$ tính từ đường tiếp xúc: $d(x) = x\tan\alpha \approx \alpha x$). Tại đường tiếp xúc ($d = 0$), xét hai tia phản xạ giới hạn lớp không khí (tia 1 phản xạ tại mặt dưới bản trên: không lật pha vì đi từ $n$ sang $1$; tia 2 phản xạ tại mặt trên bản dưới: có lật pha $\pi$ vì đi từ $1$ sang $n$), ta có hiệu pha tương đối là $\pi$ (tương đương $\lambda_0/2$):</p>
+
+ <div class="formula-block">
+ $$\text{Vân tối nêm không khí:} \quad 2d(x) = m\lambda_0 \quad (m = 0, 1, 2, \dots), \qquad \Delta x_{\text{vân}} = \frac{\lambda_0}{2\tan\alpha} \approx \frac{\lambda_0}{2\alpha}$$
+ </div>
+
+ <p><strong>Vân tròn Newton (Newton's rings):</strong> Đặt một thấu kính phẳng – lồi có bán kính cong mặt cầu lớn $R$ nằm tiếp xúc với một bản thủy tinh phẳng. Lớp không khí giữa hai mặt có bề dày tại khoảng cách bán kính $r$ tính từ tâm tiếp xúc là $d(r) \approx \frac{r^2}{2R}$ (với $r \ll R$). Do hiệu lật pha $\pi$ giữa hai tia phản xạ giới hạn lớp không khí, tâm tiếp xúc ($r = 0$) là một <strong>vân tối trung tâm</strong>, bao quanh bởi hệ vân tròn đồng tâm sáng – tối xen kẽ:</p>
+
+ <div class="formula-block">
+ $$\text{Bán kính vân tối thứ } m \text{ (kể từ tâm } m = 1, 2, \dots\text{):} \quad r_m = \sqrt{m\,\lambda_0 R}$$
+ $$\text{Bán kính vân sáng thứ } m \text{ (}m = 1, 2, \dots\text{):} \quad r_{m,\text{sáng}} = \sqrt{\left(m - \frac{1}{2}\right)\lambda_0 R}$$
+ </div>
+ </section>
+
+ <!-- MỤC 5 -->
+ <section id="sec5">
+ <h2>5. Giao Thoa Kế Michelson &amp; Ứng Dụng Đo Lường</h2>
+ <p><strong>Giao thoa kế Michelson (Michelson interferometer)</strong> chia chùm sáng đơn sắc bước sóng $\lambda_0$ thành hai nhánh vuông góc bằng một gương bán mạ (beam splitter), phản xạ trở lại qua hai gương phẳng $M_1$ và $M_2$ rồi hợp nhất tại detector/màn quan sát. Nếu dịch chuyển gương $M_1$ một đoạn $\Delta L$ dọc theo phương tia sáng, quang lộ của nhánh $1$ thay đổi một lượng $\Delta \mathcal{L} = 2n\,\Delta L$ (do chùm sáng đi và về hai lượt).</p>
+
+ <div class="formula-block">
+ $$\Delta \mathcal{L} = 2n\,\Delta L = N\,\lambda_0 \implies \Delta L = \frac{N\lambda_0}{2n}$$
+ </div>
+
+ <p>Trong đó $N$ là số vân sáng (hoặc vân tối) dịch chuyển qua tâm giao thoa khi gương $M_1$ dời đoạn $\Delta L$. Nhờ hệ thức này, giao thoa kế Michelson đạt độ chính xác đo dịch chuyển cỡ phần nhỏ của bước sóng ánh sáng ($\sim \text{nm}$), được dùng trong đo chiều dài chuẩn, đo chiết suất khí và là nguyên lý cốt lõi của các đài quan sát sóng hấp dẫn như LIGO.</p>
+
+ <h3>5.1. Nguyên lý hoạt động của một số ứng dụng</h3>
+ <div class="callout callout-deep">
+ <span class="callout-title">(1) Lớp phủ chống phản xạ &amp; kiểm tra độ phẳng quang học</span>
+ <p>Màng mỏng điện môi có độ dày $t \approx \lambda_0/(4n_2)$ triệt tiêu giao thoa chùm phản xạ để tăng truyền qua cho thấu kính và pin mặt trời; nêm không khí và vân tròn Newton phát hiện sai lệch bề mặt cỡ phần nhỏ bước sóng.</p>
+ </div>
+ <div class="callout callout-deep">
+ <span class="callout-title">(2) Đo lường chính xác &amp; giao thoa kế Michelson</span>
+ <p>Đếm số vân dịch chuyển $N$ khi dời gương cho phép xác định $\Delta L = N\lambda_0/(2n)$, đo chiết suất khí hoặc biến dạng vi mô trong quang phổ kế Fourier và giao thoa kế laser.</p>
+ </div>
+ </section>
+
+</div>
+
+<footer>
+ Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Phần IV, Chương 27 • Tài liệu học tập &amp; tra cứu chuẩn hóa
+</footer>
+
+<script>
+(function () {
+ const c = document.getElementById('youngCanvas');
+ if (!c) return;
+ const ctx = c.getContext('2d');
+ const sLam = document.getElementById('lamS'), sD = document.getElementById('dS');
+ const oLam = document.getElementById('lamO'), oD = document.getElementById('dO');
+ const out = document.getElementById('youngOut');
+ function waveColor(nm) {
+ if (nm < 490) return '43,108,176';
+ if (nm < 570) return '47,133,90';
+ if (nm < 610) return '221,107,32';
+ return '197,48,48';
+ }
+ function draw() {
+ const lamNm = parseFloat(sLam.value);
+ const dMm = parseFloat(sD.value);
+ oLam.textContent = lamNm.toFixed(0);
+ oD.textContent = dMm.toFixed(2);
+ const L = 2.0;
+ const iMm = (lamNm * 1e-6 * L) / dMm;
+ const rgb = waveColor(lamNm);
+ ctx.clearRect(0, 0, c.width, c.height);
+ const w = c.width, h = c.height;
+ const pxPerMm = 28;
+ const img = ctx.createImageData(w, 64);
+ const parts = rgb.split(',').map(Number);
+ for (let x = 0; x < w; x++) {
+ const yMm = (x - w / 2) / pxPerMm;
+ const inten = Math.pow(Math.cos(Math.PI * dMm * yMm / (lamNm * 1e-6 * L)), 2);
+ for (let row = 0; row < 64; row++) {
+ const idx = (row * w + x) * 4;
+ img.data[idx] = Math.round(parts[0] * inten + 15 * (1 - inten));
+ img.data[idx + 1] = Math.round(parts[1] * inten + 23 * (1 - inten));
+ img.data[idx + 2] = Math.round(parts[2] * inten + 42 * (1 - inten));
+ img.data[idx + 3] = 255;
+ }
+ }
+ ctx.putImageData(img, 0, 12);
+ ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1.6;
+ ctx.beginPath();
+ for (let x = 0; x < w; x++) {
+ const yMm = (x - w / 2) / pxPerMm;
+ const inten = Math.pow(Math.cos(Math.PI * dMm * yMm / (lamNm * 1e-6 * L)), 2);
+ const py = 136 - inten * 46;
+ if (x === 0) ctx.moveTo(x, py); else ctx.lineTo(x, py);
+ }
+ ctx.stroke();
+ out.innerHTML = `Khoảng vân i = <b>${iMm.toFixed(2)} mm</b> &nbsp;|&nbsp; Vị trí vân sáng bậc 1: <b>±${iMm.toFixed(2)} mm</b>`;
+ }
+ sLam.addEventListener('input', draw); sD.addEventListener('input', draw);
+ draw();
+})();
+</script>
+
+</body>
+</html>

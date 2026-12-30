@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chương 16 (Phần 2): Bài tập &amp; Lời giải Chi tiết — Điện tích &amp; Điện trường Tĩnh</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlClass: 'tex2jax_ignore',
+        processHtmlClass: 'tex2jax_process'
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --primary: #1a365d;
+      --secondary: #2b6cb0;
+      --accent: #dd6b20;
+      --green: #2f855a;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --sol-bg: #f0fdf4;
+      --sol-border: #38a169;
+      --concept-bg: #ebf8ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.72;
+      color: var(--text);
+      background-color: var(--bg);
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2b6cb0);
+      color: #fff;
+      padding: 2.1rem 1.5rem;
+      border-bottom: 4px solid var(--accent);
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 1.2rem 1.2rem 3rem;
+    }
+    header .container { padding: 0; }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.6rem;
+    }
+    h1 {
+      margin: 0.2rem 0 0.6rem;
+      font-size: 1.9rem;
+      line-height: 1.3;
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 1.02rem;
+      opacity: 0.92;
+    }
+    nav.toc {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.4rem;
+      margin: 1.4rem 0 2rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    nav.toc h2 {
+      margin: 0 0 0.6rem;
+      font-size: 1.08rem;
+      color: var(--primary);
+      border: none;
+      padding: 0;
+    }
+    nav.toc ul {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+    nav.toc li { margin-bottom: 0.35rem; }
+    nav.toc a {
+      color: var(--secondary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav.toc a:hover { text-decoration: underline; }
+    section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.6rem 1.8rem;
+      margin-bottom: 1.6rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    h2 {
+      color: var(--primary);
+      font-size: 1.4rem;
+      margin-top: 0;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    .problem-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 1.25rem 1.4rem;
+      margin: 1.3rem 0;
+      background: #ffffff;
+    }
+    .problem-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.7rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+    .problem-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--primary);
+    }
+    .tag {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      background: var(--concept-bg);
+      color: var(--secondary);
+    }
+    .tag-adv {
+      background: #fffaf0;
+      color: #c05621;
+    }
+    details.solution {
+      margin-top: 0.9rem;
+      background: var(--sol-bg);
+      border-left: 4px solid var(--sol-border);
+      border-radius: 0 8px 8px 0;
+      padding: 0.85rem 1.15rem;
+    }
+    details.solution summary {
+      font-weight: 700;
+      color: #22543d;
+      cursor: pointer;
+      user-select: none;
+      padding: 0.2rem 0;
+    }
+    details.solution[open] summary {
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid #bbf7d0;
+    }
+    .formula-inline-box {
+      background: #ffffff;
+      border: 1px solid #bbf7d0;
+      border-radius: 6px;
+      padding: 0.65rem 0.95rem;
+      margin: 0.7rem 0;
+      overflow-x: auto;
+    }
+    figure {
+      margin: 1.2rem 0;
+      padding: 0.9rem;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-align: center;
+    }
+    figcaption {
+      margin-top: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: left;
+    }
+    svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 1.5rem 1rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+    @media (max-width: 680px) {
+      section { padding: 1.2rem 1.1rem; }
+      .problem-card { padding: 1rem 1.05rem; }
+      h1 { font-size: 1.52rem; }
+    }
+  </style>
+</head>
+<body class="tex2jax_process">
+
+<header>
+  <div class="container">
+    <span class="badge">PHẦN III: ĐIỆN HỌC &amp; TỪ HỌC • CHƯƠNG 16 (BÀI TẬP &amp; LỜI GIẢI)</span>
+    <h1>Bài tập &amp; Lời giải Chi tiết: Điện tích &amp; Điện trường Tĩnh</h1>
+    <p class="subtitle">Hệ thống câu hỏi định tính và 6 bài toán phân hóa từ cơ bản đến nâng cao về lượng tử hóa – bảo toàn điện tích, định luật Coulomb và cân bằng tĩnh điện, nguyên lý chồng chất cường độ điện trường, phân bố điện tích liên tục (vành tròn – đĩa tròn), lưỡng cực điện và chuyển động của electron trong điện trường đều.</p>
+  </div>
+</header>
+
+<div class="container">
+
+  <nav class="toc">
+    <h2>Mục lục Hệ thống Bài tập Chương 16</h2>
+    <ul>
+      <li><a href="#phan-a">Phần A: Câu hỏi Định tính &amp; Kiểm tra Bản chất Tĩnh điện (4 câu)</a></li>
+      <li><a href="#phan-b">Phần B: Bài tập Cơ bản &amp; Trung bình (Bài 16.1 – 16.4)</a></li>
+      <li><a href="#phan-c">Phần C: Bài tập Nâng cao &amp; Tích hợp Điện trường Liên tục (Bài 16.5 – 16.6)</a></li>
+    </ul>
+  </nav>
+
+  <!-- PHẦN A -->
+  <section id="phan-a">
+    <h2>Phần A: Câu hỏi Định tính &amp; Kiểm tra Bản chất Tĩnh điện</h2>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 16.1: Lượng tử hóa &amp; Bảo toàn Điện tích khi Tiếp xúc Hai Quả cầu Kim loại</span>
+        <span class="tag">Bảo toàn &amp; Lượng tử hóa</span>
+      </div>
+      <p>Hai quả cầu kim loại giống hệt nhau đặt trên giá cách điện mang điện tích ban đầu lần lượt là $q_1 = +6.4 \times 10^{-9}\text{ C}$ và $q_2 = -1.6 \times 10^{-9}\text{ C}$. Cho hai quả cầu chạm nhau rồi tách ra. Tính điện tích $q'$ của mỗi quả cầu sau khi tách và xác định số electron đã dịch chuyển từ quả cầu nào sang quả cầu nào ($e = 1.60 \times 10^{-19}\text{ C}$).</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <ul>
+          <li><strong>Điện tích mỗi quả cầu sau khi tách:</strong> Theo định luật bảo toàn điện tích và tính đối xứng của hai quả cầu giống nhau:
+          $$q' = \frac{q_1 + q_2}{2} = \frac{+6.4 \times 10^{-9} + (-1.6 \times 10^{-9})}{2} = +2.4 \times 10^{-9}\text{ C}$$</li>
+          <li><strong>Số electron dịch chuyển:</strong> Quả cầu 2 thay đổi điện tích từ $-1.6\text{ nC}$ thành $+2.4\text{ nC}$ (mất đi điện tích âm $\Delta q = -4.0 \times 10^{-9}\text{ C}$), nên có $N = \frac{|\Delta q|}{e} = \frac{4.0 \times 10^{-9}}{1.60 \times 10^{-19}} = 2.5 \times 10^{10}$ electron dịch chuyển <strong>từ quả cầu 2 sang quả cầu 1</strong>.</li>
+        </ul>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 16.2: Vị trí Triệt tiêu Điện trường của Hai Điện tích Trái dấu</span>
+        <span class="tag">Chồng chất Điện trường</span>
+      </div>
+      <p>Trên một đường thẳng có hai điện tích điểm $q_1 = +4q$ đặt tại $x = 0$ và $q_2 = -q$ đặt tại $x = d$ ($q > 0, d > 0$). Điểm $M$ trên trục $x$ mà tại đó cường độ điện trường tổng hợp $\vec{E}_M = \vec{0}$ nằm ở vùng nào: (a) bên trái $q_1$ ($x < 0$), (b) ở giữa hai điện tích ($0 < x < d$), hay (c) bên phải $q_2$ ($x > d$)? Giải thích.</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Đáp án đúng là (c): nằm trên trục $x$ ở bên phải $q_2$ ($x > d$, cụ thể tại $x = 2d$).</strong></p>
+        <p><strong>Giải thích:</strong> Để $\vec{E}_1 + \vec{E}_2 = \vec{0}$, hai vectơ $\vec{E}_1$ và $\vec{E}_2$ phải ngược chiều và bằng nhau về độ lớn. Trong khoảng giữa ($0 < x < d$), cả $\vec{E}_1$ (hướng ra xa $+4q$) và $\vec{E}_2$ (hướng vào $-q$) đều chỉ sang phải nên không thể triệt tiêu nhau. Ở hai bên ngoài, hai vectơ ngược chiều nhau, nhưng vì $|q_2| < |q_1|$, điểm triệt tiêu phải nằm gần điện tích có độ lớn nhỏ hơn ($q_2$), tức vùng $x > d$. Giải $\frac{4q}{x^2} = \frac{q}{(x-d)^2} \implies x = 2(x-d) \implies x = 2d$.</p>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 16.3: Đường sức Điện trường và Quỹ đạo của Hạt Mang điện</span>
+        <span class="tag">Đường sức Điện trường</span>
+      </div>
+      <p>Một hạt mang điện dương $q > 0$ được thả ra trong một điện trường tĩnh có đường sức cong. Quỹ đạo chuyển động của hạt có luôn trùng khít với đường sức điện trường đi qua vị trí ban đầu của nó không? Khi nào quỹ đạo trùng với đường sức?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Không luôn trùng khít.</strong></p>
+        <p><strong>Giải thích:</strong> Vectơ lực điện $\vec{F}_e = q\vec{E}$ quyết định phương của <em>vectơ gia tốc</em> $\vec{a}$ (tiếp tuyến với đường sức), chứ không quyết định trực tiếp phương của vectơ vận tốc $\vec{v}$. Nếu đường sức cong, gia tốc có thành phần pháp tuyến kéo hạt lệch khỏi tiếp tuyến của đường sức cong. Quỹ đạo chỉ trùng với đường sức khi đường sức là <strong>đường thẳng</strong> và hạt có vận tốc ban đầu bằng $0$ hoặc hướng dọc theo đường thẳng đó.</p>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 16.4: Trạng thái Cân bằng Bền và Không bền của Lưỡng cực Điện</span>
+        <span class="tag">Lưỡng cực Điện</span>
+      </div>
+      <p>Một lưỡng cực điện có mômen lưỡng cực $\vec{p}$ đặt trong điện trường đều $\vec{E}$. Hãy xác định góc $\theta$ giữa $\vec{p}$ và $\vec{E}$ ứng với trạng thái <strong>cân bằng bền</strong> và trạng thái <strong>cân bằng không bền</strong> của lưỡng cực, kèm theo giá trị thế năng $U$ tương ứng.</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <ul>
+          <li><strong>Cân bằng bền ($\theta = 0^\circ$, $\vec{p}$ cùng chiều $\vec{E}$):</strong> Mômen lực quay $\tau = pE\sin 0^\circ = 0$ và thế năng đạt giá trị cực tiểu $U_{\text{min}} = -pE$. Khi lệch nhẹ khỏi $\theta = 0^\circ$, mômen lực kéo lưỡng cực quay trở lại vị trí ban đầu.</li>
+          <li><strong>Cân bằng không bền ($\theta = 180^\circ$, $\vec{p}$ ngược chiều $\vec{E}$):</strong> Mômen lực $\tau = pE\sin 180^\circ = 0$ nhưng thế năng đạt giá trị cực đại $U_{\text{max}} = +pE$; chỉ cần một nhiễu loạn góc rất nhỏ, mômen lực sẽ quay lưỡng cực lật hẳn về hướng $\theta = 0^\circ$.</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <!-- PHẦN B -->
+  <section id="phan-b">
+    <h2>Phần B: Bài tập Cơ bản &amp; Trung bình</h2>
+
+    <!-- BÀI 16.1 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 16.1: Định luật Coulomb &amp; Cân bằng Tĩnh điện của Hai Quả cầu Treo</span>
+        <span class="tag">Định luật Coulomb</span>
+      </div>
+      <p>Hai quả cầu nhỏ giống nhau, mỗi quả có khối lượng $m = 2.00\text{ g}$ ($2.00 \times 10^{-3}\text{ kg}$) và mang cùng điện tích dương $q$, được treo từ cùng một điểm cố định bằng hai sợi dây mảnh cách điện dài bằng nhau $L = 0.500\text{ m}$. Ở trạng thái cân bằng, hai quả cầu đẩy nhau và mỗi dây treo hợp với phương thẳng đứng một góc $\theta = 15.0^\circ$. Lấy $g = 9.80\text{ m/s}^2$ và $k_e = 8.99 \times 10^9\text{ N}\cdot\text{m}^2/\text{C}^2$.</p>
+      <ol>
+        <li>Tính khoảng cách $r$ giữa tâm hai quả cầu và độ lớn lực đẩy tĩnh điện $F_e$ tác dụng lên mỗi quả cầu.</li>
+        <li>Tính độ lớn điện tích $q$ của mỗi quả cầu.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 16.1</summary>
+        <p><strong>1. Khoảng cách $r$ và lực đẩy tĩnh điện $F_e$:</strong></p>
+        <div class="formula-inline-box">
+          $$r = 2 L \sin\theta = 2(0.500)\sin 15.0^\circ \approx 0.2588\text{ m}$$
+          $$\tan\theta = \frac{F_e}{mg} \implies F_e = mg\tan\theta = (2.00 \times 10^{-3})(9.80)\tan 15.0^\circ \approx 5.252 \times 10^{-3}\text{ N}$$
+        </div>
+        <p><strong>2. Điện tích $q$ của mỗi quả cầu:</strong></p>
+        <div class="formula-inline-box">
+          $$F_e = k_e \frac{q^2}{r^2} \implies q = r\sqrt{\frac{F_e}{k_e}} = 0.2588 \sqrt{\frac{5.252 \times 10^{-3}}{8.99 \times 10^9}} \approx 1.98 \times 10^{-7}\text{ C} = 0.198\ \mu\text{C}$$
+        </div>
+      </details>
+    </div>
+
+    <!-- BÀI 16.2 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 16.2: Tổng hợp Vectơ Cường độ Điện trường tại Đỉnh Tam giác</span>
+        <span class="tag">Chồng chất Điện trường</span>
+      </div>
+      <p>Hai điện tích điểm $q_1 = +4.00\ \mu\text{C}$ và $q_2 = -4.00\ \mu\text{C}$ đặt tại hai đỉnh đáy của một tam giác đều cạnh $a = 0.300\text{ m}$ trên trục $x$: $q_1$ ở $(-0.150\text{ m}, 0)$ và $q_2$ ở $(+0.150\text{ m}, 0)$. Lấy $k_e = 8.99 \times 10^9\text{ N}\cdot\text{m}^2/\text{C}^2$.</p>
+      <ol>
+        <li>Tính độ lớn cường độ điện trường $E_1$ và $E_2$ do từng điện tích gây ra tại đỉnh thứ ba $P(0, +0.150\sqrt{3}\text{ m})$ của tam giác đều.</li>
+        <li>Xác định độ lớn và hướng của vectơ cường độ điện trường tổng hợp $\vec{E}_P$ tại đỉnh $P$.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 16.2</summary>
+        <p><strong>1. Độ lớn $E_1$ và $E_2$ tại đỉnh $P$:</strong></p>
+        <p>Khoảng cách từ $q_1$ và $q_2$ tới đỉnh $P$ đều bằng cạnh tam giác đều $r_1 = r_2 = a = 0.300\text{ m}$:</p>
+        <div class="formula-inline-box">
+          $$E_1 = E_2 = k_e \frac{|q|}{a^2} = (8.99 \times 10^9)\frac{4.00 \times 10^{-6}}{(0.300)^2} \approx 3.996 \times 10^5\text{ N/C}$$
+        </div>
+        <p><strong>2. Vectơ cường độ điện trường tổng hợp $\vec{E}_P$:</strong></p>
+        <p>Vectơ $\vec{E}_1$ hướng ra xa $q_1$ hợp với trục $+x$ góc $+60^\circ$; vectơ $\vec{E}_2$ hướng vào $q_2$ hợp với trục $+x$ góc $-60^\circ$. Theo tính đối xứng, các thành phần theo trục $y$ triệt tiêu nhau ($E_{1y} + E_{2y} = 0$), còn các thành phần theo trục $+x$ cộng lại:</p>
+        <div class="formula-inline-box">
+          $$E_{Px} = E_1\cos 60^\circ + E_2\cos 60^\circ = 2(3.996 \times 10^5)(0.500) \approx 4.00 \times 10^5\text{ N/C}$$
+          $$\vec{E}_P = (4.00 \times 10^5\text{ N/C})\,\hat{i} \quad (\text{hướng song song với trục }+x\text{, từ }q_1\text{ sang }q_2)$$
+        </div>
+      </details>
+    </div>
+
+    <!-- BÀI 16.3 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 16.3: Chuyển động Lệch của Electron giữa Hai Bản Tụ Phẳng</span>
+        <span class="tag">Hạt Mang điện trong Điện trường</span>
+      </div>
+      <p>Một electron ($m_e = 9.11 \times 10^{-31}\text{ kg}$, $q = -e = -1.60 \times 10^{-19}\text{ C}$) bay theo phương ngang dọc trục $+x$ với tốc độ ban đầu $v_0 = 2.00 \times 10^7\text{ m/s}$ vào chính giữa hai bản kim loại phẳng song song nằm ngang dài $L = 0.0800\text{ m}$ ($8.00\text{ cm}$). Giữa hai bản có điện trường đều hướng thẳng đứng xuống dưới (theo chiều $-y$) với độ lớn $E = 1.50 \times 10^4\text{ N/C}$. Bỏ qua trọng lực.</p>
+      <ol>
+        <li>Tính độ lớn và hướng của gia tốc $\vec{a}$ của electron khi ở trong vùng điện trường.</li>
+        <li>Tính độ lệch thẳng đứng $\Delta y$ và góc lệch $\alpha$ của vectơ vận tốc electron ngay khi vừa ra khỏi hai bản tụ.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 16.3</summary>
+        <p><strong>1. Gia tốc của electron:</strong></p>
+        <p>Vì electron mang điện tích âm ($q = -e < 0$) và $\vec{E}$ hướng xuống dưới ($-y$), lực điện $\vec{F}_e = -e\vec{E}$ hướng thẳng đứng <strong>lên trên ($+y$)</strong>:</p>
+        <div class="formula-inline-box">
+          $$a_y = \frac{e E}{m_e} = \frac{(1.60 \times 10^{-19})(1.50 \times 10^4)}{9.11 \times 10^{-31}} \approx 2.634 \times 10^{15}\text{ m/s}^2 \quad (\text{hướng lên trên})$$
+        </div>
+        <p><strong>2. Độ lệch $\Delta y$ và góc lệch $\alpha$ khi ra khỏi bản tụ:</strong></p>
+        <p>Thời gian electron bay hết chiều dài $L$ của bản tụ là $t = \frac{L}{v_0} = \frac{0.0800}{2.00 \times 10^7} = 4.00 \times 10^{-9}\text{ s}$:</p>
+        <div class="formula-inline-box">
+          $$\Delta y = \frac{1}{2} a_y t^2 = \frac{1}{2}(2.634 \times 10^{15})(4.00 \times 10^{-9})^2 \approx 0.0211\text{ m} = 2.11\text{ cm}$$
+          $$v_y = a_y t = (2.634 \times 10^{15})(4.00 \times 10^{-9}) \approx 1.054 \times 10^7\text{ m/s}$$
+          $$\tan\alpha = \frac{v_y}{v_0} = \frac{1.054 \times 10^7}{2.00 \times 10^7} = 0.527 \implies \alpha \approx 27.8^\circ$$
+        </div>
+      </details>
+    </div>
+
+    <!-- BÀI 16.4 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 16.4: Mômen Lực Quay &amp; Công Quay Lưỡng cực Điện</span>
+        <span class="tag">Lưỡng cực Điện</span>
+      </div>
+      <p>Một phân tử nước (coi như một lưỡng cực điện có độ lớn mômen lưỡng cực $p = 6.20 \times 10^{-30}\text{ C}\cdot\text{m}$) được đặt trong một điện trường đều có độ lớn $E = 5.00 \times 10^5\text{ N/C}$.</p>
+      <ol>
+        <li>Tính độ lớn mômen lực quay cực đại $\tau_{\text{max}}$ mà điện trường tác dụng lên phân tử.</li>
+        <li>Tính công tối thiểu $W_{\text{ext}}$ mà ngoại lực cần thực hiện để quay phân tử từ trạng thái cân bằng bền ($\theta_1 = 0^\circ$) sang vị trí ngược chiều điện trường ($\theta_2 = 180^\circ$).</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 16.4</summary>
+        <p><strong>1. Mômen lực quay cực đại:</strong></p>
+        <p>Đạt được khi $\theta = 90^\circ$ ($\sin 90^\circ = 1$):</p>
+        <div class="formula-inline-box">
+          $$\tau_{\text{max}} = p E = (6.20 \times 10^{-30})(5.00 \times 10^5) = 3.10 \times 10^{-24}\text{ N}\cdot\text{m}$$
+        </div>
+        <p><strong>2. Công tối thiểu của ngoại lực:</strong></p>
+        <div class="formula-inline-box">
+          $$W_{\text{ext}} = \Delta U = U(180^\circ) - U(0^\circ) = (-pE\cos 180^\circ) - (-pE\cos 0^\circ) = 2 p E = 6.20 \times 10^{-24}\text{ J}$$
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- PHẦN C -->
+  <section id="phan-c">
+    <h2>Phần C: Bài tập Nâng cao &amp; Tích hợp Điện trường Liên tục</h2>
+
+    <!-- BÀI 16.5 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 16.5: Điện trường trên Trục Vành Tròn Tích điện Đều &amp; Điểm Cực đại</span>
+        <span class="tag tag-adv">Nâng cao • Phân bố Điện tích Liên tục</span>
+      </div>
+      <p>Một vành tròn mảnh cách điện bán kính $R = 0.120\text{ m}$ mang điện tích dương $Q = +6.00\ \mu\text{C}$ phân bố đều dọc theo chu vi vành. Đặt vành trong mặt phẳng $yz$ với tâm trùng gốc tọa độ $O$. Lấy $k_e = 8.99 \times 10^9\text{ N}\cdot\text{m}^2/\text{C}^2$.</p>
+
+      <figure>
+        <svg viewBox="0 0 580 195" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vành tròn tích điện đều bán kính R và điểm khảo sát P trên trục x">
+          <!-- Ring (ellipse) -->
+          <ellipse cx="160" cy="98" rx="28" ry="68" fill="none" stroke="#c53030" stroke-width="3"/>
+          <line x1="160" y1="30" x2="160" y2="98" stroke="#475569" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <text x="142" y="65" font-size="12.5" font-weight="bold" fill="#9b2c2c">R</text>
+          <text x="146" y="114" font-size="12" font-weight="bold" fill="#1a365d">O</text>
+
+          <!-- Axis x -->
+          <line x1="115" y1="98" x2="515" y2="98" stroke="#1e293b" stroke-width="1.6"/>
+          <polygon points="518,98 509,94 509,102" fill="#1e293b"/>
+          <text x="524" y="102" font-size="12.5" font-weight="bold" fill="#1a365d">x</text>
+
+          <!-- Element dq and dE -->
+          <circle cx="160" cy="30" r="4.5" fill="#9b2c2c"/>
+          <text x="122" y="26" font-size="12" font-weight="bold" fill="#9b2c2c">dq</text>
+          <line x1="160" y1="30" x2="365" y2="98" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <text x="260" y="54" font-size="12" fill="#475569">r = √(x² + R²)</text>
+
+          <!-- Point P and net E -->
+          <circle cx="365" cy="98" r="5" fill="#1e3a8a"/>
+          <text x="360" y="118" font-size="12.5" font-weight="bold" fill="#1a365d">P (x)</text>
+          <line x1="365" y1="98" x2="455" y2="98" stroke="#2b6cb0" stroke-width="2.6"/>
+          <polygon points="458,98 448,93 448,103" fill="#2b6cb0"/>
+          <text x="412" y="88" font-size="12.5" font-weight="bold" fill="#1e3a8a">E_x</text>
+        </svg>
+        <figcaption><strong>Hình 16.5:</strong> Điện trường trên trục đối xứng của vành tròn tích điện đều: các thành phần vuông góc trục $x$ triệt tiêu từng đôi một, chỉ còn tổng hợp dọc trục $x$.</figcaption>
+      </figure>
+
+      <ol>
+        <li>Tính độ lớn cường độ điện trường $E_x$ tại điểm $P$ trên trục vành cách tâm một đoạn $x = 0.160\text{ m}$.</li>
+        <li>Tìm tọa độ $x_{\text{max}} > 0$ trên trục vành mà tại đó cường độ điện trường $E_x$ đạt giá trị cực đại, và tính giá trị cực đại $E_{\text{max}}$ đó.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 16.5</summary>
+        <p><strong>1. Cường độ điện trường tại $x = 0.160\text{ m}$:</strong></p>
+        <div class="formula-inline-box">
+          $$E_x = \frac{k_e Q x}{(x^2 + R^2)^{3/2}} = \frac{(8.99 \times 10^9)(6.00 \times 10^{-6})(0.160)}{\big((0.160)^2 + (0.120)^2\big)^{3/2}} = \frac{8630.4}{(0.0400)^{3/2}} = \frac{8630.4}{0.00800} \approx 1.079 \times 10^6\text{ N/C}$$
+        </div>
+        <p><strong>2. Tọa độ cực đại $x_{\text{max}}$ và giá trị $E_{\text{max}}$:</strong></p>
+        <p>Lấy đạo hàm $\frac{dE_x}{dx} = 0$:
+        $$\frac{d}{dx}\left[x(x^2 + R^2)^{-3/2}\right] = (x^2 + R^2)^{-3/2} - 3x^2(x^2 + R^2)^{-5/2} = 0 \implies R^2 - 2x^2 = 0 \implies x_{\text{max}} = \frac{R}{\sqrt{2}}$$</p>
+        <div class="formula-inline-box">
+          $$x_{\text{max}} = \frac{0.120}{\sqrt{2}} \approx 0.0849\text{ m} = 8.49\text{ cm}$$
+          $$E_{\text{max}} = \frac{2 k_e Q}{3\sqrt{3}\,R^2} = \frac{2(8.99 \times 10^9)(6.00 \times 10^{-6})}{3\sqrt{3}(0.120)^2} \approx 1.44 \times 10^6\text{ N/C}$$
+        </div>
+      </details>
+    </div>
+
+    <!-- BÀI 16.6 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 16.6: Điện trường trên Trục Đĩa Tròn Tích điện Đều &amp; Gần đúng Mặt phẳng Vô hạn</span>
+        <span class="tag tag-adv">Nâng cao • Tích phân Điện trường</span>
+      </div>
+      <p>Một đĩa tròn mỏng cách điện bán kính $R = 0.250\text{ m}$ mang mật độ điện mặt đều $\sigma = +8.85 \times 10^{-6}\text{ C/m}^2$ ($\varepsilon_0 = 8.85 \times 10^{-12}\text{ C}^2/(\text{N}\cdot\text{m}^2)$).</p>
+      <ol>
+        <li>Tính cường độ điện trường $E_x$ tại điểm $M$ nằm trên trục đĩa cách tâm một đoạn $x = 0.0250\text{ m}$ ($2.50\text{ cm}$) và tại điểm $N$ cách tâm $x = 0.250\text{ m}$ ($25.0\text{ cm}$).</li>
+        <li>So sánh hai kết quả trên với điện trường của một mặt phẳng vô hạn có cùng mật độ điện mặt $\sigma$ ($E_\infty = \frac{\sigma}{2\varepsilon_0}$), từ đó nêu điều kiện gần đúng điện trường đều của đĩa tròn.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 16.6</summary>
+        <p><strong>1. Điện trường tại $x = 0.0250\text{ m}$ và $x = 0.250\text{ m}$:</strong></p>
+        <p>Trước hết, $\frac{\sigma}{2\varepsilon_0} = \frac{8.85 \times 10^{-6}}{2(8.85 \times 10^{-12})} = 5.00 \times 10^5\text{ N/C}$. Áp dụng công thức đĩa tròn $E_x = \frac{\sigma}{2\varepsilon_0}\left(1 - \frac{x}{\sqrt{x^2 + R^2}}\right)$:</p>
+        <div class="formula-inline-box">
+          $$\text{Tại } x = 0.0250\text{ m } (x = 0.1R): \quad E_M = (5.00 \times 10^5)\left(1 - \frac{0.1}{\sqrt{0.01 + 1}}\right) = (5.00 \times 10^5)(1 - 0.0995) \approx 4.50 \times 10^5\text{ N/C}$$
+          $$\text{Tại } x = 0.250\text{ m } (x = R): \quad E_N = (5.00 \times 10^5)\left(1 - \frac{1}{\sqrt{2}}\right) = (5.00 \times 10^5)(0.2929) \approx 1.46 \times 10^5\text{ N/C}$$
+        </div>
+        <p><strong>2. So sánh với mặt phẳng vô hạn ($E_\infty = 5.00 \times 10^5\text{ N/C}$):</strong></p>
+        <p>Ở rất gần tâm đĩa ($x = 0.1R$), cường độ điện trường $E_M$ đạt $90.0\%$ giá trị của mặt phẳng vô hạn ($E_\infty$), nên có thể coi gần đúng là điện trường đều khi $x \ll R$. Khi ra xa tới khoảng cách bằng bán kính ($x = R$), hiệu ứng biên làm điện trường giảm chỉ còn $29.3\%$ giá trị $E_\infty$.</p>
+      </details>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Phần III, Chương 16 (Bài tập &amp; Lời giải)
+</footer>
+
+</body>
+</html>

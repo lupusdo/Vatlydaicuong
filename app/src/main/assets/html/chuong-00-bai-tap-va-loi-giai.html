@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chương 00 (Phần 2): Bài tập &amp; Lời giải Chi tiết — Công cụ Toán học cho Vật lý</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlClass: 'tex2jax_ignore',
+        processHtmlClass: 'tex2jax_process'
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --primary: #1a365d;
+      --secondary: #2b6cb0;
+      --accent: #dd6b20;
+      --green: #2f855a;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --sol-bg: #f0fdf4;
+      --sol-border: #38a169;
+      --concept-bg: #ebf8ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.72;
+      color: var(--text);
+      background-color: var(--bg);
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: linear-gradient(135deg, #0f294a, #2b6cb0);
+      color: #fff;
+      padding: 2.1rem 1.5rem;
+      border-bottom: 4px solid var(--accent);
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 1.2rem 1.2rem 3rem;
+    }
+    header .container { padding: 0; }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.6rem;
+    }
+    h1 {
+      margin: 0.2rem 0 0.6rem;
+      font-size: 1.9rem;
+      line-height: 1.3;
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 1.02rem;
+      opacity: 0.92;
+    }
+    nav.toc {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.4rem;
+      margin: 1.4rem 0 2rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    nav.toc h2 {
+      margin: 0 0 0.6rem;
+      font-size: 1.08rem;
+      color: var(--primary);
+      border: none;
+      padding: 0;
+    }
+    nav.toc ul {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+    nav.toc li { margin-bottom: 0.35rem; }
+    nav.toc a {
+      color: var(--secondary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav.toc a:hover { text-decoration: underline; }
+    section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.6rem 1.8rem;
+      margin-bottom: 1.6rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    h2 {
+      color: var(--primary);
+      font-size: 1.4rem;
+      margin-top: 0;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    .problem-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 1.25rem 1.4rem;
+      margin: 1.3rem 0;
+      background: #ffffff;
+    }
+    .problem-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.7rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+    .problem-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--primary);
+    }
+    .tag {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      background: var(--concept-bg);
+      color: var(--secondary);
+    }
+    .tag-adv {
+      background: #fffaf0;
+      color: #c05621;
+    }
+    details.solution {
+      margin-top: 0.9rem;
+      background: var(--sol-bg);
+      border-left: 4px solid var(--sol-border);
+      border-radius: 0 8px 8px 0;
+      padding: 0.85rem 1.15rem;
+    }
+    details.solution summary {
+      font-weight: 700;
+      color: #22543d;
+      cursor: pointer;
+      user-select: none;
+      padding: 0.2rem 0;
+    }
+    details.solution[open] summary {
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid #bbf7d0;
+    }
+    .formula-inline-box {
+      background: #ffffff;
+      border: 1px solid #bbf7d0;
+      border-radius: 6px;
+      padding: 0.65rem 0.95rem;
+      margin: 0.7rem 0;
+      overflow-x: auto;
+    }
+    figure {
+      margin: 1.2rem 0;
+      padding: 0.9rem;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-align: center;
+    }
+    figcaption {
+      margin-top: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: left;
+    }
+    svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 1.5rem 1rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+    @media (max-width: 680px) {
+      section { padding: 1.2rem 1.1rem; }
+      .problem-card { padding: 1rem 1.05rem; }
+      h1 { font-size: 1.52rem; }
+    }
+  </style>
+</head>
+<body class="tex2jax_process">
+
+<header>
+  <div class="container">
+    <span class="badge">PHẦN MỞ ĐẦU: NỀN TẢNG NGÔN NGỮ TOÁN LÝ • CHƯƠNG 00 (BÀI TẬP &amp; LỜI GIẢI)</span>
+    <h1>Bài tập &amp; Lời giải Chi tiết: Công cụ Toán học cho Vật lý</h1>
+    <p class="subtitle">Hệ thống câu hỏi kiểm tra tư duy thứ nguyên – vectơ và 6 bài toán rèn luyện kỹ năng tính toán cốt lõi (phân tích thứ nguyên, đại số vectơ 3D, vi tích phân vật lý, xấp xỉ Taylor và tọa độ cực).</p>
+  </div>
+</header>
+
+<div class="container">
+
+  <nav class="toc">
+    <h2>Mục lục Hệ thống Bài tập Chương 00</h2>
+    <ul>
+      <li><a href="#phan-a">Phần A: Câu hỏi Định tính &amp; Kiểm tra Tư duy Toán Lý (4 câu)</a></li>
+      <li><a href="#phan-b">Phần B: Bài tập Rèn luyện Cơ bản &amp; Trung bình (Bài 0.1 – 0.4)</a></li>
+      <li><a href="#phan-c">Phần C: Bài tập Nâng cao &amp; Ứng dụng Tổng hợp (Bài 0.5 – 0.6)</a></li>
+    </ul>
+  </nav>
+
+  <!-- PHẦN A -->
+  <section id="phan-a">
+    <h2>Phần A: Câu hỏi Định tính &amp; Kiểm tra Tư duy Toán Lý</h2>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 0.1: Hạn chế của Phân tích Thứ nguyên</span>
+        <span class="tag">Thứ nguyên</span>
+      </div>
+      <p>Một sinh viên suy ra công thức động năng của một vật khối lượng $m$ chuyển động với tốc độ $v$ là $K = \frac{1}{3}mv^2$, trong khi công thức đúng là $K = \frac{1}{2}mv^2$. Liệu phương pháp <strong>phân tích thứ nguyên</strong> có phát hiện được lỗi sai ở hệ số $\frac{1}{3}$ hay không? Tại sao?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Kết luận: Không.</strong> Phân tích thứ nguyên không thể phát hiện lỗi sai ở các hằng số số học thuần túy (không thứ nguyên).</p>
+        <p><strong>Giải thích:</strong> Cả $\frac{1}{3}$ và $\frac{1}{2}$ đều là số thực không thứ nguyên ($[1]$). Do đó, cả hai biểu thức đều có cùng thứ nguyên năng lượng: $[K] = [m][v]^2 = \mathsf{M}\cdot\mathsf{L}^2\cdot\mathsf{T}^{-2}$. Phân tích thứ nguyên là <em>điều kiện cần</em> để một công thức vật lý đúng, nhưng không phải điều kiện đủ để xác định các hệ số số học (như $\frac{1}{2}, 2\pi, \sqrt{2}$).</p>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 0.2: Đối số không thứ nguyên của hàm siêu việt</span>
+        <span class="tag">Hàm số Vật lý</span>
+      </div>
+      <p>Trong phương trình dao động tắt dần $x(t) = A e^{-\beta t}\cos(\omega t + \varphi)$, nếu thời gian $t$ đo bằng giây ($\text{s}$), hãy xác định đơn vị SI và thứ nguyên của các tham số $A$, $\beta$, $\omega$ và $\varphi$.</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p>Vì đối số của hàm mũ $e^{(\dots)}$ và hàm lượng giác $\cos(\dots)$ bắt buộc phải <strong>không thứ nguyên</strong> ($[1]$):</p>
+        <ul>
+          <li><strong>Biên độ $A$:</strong> Vì $e^{-\beta t}\cos(\omega t + \varphi)$ không thứ nguyên nên $[A] = [x] = \mathsf{L}$, đơn vị SI là <strong>mét ($\text{m}$)</strong>.</li>
+          <li><strong>Hệ số tắt dần $\beta$:</strong> $[\beta t] = 1 \implies [\beta] = \mathsf{T}^{-1}$, đơn vị SI là $\text{s}^{-1}$ (hoặc $\text{Hz}$).</li>
+          <li><strong>Tần số góc $\omega$:</strong> $[\omega t] = 1 \implies [\omega] = \mathsf{T}^{-1}$, đơn vị SI chuẩn trong vật lý là <strong>$\text{rad/s}$</strong> (radian là đơn vị góc bổ sung không thứ nguyên).</li>
+          <li><strong>Pha ban đầu $\varphi$:</strong> Không thứ nguyên ($[1]$), đơn vị SI là <strong>radian ($\text{rad}$)</strong>.</li>
+        </ul>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 0.3: Phân biệt phép chia vectơ và tích vectơ</span>
+        <span class="tag">Đại số Vectơ</span>
+      </div>
+      <p>Cho ba vectơ khác không $\vec{A}, \vec{B}, \vec{C}$ thỏa mãn $\vec{A}\cdot\vec{B} = \vec{A}\cdot\vec{C}$. Có thể suy ra $\vec{B} = \vec{C}$ hay không? Hãy đưa ra phản ví dụ hình học cụ thể.</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Kết luận: Không thể suy ra $\vec{B} = \vec{C}$.</strong> Không tồn tại phép chia cho một vectơ.</p>
+        <p><strong>Phản ví dụ:</strong> Từ $\vec{A}\cdot\vec{B} = \vec{A}\cdot\vec{C} \iff \vec{A}\cdot(\vec{B} - \vec{C}) = 0$. Điều này chỉ đòi hỏi vectơ hiệu $(\vec{B} - \vec{C})$ <em>vuông góc</em> với $\vec{A}$, chứ không bắt buộc $\vec{B} - \vec{C} = \vec{0}$. Ví dụ: $\vec{A} = \hat{i}$, $\vec{B} = 2\hat{i} + 3\hat{j}$, $\vec{C} = 2\hat{i} - 5\hat{k}$ đều cho $\vec{A}\cdot\vec{B} = \vec{A}\cdot\vec{C} = 2$, nhưng $\vec{B} \ne \vec{C}$.</p>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 0.4: Sai lầm phổ biến khi dùng đơn vị độ trong vi tích phân</span>
+        <span class="tag">Giải tích &amp; Đơn vị</span>
+      </div>
+      <p>Một góc lệch nhỏ của con lắc là $\theta = 3.0^\circ$. Nếu tính nhanh $\sin 3.0^\circ \approx 3.0$, kết quả bị sai lệch bao nhiêu lần so với giá trị đúng, và phải sửa thế nào?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p>Công thức xấp xỉ góc nhỏ $\sin\theta \approx \theta$ chỉ áp dụng khi $\theta$ đo bằng <strong>radian</strong>. Nếu thay trực tiếp $3.0^\circ$, kết quả sẽ lớn gấp $\frac{180}{\pi} \approx 57.3$ lần giá trị thực!</p>
+        <p><strong>Cách tính đúng:</strong> Đổi sang radian trước: $\theta = 3.0^\circ \times \frac{\pi}{180^\circ} \approx 0.05236\text{ rad} \implies \sin 3.0^\circ \approx 0.0524$ (giá trị bấm máy chính xác là $0.05234$, sai số dưới $0.05\%$).</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- PHẦN B -->
+  <section id="phan-b">
+    <h2>Phần B: Bài tập Rèn luyện Cơ bản &amp; Trung bình</h2>
+
+    <!-- BÀI 0.1 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 0.1: Suy luận công thức Vật lý bằng Phân tích Thứ nguyên</span>
+        <span class="tag">Phân tích Thứ nguyên</span>
+      </div>
+      <p>Tốc độ truyền sóng ngang $v$ trên một sợi dây căng phụ thuộc vào lực căng dây $F$ (đơn vị Newton, $1\text{ N} = 1\text{ kg}\cdot\text{m/s}^2$) và mật độ khối lượng dài $\mu$ của dây (khối lượng trên một đơn vị chiều dài, đơn vị $\text{kg/m}$). Giả sử công thức có dạng:</p>
+      <p>$$v = C \cdot F^a \mu^b$$</p>
+      <p>trong đó $C$ là hằng số không thứ nguyên. Hãy tìm các số mũ $a$ và $b$ bằng phương pháp phân tích thứ nguyên.</p>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 0.1</summary>
+        <p><strong>Bước 1: Xác định thứ nguyên của từng đại lượng:</strong></p>
+        <ul>
+          <li>Tốc độ sóng: $[v] = \mathsf{L}\cdot\mathsf{T}^{-1}$</li>
+          <li>Lực căng dây: $[F] = \mathsf{M}\cdot\mathsf{L}\cdot\mathsf{T}^{-2}$</li>
+          <li>Mật độ khối lượng dài: $[\mu] = \mathsf{M}\cdot\mathsf{L}^{-1}$</li>
+        </ul>
+        <p><strong>Bước 2: Cân bằng thứ nguyên hai vế:</strong></p>
+        <div class="formula-inline-box">
+          $$\mathsf{L}^1 \mathsf{T}^{-1} = (\mathsf{M}\cdot\mathsf{L}\cdot\mathsf{T}^{-2})^a (\mathsf{M}\cdot\mathsf{L}^{-1})^b = \mathsf{M}^{a+b}\,\mathsf{L}^{a-b}\,\mathsf{T}^{-2a}$$
+        </div>
+        <p>Đồng nhất số mũ của từng thứ nguyên cơ bản $\mathsf{M}, \mathsf{L}, \mathsf{T}$:</p>
+        <ul>
+          <li>Theo $\mathsf{T}$: $-2a = -1 \implies a = \frac{1}{2}$</li>
+          <li>Theo $\mathsf{M}$: $a + b = 0 \implies b = -a = -\frac{1}{2}$</li>
+          <li>Kiểm tra lại theo $\mathsf{L}$: $a - b = \frac{1}{2} - \left(-\frac{1}{2}\right) = 1$ (hoàn toàn khớp với vế trái).</li>
+        </ul>
+        <p><strong>Kết luận:</strong> Công thức có dạng $v = C\sqrt{\frac{F}{\mu}}$ (trong Chương 16 về Sóng cơ, ta sẽ chứng minh được $C = 1$).</p>
+      </details>
+    </div>
+
+    <!-- BÀI 0.2 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 0.2: Tích vô hướng, Tích có hướng và Diện tích Hình bình hành 3D</span>
+        <span class="tag">Đại số Vectơ 3D</span>
+      </div>
+      <p>Cho hai vectơ trong không gian $Oxyz$: $\vec{A} = 2.0\,\hat{i} - 3.0\,\hat{j} + 1.0\,\hat{k}$ và $\vec{B} = 1.0\,\hat{i} + 2.0\,\hat{j} - 2.0\,\hat{k}$.</p>
+      <ol>
+        <li>Tính độ lớn $A$, $B$ và tích vô hướng $\vec{A}\cdot\vec{B}$.</li>
+        <li>Tính góc $\theta$ hợp bởi hai vectơ $\vec{A}$ và $\vec{B}$ (theo đơn vị độ).</li>
+        <li>Tính tích có hướng $\vec{C} = \vec{A} \times \vec{B}$ và kiểm tra trực tiếp rằng $\vec{C}$ vuông góc với cả $\vec{A}$ và $\vec{B}$.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 0.2</summary>
+        <p><strong>1. Độ lớn và Tích vô hướng:</strong></p>
+        <ul>
+          <li>$A = \sqrt{2.0^2 + (-3.0)^2 + 1.0^2} = \sqrt{4 + 9 + 1} = \sqrt{14} \approx 3.742$</li>
+          <li>$B = \sqrt{1.0^2 + 2.0^2 + (-2.0)^2} = \sqrt{1 + 4 + 4} = \sqrt{9} = 3.00$</li>
+          <li>$\vec{A}\cdot\vec{B} = (2.0)(1.0) + (-3.0)(2.0) + (1.0)(-2.0) = 2.0 - 6.0 - 2.0 = -6.0$</li>
+        </ul>
+        <p><strong>2. Góc $\theta$ giữa $\vec{A}$ và $\vec{B}$:</strong></p>
+        <div class="formula-inline-box">
+          $$\cos\theta = \frac{\vec{A}\cdot\vec{B}}{AB} = \frac{-6.0}{3.0\sqrt{14}} = -\frac{2}{\sqrt{14}} \approx -0.5345 \implies \theta = \arccos(-0.5345) \approx 122.3^\circ$$
+        </div>
+        <p><strong>3. Tích có hướng $\vec{C} = \vec{A} \times \vec{B}$:</strong></p>
+        <div class="formula-inline-box">
+          $$\vec{C} = \begin{vmatrix} \hat{i} & \hat{j} & \hat{k} \\ 2 & -3 & 1 \\ 1 & 2 & -2 \end{vmatrix} = [(-3)(-2) - (1)(2)]\,\hat{i} + [(1)(1) - (2)(-2)]\,\hat{j} + [(2)(2) - (-3)(1)]\,\hat{k} = 4.0\,\hat{i} + 5.0\,\hat{j} + 7.0\,\hat{k}$$
+        </div>
+        <p><strong>Kiểm tra tính vuông góc:</strong></p>
+        <ul>
+          <li>$\vec{C}\cdot\vec{A} = (4)(2) + (5)(-3) + (7)(1) = 8 - 15 + 7 = 0 \implies \vec{C} \perp \vec{A}$.</li>
+          <li>$\vec{C}\cdot\vec{B} = (4)(1) + (5)(2) + (7)(-2) = 4 + 10 - 14 = 0 \implies \vec{C} \perp \vec{B}$.</li>
+        </ul>
+      </details>
+    </div>
+
+    <!-- BÀI 0.3 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 0.3: Khai triển Nhị thức &amp; Xấp xỉ Taylor trong Vật lý Hiện đại</span>
+        <span class="tag">Xấp xỉ Taylor</span>
+      </div>
+      <p>Trong Thuyết tương đối hẹp (Chương 28), động năng của một hạt có khối lượng nghỉ $m_0$ chuyển động với tốc độ $v$ được cho bởi công thức chính xác:</p>
+      <p>$$K = m_0 c^2 \left(\frac{1}{\sqrt{1 - v^2/c^2}} - 1\right)$$</p>
+      <p>Sử dụng khai triển nhị thức $(1 + x)^n \approx 1 + nx$ khi $|x| \ll 1$, hãy chứng minh rằng ở giới hạn tốc độ thấp ($v \ll c$), công thức trên quy về đúng biểu thức động năng cổ điển Newton $K \approx \frac{1}{2}m_0 v^2$.</p>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 0.3</summary>
+        <p>Đặt $x = -\frac{v^2}{c^2}$ và $n = -\frac{1}{2}$. Khi $v \ll c$, ta có $|x| = \frac{v^2}{c^2} \ll 1$.</p>
+        <p>Áp dụng khai triển nhị thức bậc nhất $(1 + x)^n \approx 1 + nx$:</p>
+        <div class="formula-inline-box">
+          $$\frac{1}{\sqrt{1 - v^2/c^2}} = \left(1 - \frac{v^2}{c^2}\right)^{-1/2} \approx 1 + \left(-\frac{1}{2}\right)\left(-\frac{v^2}{c^2}\right) = 1 + \frac{v^2}{2c^2}$$
+        </div>
+        <p>Thay vào biểu thức động năng tương đối tính:</p>
+        <div class="formula-inline-box">
+          $$K \approx m_0 c^2 \left[\left(1 + \frac{v^2}{2c^2}\right) - 1\right] = m_0 c^2 \left(\frac{v^2}{2c^2}\right) = \frac{1}{2}m_0 v^2 \quad (\text{đpcm})$$
+        </div>
+      </details>
+    </div>
+
+    <!-- BÀI 0.4 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 0.4: Đạo hàm Riêng &amp; Tìm Vectơ Lực từ Hàm Thế năng 3D</span>
+        <span class="tag">Vi phân Nhiều biến</span>
+      </div>
+      <p>Một hạt chuyển động trong trường lực bảo toàn có hàm thế năng phụ thuộc tọa độ $(x, y, z)$ theo quy luật (đơn vị Jun): $U(x, y, z) = 3x^2 y - 4yz^3 + 5x$.</p>
+      <ol>
+        <li>Xác định biểu thức vectơ lực tác dụng lên hạt $\vec{F}(x, y, z) = -\left(\frac{\partial U}{\partial x}\hat{i} + \frac{\partial U}{\partial y}\hat{j} + \frac{\partial U}{\partial z}\hat{k}\right)$.</li>
+        <li>Tính vectơ lực và độ lớn lực tại điểm $M(1.0, -2.0, 1.0)\text{ m}$.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 0.4</summary>
+        <p><strong>1. Tính các đạo hàm riêng bậc nhất:</strong></p>
+        <ul>
+          <li>Coi $y, z$ là hằng số: $\frac{\partial U}{\partial x} = 6xy + 5$</li>
+          <li>Coi $x, z$ là hằng số: $\frac{\partial U}{\partial y} = 3x^2 - 4z^3$</li>
+          <li>Coi $x, y$ là hằng số: $\frac{\partial U}{\partial z} = -12yz^2$</li>
+        </ul>
+        <p>Suy ra vectơ lực bảo toàn:</p>
+        <div class="formula-inline-box">
+          $$\vec{F}(x, y, z) = -(6xy + 5)\,\hat{i} - (3x^2 - 4z^3)\,\hat{j} + 12yz^2\,\hat{k}\quad (\text{N})$$
+        </div>
+        <p><strong>2. Giá trị tại $M(1.0, -2.0, 1.0)$:</strong></p>
+        <ul>
+          <li>$F_x = -[6(1)(-2) + 5] = -(-7) = +7.0\text{ N}$</li>
+          <li>$F_y = -[3(1)^2 - 4(1)^3] = -(-1) = +1.0\text{ N}$</li>
+          <li>$F_z = 12(-2)(1)^2 = -24.0\text{ N}$</li>
+          <li>Vậy $\vec{F}(M) = 7.0\,\hat{i} + 1.0\,\hat{j} - 24.0\,\hat{k}\text{ (N)}$, độ lớn $F = \sqrt{7^2 + 1^2 + (-24)^2} = \sqrt{626} \approx 25.0\text{ N}$.</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <!-- PHẦN C -->
+  <section id="phan-c">
+    <h2>Phần C: Bài tập Nâng cao &amp; Ứng dụng Tổng hợp</h2>
+
+    <!-- BÀI 0.5 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 0.5: Tích phân Cộng dồn Phần tử Vi phân — Điện trường Trục Vòng dây</span>
+        <span class="tag tag-adv">Nâng cao • Thiết lập Tích phân</span>
+      </div>
+      <p>Một vòng dây mảnh tròn bán kính $R$ tích điện đều với tổng điện tích dương $Q$. Tại một điểm $P$ nằm trên trục đối xứng của vòng dây cách tâm $O$ một khoảng $x$, mỗi phần tử điện tích nhỏ $dq$ gây ra thành phần điện trường dọc theo trục $Ox$ là:</p>
+      <p>$$dE_x = \frac{1}{4\pi\varepsilon_0}\frac{dq}{r^2}\cos\alpha$$</p>
+      <p>trong đó $r = \sqrt{x^2 + R^2}$ và $\cos\alpha = \frac{x}{\sqrt{x^2 + R^2}}$.</p>
+      <ol>
+        <li>Thực hiện phép lấy tích phân trên toàn bộ vòng dây để tìm biểu thức điện trường toàn phần $E_x(x)$.</li>
+        <li>Dùng khai triển nhị thức kiểm tra giới hạn khi điểm $P$ ở rất xa vòng dây ($x \gg R$). Kết quả thu được giống trường của vật thể nào?</li>
+      </ol>
+
+      <figure>
+        <svg viewBox="0 0 640 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ tích phân phần tử vi phân trên vòng dây tròn">
+          <defs>
+            <marker id="e-ax" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+            </marker>
+            <marker id="e-vec" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#dd6b20"/>
+            </marker>
+          </defs>
+          <!-- Axis -->
+          <line x1="80" y1="115" x2="580" y2="115" stroke="#475569" stroke-width="2" marker-end="url(#e-ax)"/>
+          <text x="586" y="120" font-size="14" font-weight="bold" fill="#334155">x</text>
+
+          <!-- Ring in perspective -->
+          <ellipse cx="160" cy="115" rx="28" ry="78" fill="none" stroke="#2b6cb0" stroke-width="3"/>
+          <circle cx="160" cy="115" r="3.5" fill="#1a365d"/>
+          <text x="142" y="132" font-size="13" font-weight="bold" fill="#1a365d">O</text>
+
+          <!-- Radius R & element dq -->
+          <line x1="160" y1="115" x2="160" y2="37" stroke="#2f855a" stroke-width="2"/>
+          <text x="142" y="80" font-size="13" font-weight="bold" fill="#22543d">R</text>
+          <circle cx="160" cy="37" r="5" fill="#dd6b20"/>
+          <text x="148" y="25" font-size="13" font-weight="bold" fill="#c05621">dq</text>
+
+          <!-- Distance r to P -->
+          <line x1="160" y1="37" x2="430" y2="115" stroke="#64748b" stroke-width="1.8" stroke-dasharray="5,4"/>
+          <text x="295" y="66" font-size="13" font-weight="bold" fill="#334155">r = √(x² + R²)</text>
+          <text x="285" y="132" font-size="13" font-weight="bold" fill="#334155">x</text>
+
+          <!-- Field dE at P -->
+          <circle cx="430" cy="115" r="4.5" fill="#1a365d"/>
+          <text x="424" y="136" font-size="13" font-weight="bold" fill="#1a365d">P</text>
+          <line x1="430" y1="115" x2="545" y2="148" stroke="#dd6b20" stroke-width="2.4" marker-end="url(#e-vec)"/>
+          <line x1="430" y1="115" x2="545" y2="115" stroke="#2b6cb0" stroke-width="2.6" marker-end="url(#e-ax)"/>
+          <line x1="545" y1="115" x2="545" y2="148" stroke="#94a3b8" stroke-dasharray="3,3"/>
+          <text x="470" y="128" font-size="12.5" font-weight="bold" fill="#c05621">α</text>
+          <text x="505" y="105" font-size="13" font-weight="bold" fill="#1a365d">dEₓ = dE cosα</text>
+          <text x="532" y="165" font-size="13" font-weight="bold" fill="#c05621">dE</text>
+        </svg>
+        <figcaption><strong>Hình 0.3:</strong> Minh họa kỹ thuật tích phân vật lý: khi lấy tích phân quanh vòng dây, các biến hình học $x$ và $R$ giữ không đổi, chỉ có phần tử $dq$ chạy hết chu vi vòng dây.</figcaption>
+      </figure>
+
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 0.5</summary>
+        <p><strong>1. Lấy tích phân trên toàn bộ vòng dây:</strong></p>
+        <p>Nhận xét quan trọng: Khi phần tử $dq$ chạy quanh vòng dây, khoảng cách $x$ và bán kính $R$ hoàn toàn <strong>không đổi</strong>. Do đó toàn bộ cụm $\frac{x}{(x^2 + R^2)^{3/2}}$ là hằng số đối với biến tích phân $dq$ và được đưa ra ngoài dấu tích phân:</p>
+        <div class="formula-inline-box">
+          $$E_x(x) = \int_{\text{vòng}} dE_x = \int_{\text{vòng}} \frac{1}{4\pi\varepsilon_0}\frac{x}{(x^2 + R^2)^{3/2}}\,dq = \frac{1}{4\pi\varepsilon_0}\frac{x}{(x^2 + R^2)^{3/2}}\int_{\text{vòng}} dq = \frac{1}{4\pi\varepsilon_0}\frac{Qx}{(x^2 + R^2)^{3/2}}$$
+        </div>
+        <p><strong>2. Giới hạn ở khoảng cách rất xa ($x \gg R$):</strong></p>
+        <p>Viết lại mẫu số: $(x^2 + R^2)^{3/2} = x^3 \left(1 + \frac{R^2}{x^2}\right)^{3/2}$. Khi $x \gg R$, $\frac{R^2}{x^2} \ll 1$, nên $\left(1 + \frac{R^2}{x^2}\right)^{-3/2} \approx 1 - \frac{3R^2}{2x^2} \approx 1$:</p>
+        <div class="formula-inline-box">
+          $$E_x(x) \approx \frac{1}{4\pi\varepsilon_0}\frac{Qx}{x^3} = \frac{1}{4\pi\varepsilon_0}\frac{Q}{x^2}$$
+        </div>
+        <p><strong>Ý nghĩa vật lý:</strong> Ở khoảng cách rất xa kích thước vòng dây, điện trường của vòng dây quy về đúng định luật Coulomb của một <strong>điện tích điểm $Q$</strong> đặt tại tâm $O$.</p>
+      </details>
+    </div>
+
+    <!-- BÀI 0.6 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 0.6: Chuyển đổi Tọa độ Cực $(r, \theta)$ &amp; Đạo hàm Vectơ Đơn vị Quay</span>
+        <span class="tag tag-adv">Nâng cao • Hệ tọa độ Cực</span>
+      </div>
+      <p>Trong mặt phẳng $Oxy$, vị trí của chất điểm chuyển động tròn bán kính $R$ không đổi được mô tả qua góc cực $\theta(t)$ bằng vectơ đơn vị hướng tâm $\hat{e}_r = \cos\theta\,\hat{i} + \sin\theta\,\hat{j}$ và vectơ đơn vị tiếp tuyến $\hat{e}_\theta = -\sin\theta\,\hat{i} + \cos\theta\,\hat{j}$.</p>
+      <ol>
+        <li>Chứng minh rằng $\hat{e}_r$ và $\hat{e}_\theta$ là hai vectơ đơn vị trực giao ($\|\hat{e}_r\| = \|\hat{e}_\theta\| = 1$ và $\hat{e}_r \cdot \hat{e}_\theta = 0$).</li>
+        <li>Tính đạo hàm theo thời gian $\frac{d\hat{e}_r}{dt}$ và $\frac{d\hat{e}_\theta}{dt}$ theo tốc độ góc $\omega = \frac{d\theta}{dt}$.</li>
+        <li>Từ $\vec{r}(t) = R\,\hat{e}_r$, lấy đạo hàm hai lần theo $t$ để suy ra trực tiếp công thức gia tốc tiếp tuyến và gia tốc pháp tuyến của chuyển động tròn.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 0.6</summary>
+        <p><strong>1. Kiểm tra tính trực chuẩn của $(\hat{e}_r, \hat{e}_\theta)$:</strong></p>
+        <ul>
+          <li>$\|\hat{e}_r\| = \sqrt{\cos^2\theta + \sin^2\theta} = 1$; $\|\hat{e}_\theta\| = \sqrt{(-\sin\theta)^2 + \cos^2\theta} = 1$.</li>
+          <li>$\hat{e}_r \cdot \hat{e}_\theta = (\cos\theta)(-\sin\theta) + (\sin\theta)(\cos\theta) = 0 \implies \hat{e}_r \perp \hat{e}_\theta$.</li>
+        </ul>
+        <p><strong>2. Đạo hàm theo thời gian bằng quy tắc hàm hợp ($\frac{d}{dt} = \frac{d\theta}{dt}\frac{d}{d\theta} = \omega\frac{d}{d\theta}$):</strong></p>
+        <div class="formula-inline-box">
+          $$\frac{d\hat{e}_r}{dt} = \omega\left(-\sin\theta\,\hat{i} + \cos\theta\,\hat{j}\right) = \omega\,\hat{e}_\theta$$
+          $$\frac{d\hat{e}_\theta}{dt} = \omega\left(-\cos\theta\,\hat{i} - \sin\theta\,\hat{j}\right) = -\omega\,\hat{e}_r$$
+        </div>
+        <p><strong>3. Suy ra vận tốc và gia tốc trong chuyển động tròn ($R = \text{const}$):</strong></p>
+        <div class="formula-inline-box">
+          $$\vec{v} = \frac{d\vec{r}}{dt} = R\frac{d\hat{e}_r}{dt} = R\omega\,\hat{e}_\theta$$
+          $$\vec{a} = \frac{d\vec{v}}{dt} = R\frac{d\omega}{dt}\,\hat{e}_\theta + R\omega\frac{d\hat{e}_\theta}{dt} = (R\alpha)\,\hat{e}_\theta - (R\omega^2)\,\hat{e}_r = a_t\,\hat{e}_\theta - a_n\,\hat{e}_r$$
+        </div>
+        <p>Dấu trừ trước $\hat{e}_r$ chứng minh toán học chặt chẽ rằng gia tốc pháp tuyến $a_n = R\omega^2 = \frac{v^2}{R}$ luôn hướng ngược chiều $\hat{e}_r$, tức là <strong>hướng vào tâm $O$</strong>!</p>
+      </details>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Phần Mở đầu, Chương 00 (Bài tập &amp; Lời giải)
+</footer>
+
+</body>
+</html>

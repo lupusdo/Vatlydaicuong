@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Chuyên Đề M14: Siêu Dẫn, Vật Lý Nhiệt Độ Thấp &amp; Hiệu Ứng Lượng Tử Vĩ Mô</title>
+ <script>
+ window.MathJax = {
+ tex: {
+ inlineMath: [['$', '$'], ['\\(', '\\)']],
+ displayMath: [['$$', '$$'], ['\\[', '\\]']],
+ processEscapes: true
+ },
+ options: {
+ skipHtmlClass: 'tex2jax_ignore',
+ processHtmlClass: 'tex2jax_process'
+ }
+ };
+ </script>
+ <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+ <style>
+ :root {
+ --primary: #0f294a;
+ --secondary: #1d4ed8;
+ --accent: #d97706;
+ --indigo: #4338ca;
+ --bg: #f1f5f9;
+ --card-bg: #ffffff;
+ --text: #1e293b;
+ --muted: #475569;
+ --border: #cbd5e1;
+ --hook-bg: #eff6ff;
+ --proof-bg: #f0fdf4;
+ --proof-border: #16a34a;
+ --sim-bg: #f8fafc;
+ --app-bg: #fffbeb;
+ --code-bg: #0f172a;
+ --code-text: #e2e8f0;
+ --box-deep: #faf5ff;
+ --box-example: #fffbeb;
+ --box-discover: #ecfeff;
+ }
+ * { box-sizing: border-box; }
+ body {
+ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+ line-height: 1.75;
+ color: var(--text);
+ background-color: var(--bg);
+ margin: 0;
+ padding: 0;
+ }
+ header {
+ background: linear-gradient(135deg, #090d16, #312e81 55%, #0284c7);
+ color: #fff;
+ padding: 2.5rem 1.5rem;
+ border-bottom: 5px solid var(--accent);
+ }
+ .container {
+ max-width: 960px;
+ margin: 0 auto;
+ padding: 1.2rem 1.2rem 3.5rem;
+ }
+ header .container { padding: 0; }
+ .badge {
+ display: inline-block;
+ background: rgba(255,255,255,0.16);
+ border: 1px solid rgba(255,255,255,0.28);
+ padding: 0.28rem 0.85rem;
+ border-radius: 999px;
+ font-size: 0.84rem;
+ font-weight: 600;
+ letter-spacing: 0.03em;
+ margin-bottom: 0.7rem;
+ }
+ h1 {
+ margin: 0.2rem 0 0.7rem;
+ font-size: 1.94rem;
+ line-height: 1.28;
+ }
+ .subtitle {
+ margin: 0;
+ font-size: 1.04rem;
+ opacity: 0.94;
+ max-width: 860px;
+ }
+ nav.toc {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 12px;
+ padding: 1.2rem 1.5rem;
+ margin: 1.5rem 0 2rem;
+ box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+ }
+ nav.toc h2 {
+ margin: 0 0 0.65rem;
+ font-size: 1.08rem;
+ color: var(--primary);
+ border: none;
+ padding: 0;
+ }
+ nav.toc ul {
+ margin: 0;
+ padding-left: 1.2rem;
+ columns: 2;
+ column-gap: 2rem;
+ }
+ nav.toc li { margin-bottom: 0.4rem; }
+ nav.toc a {
+ color: var(--secondary);
+ text-decoration: none;
+ font-weight: 500;
+ }
+ nav.toc a:hover { text-decoration: underline; }
+ section {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 14px;
+ padding: 1.85rem 2rem;
+ margin-bottom: 1.85rem;
+ box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+ }
+ h2 {
+ color: var(--primary);
+ font-size: 1.48rem;
+ margin-top: 0;
+ padding-bottom: 0.5rem;
+ border-bottom: 2px solid #e2e8f0;
+ }
+ .hook-box {
+ background: var(--hook-bg);
+ border-left: 5px solid var(--secondary);
+ border-radius: 0 10px 10px 0;
+ padding: 1.05rem 1.25rem;
+ margin: 1rem 0 1.3rem;
+ }
+ .hook-title {
+ font-weight: 700;
+ color: #1e3a8a;
+ font-size: 0.96rem;
+ text-transform: uppercase;
+ letter-spacing: 0.03em;
+ margin-bottom: 0.35rem;
+ }
+ .derivation-box {
+ background: var(--proof-bg);
+ border: 1px solid #bbf7d0;
+ border-left: 5px solid var(--proof-border);
+ border-radius: 0 10px 10px 0;
+ padding: 1.1rem 1.3rem;
+ margin: 1.2rem 0;
+ }
+ .derivation-title {
+ font-weight: 700;
+ color: #166534;
+ margin-bottom: 0.5rem;
+ font-size: 1.02rem;
+ }
+ .callout {
+ padding: 0.95rem 1.15rem;
+ border-radius: 8px;
+ margin: 1rem 0;
+ border-left: 4px solid;
+ }
+ .callout-deep { background: var(--box-deep); border-color: #805ad5; }
+ .callout-example { background: var(--box-example); border-color: #d69e0e; }
+ .callout-discover { background: var(--box-discover); border-color: #0891b2; }
+ .callout-title {
+ font-weight: 700;
+ margin-bottom: 0.35rem;
+ display: block;
+ color: var(--primary);
+ }
+ .callout-deep .callout-title { color: #553c9a; }
+ .callout-example .callout-title { color: #744210; }
+ .callout-discover .callout-title { color: #0e7490; }
+ .step-list {
+ margin: 0.4rem 0 0;
+ padding-left: 1.25rem;
+ }
+ .step-list li { margin-bottom: 0.55rem; }
+ .figure-card {
+ background: #f8fafc;
+ border: 1px solid #cbd5e1;
+ border-radius: 12px;
+ padding: 1rem 1.2rem;
+ margin: 1.25rem 0;
+ }
+ .sim-lab {
+ background: var(--sim-bg);
+ border: 1px solid #94a3b8;
+ border-radius: 12px;
+ padding: 1.25rem 1.35rem;
+ margin: 1.4rem 0;
+ }
+ .sim-header {
+ display: flex;
+ flex-wrap: wrap;
+ justify-content: space-between;
+ align-items: center;
+ gap: 0.5rem;
+ margin-bottom: 0.8rem;
+ padding-bottom: 0.5rem;
+ border-bottom: 1px solid #cbd5e1;
+ }
+ .sim-title {
+ font-weight: 700;
+ color: var(--primary);
+ font-size: 1.05rem;
+ }
+ .sim-badge {
+ background: #4338ca;
+ color: #fff;
+ font-size: 0.78rem;
+ font-weight: 700;
+ padding: 0.2rem 0.65rem;
+ border-radius: 999px;
+ }
+ .controls-grid {
+ display: grid;
+ grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+ gap: 0.9rem;
+ margin-bottom: 0.9rem;
+ }
+ .control-item {
+ background: #fff;
+ border: 1px solid #cbd5e1;
+ border-radius: 8px;
+ padding: 0.65rem 0.85rem;
+ }
+ .control-item label {
+ display: flex;
+ justify-content: space-between;
+ font-size: 0.88rem;
+ font-weight: 600;
+ color: var(--primary);
+ margin-bottom: 0.35rem;
+ }
+ .control-item input[type="range"] {
+ width: 100%;
+ accent-color: var(--indigo);
+ cursor: pointer;
+ }
+ .btn-row {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 0.5rem;
+ margin-bottom: 0.85rem;
+ }
+ .sim-btn {
+ background: #4338ca;
+ color: #ffffff;
+ border: none;
+ border-radius: 6px;
+ padding: 0.42rem 0.85rem;
+ font-size: 0.84rem;
+ font-weight: 600;
+ cursor: pointer;
+ }
+ .sim-btn:hover { background: #3730a3; }
+ .sim-btn.secondary-btn {
+ background: #e2e8f0;
+ color: #1e293b;
+ border: 1px solid #cbd5e1;
+ }
+ .sim-btn.secondary-btn:hover { background: #cbd5e1; }
+ .sim-readout {
+ background: #fff;
+ border: 1px solid #cbd5e1;
+ border-radius: 8px;
+ padding: 0.75rem 1rem;
+ margin-top: 0.85rem;
+ font-size: 0.92rem;
+ }
+ .app-anatomy {
+ background: var(--app-bg);
+ border: 1px solid #fde68a;
+ border-left: 5px solid var(--accent);
+ border-radius: 0 10px 10px 0;
+ padding: 1.1rem 1.3rem;
+ margin: 1.25rem 0;
+ }
+ .app-title {
+ font-weight: 700;
+ color: #92400e;
+ margin-bottom: 0.45rem;
+ font-size: 1.02rem;
+ }
+ pre {
+ background: var(--code-bg);
+ color: var(--code-text);
+ padding: 1rem 1.2rem;
+ border-radius: 10px;
+ overflow-x: auto;
+ font-size: 0.88rem;
+ line-height: 1.55;
+ }
+ code { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; }
+ table {
+ width: 100%;
+ border-collapse: collapse;
+ margin: 1rem 0;
+ font-size: 0.93rem;
+ }
+ th, td {
+ border: 1px solid var(--border);
+ padding: 0.62rem 0.78rem;
+ text-align: left;
+ vertical-align: top;
+ }
+ th {
+ background: #e2e8f0;
+ color: var(--primary);
+ font-weight: 700;
+ }
+ canvas {
+ max-width: 100%;
+ height: auto;
+ display: block;
+ margin: 0 auto;
+ }
+ figcaption {
+ margin-top: 0.65rem;
+ font-size: 0.9rem;
+ color: var(--muted);
+ text-align: left;
+ }
+ footer {
+ text-align: center;
+ color: var(--muted);
+ font-size: 0.9rem;
+ padding: 1.6rem 1rem;
+ border-top: 1px solid var(--border);
+ margin-top: 2rem;
+ }
+ @media print {
+ body { background: #fff; }
+ section, .sim-lab, .callout, .derivation-box, .figure-card { break-inside: avoid; box-shadow: none; }
+ .controls-grid, .btn-row { display: none; }
+ }
+ @media (max-width: 680px) {
+ nav.toc ul { columns: 1; }
+ section { padding: 1.3rem 1.1rem; }
+ h1 { font-size: 1.56rem; }
+ }
+ </style>
+</head>
+<body class="tex2jax_process">
+
+<header>
+ <div class="container">
+ <span class="badge">CHUYÊN ĐỀ MỞ RỘNG • M14: SIÊU DẪN, VẬT LÝ NHIỆT ĐỘ THẤP &amp; HIỆU ỨNG LƯỢNG TỬ VĨ MÔ</span>
+ <h1>Chuyên Đề M14: Siêu Dẫn, Cặp Cooper &amp; Hiệu Ứng Lượng Tử Vĩ Mô</h1>
+ <p class="subtitle">Khi tính kết hợp lượng tử vươn ra thang vĩ mô: điện trở bằng không, hiệu ứng Meissner, cặp Cooper và lý thuyết BCS, lượng tử hóa từ thông, hiệu ứng Josephson và phòng thí nghiệm pha siêu dẫn tương tác.</p>
+ </div>
+</header>
+
+<div class="container">
+
+ <nav class="toc">
+ <h2>Mục lục Chuyên đề M14</h2>
+ <ul>
+ <li><a href="#sec1">1. Điện Trở Bằng Không, Hiệu Ứng Meissner &amp; Cặp Cooper</a></li>
+ <li><a href="#sec2">2. Ngưỡng Tới Hạn $(T_c, B_c, J_c)$, Siêu Dẫn Loại I &amp; Loại II</a></li>
+ <li><a href="#sec3">3. Phòng Thí Nghiệm Tương Tác M14.1: Pha Biên Giới Siêu Dẫn $(T, B)$</a></li>
+ <li><a href="#sec4">4. Lượng Tử Hóa Từ Thông, Hiệu Ứng Josephson &amp; Ứng Dụng</a></li>
+ <li><a href="#sec5">5. Liên Kết 36 Chương &amp; Mã Python Mô Phỏng Trường Tới Hạn $B_c(T)$</a></li>
+ </ul>
+ </nav>
+
+ <!-- ==================== MỤC 1 ==================== -->
+ <section id="sec1">
+ <h2>1. Điện Trở Bằng Không, Hiệu Ứng Meissner &amp; Cặp Cooper</h2>
+
+ <div class="hook-box">
+ <div class="hook-title">Câu hỏi dẫn nhập</div>
+ <p>Ở nhiệt độ đủ thấp dưới <strong>nhiệt độ tới hạn $T_c$</strong>, nhiều vật liệu chuyển sang trạng thái <strong>siêu dẫn</strong> với hai dấu hiệu đặc trưng: điện trở một chiều triệt tiêu hoàn toàn ($\rho = 0$) và hiện tượng đẩy từ trường ra khỏi lòng vật liệu (<strong>hiệu ứng Meissner</strong>, $\mathbf{B} = \mathbf{0}$ trong khối siêu dẫn lý tưởng).</p>
+ </div>
+
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: vì sao hiệu ứng Meissner chứng tỏ siêu dẫn không chỉ là "chất dẫn điện lý tưởng"?</span>
+ <p>Một chất dẫn điện lý tưởng ($\rho = 0$) chỉ giữ nguyên từ trường đang có bên trong khi làm lạnh, trong khi vật liệu siêu dẫn chủ động trục xuất từ thông khi chuyển pha xuống dưới $T_c$ — dấu hiệu của trạng thái cân bằng nhiệt động lực học lượng tử mới.</p>
+ </div>
+
+ <div class="figure-card">
+ <img src="meissner-cooper-m14.png" alt="Minh họa hiệu ứng Meissner đẩy đường sức từ khỏi khối siêu dẫn và cặp Cooper" style="width:100%; max-width:720px; height:auto; display:block; margin:0 auto; border-radius:8px;">
+ <figcaption><strong>Hình M14.0b (minh họa trực quan):</strong> Các đường sức từ cong vòng và bị đẩy ra khỏi khối siêu dẫn (hiệu ứng Meissner), kết hợp lưới tinh thể cùng các cặp Cooper liên kết bên trong.</figcaption>
+ </div>
+
+ <div class="derivation-box">
+ <div class="derivation-title">Cơ chế vi mô (BCS) &amp; độ dài xuyên sâu London</div>
+ <ol class="step-list">
+ <li>Trong lý thuyết BCS, tương tác hấp dẫn gián tiếp qua dao động mạng tinh thể (phonon) liên kết hai electron có spin và động lượng ngược nhau thành <strong>cặp Cooper</strong> (tựa boson), ngưng tụ vào một hàm sóng lượng tử vĩ mô duy nhất có vùng cấm năng lượng $\Delta$.</li>
+ <li>Dòng siêu dẫn che chắn từ trường ngoài theo quy luật suy giảm hàm mũ với <strong>độ dài xuyên sâu London</strong> $\lambda_L$:
+ $$B(x) = B_0 e^{-x/\lambda_L}$$</li>
+ </ol>
+ </div>
+ </section>
+
+ <!-- ==================== MỤC 2 ==================== -->
+ <section id="sec2">
+ <h2>2. Ngưỡng Tới Hạn $(T_c, B_c, J_c)$, Siêu Dẫn Loại I &amp; Loại II</h2>
+
+ <div class="figure-card">
+ <svg viewBox="0 0 720 225" role="img" aria-label="Sơ đồ suy giảm từ trường London và giản đồ pha siêu dẫn">
+ <rect x="0" y="0" width="720" height="225" rx="10" fill="#ffffff"/>
+ <text x="24" y="28" fill="#0f294a" font-size="13" font-weight="700">Xuyên sâu London &amp; phân loại từ học siêu dẫn</text>
+
+ <!-- Left: Meissner / London penetration -->
+ <rect x="36" y="54" width="310" height="146" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+ <rect x="136" y="54" width="210" height="146" rx="0" fill="#eef2ff"/>
+ <line x1="136" y1="54" x2="136" y2="200" stroke="#4338ca" stroke-width="2" stroke-dasharray="4,3"/>
+ <path d="M 48 86 Q 136 86 168 134 T 330 184" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+ <text x="54" y="76" fill="#991b1b" font-size="10.5" font-weight="700">B(x) = B₀ exp(-x/λ_L)</text>
+ <text x="144" y="76" fill="#312e81" font-size="10.5" font-weight="700">Khối siêu dẫn (B → 0)</text>
+ <text x="190" y="188" fill="#475569" font-size="10">Độ sâu x (tính theo λ_L)</text>
+
+ <!-- Right: Type I vs Type II -->
+ <rect x="374" y="54" width="310" height="146" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+ <text x="394" y="78" fill="#0f294a" font-size="11.5" font-weight="700">Ngưỡng từ trường tới hạn</text>
+ <rect x="396" y="96" width="265" height="26" rx="5" fill="#dbeafe" stroke="#2563eb"/>
+ <text x="406" y="113" fill="#1e3a8a" font-size="10.5" font-weight="700">Loại I: 0 → B_c (Meissner) → Thường</text>
+ <rect x="396" y="138" width="265" height="44" rx="5" fill="#e0e7ff" stroke="#4338ca"/>
+ <text x="406" y="156" fill="#312e81" font-size="10.5" font-weight="700">Loại II: B_c1 → Pha hỗn hợp (xoáy từ) → B_c2</text>
+ <text x="406" y="172" fill="#475569" font-size="10">Phù hợp nam châm trường cao (MRI, gia tốc)</text>
+ </svg>
+ <figcaption><strong>Hình M14.0 (minh họa):</strong> Sự suy giảm từ trường theo độ dài xuyên sâu London (trái) và khác biệt ngưỡng từ trường giữa siêu dẫn loại I và loại II (phải).</figcaption>
+ </div>
+
+ <p>Trạng thái siêu dẫn bị phá vỡ nếu vượt qua bất kỳ ngưỡng nào trong bộ ba thông số: <strong>nhiệt độ tới hạn $T_c$</strong>, <strong>cảm ứng từ tới hạn $B_c(T)$</strong> hoặc <strong>mật độ dòng tới hạn $J_c$</strong>. Gần $T_c$, đường biên từ trường tới hạn thường được xấp xỉ bởi quy luật thực nghiệm:</p>
+ $$B_c(T) \approx B_c(0)\left[1 - \left(\frac{T}{T_c}\right)^2\right]$$
+
+ <table>
+ <thead>
+ <tr>
+ <th>Phân loại</th>
+ <th>Đặc điểm từ học</th>
+ <th>Ví dụ &amp; vai trò kỹ thuật</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td><strong>Siêu dẫn loại I</strong></td>
+ <td>Có một từ trường tới hạn $B_c$; đẩy hoàn toàn từ thông cho tới khi chuyển đột ngột sang pha thường.</td>
+ <td>$\text{Hg}$, $\text{Pb}$ (chủ yếu dùng nghiên cứu cơ bản).</td>
+ </tr>
+ <tr>
+ <td><strong>Siêu dẫn loại II</strong></td>
+ <td>Có hai ngưỡng $B_{c1}$ và $B_{c2}$; ở vùng $B_{c1} &lt; B &lt; B_{c2}$ xuất hiện pha hỗn hợp (xoáy từ Abrikosov).</td>
+ <td>$\text{NbTi}$, $\text{Nb}_3\text{Sn}$, $\text{YBCO}$ (nam châm MRI, gia tốc hạt, cáp truyền tải).</td>
+ </tr>
+ </tbody>
+ </table>
+
+ <div class="callout callout-example">
+ <span class="callout-title">Ví dụ minh họa: Tỷ số trường tới hạn tại $T / T_c = 0.7$</span>
+ <p><strong>Giả thiết:</strong> Áp dụng quy luật xấp xỉ ở $T / T_c = 0.7$, ta có $B_c(T) / B_c(0) = 1 - 0.7^2 = 0.51$; nếu từ trường ngoài vượt quá $51\%$ giá trị ở $0\text{ K}$, pha siêu dẫn bị phá vỡ tại nhiệt độ này.</p>
+ </div>
+ </section>
+
+ <!-- ==================== MỤC 3 ==================== -->
+ <section id="sec3">
+ <h2>3. Phòng Thí Nghiệm Tương Tác M14.1: Pha Biên Giới Siêu Dẫn $(T, B)$</h2>
+
+ <div class="sim-lab">
+ <div class="sim-header">
+ <span class="sim-title">Mô phỏng trực tiếp: Giản đồ pha $(T/T_c, B/B_c(0))$ của vật liệu siêu dẫn</span>
+ <span class="sim-badge">Tương tác trực tiếp</span>
+ </div>
+ <p style="font-size:0.9rem; margin-top:0;">Kéo thanh trượt <strong>nhiệt độ chuẩn hóa $T/T_c$</strong> và <strong>từ trường chuẩn hóa $B/B_c(0)$</strong> để kiểm tra điểm làm việc nằm trong pha siêu dẫn hay pha thường.</p>
+
+ <div class="btn-row">
+ <button class="sim-btn" onclick="setScPreset(0.3, 0.3)">Pha siêu dẫn sâu</button>
+ <button class="sim-btn" onclick="setScPreset(0.7, 0.3)">Gần ngưỡng nhiệt T<sub>c</sub></button>
+ <button class="sim-btn secondary-btn" onclick="setScPreset(0.4, 0.95)">Vượt ngưỡng từ trường</button>
+ <button class="sim-btn secondary-btn" onclick="setScPreset(1.05, 0.1)">Trên T<sub>c</sub></button>
+ </div>
+
+ <div class="controls-grid">
+ <div class="control-item">
+ <label><span>Nhiệt độ $T / T_c$:</span> <span id="lbl-trel">0.40</span></label>
+ <input type="range" id="sl-trel" min="0.0" max="1.2" step="0.02" value="0.40" oninput="runScLab()">
+ </div>
+ <div class="control-item">
+ <label><span>Từ trường $B / B_c(0)$:</span> <span id="lbl-brel">0.30</span></label>
+ <input type="range" id="sl-brel" min="0.0" max="1.2" step="0.02" value="0.30" oninput="runScLab()">
+ </div>
+ </div>
+
+ <canvas id="sc-canvas" width="760" height="230" style="background:#ffffff; border:1px solid #cbd5e1; border-radius:8px;"></canvas>
+ <div class="sim-readout" id="sc-output">Đang đánh giá trạng thái pha siêu dẫn...</div>
+ <figcaption><strong>Hình M14.1 (tương tác):</strong> Giản đồ pha $(T/T_c, B/B_c(0))$ với đường biên tới hạn parabol. <em>Đang thấy gì:</em> vùng tô tím bên dưới đường cong là pha siêu dẫn, còn điểm chấm đổi màu xanh/đỏ theo trạng thái. <em>Hãy thử:</em> chuyển từ <em>Pha siêu dẫn sâu</em> sang <em>Vượt ngưỡng từ trường</em> rồi <em>Trên $T_c$</em>. <em>Rút ra điều gì:</em> duy trì siêu dẫn đòi hỏi đồng thời hạ thấp cả nhiệt độ và từ trường dưới đường biên tới hạn.</figcaption>
+ </div>
+ </section>
+
+ <!-- ==================== MỤC 4 ==================== -->
+ <section id="sec4">
+ <h2>4. Lượng Tử Hóa Từ Thông, Hiệu Ứng Josephson &amp; Ứng Dụng</h2>
+
+ <div class="app-anatomy">
+ <div class="app-title">Từ hiệu ứng lượng tử vĩ mô đến công nghệ mũi nhọn</div>
+ <ul>
+ <li><strong>Lượng tử hóa từ thông:</strong> Từ thông xuyên qua vòng siêu dẫn bị lượng tử hóa theo bội số của lượng tử từ thông $\Phi_0 = \frac{h}{2e} \approx 2.0678 \times 10^{-15}\text{ Wb}$ (phản ánh điện tích $2e$ của cặp Cooper).</li>
+ <li><strong>Hiệu ứng Josephson &amp; SQUID:</strong> Hai lớp siêu dẫn ngăn cách bởi lớp cách điện siêu mỏng cho phép cặp Cooper chui hầm lượng tử; giao thoa lượng tử trong vòng SQUID tạo ra từ kế siêu nhạy.</li>
+ <li><strong>Ứng dụng:</strong> Nam châm siêu dẫn trong MRI và máy gia tốc, khoang cộng hưởng RF siêu dẫn, qubit siêu dẫn (transmon) và lưới điện siêu dẫn.</li>
+ </ul>
+ </div>
+
+ <div class="callout callout-deep">
+ <span class="callout-title">Vì sao mẫu số của lượng tử từ thông $\Phi_0$ lại là $2e$ chứ không phải $e$?</span>
+ <p>Hạt mang điện siêu dẫn là cặp Cooper gồm hai electron liên kết nên pha lượng tử của hàm sóng vĩ mô thay đổi theo điện tích hiệu dụng $2e$, làm $\Phi_0 = h/(2e)$ nhỏ hơn một nửa so với đơn vị từ thông của điện tử đơn lẻ.</p>
+ </div>
+ </section>
+
+ <!-- ==================== MỤC 5 ==================== -->
+ <section id="sec5">
+ <h2>5. Liên Kết 36 Chương &amp; Mã Python Mô Phỏng Trường Tới Hạn $B_c(T)$</h2>
+
+ <p>Chuyên đề M14 tổng hợp <em>Điện từ học (cảm ứng, phương trình Maxwell)</em>, <em>Nhiệt động lực học &amp; chuyển pha</em> và <em>Cơ học lượng tử (hiệu ứng đường hầm, pha lượng tử)</em>.</p>
+
+ <pre><code>import numpy as np
+
+def bc_ratio(t_ratio):
+ t_ratio = np.asarray(t_ratio, dtype=float)
+ return np.where(t_ratio &lt; 1.0, 1.0 - t_ratio ** 2, 0.0)
+
+for t_r in [0.0, 0.4, 0.7, 0.9, 1.0, 1.1]:
+ print(f"T/Tc = {t_r:4.2f} | Bc(T)/Bc(0) = {bc_ratio(t_r):.3f}")</code></pre>
+ </section>
+
+</div>
+
+<footer>
+ Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Chuyên đề mở rộng M14 (Siêu dẫn, cặp Cooper &amp; hiệu ứng lượng tử vĩ mô)
+</footer>
+
+<script>
+ function setScPreset(tRel, bRel) {
+ document.getElementById('sl-trel').value = tRel;
+ document.getElementById('sl-brel').value = bRel;
+ runScLab();
+ }
+
+ function runScLab() {
+ const tRel = parseFloat(document.getElementById('sl-trel').value);
+ const bRel = parseFloat(document.getElementById('sl-brel').value);
+ document.getElementById('lbl-trel').textContent = tRel.toFixed(2);
+ document.getElementById('lbl-brel').textContent = bRel.toFixed(2);
+
+ const bcRel = tRel < 1.0 ? (1.0 - tRel * tRel) : 0.0;
+ const isSuper = (tRel < 1.0) && (bRel < bcRel);
+
+ const canvas = document.getElementById('sc-canvas');
+ const ctx = canvas.getContext('2d');
+ ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+ const padL = 62, padR = 26, padT = 24, padB = 34;
+ const w = canvas.width - padL - padR;
+ const ch = canvas.height - padT - padB;
+ const maxT = 1.2, maxB = 1.2;
+
+ const toX = t => padL + (t / maxT) * w;
+ const toY = b => padT + (1.0 - b / maxB) * ch;
+
+ ctx.fillStyle = 'rgba(67, 56, 202, 0.14)';
+ ctx.beginPath();
+ ctx.moveTo(toX(0), toY(0));
+ for (let i = 0; i <= 100; i++) {
+ const tv = i / 100;
+ ctx.lineTo(toX(tv), toY(1.0 - tv * tv));
+ }
+ ctx.lineTo(toX(0), toY(0));
+ ctx.closePath();
+ ctx.fill();
+
+ ctx.strokeStyle = '#cbd5e1';
+ ctx.lineWidth = 1;
+ ctx.strokeRect(padL, padT, w, ch);
+
+ ctx.strokeStyle = '#4338ca';
+ ctx.lineWidth = 2.5;
+ ctx.beginPath();
+ for (let i = 0; i <= 100; i++) {
+ const tv = i / 100;
+ const bv = 1.0 - tv * tv;
+ if (i === 0) ctx.moveTo(toX(tv), toY(bv));
+ else ctx.lineTo(toX(tv), toY(bv));
+ }
+ ctx.stroke();
+
+ ctx.fillStyle = isSuper ? '#16a34a' : '#dc2626';
+ ctx.beginPath();
+ ctx.arc(toX(tRel), toY(bRel), 6.5, 0, 2 * Math.PI);
+ ctx.fill();
+
+ ctx.fillStyle = '#0f172a';
+ ctx.font = '11px sans-serif';
+ ctx.fillText('B/Bc(0)', 8, padT - 7);
+ ctx.fillText('Nhiệt độ chuẩn hóa T / Tc (0 → 1.2)', padL + w / 2 - 90, canvas.height - 8);
+ ctx.fillStyle = '#312e81';
+ ctx.fillText('Pha siêu dẫn', padL + 16, padT + 22);
+
+ const statusHtml = isSuper
+ ? `<span style="color:#166534; font-weight:700;">PHA SIÊU DẪN</span> (ρ = 0, hiệu ứng Meissner)`
+ : `<span style="color:#b91c1c; font-weight:700;">PHA DẪN THƯỜNG</span> (vượt ngưỡng B<sub>c</sub>(T) = ${bcRel.toFixed(2)} B<sub>c</sub>(0))`;
+
+ document.getElementById('sc-output').innerHTML =
+ `<strong>Điểm (T/T<sub>c</sub> = ${tRel.toFixed(2)}, B/B<sub>c</sub>(0) = ${bRel.toFixed(2)}):</strong> ` +
+ `${statusHtml} &nbsp;|&nbsp; Ngưỡng tại nhiệt độ này: <strong>B<sub>c</sub>(T)/B<sub>c</sub>(0) = ${bcRel.toFixed(2)}</strong>.`;
+ }
+
+ window.addEventListener('DOMContentLoaded', runScLab);
+</script>
+
+</body>
+</html>

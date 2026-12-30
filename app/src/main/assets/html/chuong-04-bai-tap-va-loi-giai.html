@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chương 04 (Phần 2): Bài tập &amp; Lời giải Chi tiết — Thế năng &amp; Bảo toàn Cơ năng</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlClass: 'tex2jax_ignore',
+        processHtmlClass: 'tex2jax_process'
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --primary: #1a365d;
+      --secondary: #2b6cb0;
+      --accent: #dd6b20;
+      --green: #2f855a;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --sol-bg: #f0fdf4;
+      --sol-border: #38a169;
+      --concept-bg: #ebf8ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.72;
+      color: var(--text);
+      background-color: var(--bg);
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2b6cb0);
+      color: #fff;
+      padding: 2.1rem 1.5rem;
+      border-bottom: 4px solid var(--accent);
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 1.2rem 1.2rem 3rem;
+    }
+    header .container { padding: 0; }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.6rem;
+    }
+    h1 {
+      margin: 0.2rem 0 0.6rem;
+      font-size: 1.9rem;
+      line-height: 1.3;
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 1.02rem;
+      opacity: 0.92;
+    }
+    nav.toc {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.4rem;
+      margin: 1.4rem 0 2rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    nav.toc h2 {
+      margin: 0 0 0.6rem;
+      font-size: 1.08rem;
+      color: var(--primary);
+      border: none;
+      padding: 0;
+    }
+    nav.toc ul {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+    nav.toc li { margin-bottom: 0.35rem; }
+    nav.toc a {
+      color: var(--secondary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav.toc a:hover { text-decoration: underline; }
+    section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.6rem 1.8rem;
+      margin-bottom: 1.6rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    h2 {
+      color: var(--primary);
+      font-size: 1.4rem;
+      margin-top: 0;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    .problem-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 1.25rem 1.4rem;
+      margin: 1.3rem 0;
+      background: #ffffff;
+    }
+    .problem-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.7rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+    .problem-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--primary);
+    }
+    .tag {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      background: var(--concept-bg);
+      color: var(--secondary);
+    }
+    .tag-adv {
+      background: #fffaf0;
+      color: #c05621;
+    }
+    details.solution {
+      margin-top: 0.9rem;
+      background: var(--sol-bg);
+      border-left: 4px solid var(--sol-border);
+      border-radius: 0 8px 8px 0;
+      padding: 0.85rem 1.15rem;
+    }
+    details.solution summary {
+      font-weight: 700;
+      color: #22543d;
+      cursor: pointer;
+      user-select: none;
+      padding: 0.2rem 0;
+    }
+    details.solution[open] summary {
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid #bbf7d0;
+    }
+    .formula-inline-box {
+      background: #ffffff;
+      border: 1px solid #bbf7d0;
+      border-radius: 6px;
+      padding: 0.65rem 0.95rem;
+      margin: 0.7rem 0;
+      overflow-x: auto;
+    }
+    figure {
+      margin: 1.2rem 0;
+      padding: 0.9rem;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-align: center;
+    }
+    figcaption {
+      margin-top: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: left;
+    }
+    svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 1.5rem 1rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+    @media (max-width: 680px) {
+      section { padding: 1.2rem 1.1rem; }
+      .problem-card { padding: 1rem 1.05rem; }
+      h1 { font-size: 1.52rem; }
+    }
+  </style>
+</head>
+<body class="tex2jax_process">
+
+<header>
+  <div class="container">
+    <span class="badge">PHẦN I: CƠ HỌC CỔ ĐIỂN &amp; VẬT RẮN • CHƯƠNG 04 (BÀI TẬP &amp; LỜI GIẢI)</span>
+    <h1>Bài tập &amp; Lời giải Chi tiết: Thế năng &amp; Bảo toàn Cơ năng</h1>
+    <p class="subtitle">Hệ thống câu hỏi định tính và 6 bài toán phân hóa từ cơ bản đến nâng cao về thế năng trọng trường, thế năng đàn hồi, bảo toàn cơ năng, công lực ma sát và giản đồ thế năng.</p>
+  </div>
+</header>
+
+<div class="container">
+
+  <nav class="toc">
+    <h2>Mục lục Hệ thống Bài tập Chương 04</h2>
+    <ul>
+      <li><a href="#phan-a">Phần A: Câu hỏi Định tính &amp; Kiểm tra Bản chất Thế năng (4 câu)</a></li>
+      <li><a href="#phan-b">Phần B: Bài tập Cơ bản &amp; Trung bình (Bài 4.1 – 4.4)</a></li>
+      <li><a href="#phan-c">Phần C: Bài tập Nâng cao &amp; Tích hợp Giải tích (Bài 4.5 – 4.6)</a></li>
+    </ul>
+  </nav>
+
+  <!-- PHẦN A -->
+  <section id="phan-a">
+    <h2>Phần A: Câu hỏi Định tính &amp; Kiểm tra Bản chất Thế năng</h2>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 4.1: Tính độc lập với Mốc Thế năng</span>
+        <span class="tag">Mốc Thế năng</span>
+      </div>
+      <p>Một hòn đá khối lượng $m = 2.0\text{ kg}$ rơi từ ban công tầng $3$ (cao $9.0\text{ m}$ so với mặt đất) xuống tầng $2$ (cao $4.0\text{ m}$ so với mặt đất). Nếu bạn An chọn mốc thế năng $U_g = 0$ tại mặt đất, còn bạn Bình chọn mốc thế năng $U_g = 0$ tại tầng $2$, thì độ biến thiên thế năng $\Delta U_g = U_{\text{tầng }2} - U_{\text{tầng }3}$ và tốc độ của hòn đá khi ngang qua tầng $2$ mà hai bạn tính được có khác nhau không?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Kết luận: Hoàn toàn giống nhau ($\Delta U_g = -98\text{ J}$ với $g = 9.8\text{ m/s}^2$, và tốc độ tại tầng $2$ như nhau).</strong></p>
+        <p><strong>Giải thích:</strong> Việc dịch chuyển mốc thế năng chỉ cộng thêm một hằng số $C$ vào mọi giá trị của $U$, nên hiệu thế năng $\Delta U = (U_2 + C) - (U_1 + C) = U_2 - U_1$ luôn bất biến. Vì $\Delta K = -\Delta U$ không đổi nên tốc độ vật đạt được tại mỗi vị trí hoàn toàn độc lập với cách chọn mốc thế năng.</p>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 4.2: Ba đường trượt không ma sát từ cùng một độ cao</span>
+        <span class="tag">Bảo toàn Cơ năng</span>
+      </div>
+      <p>Ba viên bi giống hệt nhau được thả không vận tốc đầu từ cùng một độ cao $h$ theo ba máng trượt nhẵn (không ma sát) có hình dạng khác nhau: máng (1) thẳng đứng rơi tự do, máng (2) mặt phẳng nghiêng góc $30^\circ$, và máng (3) đường cong lượn sóng. Khi chạm tới cùng mặt phẳng ngang phía dưới, viên bi nào có <strong>tốc độ</strong> lớn nhất? Viên bi nào tới nơi <strong>sớm nhất</strong>?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <ul>
+          <li><strong>Về tốc độ chạm đáy: Ba viên bi có tốc độ bằng nhau ($v = \sqrt{2gh}$).</strong> Vì bỏ qua ma sát, phản lực của máng luôn vuông góc với vận tốc nên không sinh công ($W_{nc} = 0$). Cơ năng bảo toàn: $mgh = \frac{1}{2}mv^2 \implies v = \sqrt{2gh}$, chỉ phụ thuộc độ chênh cao $h$.</li>
+          <li><strong>Về thời gian tới đáy: Viên bi (1) rơi thẳng đứng tới sớm nhất</strong> (trong ba máng đã nêu), vì gia tốc dọc quỹ đạo lớn nhất ($a = g$) và quãng đường ngắn nhất ($s = h$).</li>
+        </ul>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 4.3: Lò xo bị nén vs Lò xo bị dãn</span>
+        <span class="tag">Thế năng Đàn hồi</span>
+      </div>
+      <p>Một lò xo lý tưởng có độ cứng $k$ được nén một đoạn $d$ so với chiều dài tự nhiên ($x = -d$), sau đó lại được kéo dãn ra cùng một đoạn $d$ ($x = +d$). Hãy so sánh thế năng đàn hồi $U_s$ và chiều của lực đàn hồi $F_{\text{đh}}$ tác dụng lên vật gắn ở đầu lò xo trong hai trạng thái này.</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <ul>
+          <li><strong>Thế năng đàn hồi: Bằng nhau và đều dương</strong>, vì $U_s(-d) = \frac{1}{2}k(-d)^2 = \frac{1}{2}kd^2 = U_s(+d)$.</li>
+          <li><strong>Lực đàn hồi: Cùng độ lớn $kd$ nhưng ngược chiều nhau</strong>, vì $F_{\text{đh}} = -\frac{dU_s}{dx} = -kx$: khi bị nén ($x = -d < 0$), lực đẩy hướng theo chiều dương ($F_{\text{đh}} = +kd$); khi bị dãn ($x = +d > 0$), lực kéo hướng theo chiều âm ($F_{\text{đh}} = -kd$), luôn có xu hướng đưa vật về vị trí cân bằng $x = 0$.</li>
+        </ul>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 4.4: Nhận diện Cân bằng Bền, Không bền và Phiếm định trên Đồ thị $U(x)$</span>
+        <span class="tag">Giản đồ Thế năng</span>
+      </div>
+      <p>Tại một vị trí $x_0$, đường cong thế năng $U(x)$ có tiếp tuyến nằm ngang ($\frac{dU}{dx}\big|_{x_0} = 0$). Làm thế nào để phân biệt nhanh $x_0$ là vị trí cân bằng bền, cân bằng không bền hay cân bằng phiếm định chỉ dựa vào hình dạng đồ thị $U(x)$ lân cận $x_0$?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <ul>
+          <li><strong>Cân bằng bền:</strong> Đồ thị $U(x)$ đạt <em>cực tiểu địa phương</em> (lõm lên như đáy bát, $\frac{d^2U}{dx^2} > 0$). Khi lệch nhẹ khỏi $x_0$, lực $F_x = -dU/dx$ luôn kéo vật trở về $x_0$.</li>
+          <li><strong>Cân bằng không bền:</strong> Đồ thị $U(x)$ đạt <em>cực đại địa phương</em> (lồi lên như đỉnh đồi, $\frac{d^2U}{dx^2} < 0$). Khi lệch nhẹ khỏi $x_0$, lực $F_x$ đẩy vật ra xa $x_0$ hơn nữa.</li>
+          <li><strong>Cân bằng phiếm định:</strong> Đồ thị $U(x)$ là một <em>đoạn thẳng nằm ngang</em> ($U(x) = \text{const}$) quanh $x_0$, nên lực phục hồi bằng không ($F_x = 0$) ở mọi điểm lân cận.</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <!-- PHẦN B -->
+  <section id="phan-b">
+    <h2>Phần B: Bài tập Cơ bản &amp; Trung bình</h2>
+
+    <!-- BÀI 4.1 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 4.1: Vòng lượn Đứng (Loop-the-Loop) &amp; Điều kiện Không rời Ray</span>
+        <span class="tag">Bảo toàn Cơ năng &amp; Lực hướng tâm</span>
+      </div>
+      <p>Một xe trượt nhỏ khối lượng $m = 0.50\text{ kg}$ được thả không vận tốc đầu từ đỉnh một dốc nghiêng nhẵn ở độ cao $h$, sau đó chạy vào một vòng tròn thẳng đứng nhẵn có bán kính $R = 0.80\text{ m}$ (như Hình 4.2). Bỏ qua mọi ma sát và lực cản không khí (lấy $g = 9.80\text{ m/s}^2$).</p>
+      <ol>
+        <li>Tìm độ cao tối thiểu $h_{\min}$ để xe đi hết vòng tròn thẳng đứng mà không bị rơi khỏi đường ray tại điểm cao nhất $B$ của vòng tròn.</li>
+        <li>Nếu thả xe từ độ cao $h = 3.0\,R = 2.40\text{ m}$, hãy tính độ lớn phản lực pháp tuyến $N_B$ của đường ray tác dụng lên xe tại đỉnh $B$ và phản lực $N_A$ tại đáy $A$ của vòng tròn.</li>
+      </ol>
+
+      <figure>
+        <svg viewBox="0 0 640 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Xe trượt từ độ cao h vào vòng tròn thẳng đứng bán kính R">
+          <!-- Ground line -->
+          <line x1="40" y1="200" x2="580" y2="200" stroke="#475569" stroke-width="2"/>
+          <!-- Ramp + Loop track -->
+          <path d="M 85 42 C 135 120, 190 200, 290 200 L 420 200" fill="none" stroke="#1e3a8a" stroke-width="3"/>
+          <circle cx="420" cy="135" r="65" fill="none" stroke="#1e3a8a" stroke-width="3"/>
+
+          <!-- Height h dimension -->
+          <line x1="65" y1="42" x2="105" y2="42" stroke="#dd6b20" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <line x1="72" y1="42" x2="72" y2="200" stroke="#dd6b20" stroke-width="1.8"/>
+          <text x="54" y="125" font-size="13" font-weight="bold" fill="#c05621">h</text>
+
+          <!-- Radius R -->
+          <line x1="420" y1="135" x2="476" y2="102" stroke="#2f855a" stroke-width="1.8"/>
+          <circle cx="420" cy="135" r="3" fill="#2f855a"/>
+          <text x="444" y="112" font-size="13" font-weight="bold" fill="#22543d">R</text>
+
+          <!-- Cart at start, bottom A, top B -->
+          <circle cx="88" cy="42" r="7" fill="#dd6b20"/>
+          <text x="98" y="38" font-size="12" font-weight="bold" fill="#1a365d">Thả (v₀ = 0)</text>
+
+          <circle cx="420" cy="200" r="6" fill="#2b6cb0"/>
+          <text x="415" y="218" font-size="13" font-weight="bold" fill="#1a365d">A</text>
+
+          <circle cx="420" cy="70" r="6" fill="#2b6cb0"/>
+          <text x="415" y="60" font-size="13" font-weight="bold" fill="#1a365d">B</text>
+        </svg>
+        <figcaption><strong>Hình 4.2:</strong> Bài toán vòng lượn thẳng đứng: chọn mốc thế năng $U_g = 0$ tại mặt phẳng đáy $A$, đỉnh $B$ có độ cao $y_B = 2R$.</figcaption>
+      </figure>
+
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 4.1</summary>
+        <p><strong>1. Độ cao tối thiểu $h_{\min}$:</strong></p>
+        <p>Tại đỉnh $B$ của vòng tròn (độ cao $y_B = 2R$), trọng lực $mg$ và phản lực đường ray $N_B$ đều hướng thẳng đứng xuống tâm vòng tròn: $mg + N_B = m\frac{v_B^2}{R}$. Điều kiện xe không rời ray tại $B$ là $N_B \ge 0$, tức tốc độ tối thiểu tại $B$ thỏa mãn $v_{B,\min}^2 = gR$.</p>
+        <p>Áp dụng Bảo toàn Cơ năng giữa điểm thả ($y_0 = h, v_0 = 0$) và đỉnh $B$ ($y_B = 2R$):</p>
+        <div class="formula-inline-box">
+          $$m g h_{\min} = mg(2R) + \frac{1}{2}m v_{B,\min}^2 = 2mgR + \frac{1}{2}mgR = \frac{5}{2}mgR \implies h_{\min} = 2.5\,R = 2.5 \times 0.80 = 2.00\text{ m}$$
+        </div>
+        <p><strong>2. Phản lực tại $B$ và $A$ khi $h = 3.0\,R$:</strong></p>
+        <ul>
+          <li>Tại đỉnh $B$ ($y_B = 2R$): $mg(3R) = mg(2R) + \frac{1}{2}mv_B^2 \implies v_B^2 = 2gR$.<br>
+          Suy ra: $N_B = m\frac{v_B^2}{R} - mg = 2mg - mg = mg = 0.50 \times 9.80 = 4.90\text{ N}$.</li>
+          <li>Tại đáy $A$ ($y_A = 0$): $mg(3R) = \frac{1}{2}mv_A^2 \implies v_A^2 = 6gR$.<br>
+          Tại đáy $A$, $N_A - mg = m\frac{v_A^2}{R} \implies N_A = mg + 6mg = 7mg = 7 \times 0.50 \times 9.80 = 34.3\text{ N}$.</li>
+        </ul>
+      </details>
+    </div>
+
+    <!-- BÀI 4.2 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 4.2: Súng Bắn Lò xo Thẳng đứng (Thế năng Đàn hồi &amp; Trọng trường)</span>
+        <span class="tag">Kết hợp $U_s + U_g$</span>
+      </div>
+      <p>Một lò xo nhẹ đặt thẳng đứng có độ cứng $k = 800\text{ N/m}$, đầu dưới gắn cố định vào sàn nhà. Người ta đặt một quả bóng khối lượng $m = 0.40\text{ kg}$ lên đầu trên của lò xo rồi ấn xuống sao cho lò xo bị nén một đoạn $x_1 = 0.15\text{ m}$ so với chiều dài tự nhiên, sau đó thả nhẹ cho lò xo đẩy bóng bay thẳng đứng lên cao. Bỏ qua lực cản không khí và khối lượng lò xo (lấy $g = 9.80\text{ m/s}^2$).</p>
+      <ol>
+        <li>Tính độ cao cực đại $H$ mà quả bóng đạt được tính từ vị trí ban đầu khi lò xo đang bị nén $0.15\text{ m}$.</li>
+        <li>Tính tốc độ của quả bóng ngay tại thời điểm nó rời khỏi lò xo (tức khi lò xo vừa trở về chiều dài tự nhiên).</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 4.2</summary>
+        <p>Chọn mốc thế năng trọng trường $U_g = 0$ ngay tại vị trí thấp nhất ban đầu (lò xo nén $x_1 = 0.15\text{ m}$), và mốc thế năng đàn hồi $U_s = 0$ tại vị trí lò xo không biến dạng ($y = x_1 = 0.15\text{ m}$).</p>
+        <p><strong>1. Độ cao cực đại $H$:</strong></p>
+        <p>Ở trạng thái đầu ($y_1 = 0, v_1 = 0, x_1 = 0.15\text{ m}$), cơ năng toàn phần là $E_1 = \frac{1}{2}k x_1^2$. Ở đỉnh cao nhất ($y_2 = H, v_2 = 0$, bóng đã tách khỏi lò xo nên $U_{s,2} = 0$), cơ năng là $E_2 = mgH$. Bảo toàn cơ năng:</p>
+        <div class="formula-inline-box">
+          $$\frac{1}{2}k x_1^2 = mgH \implies H = \frac{k x_1^2}{2mg} = \frac{800 \times (0.15)^2}{2 \times 0.40 \times 9.80} = \frac{18.0}{7.84} \approx 2.30\text{ m}$$
+        </div>
+        <p><strong>2. Tốc độ tại vị trí lò xo có chiều dài tự nhiên ($y = x_1 = 0.15\text{ m}, U_s = 0$):</strong></p>
+        <p>$$\frac{1}{2}k x_1^2 = mgx_1 + \frac{1}{2}mv^2 \implies v = \sqrt{\frac{k x_1^2}{m} - 2gx_1} = \sqrt{\frac{800 \times 0.0225}{0.40} - 2 \times 9.80 \times 0.15} = \sqrt{45.0 - 2.94} = \sqrt{42.06} \approx 6.49\text{ m/s}$$</p>
+      </details>
+    </div>
+
+    <!-- BÀI 4.3 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 4.3: Trượt xuống Dốc Nhẵn rồi Dừng lại trên Mặt Ngang có Ma sát</span>
+        <span class="tag">$W_{nc} = \Delta E$</span>
+      </div>
+      <p>Một kiện hàng nhỏ khối lượng $m = 3.0\text{ kg}$ trượt không vận tốc đầu từ đỉnh một máng cong nhẵn (không ma sát) có độ cao $h = 1.80\text{ m}$ xuống một mặt sàn nằm ngang nhám có hệ số ma sát trượt $\mu_k = 0.30$. Lấy $g = 9.80\text{ m/s}^2$.</p>
+      <ol>
+        <li>Tính tốc độ của kiện hàng ngay khi vừa chạm chân máng cong (đầu đoạn sàn ngang).</li>
+        <li>Tính quãng đường $s$ kiện hàng trượt thêm trên mặt sàn ngang trước khi dừng hẳn.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 4.3</summary>
+        <p><strong>1. Tốc độ tại chân máng cong:</strong></p>
+        <p>Trên đoạn máng cong nhẵn, cơ năng bảo toàn: $mgh = \frac{1}{2}mv_0^2 \implies v_0 = \sqrt{2gh} = \sqrt{2 \times 9.80 \times 1.80} = \sqrt{35.28} \approx 5.94\text{ m/s}$.</p>
+        <p><strong>2. Quãng đường trượt $s$ trên mặt ngang có ma sát:</strong></p>
+        <p>Xét toàn bộ quá trình từ đỉnh dốc ($E_1 = mgh$) đến khi dừng hẳn trên sàn ngang ($E_2 = 0$), chỉ có lực ma sát trượt $f_k = \mu_k mg$ sinh công âm $W_{nc} = -\mu_k m g s$:</p>
+        <div class="formula-inline-box">
+          $$W_{nc} = E_2 - E_1 \implies -\mu_k m g s = 0 - mgh \implies s = \frac{h}{\mu_k} = \frac{1.80}{0.30} = 6.00\text{ m}$$
+        </div>
+      </details>
+    </div>
+
+    <!-- BÀI 4.4 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 4.4: Hai vật Nối dây qua Ròng rọc — Phương pháp Bảo toàn Cơ năng</span>
+        <span class="tag">Hệ nhiều vật</span>
+      </div>
+      <p>Hai vật $m_1 = 3.0\text{ kg}$ và $m_2 = 5.0\text{ kg}$ được nối với nhau bằng một sợi dây nhẹ không dãn vắt qua một ròng rọc lý tưởng cố định trên cao (máy Atwood). Ban đầu giữ hệ đứng yên sao cho $m_2$ ở cao hơn sàn nhà một đoạn $h = 1.60\text{ m}$, rồi thả nhẹ. Bỏ qua mọi ma sát, lấy $g = 9.80\text{ m/s}^2$. Dùng định luật bảo toàn cơ năng để tìm tốc độ của hai vật ngay trước khi $m_2$ chạm sàn.</p>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 4.4</summary>
+        <p>Chọn mốc thế năng trọng trường $U_g = 0$ tại vị trí ban đầu của từng vật. Khi $m_2$ đi xuống một đoạn $h = 1.60\text{ m}$ thì $m_1$ đi lên đúng một đoạn $h = 1.60\text{ m}$, và cả hai vật cùng đạt tốc độ $v$. Vì lực căng dây là nội lực không sinh công tổng cộng cho cả hệ và ròng rọc không ma sát, cơ năng của hệ $(m_1 + m_2)$ bảo toàn ($\Delta K + \Delta U = 0$):</p>
+        <div class="formula-inline-box">
+          $$\frac{1}{2}(m_1 + m_2)v^2 + (m_1 g h - m_2 g h) = 0 \implies v = \sqrt{\frac{2(m_2 - m_1)gh}{m_1 + m_2}}$$
+          $$v = \sqrt{\frac{2 \times (5.0 - 3.0) \times 9.80 \times 1.60}{3.0 + 5.0}} = \sqrt{\frac{62.72}{8.0}} = \sqrt{7.84} = 2.80\text{ m/s}$$
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- PHẦN C -->
+  <section id="phan-c">
+    <h2>Phần C: Bài tập Nâng cao &amp; Tích hợp Giải tích</h2>
+
+    <!-- BÀI 4.5 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 4.5: Phân tích Hàm Thế năng 1D &amp; Điểm Cân bằng Bền</span>
+        <span class="tag tag-adv">Nâng cao • Giải tích &amp; Giếng thế năng</span>
+      </div>
+      <p>Một hạt khối lượng $m = 0.50\text{ kg}$ chuyển động dọc theo trục $Ox$ ($x > 0$) trong trường lực bảo toàn có hàm thế năng $U(x) = \frac{A}{x^2} - \frac{B}{x}$ (mô hình tương tác phân tử dạng Mie/Lennard-Jones đơn giản hóa), trong đó $A = 8.0\text{ J}\cdot\text{m}^2$ và $B = 8.0\text{ J}\cdot\text{m}$.</p>
+      <ol>
+        <li>Tìm biểu thức lực $F_x(x)$ tác dụng lên hạt và xác định vị trí cân bằng $x_0$.</li>
+        <li>Chứng minh $x_0$ là vị trí <strong>cân bằng bền</strong> bằng đạo hàm cấp hai $\frac{d^2U}{dx^2}$, và tính giá trị thế năng cực tiểu $U_{\min} = U(x_0)$.</li>
+        <li>Nếu hạt có cơ năng toàn phần $E = -1.50\text{ J}$, hãy xác định hai điểm quay đầu $x_{\min}, x_{\max}$ giới hạn vùng chuyển động của hạt.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 4.5</summary>
+        <p><strong>1. Biểu thức lực $F_x(x)$ và vị trí cân bằng $x_0$:</strong></p>
+        <div class="formula-inline-box">
+          $$F_x(x) = -\frac{dU}{dx} = -\left(-\frac{2A}{x^3} + \frac{B}{x^2}\right) = \frac{2A}{x^3} - \frac{B}{x^2}$$
+        </div>
+        <p>Tại vị trí cân bằng $F_x(x_0) = 0 \implies \frac{2A}{x_0^3} = \frac{B}{x_0^2} \implies x_0 = \frac{2A}{B} = \frac{2 \times 8.0}{8.0} = 2.00\text{ m}$.</p>
+        <p><strong>2. Kiểm tra cân bằng bền và $U_{\min}$:</strong></p>
+        <p>Ta có $\frac{d^2U}{dx^2} = \frac{6A}{x^4} - \frac{2B}{x^3}$. Tại $x_0 = 2.00\text{ m}$:</p>
+        <p>$$\frac{d^2U}{dx^2}\bigg|_{x_0=2.0} = \frac{48}{16} - \frac{16}{8} = 3.0 - 2.0 = +1.0\text{ J/m}^2 > 0 \implies x_0 = 2.00\text{ m}\text{ là cân bằng bền.}$$</p>
+        <p>Thế năng cực tiểu: $U_{\min} = U(2.00) = \frac{8.0}{2.00^2} - \frac{8.0}{2.00} = 2.00 - 4.00 = -2.00\text{ J}$.</p>
+        <p><strong>3. Hai điểm quay đầu khi $E = -1.50\text{ J}$:</strong></p>
+        <p>Tại điểm quay đầu, $K = 0 \implies U(x) = E$: $\frac{8.0}{x^2} - \frac{8.0}{x} = -1.50$. Nhân hai vế với $2x^2$:</p>
+        <p>$$3x^2 - 16x + 16 = 0 \implies (3x - 4)(x - 4) = 0 \implies x_{\min} = \frac{4}{3} \approx 1.33\text{ m}, \qquad x_{\max} = 4.00\text{ m}$$</p>
+      </details>
+    </div>
+
+    <!-- BÀI 4.6 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 4.6: Vật Rơi Nén Lò xo Kèm Ma sát Trên Mặt Phẳng Nghiêng</span>
+        <span class="tag tag-adv">Nâng cao • Năng lượng tổng hợp</span>
+      </div>
+      <p>Một khối hộp khối lượng $m = 2.0\text{ kg}$ được thả không vận tốc đầu từ trên một mặt phẳng nghiêng góc $\theta = 30^\circ$ so với phương ngang (hệ số ma sát trượt $\mu_k = 0.20$), cách đầu trên của một lò xo lý tưởng đặt dọc theo dốc một khoảng $d = 1.50\text{ m}$ (đầu dưới lò xo cố định vào chân dốc, độ cứng $k = 400\text{ N/m}$). Tìm độ nén cực đại $x_{\max}$ của lò xo (lấy $g = 9.80\text{ m/s}^2$).</p>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 4.6</summary>
+        <p>Khi lò xo nén cực đại một đoạn $x_{\max}$ dọc mặt nghiêng, tổng quãng đường khối hộp trượt dọc mặt nghiêng từ lúc thả đến lúc dừng tức thời là $s = d + x_{\max}$, tương ứng độ giảm độ cao thẳng đứng $\Delta h = (d + x_{\max})\sin\theta$.</p>
+        <p>Chọn mốc $U_g = 0$ tại vị trí lò xo nén cực đại. Trong toàn bộ quá trình từ lúc thả ($v_1 = 0, x_1 = 0$) đến lúc nén cực đại ($v_2 = 0, x_2 = x_{\max}$), công của lực ma sát trượt là $W_f = -f_k s = -\mu_k mg\cos\theta\,(d + x_{\max})$.</p>
+        <p>Áp dụng hệ thức $W_{nc} = E_2 - E_1$:</p>
+        <div class="formula-inline-box">
+          $$-\mu_k mg\cos\theta\,(d + x_{\max}) = \frac{1}{2}k x_{\max}^2 - mg(d + x_{\max})\sin\theta$$
+          $$\frac{1}{2}k x_{\max}^2 - mg(\sin\theta - \mu_k\cos\theta)(d + x_{\max}) = 0$$
+        </div>
+        <p>Thay số: $mg(\sin 30^\circ - \mu_k\cos 30^\circ) = 2.0 \times 9.80 \times (0.50 - 0.20 \times 0.8660) = 19.60 \times 0.3268 \approx 6.405\text{ N}$.</p>
+        <p>Phương trình bậc hai cho $x_{\max}$:</p>
+        <p>$$200\,x_{\max}^2 - 6.405\,x_{\max} - 6.405 \times 1.50 = 0 \iff 200\,x_{\max}^2 - 6.405\,x_{\max} - 9.608 = 0$$
+        $$x_{\max} = \frac{6.405 + \sqrt{6.405^2 + 4 \times 200 \times 9.608}}{400} = \frac{6.405 + \sqrt{7727.4}}{400} \approx \frac{6.405 + 87.91}{400} \approx 0.236\text{ m}\text{ (hay }23.6\text{ cm)}$$</p>
+      </details>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Phần I, Chương 04 (Bài tập &amp; Lời giải)
+</footer>
+
+</body>
+</html>

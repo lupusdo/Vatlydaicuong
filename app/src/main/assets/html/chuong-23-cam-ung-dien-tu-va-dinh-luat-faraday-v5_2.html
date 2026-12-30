@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Chương 23: Cảm ứng Điện từ &amp; Định luật Faraday | Giáo trình Vật lý Đại cương 36 Chương</title>
+ <script>
+ window.MathJax = {
+ tex: {
+ inlineMath: [['$', '$'], ['\\(', '\\)']],
+ displayMath: [['$$', '$$'], ['\\[', '\\]']],
+ processEscapes: true
+ },
+ options: {
+ skipHtmlClass: 'tex2jax_ignore',
+ processHtmlClass: 'tex2jax_process'
+ }
+ };
+ </script>
+ <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+ <style>
+ :root {
+ --primary: #1a365d;
+ --secondary: #2b6cb0;
+ --accent: #dd6b20;
+ --bg: #f8fafc;
+ --card-bg: #ffffff;
+ --text: #1e293b;
+ --muted: #475569;
+ --border: #cbd5e1;
+ --box-info: #ebf8ff;
+ --box-warn: #fffaf0;
+ --box-proof: #f0fdf4;
+ --box-deep: #faf5ff;
+ --box-example: #fffbeb;
+ --box-discover: #ecfeff;
+ }
+ * { box-sizing: border-box; }
+ body {
+ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+ line-height: 1.72;
+ color: var(--text);
+ background-color: var(--bg);
+ margin: 0;
+ padding: 0;
+ }
+ header {
+ background: linear-gradient(135deg, #1e3a8a, #2b6cb0);
+ color: #fff;
+ padding: 2.2rem 1.5rem;
+ border-bottom: 4px solid var(--accent);
+ }
+ .container {
+ max-width: 920px;
+ margin: 0 auto;
+ padding: 1.2rem 1.2rem 3rem;
+ }
+ header .container { padding: 0; }
+ .badge {
+ display: inline-block;
+ background: rgba(255,255,255,0.18);
+ padding: 0.25rem 0.75rem;
+ border-radius: 999px;
+ font-size: 0.85rem;
+ font-weight: 600;
+ letter-spacing: 0.03em;
+ margin-bottom: 0.6rem;
+ }
+ h1 {
+ margin: 0.2rem 0 0.6rem;
+ font-size: 1.92rem;
+ line-height: 1.3;
+ }
+ .subtitle {
+ margin: 0;
+ font-size: 1.02rem;
+ opacity: 0.92;
+ }
+ nav.toc {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 10px;
+ padding: 1.1rem 1.4rem;
+ margin: 1.4rem 0 2rem;
+ box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+ }
+ nav.toc h2 {
+ margin: 0 0 0.6rem;
+ font-size: 1.08rem;
+ color: var(--primary);
+ border: none;
+ padding: 0;
+ }
+ nav.toc ul {
+ margin: 0;
+ padding-left: 1.2rem;
+ columns: 2;
+ column-gap: 2rem;
+ }
+ nav.toc li { margin-bottom: 0.35rem; }
+ nav.toc a {
+ color: var(--secondary);
+ text-decoration: none;
+ font-weight: 500;
+ }
+ nav.toc a:hover { text-decoration: underline; }
+ section {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 12px;
+ padding: 1.6rem 1.8rem;
+ margin-bottom: 1.6rem;
+ box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+ }
+ h2 {
+ color: var(--primary);
+ font-size: 1.42rem;
+ margin-top: 0;
+ padding-bottom: 0.45rem;
+ border-bottom: 2px solid #e2e8f0;
+ }
+ h3 {
+ color: var(--secondary);
+ font-size: 1.16rem;
+ margin-top: 1.4rem;
+ margin-bottom: 0.5rem;
+ }
+ .formula-block {
+ background: #f1f5f9;
+ border-left: 4px solid var(--secondary);
+ padding: 0.85rem 1.1rem;
+ margin: 1rem 0;
+ border-radius: 0 8px 8px 0;
+ overflow-x: auto;
+ }
+ .callout {
+ padding: 1rem 1.2rem;
+ border-radius: 8px;
+ margin: 1.1rem 0;
+ border-left: 4px solid;
+ }
+ .callout-info { background: var(--box-info); border-color: #3182ce; }
+ .callout-warn { background: var(--box-warn); border-color: var(--accent); }
+ .callout-proof { background: var(--box-proof); border-color: #2f855a; }
+ .callout-deep { background: var(--box-deep); border-color: #805ad5; }
+ .callout-example { background: var(--box-example); border-color: #d69e0e; }
+ .callout-discover { background: var(--box-discover); border-color: #0891b2; }
+ .callout-title {
+ font-weight: 700;
+ margin-bottom: 0.35rem;
+ display: block;
+ color: var(--primary);
+ }
+ .callout-proof .callout-title { color: #22543d; }
+ .callout-deep .callout-title { color: #553c9a; }
+ .callout-example .callout-title { color: #744210; }
+ .callout-discover .callout-title { color: #0e7490; }
+ .callout ol, .callout ul { margin: 0.4rem 0; padding-left: 1.3rem; }
+ .callout li { margin-bottom: 0.35rem; }
+ .callout p { margin: 0.5rem 0; }
+ .callout .formula-block { background: rgba(255,255,255,0.75); }
+ figure {
+ margin: 1.4rem 0;
+ padding: 1rem;
+ background: #f8fafc;
+ border: 1px solid var(--border);
+ border-radius: 10px;
+ text-align: center;
+ }
+ figure.widget {
+ background: #f0f9ff;
+ border-color: #7dd3fc;
+ }
+ figcaption {
+ margin-top: 0.7rem;
+ font-size: 0.92rem;
+ color: var(--muted);
+ text-align: left;
+ }
+ .controls {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 0.6rem 1.3rem;
+ justify-content: center;
+ align-items: center;
+ margin: 0.8rem 0 0.4rem;
+ font-size: 0.92rem;
+ }
+ .controls label {
+ display: flex;
+ align-items: center;
+ gap: 0.4rem;
+ font-weight: 600;
+ color: var(--primary);
+ }
+ .controls input[type=range] { width: 150px; accent-color: #2b6cb0; }
+ .readout {
+ background: #fff;
+ border: 1px solid #bae6fd;
+ border-radius: 8px;
+ padding: 0.55rem 0.85rem;
+ margin: 0.45rem auto 0;
+ font-size: 0.93rem;
+ text-align: left;
+ line-height: 1.6;
+ }
+ canvas, svg {
+ max-width: 100%;
+ height: auto;
+ display: block;
+ margin: 0 auto;
+ }
+ svg text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+ footer {
+ text-align: center;
+ color: var(--muted);
+ font-size: 0.9rem;
+ padding: 1.5rem 1rem;
+ border-top: 1px solid var(--border);
+ margin-top: 2rem;
+ }
+ @media print {
+ body { background: #fff; }
+ section, figure, .callout { break-inside: avoid; box-shadow: none; }
+ .controls { display: none; }
+ }
+ @media (max-width: 680px) {
+ nav.toc ul { columns: 1; }
+ section { padding: 1.2rem 1.1rem; }
+ h1 { font-size: 1.55rem; }
+ }
+ </style>
+</head>
+<body class="tex2jax_process">
+
+<header>
+ <div class="container">
+ <span class="badge">PHẦN III: ĐIỆN HỌC &amp; TỪ HỌC • CHƯƠNG 23</span>
+ <h1>Chương 23: Cảm ứng Điện từ &amp; Định luật Faraday</h1>
+ <p class="subtitle">Định luật cảm ứng Faraday và quy tắc Lenz; suất điện động cảm ứng chuyển động (motional emf) trên thanh dẫn trượt trong từ trường; điện trường xoáy (induced electric field) và dòng điện xoáy Foucault; tự cảm (inductance), năng lượng từ trường và mạch $RL$.</p>
+ </div>
+</header>
+
+<div class="container">
+
+ <nav class="toc">
+ <h2>Mục lục nội dung Chương 23</h2>
+ <ul>
+ <li><a href="#sec1">1. Định luật Faraday &amp; Quy tắc Lenz</a></li>
+ <li><a href="#sec2">2. Suất Điện động Cảm ứng Chuyển động &amp; Dòng Điện Xoáy</a></li>
+ <li><a href="#sec3">3. Điện trường Xoáy (Cảm ứng)</a></li>
+ <li><a href="#sec4">4. Độ Tự cảm, Năng lượng Từ trường &amp; Mạch $RL$</a></li>
+ </ul>
+ </nav>
+
+ <!-- MỤC 1 -->
+ <section id="sec1">
+ <h2>1. Định luật Faraday &amp; Quy tắc Lenz</h2>
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: vì sao đưa nam châm vào cuộn dây lại sinh ra dòng điện khi không có pin?</span>
+ <p>Sự thay đổi số đường sức từ (từ thông $\Phi_B$) xuyên qua mạch kín tạo ra suất điện động cảm ứng, và chiều của nó luôn sinh ra từ trường chống lại chính sự biến thiên đó.</p>
+ </div>
+ <p><strong>Định luật cảm ứng điện từ Faraday</strong> phát biểu rằng suất điện động cảm ứng $\mathcal{E}$ xuất hiện trong một mạch kín bằng âm tốc độ biến thiên theo thời gian của từ thông $\Phi_B$ gửi qua diện tích căng trên mạch đó. Với cuộn dây gồm $N$ vòng dây nối tiếp cùng liên kết với từ thông $\Phi_B$:</p>
+
+ <div class="formula-block">
+ $$\mathcal{E} = -N \frac{d\Phi_B}{dt}$$
+ </div>
+
+ <p>Dấu trừ trong định luật Faraday thể hiện <strong>quy tắc Lenz</strong>: dòng điện cảm ứng (và suất điện động cảm ứng) luôn có chiều sao cho từ trường do nó sinh ra <strong>chống lại sự biến thiên từ thông</strong> đã gây ra nó. Nói cách khác, hệ thống tự nhiên luôn kháng lại sự thay đổi từ thông qua mạch.</p>
+
+ <figure>
+ <svg viewBox="0 0 600 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Đưa cực Bắc nam châm lại gần cuộn dây sinh ra từ trường cảm ứng chống lại sự tăng từ thông">
+ <rect x="70" y="64" width="60" height="42" fill="#e2e8f0" stroke="#475569" stroke-width="2" rx="3"/>
+ <text x="100" y="90" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e293b">S</text>
+ <rect x="130" y="64" width="60" height="42" fill="#fed7d7" stroke="#c53030" stroke-width="2" rx="3"/>
+ <text x="160" y="90" text-anchor="middle" font-size="13" font-weight="bold" fill="#9b2c2c">N</text>
+
+ <line x1="198" y1="85" x2="250" y2="85" stroke="#dd6b20" stroke-width="2.6"/>
+ <polygon points="250,85 239,79 239,91" fill="#dd6b20"/>
+ <text x="224" y="72" text-anchor="middle" font-size="12" font-weight="bold" fill="#c05621">v⃗</text>
+
+ <ellipse cx="325" cy="85" rx="22" ry="48" fill="#ebf8ff" stroke="#2b6cb0" stroke-width="3"/>
+ <line x1="370" y1="85" x2="292" y2="85" stroke="#2f855a" stroke-width="2.4" stroke-dasharray="5,3"/>
+ <polygon points="292,85 303,79 303,91" fill="#2f855a"/>
+ <text x="346" y="148" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#22543d">B⃗_cđ chống lại sự tăng Φ_B</text>
+
+ <rect x="405" y="38" width="165" height="94" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+ <text x="420" y="64" font-size="12" font-weight="bold" fill="#1a365d">Quy tắc Lenz:</text>
+ <text x="420" y="88" font-size="11.5" fill="#1e293b">• Φ_B tăng ⇒ B⃗_cđ ngược B⃗</text>
+ <text x="420" y="112" font-size="11.5" fill="#1e293b">• Φ_B giảm ⇒ B⃗_cđ cùng B⃗</text>
+ </svg>
+ <figcaption><strong>Hình 23.1:</strong> Minh họa quy tắc Lenz khi đưa cực Bắc ($N$) của nam châm lại gần vòng dây. <em>Đang thấy gì:</em> từ thông qua vòng tăng nên $\vec{B}_{\text{cđ}}$ hướng sang trái để đẩy lại cực $N$. <em>Hãy thử:</em> kéo nam châm ra xa. <em>Rút ra điều gì:</em> $\vec{B}_{\text{cđ}}$ sẽ đảo chiều để giữ lại từ thông.</figcaption>
+ </figure>
+
+ <div class="callout callout-example">
+ <span class="callout-title">Ví dụ minh họa: cuộn dây quay trong từ trường đều</span>
+ <p><strong>Giả thiết:</strong> Khung dây $N = 200$ vòng, diện tích $A = 0.040\text{ m}^2$, quay đều với tần số góc $\omega = 314\text{ rad/s}$ trong từ trường $B = 0.15\text{ T}$. Từ thông $\Phi_B(t) = BA\cos(\omega t)$ nên $\mathcal{E}(t) = NBA\omega\sin(\omega t)$, với biên độ $\mathcal{E}_0 = (200)(0.15)(0.040)(314) \approx 377\text{ V}$.</p>
+ </div>
+ </section>
+
+ <!-- MỤC 2 -->
+ <section id="sec2">
+ <h2>2. Suất Điện động Cảm ứng Chuyển động &amp; Dòng Điện Xoáy</h2>
+ <p>Khi một thanh dẫn thẳng chiều dài $\ell$ chuyển động với vận tốc $\vec{v}$ vuông góc với từ trường đều $\vec{B}$ và vuông góc với chính thanh dẫn, các hạt tải điện bên trong thanh chịu lực từ Lorentz làm tách điện tích hai đầu thanh, sinh ra <strong>suất điện động cảm ứng chuyển động (motional emf)</strong>:</p>
+
+ <div class="formula-block">
+ $$\mathcal{E}_{\text{cđ}} = B \ell v \quad (\text{tổng quát: } \mathcal{E}_{\text{cđ}} = \oint (\vec{v} \times \vec{B}) \cdot d\vec{\ell})$$
+ </div>
+
+ <figure>
+ <svg viewBox="0 0 600 175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Thanh dẫn trượt trên thanh ray chữ U trong từ trường đều vuông góc">
+ <rect x="85" y="25" width="350" height="125" fill="#ebf8ff" opacity="0.65" rx="6"/>
+ <text x="102" y="45" font-size="12" font-weight="bold" fill="#1e3a8a">Từ trường đều B⃗ (⊗)</text>
+
+ <polyline points="120,60 410,60 410,125 120,125" fill="none" stroke="#1e293b" stroke-width="3.5"/>
+
+ <line x1="270" y1="54" x2="270" y2="131" stroke="#dd6b20" stroke-width="5"/>
+ <text x="270" y="44" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#c05621">Thanh dẫn (ℓ)</text>
+
+ <line x1="270" y1="92" x2="345" y2="92" stroke="#2f855a" stroke-width="2.5"/>
+ <polygon points="345,92 335,87 335,97" fill="#2f855a"/>
+ <text x="315" y="83" text-anchor="middle" font-size="12" font-weight="bold" fill="#22543d">v⃗</text>
+
+ <text x="450" y="75" font-size="11.5" font-weight="bold" fill="#1a365d">ℰ_cđ = B ℓ v</text>
+ <text x="450" y="96" font-size="11" fill="#334155">I_cđ = B ℓ v / R</text>
+ <text x="450" y="116" font-size="11" fill="#9b2c2c">F_hãm = B² ℓ² v / R</text>
+ </svg>
+ <figcaption><strong>Hình 23.2:</strong> Thanh dẫn chiều dài $\ell$ trượt với vận tốc $\vec{v}$ trên khung ray điện trở $R$ trong từ trường đều $\vec{B}$, tạo suất điện động $\mathcal{E}_{\text{cđ}} = B\ell v$ và lực hãm từ trường. <em>Đang thấy gì:</em> diện tích khung tăng theo thời gian nên $\Phi_B$ tăng. <em>Hãy thử:</em> tăng tốc độ trượt $v$. <em>Rút ra điều gì:</em> $\mathcal{E}_{\text{cđ}}$ và lực hãm từ đều tăng tỉ lệ với $v$.</figcaption>
+ </figure>
+
+ <div class="callout callout-proof">
+ <span class="callout-title">Chứng minh: Lực hãm từ trường trên thanh dẫn trượt</span>
+ Dòng cảm ứng trong khung ray có độ lớn $I_{\text{cđ}} = \frac{\mathcal{E}_{\text{cđ}}}{R} = \frac{B\ell v}{R}$. Lực từ Laplace tác dụng lên thanh dẫn ngược chiều $\vec{v}$ là $F_{\text{hãm}} = I_{\text{cđ}}\ell B = \frac{B^2\ell^2 v}{R}$, công suất tiêu tán nhiệt Joule $P = I_{\text{cđ}}^2 R = \frac{B^2\ell^2 v^2}{R} = F_{\text{hãm}} v$ đúng bằng công suất lực kéo ngoài ở chuyển động đều.
+ </div>
+
+ <p>Khi khối kim loại đặc chuyển động trong từ trường biến thiên hoặc quét qua vùng từ trường không đều, các dòng điện cảm ứng khép kín hình thành bên trong khối kim loại được gọi là <strong>dòng điện xoáy (eddy currents / dòng điện Foucault)</strong>, gây tiêu tán nhiệt Joule và tạo lực hãm từ trường (ứng dụng trong phanh từ, bếp từ, lò cảm ứng).</p>
+ </section>
+
+ <!-- MỤC 3 -->
+ <section id="sec3">
+ <h2>3. Điện trường Xoáy (Cảm ứng)</h2>
+ <p>Theo quan điểm trường của Maxwell, từ trường biến thiên theo thời gian $\frac{\partial \vec{B}}{\partial t}$ sinh ra một <strong>điện trường cảm ứng (hay điện trường xoáy — induced electric field, $\vec{E}_i$)</strong> có các đường sức khép kín (không phải trường thế tĩnh điện), liên hệ qua dạng tích phân của định luật Faraday:</p>
+
+ <div class="formula-block">
+ $$\oint \vec{E}_i \cdot d\vec{\ell} = -\frac{d\Phi_B}{dt}$$
+ </div>
+
+ <figure>
+ <svg viewBox="0 0 600 165" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Đường sức điện trường xoáy khép kín bao quanh vùng từ trường biến thiên theo thời gian">
+ <circle cx="180" cy="82" r="46" fill="#ebf8ff" stroke="#0891b2" stroke-width="2" stroke-dasharray="5,4"/>
+ <text x="180" y="76" text-anchor="middle" font-size="12" font-weight="bold" fill="#0e7490">B⃗(t) ⊗</text>
+ <text x="180" y="96" text-anchor="middle" font-size="11" fill="#0e7490">dB/dt &gt; 0</text>
+
+ <circle cx="180" cy="82" r="68" fill="none" stroke="#dd6b20" stroke-width="2.4"/>
+ <polygon points="180,14 191,20 191,8" fill="#dd6b20"/>
+ <text x="262" y="34" font-size="12" font-weight="bold" fill="#c05621">E⃗_i (khép kín)</text>
+
+ <rect x="345" y="36" width="225" height="92" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+ <text x="360" y="64" font-size="12" font-weight="bold" fill="#1a365d">Điện trường xoáy:</text>
+ <text x="360" y="88" font-size="11.5" fill="#1e293b">• ∮ E⃗_i · dℓ⃗ = −dΦ_B / dt</text>
+ <text x="360" y="112" font-size="11.5" fill="#1e293b">• Không phải trường thế</text>
+ </svg>
+ <figcaption><strong>Hình 23.3:</strong> Đường sức điện trường xoáy $\vec{E}_i$ khép kín bao quanh vùng có từ trường biến thiên $\vec{B}(t)$. <em>Đang thấy gì:</em> khi $B$ tăng hướng vào trong trang ($\otimes$), $\vec{E}_i$ xoáy ngược chiều kim đồng hồ. <em>Hãy thử:</em> đảo dấu $dB/dt$. <em>Rút ra điều gì:</em> điện trường cảm ứng luôn đổi chiều theo dấu của tốc độ biến thiên từ thông.</figcaption>
+ </figure>
+
+ <div class="callout callout-proof">
+ <span class="callout-title">Chứng minh: Tính không bảo toàn của điện trường cảm ứng</span>
+ Khác với điện trường tĩnh thỏa mãn $\oint \vec{E}_s \cdot d\vec{\ell} = 0$, khi $\frac{d\Phi_B}{dt} \neq 0$ thì $\oint \vec{E}_i \cdot d\vec{\ell} \neq 0$; do đó công của lực điện cảm ứng dọc theo đường kín khác $0$ và không thể biểu diễn $\vec{E}_i$ như $-\nabla V$ đơn trị.
+ </div>
+ </section>
+
+ <!-- MỤC 4 -->
+ <section id="sec4">
+ <h2>4. Độ Tự cảm, Năng lượng Từ trường &amp; Mạch $RL$</h2>
+ <p>Khi dòng điện $i(t)$ qua một cuộn dây biến thiên theo thời gian, từ thông riêng $\Phi_B$ gửi qua cuộn dây cũng biến thiên và sinh ra <strong>suất điện động tự cảm</strong> $\mathcal{E}_L = -L\frac{di}{dt}$, với $L$ là <strong>độ tự cảm (self-inductance, đơn vị $\text{SI}$ là henry — $\text{H} = \text{V}\cdot\text{s/A} = \Omega\cdot\text{s}$)</strong>. Với ống dây thẳng dài lý tưởng tiết diện $A$, chiều dài $\ell$, mật độ vòng $n = N/\ell$, ta có $L = \mu_0 n^2 A \ell$.</p>
+
+ <p>Năng lượng từ trường tích lũy trong cuộn cảm mang dòng điện $I$ và mật độ năng lượng từ trường trong chân không lần lượt là:</p>
+
+ <div class="formula-block">
+ $$U_B = \frac{1}{2} L I^2, \qquad u_B = \frac{B^2}{2\mu_0}$$
+ </div>
+
+ <p>Trong <strong>mạch nối tiếp điện trở $R$ và cuộn cảm thuần $L$</strong> có hằng số thời gian $\tau_L = \frac{L}{R}$:</p>
+ <ul>
+ <li><strong>Khi đóng mạch vào nguồn $\mathcal{E}$ (tại $t = 0$):</strong>
+ $$i(t) = \frac{\mathcal{E}}{R}\left(1 - e^{-t/\tau_L}\right)$$</li>
+ <li><strong>Khi ngắt nguồn (nối tắt mạch $RL$ có dòng ban đầu $I_0$):</strong>
+ $$i(t) = I_0 e^{-t/\tau_L}$$</li>
+ </ul>
+
+ <div class="callout callout-proof">
+ <span class="callout-title">Chứng minh: Phương trình quá độ của mạch $RL$ khi đóng nguồn</span>
+ Áp dụng quy tắc mạch vòng Kirchhoff: $\mathcal{E} - iR - L\frac{di}{dt} = 0 \implies \frac{di}{dt} + \frac{R}{L}i = \frac{\mathcal{E}}{L}$. Với điều kiện ban đầu $i(0) = 0$, nghiệm là $i(t) = \frac{\mathcal{E}}{R}\left(1 - e^{-Rt/L}\right) = I_{\max}\left(1 - e^{-t/\tau_L}\right)$, với $\tau_L = L/R$.
+ </div>
+
+ <figure class="widget" id="w23-rl">
+ <div class="controls">
+ <label>Hằng số $\tau_L = L/R$ (ms) = <output id="tauO">20</output> <input type="range" id="tauS" min="5" max="60" step="5" value="20"></label>
+ <label>Dòng xác lập $I_{\max}$ (A) = <output id="imO">2.0</output> <input type="range" id="imS" min="1.0" max="5.0" step="0.5" value="2.0"></label>
+ </div>
+ <canvas id="rlCanvas" width="660" height="185" aria-label="Mô phỏng tương tác đường cong tăng dòng điện trong mạch RL"></canvas>
+ <div class="readout" id="rlOut"></div>
+ <figcaption><strong>Hình 23.4 (tương tác):</strong> Đường cong tăng dòng điện $i(t) = I_{\max}(1 - e^{-t/\tau_L})$ khi đóng mạch $RL$. <em>Đang thấy gì:</em> tại $t = \tau_L$, dòng điện đạt khoảng $63.2\%\,I_{\max}$. <em>Hãy thử:</em> tăng $\tau_L$ từ $10\text{ ms}$ lên $40\text{ ms}$. <em>Rút ra điều gì:</em> độ tự cảm $L$ lớn làm mạch kháng lại sự biến thiên dòng điện mạnh hơn.</figcaption>
+ </figure>
+
+ <h3>4.1. Nguyên lý hoạt động của một số ứng dụng</h3>
+ <div class="callout callout-deep">
+ <span class="callout-title">(1) Máy phát điện xoay chiều &amp; máy biến áp</span>
+ Biến đổi cơ năng thành điện năng nhờ cảm ứng Faraday và truyền tải điện năng hiệu quả nhờ ghép từ giữa các cuộn dây.
+ </div>
+ <div class="callout callout-deep">
+ <span class="callout-title">(2) Sạc không dây &amp; phanh điện từ</span>
+ Truyền năng lượng qua từ trường biến thiên và hãm chuyển động cơ học không tiếp xúc nhờ dòng điện xoáy.
+ </div>
+ </section>
+
+</div>
+
+<footer>
+ Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Phần III, Chương 23 • Tài liệu học tập &amp; tra cứu chuẩn hóa
+</footer>
+
+<script>
+(function () {
+ const c = document.getElementById('rlCanvas');
+ if (!c) return;
+ const ctx = c.getContext('2d');
+ const st = document.getElementById('tauS'), sim = document.getElementById('imS');
+ const ot = document.getElementById('tauO'), oim = document.getElementById('imO');
+ const out = document.getElementById('rlOut');
+ function draw() {
+ const tau = parseFloat(st.value), Imax = parseFloat(sim.value);
+ ot.textContent = tau.toFixed(0); oim.textContent = Imax.toFixed(1);
+ ctx.clearRect(0, 0, c.width, c.height);
+ const x0 = 65, y0 = 152, w = 540, h = 116;
+ ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1.8;
+ ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x0 + w, y0); ctx.moveTo(x0, y0); ctx.lineTo(x0, y0 - h); ctx.stroke();
+ const tMax = 100;
+ ctx.strokeStyle = '#2b6cb0'; ctx.lineWidth = 2.6;
+ ctx.beginPath();
+ for (let px = 0; px <= w; px += 4) {
+ const t = (px / w) * tMax;
+ const iVal = Imax * (1 - Math.exp(-t / tau));
+ const py = y0 - (iVal / 5.0) * h;
+ if (px === 0) ctx.moveTo(x0 + px, py); else ctx.lineTo(x0 + px, py);
+ }
+ ctx.stroke();
+ const xTau = x0 + (tau / tMax) * w;
+ const iTau = Imax * (1 - Math.exp(-1));
+ const yTau = y0 - (iTau / 5.0) * h;
+ ctx.strokeStyle = '#dd6b20'; ctx.setLineDash([5, 4]);
+ ctx.beginPath(); ctx.moveTo(xTau, y0); ctx.lineTo(xTau, yTau); ctx.stroke();
+ ctx.setLineDash([]);
+ ctx.fillStyle = '#c05621'; ctx.font = 'bold 11.5px sans-serif';
+ ctx.fillText(`t = τ_L (${tau} ms): i = ${iTau.toFixed(2)} A`, Math.min(xTau + 8, 430), yTau - 8);
+ out.innerHTML = `τ_L = <b>${tau.toFixed(0)} ms</b> &nbsp;|&nbsp; I<sub>max</sub> = <b>${Imax.toFixed(1)} A</b> &nbsp;|&nbsp; i(τ_L) = <b>${(Imax*(1-Math.exp(-1))).toFixed(2)} A</b> (63.2% I<sub>max</sub>)`;
+ }
+ st.addEventListener('input', draw); sim.addEventListener('input', draw);
+ draw();
+})();
+</script>
+
+</body>
+</html>

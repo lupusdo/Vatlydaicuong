@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chương 06: Tĩnh học &amp; Chuyển động Quay của Vật rắn | Giáo trình Vật lý Đại cương 36 Chương</title>
+  <meta name="claude:search" content="Chương 6 của giáo trình Vật lý đại cương bằng tiếng Việt: động học quay, mômen lực, điều kiện cân bằng tĩnh, mômen quán tính và định lý Steiner, phương trình quay, động năng quay, chuyển động lăn không trượt. Có mục lục, nhiều hình minh họa SVG, sáu mô phỏng tương tác như thang tựa tường, cuộc đua xuống dốc, phản lực cầu, ví dụ có lời giải và nguyên lý hoạt động của bánh đà, kìm, hộp số, chống lật xe tải. Giao diện sáng kiểu sách giáo khoa, công thức bằng MathJax.">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlClass: 'tex2jax_ignore',
+        processHtmlClass: 'tex2jax_process'
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --primary: #1a365d;
+      --secondary: #2b6cb0;
+      --accent: #dd6b20;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --box-info: #ebf8ff;
+      --box-warn: #fffaf0;
+      --box-proof: #f0fdf4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.72;
+      color: var(--text);
+      background-color: var(--bg);
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2b6cb0);
+      color: #fff;
+      padding: 2.2rem 1.5rem;
+      border-bottom: 4px solid var(--accent);
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 1.2rem 1.2rem 3rem;
+    }
+    header .container { padding: 0; }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.6rem;
+    }
+    h1 {
+      margin: 0.2rem 0 0.6rem;
+      font-size: 1.92rem;
+      line-height: 1.3;
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 1.02rem;
+      opacity: 0.92;
+    }
+    nav.toc {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.4rem;
+      margin: 1.4rem 0 2rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    nav.toc h2 {
+      margin: 0 0 0.6rem;
+      font-size: 1.08rem;
+      color: var(--primary);
+      border: none;
+      padding: 0;
+    }
+    nav.toc ul {
+      margin: 0;
+      padding-left: 1.2rem;
+      columns: 2;
+      column-gap: 2rem;
+    }
+    nav.toc li { margin-bottom: 0.35rem; }
+    nav.toc a {
+      color: var(--secondary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav.toc a:hover { text-decoration: underline; }
+    section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.6rem 1.8rem;
+      margin-bottom: 1.6rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    h2 {
+      color: var(--primary);
+      font-size: 1.42rem;
+      margin-top: 0;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    h3 {
+      color: var(--secondary);
+      font-size: 1.16rem;
+      margin-top: 1.4rem;
+      margin-bottom: 0.5rem;
+    }
+    .formula-block {
+      background: #f1f5f9;
+      border-left: 4px solid var(--secondary);
+      padding: 0.85rem 1.1rem;
+      margin: 1rem 0;
+      border-radius: 0 8px 8px 0;
+      overflow-x: auto;
+    }
+    .callout {
+      padding: 1rem 1.2rem;
+      border-radius: 8px;
+      margin: 1.1rem 0;
+      border-left: 4px solid;
+    }
+    .callout-info {
+      background: var(--box-info);
+      border-color: #3182ce;
+    }
+    .callout-warn {
+      background: var(--box-warn);
+      border-color: var(--accent);
+    }
+    .callout-proof {
+      background: var(--box-proof);
+      border-color: #2f855a;
+    }
+    .callout-title {
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      display: block;
+      color: var(--primary);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.1rem 0;
+      font-size: 0.95rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.65rem 0.8rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #edf2f7;
+      color: var(--primary);
+      font-weight: 700;
+    }
+    tr:nth-child(even) td { background: #f8fafc; }
+    figure {
+      margin: 1.4rem 0;
+      padding: 1rem;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-align: center;
+    }
+    figcaption {
+      margin-top: 0.7rem;
+      font-size: 0.92rem;
+      color: var(--muted);
+      text-align: left;
+    }
+    svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 1.5rem 1rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+    @media (max-width: 680px) {
+      nav.toc ul { columns: 1; }
+      section { padding: 1.2rem 1.1rem; }
+      h1 { font-size: 1.55rem; }
+    }
+  '
+    :root { --box-deep: #faf5ff; --box-example: #fffbeb; --box-discover: #ecfeff; }
+    .callout-deep { background: var(--box-deep); border-color: #805ad5; }
+    .callout-example { background: var(--box-example); border-color: #d69e0e; }
+    .callout-discover { background: var(--box-discover); border-color: #0891b2; }
+    .callout-deep .callout-title { color: #553c9a; }
+    .callout-example .callout-title { color: #744210; }
+    .callout-discover .callout-title { color: #0e7490; }
+    .callout ol, .callout ul { margin: 0.4rem 0 0.4rem; padding-left: 1.3rem; }
+    .callout li { margin-bottom: 0.3rem; }
+    .callout p { margin: 0.5rem 0; }
+    .callout .formula-block { background: rgba(255,255,255,0.7); }
+    svg text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+    .sr-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+    figure { margin: 1.4rem 0; padding: 1rem; background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; text-align: center; }
+    figcaption { margin-top: 0.7rem; font-size: 0.92rem; color: var(--muted); text-align: left; }
+    svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+    figure.widget { background: #f0f9ff; border-color: #7dd3fc; }
+    .controls { display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; justify-content: center; align-items: center; margin: 0.8rem 0 0.4rem; font-size: 0.92rem; }
+    .controls label { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; justify-content: center; }
+    .controls input[type=range] { width: 170px; accent-color: #2b6cb0; }
+    .controls select { padding: 0.2rem 0.3rem; border: 1px solid var(--border); border-radius: 6px; }
+    .btn { padding: 0.35rem 0.9rem; border: 1px solid #2b6cb0; background: #2b6cb0; color: #fff; border-radius: 6px; cursor: pointer; font-size: 0.92rem; }
+    .btn:hover { background: #1e4e8c; }
+    .readout { background: #fff; border: 1px solid #bae6fd; border-radius: 8px; padding: 0.55rem 0.8rem; margin: 0.4rem auto; font-size: 0.93rem; text-align: left; line-height: 1.6; }
+    @media print { body { background: #fff; } section, figure, .callout, table { break-inside: avoid; box-shadow: none; } .controls { display: none; } }
+  </style>
+</head>
+<body class="tex2jax_process">
+
+<!-- Mũi tên dùng chung cho các hình SVG mới -->
+<svg class="sr-defs" aria-hidden="true" focusable="false">
+  <defs>
+    <marker id="m-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2b6cb0"/></marker>
+    <marker id="m-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2f855a"/></marker>
+    <marker id="m-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#dd6b20"/></marker>
+    <marker id="m-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/></marker>
+    <marker id="m-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#6b46c1"/></marker>
+    <marker id="m-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/></marker>
+    <marker id="m-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1a365d"/></marker>
+  </defs>
+</svg>
+
+<header>
+  <div class="container">
+    <span class="badge">PHẦN I: CƠ HỌC CỔ ĐIỂN &amp; VẬT RẮN • CHƯƠNG 06</span>
+    <h1>Chương 06: Tĩnh học &amp; Chuyển động Quay của Vật rắn</h1>
+    <p class="subtitle">Động học quay, mômen lực, điều kiện cân bằng tĩnh của vật rắn, mômen quán tính, định lý trục song song, động lực học quay và động năng – công quay.</p>
+  </div>
+</header>
+
+<div class="container">
+
+  <nav class="toc">
+    <h2>Mục lục nội dung Chương 06</h2>
+    <ul>
+      <li><a href="#sec1">1. Động học Chuyển động Quay quanh Trục Cố định</a></li>
+      <li><a href="#sec2">2. Mômen Lực (Torque) &amp; Điều kiện Cân bằng Tĩnh</a></li>
+      <li><a href="#sec3">3. Mômen Quán tính &amp; Định lý Trục Song song (Steiner)</a></li>
+      <li><a href="#sec4">4. Phương trình Động lực học Quay &amp; Động năng Quay</a></li>
+      <li><a href="#sec5">5. Chuyển động Lăn Không Trượt &amp; Liên hệ Tịnh tiến – Quay</a></li>
+      <li><a href="#sec6">6. Bối cảnh Lịch sử &amp; Ứng dụng Kỹ thuật</a></li>
+    </ul>
+  </nav>
+
+  <!-- MỤC 1 -->
+  <section id="sec1">
+    <h2>1. Động học Chuyển động Quay quanh Trục Cố định</h2>
+    <div class="callout callout-discover">
+      <span class="callout-title">Khám phá: trên một chiếc đĩa CD đang quay, điểm nào chạy nhanh nhất?</span>
+      <p>Đặt một dấu bút sáp ở tâm, một dấu ở giữa và một dấu ở mép đĩa CD ($r=6\text{ cm}$) rồi cho đĩa quay $500$ vòng mỗi phút. Sau mỗi vòng, <em>cả ba dấu đều trở về chỗ cũ cùng lúc</em>: chúng quét cùng một góc trong cùng một thời gian. Nhưng quãng đường mỗi dấu đi được thì khác hẳn: dấu ở mép đi một vòng tròn dài $2\pi r$ lớn nhất, dấu ở tâm gần như không đi đâu cả.</p>
+      <p>Nhận xét quan trọng: một vật rắn quay quanh trục cố định chỉ có <strong>một</strong> bậc tự do, nó được mô tả bằng một góc duy nhất $\theta(t)$ cho cả vật; còn tốc độ dài của từng điểm là hệ quả hình học, tỉ lệ với khoảng cách $r$ tới trục. Nhờ đó ta không cần theo dõi từng điểm: chỉ cần $\theta,\omega,\alpha$. Hãy thử trong mô phỏng ở cuối mục.</p>
+    </div>
+    <p>Xét một <strong>vật rắn (Rigid Body)</strong> lý tưởng (khoảng cách giữa mọi cặp điểm thuộc vật luôn không đổi) quay quanh một trục cố định đi qua gốc tọa độ $O$, vuông góc với mặt phẳng quay $Oxy$. Vị trí góc của một điểm trên vật được xác định bởi <strong>tọa độ góc $\theta$</strong> (đo bằng radian, $\text{rad}$, từ tia chuẩn dương $+Ox$).</p>
+    <p>Tương tự chuyển động thẳng, <strong>vận tốc góc tức thời ($\omega$)</strong> và <strong>gia tốc góc tức thời ($\alpha$)</strong> được định nghĩa là đạo hàm bậc nhất và bậc hai của góc quay theo thời gian:</p>
+    <div class="formula-block">
+      $$\omega = \frac{d\theta}{dt}, \qquad \alpha = \frac{d\omega}{dt} = \frac{d^2\theta}{dt^2} = \omega\frac{d\omega}{d\theta}$$
+    </div>
+    <p>Khi vật quay với <strong>gia tốc góc không đổi ($\alpha = \text{const}$)</strong>, ta có các công thức động học quay hoàn toàn tương đồng với chuyển động thẳng biến đổi đều ($\theta_0 = 0$ tại $t = 0$):</p>
+    <div class="formula-block">
+      $$\omega(t) = \omega_0 + \alpha t, \qquad \theta(t) = \omega_0 t + \frac{1}{2}\alpha t^2, \qquad \omega^2 = \omega_0^2 + 2\alpha\theta$$
+    </div>
+    <p>Mỗi điểm nằm cách trục quay một khoảng bán kính $r$ quét cung tròn độ dài $s = r\theta$, có tốc độ tiếp tuyến $v_t = r\omega$, gia tốc tiếp tuyến $a_t = r\alpha$ và gia tốc hướng tâm $a_c = \frac{v_t^2}{r} = r\omega^2$.</p>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">Phân tích sâu: vì sao dùng radian và các công thức "quay" lấy từ đâu?</span>
+      <ul>
+        <li><strong>Radian làm công thức gọn.</strong> Góc $\theta$ tính bằng radian được định nghĩa là tỉ số cung trên bán kính, $\theta=s/r$. Nhờ đó $s=r\theta$; lấy đạo hàm theo thời gian cho $v_t=r\omega$ và $a_t=r\alpha$ mà <em>không có hệ số chuyển đổi</em>. Dùng độ hay vòng thì mọi công thức đều xuất hiện hằng số $\pi/180$ hay $2\pi$. Đổi từ vòng/phút: $\omega=\dfrac{2\pi n}{60}$; với CD ở $500\text{ vòng/phút}$: $\omega\approx52.4\text{ rad/s}$, tốc độ dài ở mép $v=\omega r\approx3.14\text{ m/s}$.</li>
+        <li><strong>Dạng $\alpha=\omega\dfrac{d\omega}{d\theta}$</strong> suy ra từ quy tắc dây chuyền: $\alpha=\dfrac{d\omega}{dt}=\dfrac{d\omega}{d\theta}\dfrac{d\theta}{dt}=\omega\dfrac{d\omega}{d\theta}$. Tương tự $a=v\dfrac{dv}{dx}$ ở Chương 01; nó cho phép tìm $\omega$ theo $\theta$ mà không cần thời gian.</li>
+        <li><strong>Ba công thức khi $\alpha=\text{const}$</strong> chỉ là chuyển ngữ của chuyển động thẳng biến đổi đều: tích phân $\alpha$ cho $\omega$, tích phân $\omega$ cho $\theta$, khử $t$ cho $\omega^2=\omega_0^2+2\alpha\theta$. Bảng tương ứng $x\leftrightarrow\theta$, $v\leftrightarrow\omega$, $a\leftrightarrow\alpha$ sẽ còn mở rộng cho $m\leftrightarrow I$, $F\leftrightarrow\tau$, $p\leftrightarrow L$ ở các mục sau và chương sau.</li>
+        <li><strong>Hai thành phần gia tốc của một điểm:</strong> $a_t=r\alpha$ (do $\omega$ đổi) và $a_c=r\omega^2$ (do hướng vận tốc đổi, đã dẫn xuất ở Chương 01). Với CD $500\text{ vòng/phút}$ gia tốc hướng tâm ở mép là $\omega^2r\approx165\text{ m/s}^2\approx17g$, đó là lý do đĩa vỡ có thể bắn mảnh rất mạnh.</li>
+        <li><strong>$\omega$ là vectơ:</strong> hướng dọc trục quay theo quy tắc bàn tay phải (các ngón tay cuộn theo chiều quay, ngón cái chỉ chiều $\vec\omega$). Khi trục cố định ta chỉ cần dấu của $\omega_z$.</li>
+      </ul>
+    </div>
+
+    <figure class="widget" id="f1">
+      <svg viewBox="0 0 680 272" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bánh quay với gia tốc góc không đổi: vận tốc và gia tốc của một điểm">
+        <circle cx="190" cy="140" r="100" fill="#f1f5f9" stroke="#64748b" stroke-width="2.4"/>
+        <circle cx="190" cy="140" r="4" fill="#1a365d"/>
+        <line x1="190" y1="140" x2="290" y2="140" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <line id="f1sp" x1="190" y1="140" x2="190" y2="140" stroke="#94a3b8" stroke-width="2.4"/>
+        <line id="f1rr" x1="190" y1="140" x2="190" y2="140" stroke="#1d4ed8" stroke-width="3"/>
+        <line id="f1v" x1="0" y1="0" x2="0" y2="0" stroke="#1a365d" stroke-width="3.4" marker-end="url(#m-dark)"/>
+        <line id="f1at" x1="0" y1="0" x2="0" y2="0" stroke="#2f855a" stroke-width="3.2" marker-end="url(#m-green)"/>
+        <line id="f1ac" x1="0" y1="0" x2="0" y2="0" stroke="#2b6cb0" stroke-width="3.2" marker-end="url(#m-blue)"/>
+        <circle id="f1pt" r="7" fill="#fb923c" stroke="#9a3412" stroke-width="2"/>
+        <text x="300" y="26" font-size="13" font-weight="bold" fill="#1a365d">■ v = rω (tiếp tuyến)</text>
+        <text x="300" y="48" font-size="13" font-weight="bold" fill="#22543d">■ aₜ = rα (tiếp tuyến)</text>
+        <text x="300" y="70" font-size="13" font-weight="bold" fill="#2b6cb0">■ a_c = rω² (hướng vào trục)</text>
+        <text id="f1t1" x="300" y="116" font-size="14" font-weight="bold" fill="#1e293b"></text>
+        <text id="f1t2" x="300" y="140" font-size="13" fill="#1e293b"></text>
+        <text id="f1t3" x="300" y="162" font-size="13" fill="#1e293b"></text>
+        <text id="f1t4" x="300" y="184" font-size="13" fill="#1e293b"></text>
+      </svg>
+      <div class="controls">
+        <label>ω₀ = <output id="f1wo">2</output> rad/s <input type="range" id="f1w" min="-8" max="8" step="0.5" value="2"></label>
+        <label>α = <output id="f1ao">1</output> rad/s² <input type="range" id="f1a" min="-4" max="4" step="0.5" value="1"></label>
+        <label>t = <output id="f1to">2</output> s <input type="range" id="f1t" min="0" max="8" step="0.1" value="2"></label>
+        <label>Khoảng cách tới trục r = <output id="f1ro">0.8</output> m <input type="range" id="f1r" min="0.2" max="1" step="0.1" value="0.8"></label>
+      </div>
+      <div class="readout" id="f1out"></div>
+      <figcaption><strong>Hình 6.1 (tương tác):</strong> Bánh bán kính $1\text{ m}$ quay với gia tốc góc không đổi. Đổi $r$ và để ý: $\theta$, $\omega$, $\alpha$ <em>không đổi</em> (chung cho cả bánh) còn $v$ và $a$ của điểm thì tỉ lệ với $r$. <em>Hãy thử:</em> (a) đặt $\alpha=0$ ($\omega$ không đổi) và thấy $a_t=0$ nhưng $a_c\ne0$; (b) tăng $t$ để thấy $a_c$ tăng nhanh theo $\omega^2$; (c) cho $\omega_0$ và $\alpha$ trái dấu để bánh quay chậm dần, dừng, rồi quay ngược.</figcaption>
+    </figure>
+  </section>
+
+  <!-- MỤC 2 -->
+  <section id="sec2">
+    <h2>2. Mômen Lực (Torque) &amp; Điều kiện Cân bằng Tĩnh</h2>
+    <div class="callout callout-discover">
+      <span class="callout-title">Khám phá: vì sao mở cửa dễ hơn khi đẩy xa bản lề?</span>
+      <p>Thử đẩy một cánh cửa bằng cùng một lực ở những chỗ khác nhau. Đẩy gần bản lề thì rất nặng; đẩy ở mép ngoài thì nhẹ nhàng. Đẩy vào cánh cửa theo hướng song song với mặt cửa (hướng về phía bản lề) thì dù đẩy mạnh bao nhiêu cánh cửa cũng đứng yên. Vậy khả năng làm quay của một lực phụ thuộc vào <em>ba</em> thứ: độ lớn lực, khoảng cách từ điểm đặt đến trục, và <em>hướng</em> của lực so với đường nối điểm đặt và trục.</p>
+      <p>Hai kinh nghiệm quen thuộc gom lại thành một đại lượng: <strong>mômen lực</strong> $\tau=rF\sin\varphi=F\,d_\perp$. Archimedes đã dùng cách nghĩ này: một người nặng ngồi gần trục có thể cân bằng một người nhẹ ngồi xa trục trên bập bênh vì tích "lực × cánh tay đòn" bằng nhau. Hãy kiểm tra ở hình bập bênh bên dưới.</p>
+    </div>
+    <p>Khả năng làm quay một vật quanh trục hoặc tâm $O$ của một lực $\vec{F}$ đặt tại vectơ vị trí $\vec{r}$ (tính từ $O$ đến điểm đặt lực) được đặc trưng bởi đại lượng vectơ <strong>mômen lực (Torque, $\vec{\tau}$):</strong></p>
+    <div class="formula-block">
+      $$\vec{\tau} = \vec{r} \times \vec{F}$$
+    </div>
+    <p>Độ lớn của mômen lực là $\tau = r F \sin\varphi = F\,d_\perp$, trong đó $\varphi$ là góc giữa $\vec{r}$ và $\vec{F}$, còn $d_\perp = r\sin\varphi$ là <strong>cánh tay đòn (moment arm)</strong> — khoảng cách vuông góc từ tâm/trục quay đến đường tác dụng của lực. Chiều của $\vec{\tau}$ tuân theo quy tắc bàn tay phải (ngược chiều kim đồng hồ trong mặt phẳng $Oxy$ tương ứng với $\tau_z > 0$, cùng chiều kim đồng hồ tương ứng $\tau_z < 0$).</p>
+
+    <figure>
+      <svg viewBox="0 0 640 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mômen lực của lực F đặt tại r với cánh tay đòn vuông góc d">
+        <defs>
+          <marker id="tau-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+          </marker>
+          <marker id="tau-f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#dd6b20"/>
+          </marker>
+        </defs>
+        <!-- Pivot O -->
+        <circle cx="135" cy="155" r="6" fill="#1e3a8a"/>
+        <text x="112" y="172" font-size="14" font-weight="bold" fill="#1a365d">O</text>
+
+        <!-- Position vector r from (135,155) to (355, 78) -->
+        <line x1="135" y1="155" x2="345" y2="81.5" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#tau-r)"/>
+        <text x="225" y="106" font-size="14" font-weight="bold" fill="#1d4ed8">r</text>
+
+        <!-- Line of action of F through (355, 78) -->
+        <line x1="250" y1="138" x2="540" y2="-17" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="5,4"/>
+        <!-- Force vector F -->
+        <line x1="355" y1="78" x2="475" y2="14" stroke="#dd6b20" stroke-width="2.6" marker-end="url(#tau-f)"/>
+        <text x="428" y="25" font-size="14" font-weight="bold" fill="#c05621">F</text>
+
+        <!-- Moment arm d_perp from (135,155) perpendicular to line of action -->
+        <line x1="135" y1="155" x2="296" y2="113.5" stroke="#2f855a" stroke-width="2.2"/>
+        <text x="202" y="152" font-size="13" font-weight="bold" fill="#22543d">d⊥ = r sin φ</text>
+
+        <!-- Angle phi arc -->
+        <path d="M 185 137 A 53 53 0 0 1 178 122" fill="none" stroke="#1e3a8a" stroke-width="1.5"/>
+        <text x="188" y="128" font-size="13" font-weight="bold" fill="#1a365d">φ</text>
+      </svg>
+      <figcaption><strong>Hình 6.2:</strong> Vectơ vị trí $\vec{r}$, lực tác dụng $\vec{F}$, góc hợp bởi hai vectơ $\varphi$ và cánh tay đòn vuông góc $d_\perp = r\sin\varphi$ đối với trục đi qua $O$.</figcaption>
+    </figure>
+
+
+    <div class="callout callout-deep">
+      <span class="callout-title">Phân tích sâu: vì sao tích có hướng, và ngẫu lực là gì?</span>
+      <ol>
+        <li><strong>Dạng thành phần:</strong> trong mặt phẳng $Oxy$, $\tau_z=xF_y-yF_x$. Thành phần $F_\parallel$ (dọc $\vec r$) không có đóng góp vì $\vec r\times\vec F_\parallel=\vec 0$; chỉ thành phần vuông góc $F\sin\varphi$ làm quay: đó chính là trường hợp đẩy cửa dọc theo mặt cửa.</li>
+        <li><strong>Vì sao là vectơ?</strong> Trục quay có phương xác định nên mômen lực có hướng dọc trục (quy tắc bàn tay phải). Hai mômen cùng trục cộng đại số, khác trục thì cộng vectơ.</li>
+        <li><strong>Mômen lực phụ thuộc điểm gốc:</strong> đổi gốc từ $O$ sang $O'$ làm $\vec r\to\vec r-\vec a$ nên $\vec\tau'=\vec\tau-\vec a\times\vec F$. Chỉ khi hợp lực bằng $\vec 0$ thì $\sum\vec\tau$ không phụ thuộc gốc, như phát biểu trong điều kiện cân bằng.</li>
+        <li><strong>Ngẫu lực:</strong> hai lực bằng nhau, ngược chiều, không cùng giá ($\vec F$ tại $\vec r_1$ và $-\vec F$ tại $\vec r_2$) có hợp lực $\vec 0$ nên không làm khối tâm gia tốc, nhưng mômen tổng là $\vec\tau=(\vec r_1-\vec r_2)\times\vec F$ <em>không phụ thuộc gốc</em> (đúng bằng $F\,d$ với $d$ là khoảng cách giữa hai giá). Đó là cách tay ta vặn vòi nước hay vô-lăng: chỉ gây quay thuần túy.</li>
+        <li><strong>Hai điều kiện cân bằng độc lập:</strong> ngẫu lực cho $\sum\vec F=\vec 0$ nhưng vật vẫn quay; một lực đặt qua khối tâm làm vật gia tốc nhưng không quay. Cần cả hai điều kiện.</li>
+      </ol>
+    </div>
+    <div class="callout callout-info">
+      <span class="callout-title">Điều kiện Cân bằng Tĩnh của Vật rắn</span>
+      Một vật rắn ở trạng thái <strong>cân bằng cơ học</strong> (ban đầu đứng yên và tiếp tục đứng yên, hoặc chuyển động tịnh tiến đều và quay đều) khi thỏa mãn đồng thời hai điều kiện:
+      $$\sum \vec{F}_{\text{ext}} = \vec{0} \quad (\text{cân bằng tịnh tiến}), \qquad \sum \vec{\tau}_{\text{ext}, O} = \vec{0} \quad (\text{cân bằng quay})$$
+      Khi vật ở trạng thái cân bằng tịnh tiến ($\sum \vec{F}_{\text{ext}} = \vec{0}$), tổng mômen lực $\sum \vec{\tau}_{\text{ext}, O}$ có giá trị độc lập với việc chọn điểm quy chiếu $O$.
+    </div>
+
+    <figure>
+      <svg viewBox="0 0 680 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bập bênh cân bằng khi tổng mômen lực quanh điểm tựa bằng 0">
+        <line x1="20" y1="232" x2="660" y2="232" stroke="#94a3b8" stroke-width="2"/>
+        <polygon points="340,232 318,196 362,196" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+        <line x1="100" y1="196" x2="580" y2="196" stroke="#a16207" stroke-width="9"/>
+        <circle cx="340" cy="196" r="5" fill="#1a365d"/>
+        <circle cx="220" cy="164" r="14" fill="#93c5fd" stroke="#1e3a8a" stroke-width="2"/><text x="208" y="168" font-size="11" font-weight="bold" fill="#1a365d">30 kg</text>
+        <circle cx="520" cy="164" r="14" fill="#fde68a" stroke="#92400e" stroke-width="2"/><text x="508" y="168" font-size="11" font-weight="bold" fill="#78350f">20 kg</text>
+        <line x1="220" y1="106" x2="220" y2="146" stroke="#2b6cb0" stroke-width="3.4" marker-end="url(#m-blue)"/><text x="228" y="124" font-size="12" font-weight="bold" fill="#2b6cb0">294 N</text>
+        <line x1="520" y1="116" x2="520" y2="146" stroke="#2b6cb0" stroke-width="3.4" marker-end="url(#m-blue)"/><text x="528" y="132" font-size="12" font-weight="bold" fill="#2b6cb0">196 N</text>
+        <line x1="220" y1="214" x2="340" y2="214" stroke="#1e293b" stroke-width="1.5" marker-start="url(#m-dark)" marker-end="url(#m-dark)"/><text x="262" y="228" font-size="12" font-weight="bold" fill="#1a365d">d₁ = 2.0 m</text>
+        <line x1="340" y1="214" x2="520" y2="214" stroke="#1e293b" stroke-width="1.5" marker-start="url(#m-dark)" marker-end="url(#m-dark)"/><text x="400" y="228" font-size="12" font-weight="bold" fill="#1a365d">d₂ = 3.0 m</text>
+        <text x="20" y="30" font-size="13" font-weight="bold" fill="#1a365d">Tổng mômen quanh điểm tựa = 0:</text>
+        <text x="20" y="52" font-size="13" fill="#1e293b">m₁g·d₁ = 294 × 2.0 = 588 N·m (làm quay ngược chiều kim đồng hồ)</text>
+        <text x="20" y="72" font-size="13" fill="#1e293b">m₂g·d₂ = 196 × 3.0 = 588 N·m (làm quay cùng chiều kim đồng hồ)</text>
+        <text x="20" y="92" font-size="13" font-weight="bold" fill="#22543d">Điểm tựa đỡ N = 294 + 196 = 490 N (cân bằng tịnh tiến)</text>
+      </svg>
+      <figcaption><strong>Hình 6.3:</strong> Bập bênh cân bằng khi hai mômen lực quanh điểm tựa triệt tiêu nhau, dù trọng lượng và cánh tay đòn mỗi bên khác nhau. Điểm tựa còn phải đỡ tổng trọng lượng để thỏa mãn điều kiện cân bằng tịnh tiến.</figcaption>
+    </figure>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">Phân tích sâu: giải bài tĩnh học và bí quyết chọn điểm quay</span>
+      <ol>
+        <li><strong>Quy trình:</strong> vẽ giản đồ vật tự do (Chương 02) với <em>mọi</em> lực, kể cả phản lực và ma sát; viết $\sum F_x=0$, $\sum F_y=0$ và $\sum\tau=0$ quanh một điểm.</li>
+        <li><strong>Chọn điểm quay khéo léo:</strong> vì $\sum\vec\tau$ không phụ thuộc điểm quy chiếu khi $\sum\vec F=\vec0$, ta chọn điểm mà nhiều lực chưa biết cùng đi qua (cánh tay đòn bằng 0 nên mômen bằng 0). Nhờ vậy phương trình mômen chỉ còn ít ẩn số.</li>
+        <li><strong>Phản lực tự điều chỉnh:</strong> giống phản lực pháp tuyến và lực ma sát nghỉ ở Chương 02, các phản lực nhận giá trị đủ để cân bằng, miễn là không vượt giới hạn (ví dụ $f\le\mu_sN$ ở thang tựa tường).</li>
+        <li><strong>Cân bằng không phải lúc nào cũng bền:</strong> vật có thể cân bằng nhưng đổ khi bị nhiễu nhỏ (như bút chì dựng đứng trên đầu nhọn), giống cân bằng không bền ở giản đồ thế năng (Chương 04).</li>
+      </ol>
+    </div>
+
+    <figure class="widget" id="f2">
+      <svg viewBox="0 0 680 262" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Thang tựa tường: người leo lên cao làm thang dễ trượt">
+        <line x1="520" y1="20" x2="520" y2="240" stroke="#475569" stroke-width="8"/>
+        <line x1="40" y1="240" x2="660" y2="240" stroke="#64748b" stroke-width="3"/>
+        <line id="f2lad" x1="0" y1="240" x2="520" y2="40" stroke="#a16207" stroke-width="7" stroke-linecap="round"/>
+        <circle id="f2per" r="10" fill="#fb923c" stroke="#9a3412" stroke-width="2"/>
+        <line id="f2Wl" x1="0" y1="0" x2="0" y2="0" stroke="#2b6cb0" stroke-width="3.4" marker-end="url(#m-blue)"/>
+        <line id="f2Wp" x1="0" y1="0" x2="0" y2="0" stroke="#2b6cb0" stroke-width="3.4" marker-end="url(#m-blue)"/>
+        <line id="f2Nw" x1="0" y1="0" x2="0" y2="0" stroke="#2f855a" stroke-width="3.4" marker-end="url(#m-green)"/>
+        <line id="f2Nf" x1="0" y1="0" x2="0" y2="0" stroke="#2f855a" stroke-width="3.4" marker-end="url(#m-green)"/>
+        <line id="f2f" x1="0" y1="0" x2="0" y2="0" stroke="#b91c1c" stroke-width="3.4" marker-end="url(#m-red)"/>
+        <text x="20" y="22" font-size="12" font-weight="bold" fill="#2b6cb0">■ trọng lượng thang (200 N) và người (700 N)</text>
+        <text x="20" y="42" font-size="12" font-weight="bold" fill="#22543d">■ phản lực tường N_w (không ma sát) và sàn N_f</text>
+        <text x="20" y="62" font-size="12" font-weight="bold" fill="#b91c1c">■ ma sát nghỉ f của sàn</text>
+        <text id="f2st" x="20" y="90" font-size="15" font-weight="bold" fill="#1e293b"></text>
+      </svg>
+      <div class="controls">
+        <label>Góc thang với sàn θ = <output id="f2to">60</output>° <input type="range" id="f2t" min="30" max="85" step="1" value="60"></label>
+        <label>Hệ số ma sát sàn μₛ = <output id="f2mo">0.4</output> <input type="range" id="f2m" min="0.1" max="0.8" step="0.05" value="0.4"></label>
+        <label>Người leo tới s = <output id="f2so">50</output>% chiều dài <input type="range" id="f2s" min="0" max="100" step="5" value="50"></label>
+      </div>
+      <div class="readout" id="f2out"></div>
+      <figcaption><strong>Hình 6.4 (tương tác):</strong> Thang dài $3\text{ m}$ nặng $200\text{ N}$ tựa vào tường nhẵn, người nặng $700\text{ N}$ leo lên. Lấy mômen quanh chân thang: $N_wL\sin\theta=\left(\tfrac{W_l}{2}+W_ps\right)L\cos\theta$. <em>Hãy thử:</em> (a) giữ $\theta=60^\circ$ và cho người leo lên để thấy $f$ tăng; (b) tăng $\theta$ (dựng thang dốc hơn) để thang an toàn hơn; (c) giảm $\mu_s$ và tìm góc nhỏ nhất vẫn giữ được thang khi người ở trên đỉnh.</figcaption>
+    </figure>
+  </section>
+
+  <!-- MỤC 3 -->
+  <section id="sec3">
+    <h2>3. Mômen Quán tính &amp; Định lý Trục Song song (Steiner)</h2>
+    <div class="callout callout-discover">
+      <span class="callout-title">Khám phá: "khối lượng" của chuyển động quay là gì?</span>
+      <p>Xét một viên bi nhỏ khối lượng $m$ gắn ở đầu một thanh nhẹ dài $r$, thanh quay quanh đầu kia. Tác dụng một lực $F$ vuông góc thanh vào viên bi. Viên bi chuyển động tròn nên theo định luật II: $F=ma_t=m\,r\alpha$. Nhân hai vế với $r$:</p>
+      <div class="formula-block">$$\underbrace{rF}_{\tau}=\underbrace{(mr^2)}_{I}\,\alpha$$</div>
+      <p>Vế trái là mômen lực, và hệ số đứng trước $\alpha$ là $I=mr^2$. Vậy trong chuyển động quay, đại lượng đóng vai trò "khối lượng" không chỉ là $m$ mà là $mr^2$: <em>cùng khối lượng đặt xa trục gấp đôi thì khó làm quay gấp bốn lần</em>. Với vật gồm nhiều phần tử, ta cộng lại $I=\sum m_ir_i^2$. Đó là cách xuất hiện mômen quán tính, và ta sẽ chứng minh tổng quát ở mục 4.</p>
+    </div>
+    <p>Trong chuyển động quay quanh trục cố định, vai trò quán tính của khối lượng $m$ trong chuyển động thẳng được thay thế bởi <strong>mômen quán tính (Moment of Inertia, $I$)</strong>, phụ thuộc không chỉ vào tổng khối lượng mà còn vào cách khối lượng phân bố xa hay gần trục quay:</p>
+    <div class="formula-block">
+      $$I = \sum_{i} m_i r_i^2 \quad (\text{hệ rời rạc}), \qquad I = \int r^2\,dm \quad (\text{vật rắn liên tục})$$
+    </div>
+    <p>Đơn vị của mômen quán tính trong hệ SI là $\text{kg}\cdot\text{m}^2$.</p>
+
+    <h3>Định lý Trục Song song (Parallel-Axis Theorem / Định lý Huygens – Steiner)</h3>
+    <p>Nếu biết mômen quán tính $I_{\text{cm}}$ của vật đối với trục đi qua khối tâm và song song với một trục quay khác cách nó một khoảng $d$, thì mômen quán tính đối với trục thứ hai là:</p>
+    <div class="formula-block">
+      $$I = I_{\text{cm}} + M d^2$$
+    </div>
+    <p>trong đó $M$ là tổng khối lượng của vật.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Hình dạng vật rắn đồng chất (khối lượng $M$)</th>
+          <th>Vị trí trục quay</th>
+          <th>Mômen quán tính $I$</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Thanh mảnh thẳng chiều dài $L$</td>
+          <td>Vuông góc với thanh tại tâm</td>
+          <td>$\frac{1}{12}ML^2$</td>
+        </tr>
+        <tr>
+          <td>Thanh mảnh thẳng chiều dài $L$</td>
+          <td>Vuông góc với thanh tại một đầu</td>
+          <td>$\frac{1}{3}ML^2$</td>
+        </tr>
+        <tr>
+          <td>Vành tròn mỏng / trụ rỗng thành mỏng bán kính $R$</td>
+          <td>Trục đối xứng qua tâm, vuông góc mặt phẳng vòng</td>
+          <td>$MR^2$</td>
+        </tr>
+        <tr>
+          <td>Đĩa đặc / trụ đặc bán kính $R$</td>
+          <td>Trục đối xứng qua tâm, vuông góc mặt đĩa</td>
+          <td>$\frac{1}{2}MR^2$</td>
+        </tr>
+        <tr>
+          <td>Quả cầu đặc bán kính $R$</td>
+          <td>Trục bất kỳ đi qua tâm cầu</td>
+          <td>$\frac{2}{5}MR^2$</td>
+        </tr>
+        <tr>
+          <td>Vỏ cầu rỗng mỏng bán kính $R$</td>
+          <td>Trục bất kỳ đi qua tâm cầu</td>
+          <td>$\frac{2}{3}MR^2$</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">Phân tích sâu: tính $I$ bằng tích phân và chứng minh định lý trục song song</span>
+      <ol>
+        <li><strong>Thanh đồng chất qua tâm:</strong> chia thanh thành các đoạn $dm=\dfrac MLdx$ ở khoảng cách $x$ so với tâm:
+          $$I_{\text{cm}}=\int_{-L/2}^{L/2}x^2\frac MLdx=\frac ML\cdot\frac{2}{3}\left(\frac L2\right)^3=\frac{ML^2}{12}$$</li>
+        <li><strong>Đĩa đặc:</strong> chia đĩa thành các vành mỏng bán kính $r$, độ rộng $dr$, có khối lượng $dm=\dfrac{M}{\pi R^2}\,2\pi r\,dr$:
+          $$I=\int_0^Rr^2\,\frac{2M}{R^2}\,r\,dr=\frac{2M}{R^2}\cdot\frac{R^4}{4}=\frac12MR^2$$
+          Vành mỏng có toàn bộ khối lượng ở $r=R$ nên $I=MR^2$ lớn gấp đôi đĩa đặc cùng $M$, $R$: <em>khối lượng càng xa trục thì $I$ càng lớn</em>.</li>
+        <li><strong>Chứng minh định lý Steiner:</strong> gọi $\vec u$ là vectơ vị trí của phần tử $dm$ tính từ khối tâm (vuông góc với trục) và $\vec d$ là vectơ từ trục mới đến khối tâm; khoảng cách tới trục mới là $|\vec u+\vec d|$. Khi đó
+          $$I=\int|\vec u+\vec d|^2dm=\int u^2dm+2\vec d\cdot\int\vec u\,dm+d^2\int dm=I_{\text{cm}}+0+Md^2$$
+          vì $\int\vec u\,dm=\vec 0$ (định nghĩa của khối tâm).</li>
+        <li><strong>Hệ quả hay dùng:</strong> với thanh, $I_{\text{đầu}}=\dfrac{ML^2}{12}+M\left(\dfrac L2\right)^2=\dfrac{ML^2}{3}$ (khớp với bảng). Và vì $Md^2\ge0$ nên $I$ nhỏ nhất đối với trục đi qua khối tâm trong họ các trục song song.</li>
+        <li><strong>Bán kính quán tính:</strong> $k=\sqrt{I/M}$ là khoảng cách mà nếu dồn toàn bộ khối lượng vào đó thì cho cùng $I$; cho ta hình dung "khối lượng ở xa hay gần trục".</li>
+      </ol>
+    </div>
+
+    <figure>
+      <svg viewBox="0 0 680 232" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mômen quán tính của thanh, đĩa và vành phụ thuộc vị trí trục">
+        <g stroke="#cbd5e1" stroke-dasharray="4,4"><line x1="170" y1="24" x2="170" y2="224"/><line x1="340" y1="24" x2="340" y2="224"/><line x1="510" y1="24" x2="510" y2="224"/></g>
+        <text x="12" y="20" font-size="13" font-weight="bold" fill="#1a365d">A. Thanh, trục qua tâm</text>
+        <text x="180" y="20" font-size="13" font-weight="bold" fill="#1a365d">B. Thanh, trục ở đầu</text>
+        <text x="350" y="20" font-size="13" font-weight="bold" fill="#1a365d">C. Đĩa đặc</text>
+        <text x="520" y="20" font-size="13" font-weight="bold" fill="#1a365d">D. Vành mỏng</text>
+        <rect x="20" y="106" width="140" height="14" fill="#fde68a" stroke="#92400e" stroke-width="2"/>
+        <line x1="90" y1="70" x2="90" y2="156" stroke="#b91c1c" stroke-width="2.4" stroke-dasharray="6,3"/><circle cx="90" cy="113" r="4" fill="#b91c1c"/>
+        <text x="30" y="190" font-size="13" font-weight="bold" fill="#1e293b">I = ML²/12</text>
+        <rect x="190" y="106" width="140" height="14" fill="#fde68a" stroke="#92400e" stroke-width="2"/>
+        <line x1="190" y1="70" x2="190" y2="156" stroke="#b91c1c" stroke-width="2.4" stroke-dasharray="6,3"/><circle cx="190" cy="113" r="4" fill="#b91c1c"/>
+        <text x="200" y="190" font-size="13" font-weight="bold" fill="#1e293b">I = ML²/3 (gấp 4 lần)</text>
+        <circle cx="425" cy="113" r="55" fill="#bfdbfe" stroke="#1e3a8a" stroke-width="2.4"/><circle cx="425" cy="113" r="5" fill="#b91c1c"/>
+        <text x="372" y="190" font-size="13" font-weight="bold" fill="#1e293b">I = ½MR²</text>
+        <circle cx="595" cy="113" r="55" fill="none" stroke="#1e3a8a" stroke-width="7"/><circle cx="595" cy="113" r="5" fill="#b91c1c"/>
+        <text x="545" y="190" font-size="13" font-weight="bold" fill="#1e293b">I = MR² (gấp đôi đĩa)</text>
+        <text x="12" y="216" font-size="12" fill="#475569">Cùng khối lượng và kích thước: khối lượng nằm càng xa trục thì I càng lớn (chấm đỏ = trục quay vuông góc trang giấy).</text>
+      </svg>
+      <figcaption><strong>Hình 6.5:</strong> Mômen quán tính phụ thuộc vị trí trục (A so với B: dời trục từ tâm ra đầu làm $I$ tăng gấp bốn) và phân bố khối lượng (C so với D: dồn khối lượng ra vành làm $I$ gấp đôi).</figcaption>
+    </figure>
+
+    <figure class="widget" id="f3">
+      <svg viewBox="0 0 680 262" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mômen quán tính theo khoảng cách từ trục đến khối tâm theo định lý Steiner">
+        <line x1="90" y1="224" x2="90" y2="26" stroke="#1e293b" stroke-width="1.6" marker-end="url(#m-dark)"/>
+        <line x1="90" y1="224" x2="640" y2="224" stroke="#1e293b" stroke-width="1.6" marker-end="url(#m-dark)"/>
+        <text x="54" y="30" font-size="12" fill="#1e293b">I (kg·m²)</text><text x="560" y="244" font-size="12" fill="#1e293b">khoảng cách d từ trục tới khối tâm</text>
+        <text id="f3ymax" x="84" y="42" font-size="11" fill="#475569" text-anchor="end"></text>
+        <path id="f3curve" d="" fill="none" stroke="#2b6cb0" stroke-width="3.2"/>
+        <line id="f3Icm" x1="90" y1="200" x2="640" y2="200" stroke="#dd6b20" stroke-width="1.8" stroke-dasharray="6,4"/>
+        <text id="f3Icmt" x="96" y="194" font-size="12" font-weight="bold" fill="#c05621"></text>
+        <line id="f3mark" x1="0" y1="26" x2="0" y2="224" stroke="#94a3b8" stroke-dasharray="4,3"/>
+        <text id="f3markt" x="0" y="38" font-size="11" fill="#475569" text-anchor="middle"></text>
+        <circle id="f3pt" r="6.5" fill="#b91c1c"/>
+      </svg>
+      <div class="controls">
+        <label>Hình dạng: <select id="f3sh"><option value="rod">thanh mảnh (trục ⊥ thanh)</option><option value="disk">đĩa đặc (trục ∥ trục đối xứng)</option><option value="hoop">vành mỏng</option><option value="sphere">quả cầu đặc</option></select></label>
+        <label>Khối lượng M = <output id="f3Mo">2</output> kg <input type="range" id="f3M" min="1" max="10" step="0.5" value="2"></label>
+        <label>Kích thước (L hoặc R) = <output id="f3Lo">1</output> m <input type="range" id="f3L" min="0.2" max="2" step="0.1" value="1"></label>
+        <label>d = <output id="f3do">0.3</output> m <input type="range" id="f3d" min="0" max="100" step="1" value="30"></label>
+      </div>
+      <div class="readout" id="f3out"></div>
+      <figcaption><strong>Hình 6.6 (tương tác):</strong> $I(d)=I_{\text{cm}}+Md^2$ là parabol có đỉnh ở $d=0$ (trục qua khối tâm cho $I$ nhỏ nhất). Thanh trượt $d$ chạy từ $0$ đến khoảng cách tối đa $L$ (thanh) hoặc $R$ (các vật tròn); đường nét đứng đánh dấu đầu thanh ($L/2$) hoặc mép vật ($R$). <em>Hãy thử:</em> với thanh, kéo $d$ tới $L/2$ và kiểm tra $I=ML^2/3$; với đĩa, kéo $d$ tới $R$ và kiểm tra $I=\tfrac32MR^2$.</figcaption>
+    </figure>
+  </section>
+
+  <!-- MỤC 4 -->
+  <section id="sec4">
+    <h2>4. Phương trình Động lực học Quay &amp; Động năng Quay</h2>
+    <div class="callout callout-discover">
+      <span class="callout-title">Khám phá: đo "độ lười quay" của một bánh xe bằng cách thả một quả nặng</span>
+      <p>Cuốn dây quanh trục bánh xe rồi treo quả nặng khối lượng $m$ vào đầu dây và thả. Nếu không có bánh xe, quả nặng rơi tự do với $a=g$. Có bánh xe, quả nặng rơi <em>chậm hơn</em> vì phải kéo bánh quay nhanh dần: bánh càng nặng, càng "lười" quay, quả nặng rơi càng chậm. Đo gia tốc $a$ ta tính ngược ra được độ lười đó.</p>
+      <p>Viết phương trình cho từng vật: quả nặng $mg-T=ma$; bánh xe (bán kính trục $r$) $Tr=I\alpha=I\dfrac ar$. Khử $T$ ta được $a=\dfrac{g}{1+I/(mr^2)}$. Biểu thức $I/r^2$ đóng vai trò "khối lượng tương đương" của bánh xe, cộng thêm vào khối lượng quả nặng. Đó chính là nội dung của phương trình $\tau=I\alpha$ mà ta chứng minh tổng quát bên dưới.</p>
+    </div>
+    <p>Áp dụng Định luật II Newton cho từng phần tử khối lượng $dm$ quay quanh trục cố định (với gia tốc tiếp tuyến $a_t = r\alpha$), ta suy ra <strong>phương trình cơ bản của chuyển động quay</strong> của vật rắn quanh trục cố định (với mômen quán tính $I$ không đổi):</p>
+    <div class="formula-block">
+      $$\sum \tau_{\text{ext}, z} = I\alpha$$
+    </div>
+    <p>Tương tự, tổng động năng của mọi phần tử trong vật rắn quay thuần túy quanh trục cố định với tốc độ góc $\omega$ (vì $v_i = r_i\omega$) là <strong>động năng quay (Rotational Kinetic Energy, $K_{\text{rot}}$):</strong></p>
+    <div class="formula-block">
+      $$K_{\text{rot}} = \sum_{i} \frac{1}{2}m_i v_i^2 = \frac{1}{2}\left(\sum_{i} m_i r_i^2\right)\omega^2 = \frac{1}{2}I\omega^2$$
+    </div>
+    <p><strong>Công và Công suất của Mômen lực:</strong> Khi mômen lực $\tau_z$ làm vật quay một góc vi phân $d\theta$, công nguyên tố là $dW = \tau_z\,d\theta$, công trên góc quay $\Delta\theta$ là $W = \int_{\theta_1}^{\theta_2} \tau_z\,d\theta$ (bằng $\tau_z\,\Delta\theta$ nếu $\tau_z$ không đổi), và công suất tức thời là $\mathcal{P} = \frac{dW}{dt} = \tau_z\omega$. Định lý Động năng cho quay: $W_{\text{tổng}} = \Delta K_{\text{rot}} = \frac{1}{2}I\omega_2^2 - \frac{1}{2}I\omega_1^2$.</p>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">Phân tích sâu: dẫn xuất $\tau=I\alpha$, $K=\tfrac12I\omega^2$ và $P=\tau\omega$</span>
+      <ol>
+        <li><strong>Phương trình quay:</strong> với phần tử $m_i$ ở khoảng cách $r_i$, lực tiếp tuyến tổng hợp là $F_{t,i}=m_ia_{t,i}=m_ir_i\alpha$ (mọi phần tử cùng $\alpha$). Nhân với $r_i$ rồi cộng mọi phần tử: $\sum r_iF_{t,i}=\left(\sum m_ir_i^2\right)\alpha=I\alpha$. Vế trái gồm mômen của ngoại lực và nội lực; các cặp nội lực (bằng nhau, ngược chiều, <em>cùng giá</em>) có mômen triệt tiêu từng cặp, nên chỉ còn mômen ngoại lực: $\sum\tau_{\text{ext}}=I\alpha$.</li>
+        <li><strong>Công của mômen lực:</strong> lực tiếp tuyến $F_t$ ở bán kính $r$ dời $ds=r\,d\theta$ nên $dW=F_t\,ds=(F_tr)\,d\theta=\tau\,d\theta$. Nên $P=\dfrac{dW}{dt}=\tau\omega$. Đây là dạng quay của $P=Fv$.</li>
+        <li><strong>Định lý công – động năng quay:</strong> $\tau\,d\theta=I\alpha\,d\theta=I\omega\,d\omega$ (vì $\alpha\,d\theta=\omega\,d\omega$), tích phân cho $W=\Delta\left(\tfrac12I\omega^2\right)$, khớp với đẳng thức ở trên.</li>
+        <li><strong>Ý nghĩa của $P=\tau\omega$:</strong> với cùng công suất, tốc độ góc và mômen xoắn <em>đánh đổi</em> nhau. Động cơ $5\text{ kW}$ quay $3000\text{ vòng/phút}$ ($\omega\approx314\text{ rad/s}$) cho $\tau=\dfrac P\omega\approx15.9\text{ N·m}$. Qua hộp số giảm tốc $10:1$ (bỏ qua tổn hao) tốc độ giảm còn $31.4\text{ rad/s}$ và mômen tăng lên $\approx159\text{ N·m}$.</li>
+      </ol>
+      <table>
+        <thead><tr><th>Chuyển động tịnh tiến</th><th>Chuyển động quay quanh trục cố định</th></tr></thead>
+        <tbody>
+          <tr><td>$x,\;v=\dot x,\;a=\dot v$</td><td>$\theta,\;\omega=\dot\theta,\;\alpha=\dot\omega$</td></tr>
+          <tr><td>khối lượng $m$</td><td>mômen quán tính $I=\sum m_ir_i^2$</td></tr>
+          <tr><td>lực $F$</td><td>mômen lực $\tau=rF\sin\varphi$</td></tr>
+          <tr><td>$\sum F=ma$</td><td>$\sum\tau=I\alpha$</td></tr>
+          <tr><td>$K=\tfrac12mv^2$</td><td>$K=\tfrac12I\omega^2$</td></tr>
+          <tr><td>$W=\int F\,dx$, $P=Fv$</td><td>$W=\int\tau\,d\theta$, $P=\tau\omega$</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <figure class="widget" id="f4">
+      <svg viewBox="0 0 680 292" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Quả nặng treo vào dây quấn quanh bánh xe: gia tốc phụ thuộc mômen quán tính">
+        <line x1="190" y1="14" x2="190" y2="30" stroke="#64748b" stroke-width="3"/>
+        <circle id="f4wh" cx="190" cy="90" r="50" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+        <circle id="f4ax" cx="190" cy="90" r="20" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+        <line id="f4sp" x1="190" y1="90" x2="190" y2="90" stroke="#b91c1c" stroke-width="2.6"/>
+        <line id="f4str" x1="210" y1="90" x2="210" y2="150" stroke="#6b46c1" stroke-width="2.4"/>
+        <rect id="f4ms" x="196" y="150" width="28" height="28" fill="#fde68a" stroke="#92400e" stroke-width="2"/>
+        <text id="f4t1" x="330" y="40" font-size="14" font-weight="bold" fill="#1e293b"></text>
+        <text id="f4t2" x="330" y="66" font-size="13" fill="#1e293b"></text>
+        <text id="f4t3" x="330" y="90" font-size="13" fill="#1e293b"></text>
+        <text id="f4t4" x="330" y="114" font-size="13" fill="#1e293b"></text>
+        <text x="330" y="150" font-size="13" font-weight="bold" fill="#1a365d">Phân chia thế năng khi quả nặng rơi 1 m:</text>
+        <rect x="330" y="162" width="300" height="22" fill="#f1f5f9" stroke="#cbd5e1"/>
+        <rect id="f4bt" x="330" y="162" width="0" height="22" fill="#2f855a"/><rect id="f4br" x="330" y="162" width="0" height="22" fill="#2b6cb0"/>
+        <text x="330" y="204" font-size="12" font-weight="bold" fill="#22543d">■ động năng tịnh tiến của quả nặng</text>
+        <text x="330" y="222" font-size="12" font-weight="bold" fill="#2b6cb0">■ động năng quay của bánh xe</text>
+      </svg>
+      <div class="controls">
+        <label>Quả nặng m = <output id="f4mo">0.5</output> kg <input type="range" id="f4m" min="0.1" max="2" step="0.1" value="0.5"></label>
+        <label>Bánh đặc: khối lượng M = <output id="f4Mo">2</output> kg <input type="range" id="f4M" min="0.5" max="5" step="0.5" value="2"></label>
+        <label>Bán kính bánh R = <output id="f4Ro">0.10</output> m <input type="range" id="f4R" min="0.05" max="0.3" step="0.01" value="0.1"></label>
+        <label>Bán kính trục r = <output id="f4ro">0.05</output> m <input type="range" id="f4r" min="0.02" max="0.1" step="0.01" value="0.05"></label>
+        <label>Thời điểm = <output id="f4to">50</output>% <input type="range" id="f4t" min="0" max="100" step="1" value="50"></label>
+      </div>
+      <div class="readout" id="f4out"></div>
+      <figcaption><strong>Hình 6.7 (tương tác):</strong> Bánh đặc ($I=\tfrac12MR^2$) quay quanh trục bán kính $r$ nhờ dây treo quả nặng. <em>Hãy thử:</em> (a) tăng $M$ hoặc $R$ để $I$ tăng, gia tốc giảm; (b) giảm $r$ ($I/r^2$ lớn hơn) để bánh "lười" hơn; (c) kiểm tra rằng tổng hai phần động năng luôn bằng $mgh$.</figcaption>
+    </figure>
+  </section>
+
+  <!-- MỤC 5 -->
+  <section id="sec5">
+    <h2>5. Chuyển động Lăn Không Trượt &amp; Liên hệ Tịnh tiến – Quay</h2>
+    <div class="callout callout-discover">
+      <span class="callout-title">Khám phá: thả một quả cầu, một trụ đặc, một vành và một khối trượt xuống cùng một dốc</span>
+      <p>Cho bốn vật cùng xuất phát từ nghỉ ở đỉnh một mặt nghiêng: khối trượt không ma sát, quả cầu đặc, trụ đặc và vành mỏng (ba vật sau <em>lăn không trượt</em>). Ai xuống tới chân dốc trước? Kết quả thí nghiệm có vẻ lạ: <strong>kết quả không phụ thuộc khối lượng hay bán kính</strong>; khối trượt luôn thắng, rồi tới quả cầu, trụ đặc và cuối cùng là vành, đúng thứ tự "khối lượng càng dồn vào vành càng chậm".</p>
+      <p>Giải thích: thế năng $Mgh$ lúc đầu phải chia cho <em>hai</em> dạng động năng, tịnh tiến $\tfrac12Mv^2$ và quay $\tfrac12I\omega^2$. Vật có $I$ lớn dồn phần năng lượng lớn hơn vào quay nên khối tâm chuyển động chậm hơn. Mô phỏng cuối mục cho bạn xem cuộc đua này.</p>
+    </div>
+    <p>Khi một vật tròn đối xứng (đĩa, trụ, cầu) <strong>lăn không trượt (rolling without slipping)</strong> trên mặt phẳng cố định, điểm tiếp xúc tức thời giữa vật và mặt phẳng đứng yên so với mặt phẳng. Điều này tạo ra mối liên hệ chặt chẽ giữa vận tốc/gia tốc khối tâm và vận tốc/gia tốc góc:</p>
+    <div class="formula-block">
+      $$v_{\text{cm}} = R\omega, \qquad a_{\text{cm}} = R\alpha$$
+    </div>
+    <p>Tổng động năng của vật rắn chuyển động tổng quát gồm <strong>động năng tịnh tiến của khối tâm</strong> và <strong>động năng quay quanh khối tâm</strong> (Định lý König cho động năng):</p>
+    <div class="formula-block">
+      $$K = K_{\text{trans}} + K_{\text{rot, cm}} = \frac{1}{2}M v_{\text{cm}}^2 + \frac{1}{2}I_{\text{cm}}\omega^2$$
+    </div>
+    <p>Với vật lăn không trượt ($v_{\text{cm}} = R\omega$), ta có thể viết gọn $K = \frac{1}{2}M v_{\text{cm}}^2 \left(1 + \frac{I_{\text{cm}}}{MR^2}\right)$. Nhờ đó, trên mặt phẳng nghiêng góc $\theta$ (bỏ qua trượt và lực cản), bảo toàn cơ năng $Mgh = \frac{1}{2}M v_{\text{cm}}^2 + \frac{1}{2}I_{\text{cm}}\omega^2$ cho thấy vật có hệ số $\frac{I_{\text{cm}}}{MR^2}$ càng nhỏ thì chuyển hóa thế năng thành động năng tịnh tiến càng nhiều nên xuống dốc càng nhanh (quả cầu đặc nhanh hơn trụ đặc, trụ đặc nhanh hơn vành mỏng).</p>
+
+    <figure>
+      <svg viewBox="0 0 680 252" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Trường vận tốc của bánh xe lăn không trượt">
+      <line x1="20" y1="195" x2="660" y2="195" stroke="#94a3b8" stroke-width="2.4"/>
+      <circle cx="190" cy="115" r="80" fill="#f1f5f9" stroke="#64748b" stroke-width="2.4"/>
+      <line x1="190" y1="195" x2="270.0" y2="115.0" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4,3"/>
+      <line x1="270.0" y1="115.0" x2="330.0" y2="175.0" stroke="#1a365d" stroke-width="3" marker-end="url(#m-dark)"/>
+      <circle cx="270.0" cy="115.0" r="3.6" fill="#1a365d"/>
+      <line x1="190" y1="195" x2="246.6" y2="58.4" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4,3"/>
+      <line x1="246.6" y1="58.4" x2="349.0" y2="100.9" stroke="#1a365d" stroke-width="3" marker-end="url(#m-dark)"/>
+      <circle cx="246.6" cy="58.4" r="3.6" fill="#1a365d"/>
+      <line x1="190" y1="195" x2="190.0" y2="35.0" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4,3"/>
+      <line x1="190.0" y1="35.0" x2="310.0" y2="35.0" stroke="#1a365d" stroke-width="3" marker-end="url(#m-dark)"/>
+      <circle cx="190.0" cy="35.0" r="3.6" fill="#1a365d"/>
+      <line x1="190" y1="195" x2="133.4" y2="58.4" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4,3"/>
+      <line x1="133.4" y1="58.4" x2="235.9" y2="16.0" stroke="#1a365d" stroke-width="3" marker-end="url(#m-dark)"/>
+      <circle cx="133.4" cy="58.4" r="3.6" fill="#1a365d"/>
+      <line x1="190" y1="195" x2="110.0" y2="115.0" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4,3"/>
+      <line x1="110.0" y1="115.0" x2="170.0" y2="55.0" stroke="#1a365d" stroke-width="3" marker-end="url(#m-dark)"/>
+      <circle cx="110.0" cy="115.0" r="3.6" fill="#1a365d"/>
+      <line x1="190" y1="195" x2="133.4" y2="171.6" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4,3"/>
+      <line x1="133.4" y1="171.6" x2="151.0" y2="129.1" stroke="#1a365d" stroke-width="3" marker-end="url(#m-dark)"/>
+      <circle cx="133.4" cy="171.6" r="3.6" fill="#1a365d"/>
+      <line x1="190" y1="195" x2="190.0" y2="195.0" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4,3"/>
+      <circle cx="190.0" cy="195.0" r="3.6" fill="#1a365d"/>
+      <line x1="190" y1="195" x2="246.6" y2="171.6" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4,3"/>
+      <line x1="246.6" y1="171.6" x2="264.1" y2="214.0" stroke="#1a365d" stroke-width="3" marker-end="url(#m-dark)"/>
+      <circle cx="246.6" cy="171.6" r="3.6" fill="#1a365d"/>
+      <line x1="190" y1="115" x2="250.0" y2="115" stroke="#2b6cb0" stroke-width="3.6" marker-end="url(#m-blue)"/><circle cx="190" cy="115" r="4.5" fill="#2b6cb0"/>
+      <circle cx="190" cy="195" r="6" fill="#b91c1c"/><text x="200" y="213" font-size="12" font-weight="bold" fill="#b91c1c">điểm tiếp xúc: v = 0</text>
+      <text x="160" y="27" font-size="12" font-weight="bold" fill="#1a365d">đỉnh: v = 2v_cm</text>
+      <text x="256.0" y="109" font-size="12" font-weight="bold" fill="#2b6cb0">v_cm = Rω</text>
+      <text x="410" y="52" font-size="13" font-weight="bold" fill="#1a365d">Mỗi điểm: v = v_cm + ω × r</text>
+      <text x="410" y="80" font-size="13" fill="#1e293b">Nét đứt nối điểm tiếp xúc tới từng điểm:</text><text x="410" y="100" font-size="13" fill="#1e293b">mỗi vận tốc luôn VUÔNG GÓC với nét đứt đó</text>
+      <text x="410" y="128" font-size="13" fill="#1e293b">(bánh đang quay quanh trục tức thời</text><text x="410" y="148" font-size="13" fill="#1e293b">đi qua điểm tiếp xúc)</text>
+      <text x="410" y="182" font-size="13" font-weight="bold" fill="#22543d">Độ lớn v = ω × (khoảng cách tới điểm tiếp xúc)</text>
+      </svg>
+      <figcaption><strong>Hình 6.8:</strong> Vận tốc của các điểm trên bánh xe lăn không trượt sang phải. Mỗi điểm có vận tốc $\vec v=\vec v_{\text{cm}}+\vec\omega\times\vec r$. Điểm tiếp xúc có $v=0$ (trục quay tức thời), khối tâm có $v_{\text{cm}}=R\omega$, điểm cao nhất có $2v_{\text{cm}}$.</figcaption>
+    </figure>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">Phân tích sâu: lăn không trượt, định lý König và gia tốc xuống dốc</span>
+      <ol>
+        <li><strong>Vì sao $v_{\text{cm}}=R\omega$?</strong> Lăn không trượt nghĩa là điểm tiếp xúc đứng yên tức thời trên mặt đường. Vận tốc điểm tiếp xúc là $v_{\text{cm}}-R\omega$ (tịnh tiến trừ phần quay ngược chiều) bằng $0$, nên $v_{\text{cm}}=R\omega$. Cách nhìn khác: vật quay thuần túy quanh trục tức thời qua điểm tiếp xúc, nên mỗi điểm có vận tốc $\omega\times$(khoảng cách tới điểm tiếp xúc); điểm cao nhất ở xa nhất ($2R$) có vận tốc $2R\omega=2v_{\text{cm}}$.</li>
+        <li><strong>Định lý König:</strong> viết vận tốc mỗi phần tử $\vec v_i=\vec v_{\text{cm}}+\vec u_i$ ($\vec u_i$: vận tốc so với khối tâm). Khi đó $K=\sum\tfrac12m_iv_i^2=\tfrac12Mv_{\text{cm}}^2+\vec v_{\text{cm}}\cdot\sum m_i\vec u_i+\sum\tfrac12m_iu_i^2$. Số hạng giữa bằng $0$ vì $\sum m_i\vec u_i=\vec 0$ (khối tâm đứng yên trong hệ khối tâm, mục 5 Chương 05). Còn lại động năng tịnh tiến của khối tâm cộng động năng quay quanh khối tâm.</li>
+        <li><strong>Gia tốc xuống dốc (cách 1, lực và mômen):</strong> trên dốc nghiêng $\theta$: $Mg\sin\theta-f=Ma$ và mômen quanh khối tâm $fR=I_{\text{cm}}\alpha=I_{\text{cm}}\dfrac aR$. Khử $f$: $\;a=\dfrac{g\sin\theta}{1+\beta}$ với $\beta=\dfrac{I_{\text{cm}}}{MR^2}$.</li>
+        <li><strong>Cách 2 (năng lượng):</strong> $Mgh=\tfrac12Mv^2(1+\beta)\Rightarrow v=\sqrt{\dfrac{2gh}{1+\beta}}$. Với $\beta$: cầu đặc $2/5$, trụ đặc $1/2$, vành $1$, khối trượt $0$. Ví dụ từ độ cao $1\text{ m}$: khối trượt $4.43\text{ m/s}$, cầu đặc $\sqrt{2\times9.8/1.4}\approx3.74\text{ m/s}$, trụ đặc $3.62\text{ m/s}$, vành $3.13\text{ m/s}$.</li>
+        <li><strong>Ma sát nghỉ không tiêu hao năng lượng:</strong> $f=\dfrac{\beta}{1+\beta}Mg\sin\theta$ là ma sát <em>nghỉ</em> (điểm tiếp xúc không trượt) nên không sinh nhiệt, không làm cơ năng giảm. Điều kiện để không trượt: $f\le\mu_sN$, tức $\mu_s\ge\dfrac{\beta}{1+\beta}\tan\theta$ (cầu: $\tfrac27\tan\theta$; trụ đặc: $\tfrac13\tan\theta$; vành: $\tfrac12\tan\theta$). Nếu dốc quá đứng, vật vừa lăn vừa trượt và có thất thoát nhiệt.</li>
+      </ol>
+    </div>
+
+    <figure class="widget" id="f5">
+      <svg viewBox="0 0 680 292" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cuộc đua của bốn vật xuống cùng một mặt nghiêng">
+        <text x="14" y="20" font-size="13" font-weight="bold" fill="#1a365d">Bốn vật xuống dốc dài 3 m (vẽ trải dọc mặt nghiêng)</text>
+        <line x1="100" y1="36" x2="100" y2="262" stroke="#94a3b8" stroke-width="2"/><text x="94" y="276" font-size="11" fill="#475569" text-anchor="middle">xuất phát</text>
+        <line x1="640" y1="36" x2="640" y2="262" stroke="#b91c1c" stroke-width="2.4" stroke-dasharray="6,4"/><text x="640" y="276" font-size="11" fill="#b91c1c" text-anchor="middle">đích</text>
+        <g stroke="#e2e8f0" stroke-width="1"><line x1="100" y1="80" x2="640" y2="80"/><line x1="100" y1="130" x2="640" y2="130"/><line x1="100" y1="180" x2="640" y2="180"/><line x1="100" y1="230" x2="640" y2="230"/></g>
+        <g font-size="12" font-weight="bold" fill="#1a365d"><text x="12" y="84">khối trượt (β = 0)</text><text x="12" y="134">cầu đặc (β = 2/5)</text><text x="12" y="184">trụ đặc (β = 1/2)</text><text x="12" y="234">vành mỏng (β = 1)</text></g>
+        <rect id="f5o0" x="0" y="66" width="26" height="26" fill="#93c5fd" stroke="#1e3a8a" stroke-width="2"/>
+        <circle id="f5o1" cx="100" cy="130" r="14" fill="#fde68a" stroke="#92400e" stroke-width="2"/>
+        <circle id="f5o2" cx="100" cy="180" r="14" fill="#bbf7d0" stroke="#166534" stroke-width="2"/>
+        <circle id="f5o3" cx="100" cy="230" r="14" fill="none" stroke="#6b21a8" stroke-width="4"/>
+        <line id="f5s1" x1="0" y1="0" x2="0" y2="0" stroke="#b91c1c" stroke-width="2.4"/><line id="f5s2" x1="0" y1="0" x2="0" y2="0" stroke="#b91c1c" stroke-width="2.4"/><line id="f5s3" x1="0" y1="0" x2="0" y2="0" stroke="#b91c1c" stroke-width="2.4"/>
+      </svg>
+      <div class="controls">
+        <button type="button" id="f5run" class="btn">Chạy</button>
+        <button type="button" id="f5reset" class="btn">Đặt lại</button>
+        <label>Góc nghiêng θ = <output id="f5to">20</output>° <input type="range" id="f5th" min="5" max="45" step="1" value="20"></label>
+        <label>Thời điểm = <output id="f5so">0</output>% <input type="range" id="f5s" min="0" max="100" step="1" value="0"></label>
+      </div>
+      <div class="readout" id="f5out"></div>
+      <figcaption><strong>Hình 6.9 (tương tác):</strong> Vạch đỏ trên mỗi vật là bán kính để thấy rõ vật quay (bán kính $0.1\text{ m}$). Thứ tự về đích chỉ phụ thuộc $\beta=I/MR^2$, không phụ thuộc khối lượng, bán kính hay góc nghiêng. <em>Hãy thử:</em> bấm "Chạy"; đổi $\theta$ và xem thời gian thay đổi nhưng thứ tự thì không; để ý $\mu_s$ tối thiểu tăng theo $\tan\theta$.</figcaption>
+    </figure>
+
+    <div class="callout callout-example">
+      <span class="callout-title">Ví dụ 6.1: Ai thắng trên dốc $20^\circ$ dài $3\text{ m}$?</span>
+      Với $\theta=20^\circ$: $g\sin\theta=3.35\text{ m/s}^2$. Khối trượt $a=3.35$, cầu đặc $a=\dfrac{3.35}{1.4}=2.39$, trụ đặc $a=\dfrac{3.35}{1.5}=2.23$, vành $a=\dfrac{3.35}{2}=1.68\text{ m/s}^2$. Thời gian $t=\sqrt{2L/a}$ lần lượt là $1.34\text{ s}$, $1.58\text{ s}$, $1.64\text{ s}$, $1.89\text{ s}$. Vật chiến thắng không phải vật nặng nhất, mà là vật có ít khối lượng ở xa trục nhất.
+    </div>
+  </section>
+
+  <!-- MỤC 6 -->
+  <section id="sec6">
+    <h2>6. Bối cảnh Lịch sử &amp; Ứng dụng Kỹ thuật</h2>
+    <p>Quy luật đòn bẩy được Archimedes hệ thống hóa từ thời cổ đại, sau đó phát triển thành tĩnh học và động lực học vật rắn qua các công trình của Galileo Galilei, Christiaan Huygens (với con lắc vật lý và mômen quán tính) và Leonhard Euler (với phương trình quay tổng quát của vật rắn). Trong kỹ thuật hiện đại, mômen quán tính, cân bằng tĩnh và động lực học quay là nền tảng của thiết kế trục quay, bánh đà tích năng, rôto tuabin, cầu – dầm chịu lực, rôbốt và điều khiển tư thế vệ tinh.</p>
+
+    <h3>6.1. Nguyên lý hoạt động của một số ứng dụng</h3>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">(1) Bánh đà tích năng</span>
+      <p>Bánh đà dự trữ năng lượng quay $K=\tfrac12I\omega^2$. Ví dụ đĩa đặc $M=10\text{ kg}$, $R=0.3\text{ m}$ có $I=\tfrac12MR^2=0.45\text{ kg·m}^2$; quay $3000\text{ vòng/phút}$ ($\omega\approx314\text{ rad/s}$) thì $K\approx22\text{ kJ}\approx6.2\text{ Wh}$. Cùng $M$, $R$ và $\omega$, bánh đà dạng <em>vành</em> ($I=MR^2$) chứa gấp đôi ($\approx44\text{ kJ}$): đó là lý do bánh đà được dồn khối lượng ra vành.</p>
+      <p><strong>Giới hạn:</strong> lực ly tâm kéo căng vành, ứng suất kéo $\sigma\approx\rho v^2$ ($v=\omega R$ là tốc độ ở vành). Thép chịu cỡ $500\text{ MPa}$ chỉ cho phép $v\lesssim\sqrt{\sigma/\rho}\approx250\text{ m/s}$; vì vậy bánh đà tốc độ rất cao phải làm bằng vật liệu nhẹ mà bền (sợi carbon), quay trong buồng chân không để giảm lực cản.</p>
+    </div>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">(2) Đòn bẩy, kìm và cờ lê: đổi lực lấy quãng đường</span>
+      Kìm cắt có tay cầm cách trục $15\text{ cm}$, lưỡi cắt cách trục $3\text{ cm}$. Cân bằng mômen quanh trục: $F_{\text{tay}}\times15=F_{\text{cắt}}\times3$, nên $50\text{ N}$ ở tay cho $250\text{ N}$ ở lưỡi (lợi thế cơ học $5$). Không có năng lượng nào "miễn phí": đầu tay phải đi quãng đường gấp $5$ lần đầu lưỡi (cùng góc quay, bán kính gấp $5$), nên công hai bên bằng nhau, đúng bảo toàn công ở Chương 03. Cờ lê dài cũng vậy: tay cầm xa đai ốc cho mômen $\tau=Fd$ lớn hơn.
+    </div>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">(3) Cầu và dầm chịu lực</span>
+      <p>Dầm cầu dài $10\text{ m}$ đặt trên hai gối tựa $A$, $B$, nặng $20\text{ kN}$ (đặt tại tâm), xe tải $30\text{ kN}$ ở cách $A$ một đoạn $3\text{ m}$. Lấy mômen quanh $B$: $N_A\times10=20\times5+30\times7\Rightarrow N_A=31\text{ kN}$; từ $\sum F_y=0$: $N_B=50-31=19\text{ kN}$. Nếu xe tiến sát $A$ thì $N_A$ tăng tới $10+30=40\text{ kN}$; sát $B$ thì $N_B$ tăng. Kỹ sư phải thiết kế mỗi gối chịu được giá trị lớn nhất khi xe ở chỗ bất lợi nhất.</p>
+    </div>
+
+    <figure class="widget" id="f6">
+      <svg viewBox="0 0 680 252" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Phản lực hai gối đỡ cầu theo vị trí xe tải">
+        <polygon points="80,180 62,214 98,214" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/><polygon points="600,180 582,214 618,214" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+        <line x1="20" y1="214" x2="660" y2="214" stroke="#94a3b8" stroke-width="2"/>
+        <rect x="80" y="170" width="520" height="10" fill="#a16207" stroke="#78350f"/>
+        <text x="74" y="236" font-size="13" font-weight="bold" fill="#1a365d">A</text><text x="594" y="236" font-size="13" font-weight="bold" fill="#1a365d">B</text>
+        <rect id="f6tr" x="0" y="140" width="46" height="30" fill="#fde68a" stroke="#92400e" stroke-width="2"/>
+        <line x1="340" y1="120" x2="340" y2="164" stroke="#2b6cb0" stroke-width="3.4" marker-end="url(#m-blue)"/><text x="348" y="132" font-size="12" font-weight="bold" fill="#2b6cb0">20 kN (dầm)</text>
+        <line id="f6Wt" x1="0" y1="100" x2="0" y2="100" stroke="#2b6cb0" stroke-width="3.4" marker-end="url(#m-blue)"/>
+        <line id="f6NA" x1="80" y1="170" x2="80" y2="170" stroke="#2f855a" stroke-width="4" marker-end="url(#m-green)"/>
+        <line id="f6NB" x1="600" y1="170" x2="600" y2="170" stroke="#2f855a" stroke-width="4" marker-end="url(#m-green)"/>
+        <text id="f6tA" x="90" y="60" font-size="14" font-weight="bold" fill="#22543d"></text>
+        <text id="f6tB" x="480" y="60" font-size="14" font-weight="bold" fill="#22543d"></text>
+      </svg>
+      <div class="controls">
+        <label>Vị trí xe tải (cách A) x = <output id="f6xo">3</output> m <input type="range" id="f6x" min="0" max="10" step="0.1" value="3"></label>
+        <label>Trọng lượng xe = <output id="f6Wo">30</output> kN <input type="range" id="f6W" min="0" max="50" step="1" value="30"></label>
+      </div>
+      <div class="readout" id="f6out"></div>
+      <figcaption><strong>Hình 6.10 (tương tác):</strong> Chiều dài mũi tên tỉ lệ với độ lớn lực. Hai phản lực $N_A$, $N_B$ chia tổng trọng lượng theo tỉ lệ nghịch với khoảng cách từ xe tới mỗi gối: xe gần gối nào thì gối đó chịu nhiều hơn. <em>Hãy thử:</em> đặt $x=5$ (giữa cầu) để hai gối chịu bằng nhau; kéo xe tới $A$ để thấy $N_B$ chỉ còn nửa trọng lượng dầm.</figcaption>
+    </figure>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">(4) Hộp số và mômen xoắn: $P=\tau\omega$ trong thực tế</span>
+      Động cơ có công suất giới hạn nên $\tau\omega\le P_{\max}$. Để xe khởi hành hay leo dốc cần mômen lớn ở bánh, người ta dùng cặp bánh răng giảm tốc: bánh răng nhỏ (động cơ) kéo bánh răng lớn (bánh xe), tốc độ góc giảm theo tỉ số bán kính nhưng mômen tăng đúng theo tỉ số đó (vì lực tại điểm tiếp xúc răng như nhau, mômen = lực × bán kính). Tích $\tau\omega$ giữ nguyên (nếu bỏ qua tổn hao), tương tự đòn bẩy ở trên.
+    </div>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">(5) Vì sao xe tải dễ lật hơn xe con?</span>
+      <p>Khi xe vào cua với gia tốc ngang $a$, ma sát ngang $f=ma$ đặt ở mặt đường còn trọng tâm cao hơn mặt đường $h$ nên tạo mômen làm xe nghiêng. Ở ngưỡng lật, toàn bộ phản lực dồn lên bánh ngoài, và lấy mômen quanh điểm tiếp xúc bánh ngoài (rộng $w$) cho $ma\,h=mg\,\dfrac w2$, tức $a_{\text{lật}}=\dfrac{w}{2h}g$. Xe con có $w=1.6\text{ m}$, $h=0.7\text{ m}$: $a_{\text{lật}}\approx1.14g$, lớn hơn ma sát tối đa $\mu g\approx0.8g$, nên xe <em>trượt trước khi lật</em>. Xe tải có $w=2.0\text{ m}$, $h=1.8\text{ m}$: $a_{\text{lật}}\approx0.56g<0.8g$, nên xe <em>lật trước khi trượt</em>. Cua bán kính $50\text{ m}$ ở tốc độ $v=\sqrt{a_{\text{lật}}R}\approx16.5\text{ m/s}\approx59\text{ km/h}$ là đã nguy hiểm cho xe tải này. Trọng tâm càng thấp và gầm xe càng rộng càng ổn định.</p>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Phần I, Chương 06 • Tài liệu học tập &amp; tra cứu chuẩn hóa
+</footer>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  function setL(id,x1,y1,x2,y2){var e=$(id);e.setAttribute('x1',x1);e.setAttribute('y1',y1);e.setAttribute('x2',x2);e.setAttribute('y2',y2);}
+  function on(ids,fn){ids.forEach(function(i){$(i).addEventListener('input',fn);});fn();}
+  function d1(x){return (Math.round(x*10)/10).toFixed(1);}
+  function d2(x){return (Math.round(x*100)/100).toFixed(2);}
+  var g=9.8,PI=Math.PI;
+
+  /* F1: động học quay */
+  function f1(){
+    var w0=+$('f1w').value,a=+$('f1a').value,t=+$('f1t').value,r=+$('f1r').value;
+    $('f1wo').textContent=w0;$('f1ao').textContent=a;$('f1to').textContent=t;$('f1ro').textContent=r;
+    var th=w0*t+0.5*a*t*t,w=w0+a*t,cx=190,cy=140,R=100,c=Math.cos(th),s=Math.sin(th);
+    var px=cx+R*r*c,py=cy-R*r*s;
+    setL('f1sp',cx,cy,cx+R*c,cy-R*s);setL('f1rr',cx,cy,px,py);
+    $('f1pt').setAttribute('cx',px);$('f1pt').setAttribute('cy',py);
+    function vec(id,vx,vy,k,maxL){var L=Math.hypot(vx,vy)*k,sc=L>maxL?maxL/L:1;setL(id,px,py,px+vx*k*sc,py+vy*k*sc);}
+    var tx=-s,ty=-c,v=r*w,at=r*a,ac=r*w*w;
+    vec('f1v',v*tx,v*ty,10,100);vec('f1at',at*tx,at*ty,6,100);vec('f1ac',ac*(-c),ac*s,2,100);
+    $('f1t1').textContent='θ = '+d2(th)+' rad ('+d2(th/(2*PI))+' vòng), ω = '+d2(w)+' rad/s';
+    $('f1t2').textContent='v = rω = '+d2(v)+' m/s';
+    $('f1t3').textContent='aₜ = rα = '+d2(at)+' m/s²';
+    $('f1t4').textContent='a_c = rω² = '+d2(ac)+' m/s²';
+    $('f1out').innerHTML='Chung cho cả bánh: θ = ω₀t + ½αt² = <b>'+d2(th)+' rad</b>, ω = ω₀ + αt = <b>'+d2(w)+' rad/s</b>, α = '+a+' rad/s² &nbsp;|&nbsp; Riêng điểm cách trục r = '+r+' m: v = '+d2(Math.abs(v))+' m/s, a = √(aₜ² + a_c²) = <b>'+d2(Math.hypot(at,ac))+' m/s²</b><br>Kiểm tra: ω² = ω₀² + 2αθ ⇒ '+d2(w*w)+' = '+d2(w0*w0+2*a*th);
+  }
+  on(['f1w','f1a','f1t','f1r'],f1);
+
+  /* F2: thang tựa tường */
+  function f2(){
+    var th=+$('f2t').value,mu=+$('f2m').value,s=+$('f2s').value/100,r=th*PI/180;
+    $('f2to').textContent=th;$('f2mo').textContent=mu;$('f2so').textContent=Math.round(s*100);
+    var L=210,wx=520,fx=wx-L*Math.cos(r),fy=240,tx=wx,ty=240-L*Math.sin(r);
+    var Wl=200,Wp=700,Nf=Wl+Wp,Nw=(Wl/2+Wp*s)/Math.tan(r),f=Nw,fmax=mu*Nf,slip=f>fmax;
+    var lad=$('f2lad');lad.setAttribute('x1',fx);lad.setAttribute('y1',fy);lad.setAttribute('x2',tx);lad.setAttribute('y2',ty);lad.setAttribute('stroke',slip?'#ef4444':'#a16207');
+    var mx=(fx+tx)/2,my=(fy+ty)/2,pxp=fx+(tx-fx)*s,pyp=fy+(ty-fy)*s;
+    $('f2per').setAttribute('cx',pxp);$('f2per').setAttribute('cy',pyp-12);
+    var k=0.12;
+    setL('f2Wl',mx,my,mx,my+Wl*k);setL('f2Wp',pxp,pyp-22,pxp,pyp-22+Wp*k);
+    var nl=Math.min(Nw*k,200);setL('f2Nw',tx,ty,tx-nl,ty);
+    setL('f2Nf',fx,fy,fx,fy-Nf*k);
+    var fl=Math.min(f*k,200);setL('f2f',fx,fy,fx+fl,fy);
+    var tmin=Math.atan((Wl/2+Wp*s)/(mu*Nf))*180/PI;
+    $('f2st').textContent=slip?'Thang TRƯỢT: ma sát cần thiết lớn hơn μN':'Thang ổn định (f ≤ μN)';
+    $('f2st').setAttribute('fill',slip?'#991b1b':'#22543d');
+    $('f2out').innerHTML='N_w = (W_l/2 + W_p·s)·cotθ = <b>'+Math.round(Nw)+' N</b> = f (cân bằng ngang) &nbsp;|&nbsp; N_f = W_l + W_p = '+Nf+' N, ma sát tối đa μN_f = '+Math.round(fmax)+' N<br>Với vị trí người hiện tại, góc nhỏ nhất để thang không trượt: tanθ ≥ (W_l/2 + W_p·s)/(μN_f) ⇒ θ ≥ <b>'+d1(tmin)+'°</b>';
+  }
+  on(['f2t','f2m','f2s'],f2);
+
+  /* F3: định lý Steiner */
+  function f3(){
+    var sh=$('f3sh').value,M=+$('f3M').value,Ls=+$('f3L').value,dv=+$('f3d').value/100;
+    var k={rod:1/12,disk:0.5,hoop:1,sphere:0.4}[sh],Icm=k*M*Ls*Ls,dmax=Ls,d=dv*dmax;
+    $('f3Mo').textContent=M;$('f3Lo').textContent=Ls;$('f3do').textContent=d2(d);
+    function I(x){return Icm+M*x*x;}
+    var ym=I(dmax),sc=180/ym,p='';
+    for(var i=0;i<=60;i++){var x=dmax*i/60;p+=(i?'L':'M')+(90+540*x/dmax).toFixed(1)+' '+(224-sc*I(x)).toFixed(1)+' ';}
+    $('f3curve').setAttribute('d',p);
+    var yc=224-sc*Icm;setL('f3Icm',90,yc,640,yc);$('f3Icmt').setAttribute('y',yc-6);$('f3Icmt').textContent='I_cm = '+d2(Icm)+' kg·m²';
+    $('f3pt').setAttribute('cx',90+540*d/dmax);$('f3pt').setAttribute('cy',224-sc*I(d));
+    var mk=sh==='rod'?Ls/2:Ls,mx=90+540*mk/dmax;setL('f3mark',mx,26,mx,224);$('f3markt').setAttribute('x',mx);$('f3markt').textContent=sh==='rod'?'đầu thanh (L/2)':'mép/bán kính R';
+    $('f3ymax').textContent=d2(ym);
+    $('f3out').innerHTML='I<sub>cm</sub> = '+d2(Icm)+' kg·m² &nbsp;|&nbsp; Md² = '+d2(M*d*d)+' kg·m² &nbsp;|&nbsp; I = I<sub>cm</sub> + Md² = <b>'+d2(I(d))+' kg·m²</b> (gấp '+d2(I(d)/Icm)+' lần I<sub>cm</sub>)<br>Tại vị trí đánh dấu: I = '+d2(I(mk))+' kg·m²'+(sh==='rod'?' (= ML²/3 = '+d2(M*Ls*Ls/3)+')':(sh==='disk'?' (= 3MR²/2 = '+d2(1.5*M*Ls*Ls)+')':''));
+  }
+  $('f3sh').addEventListener('input',f3);$('f3sh').addEventListener('change',f3);
+  on(['f3M','f3L','f3d'],f3);
+
+  /* F4: bánh xe và quả nặng */
+  function f4(){
+    var m=+$('f4m').value,M=+$('f4M').value,R=+$('f4R').value,r=+$('f4r').value,fr=+$('f4t').value/100;
+    if(r>R){r=R;$('f4r').value=R;}
+    $('f4mo').textContent=m;$('f4Mo').textContent=M;$('f4Ro').textContent=R.toFixed(2);$('f4ro').textContent=r.toFixed(2);$('f4to').textContent=Math.round(fr*100);
+    var I=0.5*M*R*R,a=m*g/(m+I/(r*r)),T=m*(g-a),al=a/r,h=1,tend=Math.sqrt(2*h/a),t=fr*tend;
+    var rp=24+R*120,ra=rp*r/R,cx=190,cy=90;
+    var wh=$('f4wh');wh.setAttribute('r',rp);var ax=$('f4ax');ax.setAttribute('r',ra);
+    var ang=0.5*al*t*t;setL('f4sp',cx,cy,cx+rp*Math.cos(ang),cy+rp*Math.sin(ang));
+    var fall=0.5*a*t*t,ms=18+10*m,y=cy+rp+8+80*fall/h;
+    setL('f4str',cx+ra,cy,cx+ra,y);var rc=$('f4ms');rc.setAttribute('width',ms);rc.setAttribute('height',ms);rc.setAttribute('x',cx+ra-ms/2);rc.setAttribute('y',y);
+    var v=a*tend,w=v/r,Kt=0.5*m*v*v,Kr=0.5*I*w*w,E=m*g*h;
+    $('f4bt').setAttribute('width',300*Kt/E);$('f4br').setAttribute('x',330+300*Kt/E);$('f4br').setAttribute('width',300*Kr/E);
+    $('f4t1').textContent='a = mg/(m + I/r²) = '+d2(a)+' m/s² (< g = 9.8)';
+    $('f4t2').textContent='Mômen quán tính của bánh: I = ½MR² = '+(I<0.1?I.toFixed(4):d2(I))+' kg·m²';
+    $('f4t3').textContent='Lực căng dây: T = m(g − a) = '+d2(T)+' N (< mg = '+d2(m*g)+' N)';
+    $('f4t4').textContent='Gia tốc góc: α = a/r = '+d1(al)+' rad/s²';
+    $('f4out').innerHTML='Rơi 1 m mất t = '+d2(tend)+' s, v = '+d2(v)+' m/s, ω = '+d1(w)+' rad/s &nbsp;|&nbsp; K<sub>tịnh tiến</sub> = '+d2(Kt)+' J ('+d1(100*Kt/E)+'%), K<sub>quay</sub> = '+d2(Kr)+' J ('+d1(100*Kr/E)+'%) &nbsp;|&nbsp; Tổng = '+d2(Kt+Kr)+' J = mgh = '+d2(E)+' J';
+  }
+  on(['f4m','f4M','f4R','f4r','f4t'],f4);
+
+  /* F5: cuộc đua xuống dốc */
+  var beta=[0,0.4,0.5,1],tt=0,running=false,last=null,Lr=3,Rr=0.1;
+  function acc(i){return g*Math.sin(+$('f5th').value*PI/180)/(1+beta[i]);}
+  function Ttot(){return Math.sqrt(2*Lr/acc(3));}
+  function draw5(){
+    var th=+$('f5th').value,out='';$('f5to').textContent=th;
+    var ys=[80,130,180,230],tan=Math.tan(th*PI/180);
+    for(var i=0;i<4;i++){
+      var a=acc(i),T=Math.sqrt(2*Lr/a),s=Math.min(Lr,0.5*a*Math.min(tt,T)*Math.min(tt,T)),x=100+540*s/Lr;
+      if(i===0){$('f5o0').setAttribute('x',x-13);}else{$('f5o'+i).setAttribute('cx',x);var phi=s/Rr;
+        var cxm=x,cym=ys[i];setL('f5s'+i,cxm,cym,cxm+14*Math.cos(phi),cym+14*Math.sin(phi));}
+      var mus=i===0?0:beta[i]/(1+beta[i])*tan;
+      out+=(i?'<br>':'')+['Khối trượt','Cầu đặc','Trụ đặc','Vành mỏng'][i]+': a = '+d2(a)+' m/s², về đích sau '+d2(T)+' s với v = '+d2(a*T)+' m/s'+(i?', μₛ tối thiểu = '+d2(mus):' (không ma sát)');
+    }
+    $('f5out').innerHTML='t = '+d2(tt)+' s<br>'+out;
+    $('f5s').value=Math.min(100,Math.round(100*tt/Ttot()));$('f5so').textContent=$('f5s').value;
+  }
+  $('f5th').addEventListener('input',function(){draw5();});
+  $('f5s').addEventListener('input',function(){running=false;$('f5run').textContent='Chạy';tt=+$('f5s').value/100*Ttot();draw5();});
+  function loop(ts){if(!running)return;if(last===null)last=ts;var el=Math.min(0.05,(ts-last)/1000);last=ts;tt+=el;if(tt>=Ttot()){tt=Ttot();running=false;$('f5run').textContent='Chạy';}draw5();if(running)requestAnimationFrame(loop);}
+  $('f5run').addEventListener('click',function(){if(tt>=Ttot())tt=0;running=!running;$('f5run').textContent=running?'Tạm dừng':'Chạy';if(running){last=null;if(typeof requestAnimationFrame==='function')requestAnimationFrame(loop);}});
+  $('f5reset').addEventListener('click',function(){running=false;$('f5run').textContent='Chạy';tt=0;draw5();});
+  draw5();
+
+  /* F6: phản lực hai gối cầu */
+  function f6(){
+    var x=+$('f6x').value,W=+$('f6W').value,Wb=20;$('f6xo').textContent=x;$('f6Wo').textContent=W;
+    var NA=(Wb*5+W*(10-x))/10,NB=Wb+W-NA,px=80+52*x,k=1.2;
+    $('f6tr').setAttribute('x',px-23);
+    setL('f6Wt',px,100,px,100+Math.max(W*0.9,0.01)*1);
+    setL('f6NA',80,214,80,214-NA*k);setL('f6NB',600,214,600,214-NB*k);
+    $('f6tA').textContent='N_A = '+d1(NA)+' kN';$('f6tB').textContent='N_B = '+d1(NB)+' kN';
+    $('f6out').innerHTML='Mômen quanh B: N_A·10 = 20·5 + W·(10 − x) ⇒ N_A = <b>'+d1(NA)+' kN</b>; N_B = 20 + W − N_A = <b>'+d1(NB)+' kN</b> &nbsp;|&nbsp; Kiểm tra mômen quanh A: N_B·10 = 20·5 + W·x = '+d1(Wb*5+W*x)+' ⇒ N_B = '+d1((Wb*5+W*x)/10)+' kN';
+  }
+  on(['f6x','f6W'],f6);
+})();
+</script>
+</body>
+</html>

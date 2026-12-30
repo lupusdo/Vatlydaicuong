@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chương 11 (Phần 2): Bài tập &amp; Lời giải Chi tiết — Nhiệt độ, Giãn nở Nhiệt &amp; Thuyết Động học Phân tử Chất khí</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlClass: 'tex2jax_ignore',
+        processHtmlClass: 'tex2jax_process'
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --primary: #1a365d;
+      --secondary: #2b6cb0;
+      --accent: #dd6b20;
+      --green: #2f855a;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --sol-bg: #f0fdf4;
+      --sol-border: #38a169;
+      --concept-bg: #ebf8ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.72;
+      color: var(--text);
+      background-color: var(--bg);
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2b6cb0);
+      color: #fff;
+      padding: 2.1rem 1.5rem;
+      border-bottom: 4px solid var(--accent);
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 1.2rem 1.2rem 3rem;
+    }
+    header .container { padding: 0; }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.6rem;
+    }
+    h1 {
+      margin: 0.2rem 0 0.6rem;
+      font-size: 1.9rem;
+      line-height: 1.3;
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 1.02rem;
+      opacity: 0.92;
+    }
+    nav.toc {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.4rem;
+      margin: 1.4rem 0 2rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    nav.toc h2 {
+      margin: 0 0 0.6rem;
+      font-size: 1.08rem;
+      color: var(--primary);
+      border: none;
+      padding: 0;
+    }
+    nav.toc ul {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+    nav.toc li { margin-bottom: 0.35rem; }
+    nav.toc a {
+      color: var(--secondary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav.toc a:hover { text-decoration: underline; }
+    section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.6rem 1.8rem;
+      margin-bottom: 1.6rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    h2 {
+      color: var(--primary);
+      font-size: 1.4rem;
+      margin-top: 0;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    .problem-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 1.25rem 1.4rem;
+      margin: 1.3rem 0;
+      background: #ffffff;
+    }
+    .problem-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.7rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+    .problem-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--primary);
+    }
+    .tag {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      background: var(--concept-bg);
+      color: var(--secondary);
+    }
+    .tag-adv {
+      background: #fffaf0;
+      color: #c05621;
+    }
+    details.solution {
+      margin-top: 0.9rem;
+      background: var(--sol-bg);
+      border-left: 4px solid var(--sol-border);
+      border-radius: 0 8px 8px 0;
+      padding: 0.85rem 1.15rem;
+    }
+    details.solution summary {
+      font-weight: 700;
+      color: #22543d;
+      cursor: pointer;
+      user-select: none;
+      padding: 0.2rem 0;
+    }
+    details.solution[open] summary {
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid #bbf7d0;
+    }
+    .formula-inline-box {
+      background: #ffffff;
+      border: 1px solid #bbf7d0;
+      border-radius: 6px;
+      padding: 0.65rem 0.95rem;
+      margin: 0.7rem 0;
+      overflow-x: auto;
+    }
+    figure {
+      margin: 1.2rem 0;
+      padding: 0.9rem;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-align: center;
+    }
+    figcaption {
+      margin-top: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: left;
+    }
+    svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 1.5rem 1rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+    @media (max-width: 680px) {
+      section { padding: 1.2rem 1.1rem; }
+      .problem-card { padding: 1rem 1.05rem; }
+      h1 { font-size: 1.52rem; }
+    }
+  </style>
+</head>
+<body class="tex2jax_process">
+
+<header>
+  <div class="container">
+    <span class="badge">PHẦN II: DAO ĐỘNG, SÓNG &amp; NHIỆT HỌC • CHƯƠNG 11 (BÀI TẬP &amp; LỜI GIẢI)</span>
+    <h1>Bài tập &amp; Lời giải Chi tiết: Nhiệt độ, Giãn nở Nhiệt &amp; Thuyết Động học Phân tử</h1>
+    <p class="subtitle">Hệ thống câu hỏi định tính và 6 bài toán phân hóa từ cơ bản đến nâng cao về thang nhiệt độ, giãn nở nhiệt kết cấu, phương trình trạng thái khí lý tưởng, tốc độ căn quân phương, định luật phân đều năng lượng, phân bố Maxwell – Boltzmann và quãng đường tự do trung bình.</p>
+  </div>
+</header>
+
+<div class="container">
+
+  <nav class="toc">
+    <h2>Mục lục Hệ thống Bài tập Chương 11</h2>
+    <ul>
+      <li><a href="#phan-a">Phần A: Câu hỏi Định tính &amp; Kiểm tra Bản chất Vi mô (4 câu)</a></li>
+      <li><a href="#phan-b">Phần B: Bài tập Cơ bản &amp; Trung bình (Bài 11.1 – 11.4)</a></li>
+      <li><a href="#phan-c">Phần C: Bài tập Nâng cao &amp; Tích hợp Nhiệt – Động học Phân tử (Bài 11.5 – 11.6)</a></li>
+    </ul>
+  </nav>
+
+  <!-- PHẦN A -->
+  <section id="phan-a">
+    <h2>Phần A: Câu hỏi Định tính &amp; Kiểm tra Bản chất Vi mô</h2>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 11.1: Sự Giãn nở của Lỗ Tròn trên Tấm Kim loại Khi Nung Nóng</span>
+        <span class="tag">Giãn nở Nhiệt</span>
+      </div>
+      <p>Một tấm đồng phẳng đồng chất có khoét một lỗ tròn ở chính giữa. Khi nung nóng đồng đều toàn bộ tấm đồng lên thêm $\Delta T = 100^\circ\text{C}$, đường kính của lỗ tròn ở giữa sẽ <strong>tăng lên</strong>, <strong>giảm đi</strong> hay <strong>giữ nguyên</strong>? Giải thích.</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Đường kính của lỗ tròn sẽ tăng lên</strong> đúng theo tỷ lệ giãn nở dài của vật liệu đồng ($\Delta D = \alpha_{\text{Cu}} D_0 \Delta T$).</p>
+        <p><strong>Giải thích:</strong> Giãn nở nhiệt đồng đều giống như phép phóng đại đồng dạng mọi kích thước hình học của vật thể (tưởng tượng phần vật liệu bị khoét đi vẫn nằm trong lỗ thì khi nung nóng nó phải giãn nở khớp khít với phần còn lại của tấm kim loại).</p>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 11.2: So sánh Động năng Trung bình và Tốc độ $v_{\text{rms}}$ của Hai Chất khí</span>
+        <span class="tag">Động học Phân tử</span>
+      </div>
+      <p>Một bình chứa hỗn hợp khí Heli ($\text{He}$, $M = 4.0\text{ g/mol}$) và khí Oxy ($\text{O}_2$, $M = 32.0\text{ g/mol}$) ở trạng thái cân bằng nhiệt tại nhiệt độ phòng $T = 300\text{ K}$. So sánh động năng tịnh tiến trung bình $\overline{K_{\text{tr}}}$ và tốc độ căn quân phương $v_{\text{rms}}$ của phân tử $\text{He}$ so với phân tử $\text{O}_2$.</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <ul>
+          <li><strong>Động năng tịnh tiến trung bình bằng nhau:</strong> Vì cả hai khí ở cùng nhiệt độ tuyệt đối $T = 300\text{ K}$, nên $\overline{K_{\text{tr}}}(\text{He}) = \overline{K_{\text{tr}}}(\text{O}_2) = \frac{3}{2}k_B T$.</li>
+          <li><strong>Tốc độ căn quân phương của $\text{He}$ lớn gấp $\sqrt{8} \approx 2.83$ lần của $\text{O}_2$:</strong> Vì $v_{\text{rms}} = \sqrt{\frac{3RT}{M}}$, nên $\frac{v_{\text{rms}}(\text{He})}{v_{\text{rms}}(\text{O}_2)} = \sqrt{\frac{M_{\text{O}_2}}{M_{\text{He}}}} = \sqrt{\frac{32.0}{4.0}} = \sqrt{8} \approx 2.83$.</li>
+        </ul>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 11.3: So sánh Nội năng của Khí Đơn nguyên tử và Khí Lưỡng nguyên tử</span>
+        <span class="tag">Định luật Phân đều Năng lượng</span>
+      </div>
+      <p>Hai bình kín riêng biệt cùng chứa $n = 2.0\text{ mol}$ khí lý tưởng ở cùng nhiệt độ $T = 300\text{ K}$: bình (1) chứa khí Argon ($\text{Ar}$, đơn nguyên tử) và bình (2) chứa khí Nitơ ($\text{N}_2$, lưỡng nguyên tử). Bình nào có nội năng toàn phần $U_{\text{int}}$ lớn hơn và lớn hơn bao nhiêu lần?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Bình (2) chứa khí $\text{N}_2$ có nội năng lớn hơn và lớn gấp $\frac{5}{3} \approx 1.67$ lần bình (1).</strong></p>
+        <p><strong>Giải thích:</strong> Ở nhiệt độ phòng, khí đơn nguyên tử $\text{Ar}$ có $f_{\text{df}} = 3$ bậc tự do tịnh tiến nên $U_1 = \frac{3}{2}nRT$, trong khi khí lưỡng nguyên tử $\text{N}_2$ có thêm $2$ bậc tự do quay ($f_{\text{df}} = 5$) nên $U_2 = \frac{5}{2}nRT$. Do đó $\frac{U_2}{U_1} = \frac{5}{3}$.</p>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 11.4: Sự Phụ thuộc của Quãng đường Tự do Trung bình $\lambda_{\text{mfp}}$</span>
+        <span class="tag">Va chạm Phân tử</span>
+      </div>
+      <p>Một lượng khí lý tưởng đựng trong một bình kín cứng (thể tích $V$ và số phân tử $N$ không đổi) được nung nóng từ $300\text{ K}$ lên $600\text{ K}$. Quãng đường tự do trung bình $\lambda_{\text{mfp}}$ và tần số va chạm trung bình của mỗi phân tử thay đổi như thế nào?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <ul>
+          <li><strong>Quãng đường tự do trung bình $\lambda_{\text{mfp}}$ không đổi:</strong> Công thức $\lambda_{\text{mfp}} = \frac{1}{\sqrt{2}\,\pi d^2 (N/V)}$ chỉ phụ thuộc vào đường kính phân tử $d$ và mật độ phân tử $N/V$; vì bình kín cứng giữ $N$ và $V$ không đổi nên $\lambda_{\text{mfp}}$ giữ nguyên.</li>
+          <li><strong>Tần số va chạm tăng gấp $\sqrt{2} \approx 1.41$ lần:</strong> Tốc độ trung bình $v_{\text{avg}} \propto \sqrt{T}$ tăng gấp $\sqrt{600/300} = \sqrt{2}$ lần, nên tần số va chạm $z = \frac{v_{\text{avg}}}{\lambda_{\text{mfp}}}$ tăng gấp $\sqrt{2}$ lần.</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <!-- PHẦN B -->
+  <section id="phan-b">
+    <h2>Phần B: Bài tập Cơ bản &amp; Trung bình</h2>
+
+    <!-- BÀI 11.1 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 11.1: Khe hở Nhiệt Đường ray Thép &amp; Ứng suất Nhiệt khi Bị Chặn Giãn nở</span>
+        <span class="tag">Giãn nở Nhiệt &amp; Ứng suất</span>
+      </div>
+      <p>Các thanh ray thép tiêu chuẩn của đường sắt có chiều dài $L_0 = 25.0\text{ m}$ được lắp đặt ở nhiệt độ $t_1 = 15.0^\circ\text{C}$. Biết thép có hệ số giãn nở dài $\alpha = 1.20 \times 10^{-5}\text{ K}^{-1}$ và môđun đàn hồi Young $Y = 2.00 \times 10^{11}\text{ Pa}$.</p>
+      <ol>
+        <li>Tính độ giãn dài $\Delta L$ của mỗi thanh ray khi nhiệt độ ngoài trời tăng lên cực đại $t_2 = 55.0^\circ\text{C}$ (tức khe hở tối thiểu cần để chừa giữa hai thanh ray liên tiếp).</li>
+        <li>Nếu hai đầu thanh ray bị ngàm cứng hoàn toàn không cho phép giãn dài khi nhiệt độ tăng từ $15.0^\circ\text{C}$ lên $55.0^\circ\text{C}$, hãy tính ứng suất nén nhiệt $\sigma_{\text{nhiệt}}$ xuất hiện bên trong thanh thép.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 11.1</summary>
+        <p><strong>1. Độ giãn dài $\Delta L$ của thanh ray:</strong></p>
+        <p>Độ tăng nhiệt độ là $\Delta T = 55.0 - 15.0 = 40.0^\circ\text{C} = 40.0\text{ K}$:</p>
+        <div class="formula-inline-box">
+          $$\Delta L = \alpha L_0 \Delta T = (1.20 \times 10^{-5}\text{ K}^{-1})(25.0\text{ m})(40.0\text{ K}) = 0.0120\text{ m} = 1.20\text{ cm}$$
+        </div>
+        <p><strong>2. Ứng suất nén nhiệt khi bị ngàm cứng hai đầu:</strong></p>
+        <p>Biến dạng tương đối bị kìm hãm là $\varepsilon = \frac{\Delta L}{L_0} = \alpha \Delta T = 4.80 \times 10^{-4}$. Theo định luật Hooke ($\sigma = Y\varepsilon$):</p>
+        <div class="formula-inline-box">
+          $$\sigma_{\text{nhiệt}} = Y\alpha\Delta T = (2.00 \times 10^{11}\text{ Pa})(4.80 \times 10^{-4}) = 9.60 \times 10^{7}\text{ Pa} = 96.0\text{ MPa}$$
+        </div>
+      </details>
+    </div>
+
+    <!-- BÀI 11.2 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 11.2: Bình Khí Lý tưởng &amp; Tốc độ Căn quân phương $v_{\text{rms}}$</span>
+        <span class="tag">Khí Lý tưởng &amp; $v_{\text{rms}}$</span>
+      </div>
+      <p>Một bình chứa kín thể tích $V = 20.0\text{ L}$ ($0.0200\text{ m}^3$) chứa khí Nitơ ($\text{N}_2$, khối lượng mol $M = 28.0 \times 10^{-3}\text{ kg/mol}$) ở áp suất $P = 3.00 \times 10^{5}\text{ Pa}$ và nhiệt độ $t = 27.0^\circ\text{C}$. Cho $R = 8.314\text{ J/(mol}\cdot\text{K)}$ và $N_A = 6.022 \times 10^{23}\text{ mol}^{-1}$.</p>
+      <ol>
+        <li>Tính số mol khí $n$, tổng số phân tử $N$ và khối lượng khí $\text{N}_2$ trong bình.</li>
+        <li>Tính động năng tịnh tiến trung bình $\overline{K_{\text{tr}}}$ của mỗi phân tử $\text{N}_2$ và tốc độ căn quân phương $v_{\text{rms}}$ của chúng.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 11.2</summary>
+        <p><strong>1. Số mol, số phân tử và khối lượng khí:</strong></p>
+        <p>Nhiệt độ tuyệt đối $T = 27.0 + 273.15 = 300.15\text{ K}$:</p>
+        <div class="formula-inline-box">
+          $$n = \frac{PV}{RT} = \frac{(3.00 \times 10^{5})(0.0200)}{8.314 \times 300.15} \approx 2.404\text{ mol}$$
+          $$N = n N_A = 2.404 \times 6.022 \times 10^{23} \approx 1.448 \times 10^{24}\text{ phân tử}$$
+          $$m = n M = 2.404 \times 28.0\text{ g} \approx 67.3\text{ g}$$
+        </div>
+        <p><strong>2. Động năng tịnh tiến trung bình và tốc độ $v_{\text{rms}}$:</strong></p>
+        <div class="formula-inline-box">
+          $$\overline{K_{\text{tr}}} = \frac{3}{2}k_B T = \frac{3}{2}(1.381 \times 10^{-23})(300.15) \approx 6.22 \times 10^{-21}\text{ J}$$
+          $$v_{\text{rms}} = \sqrt{\frac{3RT}{M}} = \sqrt{\frac{3 \times 8.314 \times 300.15}{28.0 \times 10^{-3}}} = \sqrt{267375} \approx 517\text{ m/s}$$
+        </div>
+      </details>
+    </div>
+
+    <!-- BÀI 11.3 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 11.3: Trộn Hai Bình Khí Lý tưởng Khác Nhiệt độ (Bảo toàn Nội năng)</span>
+        <span class="tag">Phân đều Năng lượng &amp; Nội năng</span>
+      </div>
+      <p>Hai bình cách nhiệt nối với nhau qua một ống nhỏ có khóa ban đầu đóng. Bình (1) thể tích $V_1 = 10.0\text{ L}$ chứa khí Neon ($\text{Ne}$, đơn nguyên tử) ở áp suất $P_1 = 2.00 \times 10^{5}\text{ Pa}$ và nhiệt độ $T_1 = 300\text{ K}$. Bình (2) thể tích $V_2 = 15.0\text{ L}$ cũng chứa khí Neon ($\text{Ne}$) ở áp suất $P_2 = 4.00 \times 10^{5}\text{ Pa}$ và nhiệt độ $T_2 = 450\text{ K}$. Mở khóa cho hai khí hòa trộn và đạt trạng thái cân bằng nhiệt (bỏ qua thể tích ống nối và nhiệt dung của vỏ bình).</p>
+      <ol>
+        <li>Tính nhiệt độ cân bằng cuối cùng $T_f$ của hỗn hợp khí.</li>
+        <li>Tính áp suất cuối cùng $P_f$ trong hệ hai bình.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 11.3</summary>
+        <p><strong>1. Nhiệt độ cân bằng $T_f$:</strong></p>
+        <p>Hệ hai bình cô lập nhiệt và không sinh công ($Q = 0, W = 0$), nên tổng nội năng khí đơn nguyên tử ($U = \frac{3}{2}nRT = \frac{3}{2}PV$) được bảo toàn: $U_1 + U_2 = U_f$:</p>
+        <div class="formula-inline-box">
+          $$\frac{3}{2}n_1 R T_1 + \frac{3}{2}n_2 R T_2 = \frac{3}{2}(n_1 + n_2) R T_f \implies T_f = \frac{n_1 T_1 + n_2 T_2}{n_1 + n_2}$$
+        </div>
+        <p>Thay $n_1 = \frac{P_1 V_1}{R T_1}$ và $n_2 = \frac{P_2 V_2}{R T_2}$:</p>
+        <p>$$n_1 R = \frac{2.00 \times 10^5 \times 0.010}{300} = \frac{20}{3}\text{ J/K}, \qquad n_2 R = \frac{4.00 \times 10^5 \times 0.015}{450} = \frac{40}{3}\text{ J/K}$$</p>
+        <p>$$T_f = \frac{(20/3)(300) + (40/3)(450)}{20/3 + 40/3} = \frac{2000 + 6000}{20} = 400\text{ K}$$</p>
+        <p><strong>2. Áp suất cuối cùng $P_f$:</strong></p>
+        <p>Từ bảo toàn tổng $PV$ ($P_1 V_1 + P_2 V_2 = P_f (V_1 + V_2)$):</p>
+        <p>$$P_f = \frac{(2.00 \times 10^5)(10.0) + (4.00 \times 10^5)(15.0)}{10.0 + 15.0} = \frac{8.00 \times 10^6}{25.0} = 3.20 \times 10^5\text{ Pa}$$</p>
+      </details>
+    </div>
+
+    <!-- BÀI 11.4 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 11.4: Ba Tốc độ Đặc trưng trong Phân bố Maxwell – Boltzmann</span>
+        <span class="tag">Phân bố Maxwell – Boltzmann</span>
+      </div>
+      <p>Xét các phân tử khí Oxy ($\text{O}_2$, khối lượng mol $M = 32.0 \times 10^{-3}\text{ kg/mol}$) trong bầu khí quyển ở nhiệt độ $T = 290\text{ K}$ ($R = 8.314\text{ J/(mol}\cdot\text{K)}$).</p>
+      <ol>
+        <li>Tính tốc độ xác suất lớn nhất $v_{\text{mp}}$, tốc độ trung bình $v_{\text{avg}}$ và tốc độ căn quân phương $v_{\text{rms}}$ của phân tử $\text{O}_2$ ở $290\text{ K}$.</li>
+        <li>Cần nung nóng khí $\text{O}_2$ đến nhiệt độ bao nhiêu Kelvin để tốc độ xác suất lớn nhất $v_{\text{mp}}$ của nó bằng đúng tốc độ căn quân phương $v_{\text{rms}}$ ở $290\text{ K}$?</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 11.4</summary>
+        <p><strong>1. Ba tốc độ đặc trưng ở $T = 290\text{ K}$:</strong></p>
+        <div class="formula-inline-box">
+          $$v_{\text{mp}} = \sqrt{\frac{2RT}{M}} = \sqrt{\frac{2 \times 8.314 \times 290}{32.0 \times 10^{-3}}} \approx 388\text{ m/s}$$
+          $$v_{\text{avg}} = \sqrt{\frac{8RT}{\pi M}} = \sqrt{\frac{8 \times 8.314 \times 290}{\pi \times 32.0 \times 10^{-3}}} \approx 438\text{ m/s}$$
+          $$v_{\text{rms}} = \sqrt{\frac{3RT}{M}} = \sqrt{\frac{3 \times 8.314 \times 290}{32.0 \times 10^{-3}}} \approx 475\text{ m/s}$$
+        </div>
+        <p><strong>2. Nhiệt độ $T'$ để $v_{\text{mp}}(T') = v_{\text{rms}}(290\text{ K})$:</strong></p>
+        <p>$$\sqrt{\frac{2RT'}{M}} = \sqrt{\frac{3R(290)}{M}} \implies T' = \frac{3}{2} \times 290 = 435\text{ K} \quad (\approx 161.9^\circ\text{C})$$</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- PHẦN C -->
+  <section id="phan-c">
+    <h2>Phần C: Bài tập Nâng cao &amp; Tích hợp Nhiệt – Động học Phân tử</h2>
+
+    <!-- BÀI 11.5 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 11.5: Quãng đường Tự do Trung bình &amp; Tần số Va chạm Phân tử Không khí</span>
+        <span class="tag tag-adv">Nâng cao • Động học Va chạm</span>
+      </div>
+      <p>Xem phân tử không khí như các quả cầu cứng có đường kính hiệu dụng $d = 3.50 \times 10^{-10}\text{ m}$ và khối lượng mol trung bình $M = 28.8 \times 10^{-3}\text{ kg/mol}$ ở áp suất khí quyển chuẩn $P = 1.013 \times 10^{5}\text{ Pa}$ và nhiệt độ $T = 300\text{ K}$ ($k_B = 1.381 \times 10^{-23}\text{ J/K}$, $R = 8.314\text{ J/(mol}\cdot\text{K)}$).</p>
+      <ol>
+        <li>Tính mật độ phân tử $n_V = N/V$ và quãng đường tự do trung bình $\lambda_{\text{mfp}}$ của phân tử không khí trong điều kiện trên.</li>
+        <li>Tính tốc độ trung bình $v_{\text{avg}}$ và tần số va chạm trung bình $z = v_{\text{avg}}/\lambda_{\text{mfp}}$ của một phân tử trong mỗi giây.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 11.5</summary>
+        <p><strong>1. Mật độ phân tử $n_V$ và quãng đường tự do trung bình $\lambda_{\text{mfp}}$:</strong></p>
+        <div class="formula-inline-box">
+          $$n_V = \frac{N}{V} = \frac{P}{k_B T} = \frac{1.013 \times 10^{5}}{(1.381 \times 10^{-23})(300)} \approx 2.445 \times 10^{25}\text{ phân tử/m}^3$$
+          $$\lambda_{\text{mfp}} = \frac{1}{\sqrt{2}\,\pi d^2 n_V} = \frac{1}{\sqrt{2}\,\pi (3.50 \times 10^{-10})^2 (2.445 \times 10^{25})} \approx 7.52 \times 10^{-8}\text{ m} = 75.2\text{ nm}$$
+        </div>
+        <p><strong>2. Tốc độ trung bình và tần số va chạm:</strong></p>
+        <div class="formula-inline-box">
+          $$v_{\text{avg}} = \sqrt{\frac{8RT}{\pi M}} = \sqrt{\frac{8 \times 8.314 \times 300}{\pi \times 28.8 \times 10^{-3}}} \approx 469.5\text{ m/s}$$
+          $$z = \frac{v_{\text{avg}}}{\lambda_{\text{mfp}}} = \frac{469.5}{7.52 \times 10^{-8}} \approx 6.24 \times 10^{9}\text{ va chạm/s}$$
+        </div>
+      </details>
+    </div>
+
+    <!-- BÀI 11.6 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 11.6: Khí Quyển Hành tinh &amp; Điều kiện Thoát Khí theo Phân bố Maxwell</span>
+        <span class="tag tag-adv">Nâng cao • Vật lý Thiên văn &amp; Động học Khí</span>
+      </div>
+      <p>Tốc độ thoát vũ trụ trên bề mặt Trái Đất là $v_{\text{thoát}} = 11.2\text{ km/s}$, trong khi trên Mặt Trăng chỉ là $v_{\text{thoát, MT}} = 2.38\text{ km/s}$. Một quy tắc kinh nghiệm trong vật lý thiên văn cho biết một hành tinh chỉ có thể giữ lại một loại khí trong bầu khí quyển suốt hàng tỷ năm nếu tốc độ căn quân phương $v_{\text{rms}}$ của phân tử khí ở tầng khí quyển trên nhỏ hơn khoảng $\frac{1}{6}v_{\text{thoát}}$ (vì phần đuôi tốc độ cao của phân bố Maxwell – Boltzmann sẽ thoát dần ra không gian). Lấy nhiệt độ tầng khí quyển trên bằng $T = 1000\text{ K}$ và $R = 8.314\text{ J/(mol}\cdot\text{K)}$.</p>
+
+      <figure>
+        <svg viewBox="0 0 640 205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Đuôi phân bố Maxwell-Boltzmann vượt quá tốc độ thoát vũ trụ">
+          <line x1="65" y1="165" x2="585" y2="165" stroke="#1e293b" stroke-width="2"/>
+          <line x1="65" y1="165" x2="65" y2="25" stroke="#1e293b" stroke-width="2"/>
+          <text x="530" y="186" font-size="12.5" font-weight="bold" fill="#1a365d">Tốc độ v</text>
+          <text x="20" y="38" font-size="12.5" font-weight="bold" fill="#1a365d">f(v)</text>
+          <!-- Distribution curve -->
+          <path d="M 65 165 C 115 160, 150 48, 205 48 C 275 48, 345 148, 565 164" fill="none" stroke="#2b6cb0" stroke-width="2.5"/>
+          <!-- Escape velocity threshold line -->
+          <line x1="410" y1="35" x2="410" y2="165" stroke="#dd6b20" stroke-width="2" stroke-dasharray="5,4"/>
+          <text x="385" y="28" font-size="12" font-weight="bold" fill="#c05621">v_thoát</text>
+          <!-- Highlighted tail region -->
+          <path d="M 410 132 C 455 150, 505 160, 565 164 L 410 165 Z" fill="rgba(221, 107, 32, 0.28)"/>
+          <text x="424" y="122" font-size="11.5" font-weight="bold" fill="#9c4221">Phân tử thoát khỏi</text>
+          <text x="424" y="137" font-size="11.5" font-weight="bold" fill="#9c4221">lực hấp dẫn (v &gt; v_thoát)</text>
+        </svg>
+        <figcaption><strong>Hình 11.6:</strong> Phần đuôi tốc độ cao ($v > v_{\text{thoát}}$) trong phân bố Maxwell – Boltzmann giải thích tại sao các phân tử nhẹ (như $\text{H}_2$) dễ thoát khỏi Trái Đất và Mặt Trăng không giữ được bầu khí quyển.</figcaption>
+      </figure>
+
+      <ol>
+        <li>Tính $v_{\text{rms}}$ ở $T = 1000\text{ K}$ cho khí Hydro ($\text{H}_2$, $M = 2.02 \times 10^{-3}\text{ kg/mol}$) và khí Nitơ ($\text{N}_2$, $M = 28.0 \times 10^{-3}\text{ kg/mol}$).</li>
+        <li>So sánh các giá trị $v_{\text{rms}}$ vừa tính với ngưỡng $\frac{1}{6}v_{\text{thoát}}$ của Trái Đất và Mặt Trăng để giải thích tại sao Trái Đất giữ được $\text{N}_2$ nhưng mất gần hết $\text{H}_2$ tự do, còn Mặt Trăng hoàn toàn không có khí quyển.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 11.6</summary>
+        <p><strong>1. Tốc độ căn quân phương ở $T = 1000\text{ K}$:</strong></p>
+        <div class="formula-inline-box">
+          $$v_{\text{rms}}(\text{H}_2) = \sqrt{\frac{3 \times 8.314 \times 1000}{2.02 \times 10^{-3}}} \approx 3514\text{ m/s} \approx 3.51\text{ km/s}$$
+          $$v_{\text{rms}}(\text{N}_2) = \sqrt{\frac{3 \times 8.314 \times 1000}{28.0 \times 10^{-3}}} \approx 944\text{ m/s} \approx 0.944\text{ km/s}$$
+        </div>
+        <p><strong>2. So sánh với ngưỡng giữ khí quyển $\frac{1}{6}v_{\text{thoát}}$:</strong></p>
+        <ul>
+          <li><strong>Trên Trái Đất:</strong> Ngưỡng giữ khí là $\frac{1}{6}(11.2\text{ km/s}) \approx 1.87\text{ km/s}$. Vì $v_{\text{rms}}(\text{N}_2) = 0.944\text{ km/s} < 1.87\text{ km/s}$, Nitơ được giữ lại bền vững trong khí quyển Trái Đất; ngược lại, $v_{\text{rms}}(\text{H}_2) = 3.51\text{ km/s} > 1.87\text{ km/s}$ nên khí $\text{H}_2$ tự do thoát dần vào vũ trụ.</li>
+          <li><strong>Trên Mặt Trăng:</strong> Ngưỡng giữ khí chỉ là $\frac{1}{6}(2.38\text{ km/s}) \approx 0.397\text{ km/s}$. Cả $\text{H}_2$ lẫn $\text{N}_2$ đều có $v_{\text{rms}}$ lớn hơn rất nhiều so với $0.397\text{ km/s}$, nên Mặt Trăng không thể giữ được khí quyển.</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Phần II, Chương 11 (Bài tập &amp; Lời giải)
+</footer>
+
+</body>
+</html>

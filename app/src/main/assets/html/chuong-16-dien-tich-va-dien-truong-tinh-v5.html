@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Chương 16: Điện tích &amp; Điện trường Tĩnh | Giáo trình Vật lý Đại cương 36 Chương</title>
+ <script>
+ window.MathJax = {
+ tex: {
+ inlineMath: [['$', '$'], ['\\(', '\\)']],
+ displayMath: [['$$', '$$'], ['\\[', '\\]']],
+ processEscapes: true
+ },
+ options: {
+ skipHtmlClass: 'tex2jax_ignore',
+ processHtmlClass: 'tex2jax_process'
+ }
+ };
+ </script>
+ <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+ <style>
+ :root {
+ --primary: #1a365d;
+ --secondary: #2b6cb0;
+ --accent: #dd6b20;
+ --bg: #f8fafc;
+ --card-bg: #ffffff;
+ --text: #1e293b;
+ --muted: #475569;
+ --border: #cbd5e1;
+ --box-info: #ebf8ff;
+ --box-warn: #fffaf0;
+ --box-proof: #f0fdf4;
+ --box-deep: #faf5ff;
+ --box-example: #fffbeb;
+ --box-discover: #ecfeff;
+ }
+ * { box-sizing: border-box; }
+ body {
+ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+ line-height: 1.72;
+ color: var(--text);
+ background-color: var(--bg);
+ margin: 0;
+ padding: 0;
+ }
+ header {
+ background: linear-gradient(135deg, #1e3a8a, #2b6cb0);
+ color: #fff;
+ padding: 2.2rem 1.5rem;
+ border-bottom: 4px solid var(--accent);
+ }
+ .container {
+ max-width: 920px;
+ margin: 0 auto;
+ padding: 1.2rem 1.2rem 3rem;
+ }
+ header .container { padding: 0; }
+ .badge {
+ display: inline-block;
+ background: rgba(255,255,255,0.18);
+ padding: 0.25rem 0.75rem;
+ border-radius: 999px;
+ font-size: 0.85rem;
+ font-weight: 600;
+ letter-spacing: 0.03em;
+ margin-bottom: 0.6rem;
+ }
+ h1 {
+ margin: 0.2rem 0 0.6rem;
+ font-size: 1.92rem;
+ line-height: 1.3;
+ }
+ .subtitle {
+ margin: 0;
+ font-size: 1.02rem;
+ opacity: 0.92;
+ }
+ nav.toc {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 10px;
+ padding: 1.1rem 1.4rem;
+ margin: 1.4rem 0 2rem;
+ box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+ }
+ nav.toc h2 {
+ margin: 0 0 0.6rem;
+ font-size: 1.08rem;
+ color: var(--primary);
+ border: none;
+ padding: 0;
+ }
+ nav.toc ul {
+ margin: 0;
+ padding-left: 1.2rem;
+ columns: 2;
+ column-gap: 2rem;
+ }
+ nav.toc li { margin-bottom: 0.35rem; }
+ nav.toc a {
+ color: var(--secondary);
+ text-decoration: none;
+ font-weight: 500;
+ }
+ nav.toc a:hover { text-decoration: underline; }
+ section {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 12px;
+ padding: 1.6rem 1.8rem;
+ margin-bottom: 1.6rem;
+ box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+ }
+ h2 {
+ color: var(--primary);
+ font-size: 1.42rem;
+ margin-top: 0;
+ padding-bottom: 0.45rem;
+ border-bottom: 2px solid #e2e8f0;
+ }
+ h3 {
+ color: var(--secondary);
+ font-size: 1.16rem;
+ margin-top: 1.4rem;
+ margin-bottom: 0.5rem;
+ }
+ .formula-block {
+ background: #f1f5f9;
+ border-left: 4px solid var(--secondary);
+ padding: 0.85rem 1.1rem;
+ margin: 1rem 0;
+ border-radius: 0 8px 8px 0;
+ overflow-x: auto;
+ }
+ .callout {
+ padding: 1rem 1.2rem;
+ border-radius: 8px;
+ margin: 1.1rem 0;
+ border-left: 4px solid;
+ }
+ .callout-info { background: var(--box-info); border-color: #3182ce; }
+ .callout-warn { background: var(--box-warn); border-color: var(--accent); }
+ .callout-proof { background: var(--box-proof); border-color: #2f855a; }
+ .callout-deep { background: var(--box-deep); border-color: #805ad5; }
+ .callout-example { background: var(--box-example); border-color: #d69e0e; }
+ .callout-discover { background: var(--box-discover); border-color: #0891b2; }
+ .callout-title {
+ font-weight: 700;
+ margin-bottom: 0.35rem;
+ display: block;
+ color: var(--primary);
+ }
+ .callout-proof .callout-title { color: #22543d; }
+ .callout-deep .callout-title { color: #553c9a; }
+ .callout-example .callout-title { color: #744210; }
+ .callout-discover .callout-title { color: #0e7490; }
+ .callout ol, .callout ul { margin: 0.4rem 0; padding-left: 1.3rem; }
+ .callout li { margin-bottom: 0.3rem; }
+ .callout p { margin: 0.5rem 0; }
+ .callout .formula-block { background: rgba(255,255,255,0.75); }
+ table {
+ width: 100%;
+ border-collapse: collapse;
+ margin: 1.1rem 0;
+ font-size: 0.95rem;
+ }
+ th, td {
+ border: 1px solid var(--border);
+ padding: 0.65rem 0.8rem;
+ text-align: left;
+ vertical-align: top;
+ }
+ th {
+ background: #edf2f7;
+ color: var(--primary);
+ font-weight: 700;
+ }
+ tr:nth-child(even) td { background: #f8fafc; }
+ figure {
+ margin: 1.4rem 0;
+ padding: 1rem;
+ background: #f8fafc;
+ border: 1px solid var(--border);
+ border-radius: 10px;
+ text-align: center;
+ }
+ figure.widget {
+ background: #f0f9ff;
+ border-color: #7dd3fc;
+ }
+ figcaption {
+ margin-top: 0.7rem;
+ font-size: 0.92rem;
+ color: var(--muted);
+ text-align: left;
+ }
+ .controls {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 0.6rem 1.3rem;
+ justify-content: center;
+ align-items: center;
+ margin: 0.8rem 0 0.4rem;
+ font-size: 0.92rem;
+ }
+ .controls label {
+ display: flex;
+ align-items: center;
+ gap: 0.4rem;
+ font-weight: 600;
+ color: var(--primary);
+ }
+ .controls input[type=range] { width: 140px; accent-color: #2b6cb0; }
+ .readout {
+ background: #fff;
+ border: 1px solid #bae6fd;
+ border-radius: 8px;
+ padding: 0.55rem 0.85rem;
+ margin: 0.45rem auto 0;
+ font-size: 0.93rem;
+ text-align: left;
+ line-height: 1.6;
+ }
+ canvas, svg {
+ max-width: 100%;
+ height: auto;
+ display: block;
+ margin: 0 auto;
+ }
+ svg text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+ .sr-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+ footer {
+ text-align: center;
+ color: var(--muted);
+ font-size: 0.9rem;
+ padding: 1.5rem 1rem;
+ border-top: 1px solid var(--border);
+ margin-top: 2rem;
+ }
+ @media print {
+ body { background: #fff; }
+ section, figure, .callout, table { break-inside: avoid; box-shadow: none; }
+ .controls { display: none; }
+ }
+ @media (max-width: 680px) {
+ nav.toc ul { columns: 1; }
+ section { padding: 1.2rem 1.1rem; }
+ h1 { font-size: 1.55rem; }
+ }
+ </style>
+</head>
+<body class="tex2jax_process">
+
+<svg class="sr-defs" aria-hidden="true" focusable="false">
+ <defs>
+ <marker id="m-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2b6cb0"/></marker>
+ <marker id="m-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#dd6b20"/></marker>
+ <marker id="m-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2f855a"/></marker>
+ <marker id="m-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#c53030"/></marker>
+ </defs>
+</svg>
+
+<header>
+ <div class="container">
+ <span class="badge">PHẦN III: ĐIỆN HỌC &amp; TỪ HỌC • CHƯƠNG 16</span>
+ <h1>Chương 16: Điện tích &amp; Điện trường Tĩnh</h1>
+ <p class="subtitle">Tính chất lượng tử hóa và định luật bảo toàn điện tích; vật dẫn và vật cách điện; định luật Coulomb và nguyên lý chồng chất lực tĩnh điện; vectơ cường độ điện trường của hệ điện tích điểm và vật tích điện phân bố liên tục (kèm chứng minh); đường sức điện trường; lưỡng cực điện và chuyển động của hạt mang điện trong điện trường đều.</p>
+ </div>
+</header>
+
+<div class="container">
+
+ <nav class="toc">
+ <h2>Mục lục nội dung Chương 16</h2>
+ <ul>
+ <li><a href="#sec1">1. Điện tích, Định luật Bảo toàn &amp; Lượng tử hóa Điện tích</a></li>
+ <li><a href="#sec2">2. Định luật Coulomb &amp; Nguyên lý Chồng chất Lực điện</a></li>
+ <li><a href="#sec3">3. Vectơ Cường độ Điện trường ($\vec{E}$)</a></li>
+ <li><a href="#sec4">4. Điện trường của Phân bố Điện tích Liên tục (có Chứng minh)</a></li>
+ <li><a href="#sec5">5. Đường sức Điện trường &amp; Lưỡng cực Điện</a></li>
+ <li><a href="#sec6">6. Chuyển động của Hạt Mang điện trong Điện trường Đều</a></li>
+ </ul>
+ </nav>
+
+ <!-- MỤC 1 -->
+ <section id="sec1">
+ <h2>1. Điện tích, Định luật Bảo toàn &amp; Lượng tử hóa Điện tích</h2>
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: vì sao lược nhựa sau khi chải tóc khô có thể hút vụn giấy nhỏ?</span>
+ <p>Ma sát làm chuyển dịch một phần electron giữa hai vật, tạo ra điện tích ròng trái dấu; tương tác tĩnh điện này có thể vượt qua trọng lực của mảnh giấy nhẹ.</p>
+ </div>
+ <p><strong>Điện tích (electric charge)</strong> là một thuộc tính cơ bản của vật chất quyết định tương tác điện từ của nó. Có hai loại điện tích là <em>điện tích dương</em> ($+$) và <em>điện tích âm</em> ($-$): các điện tích cùng dấu đẩy nhau, còn các điện tích trái dấu hút nhau. Đơn vị điện tích trong hệ $\text{SI}$ là <strong>coulomb ($\text{C}$)</strong>.</p>
+ <ul>
+ <li><strong>Định luật Bảo toàn Điện tích:</strong> Trong một hệ cô lập về điện, tổng đại số của tất cả các điện tích luôn không đổi theo thời gian ($\sum q_i = \text{const}$). Sự nhiễm điện của vật thực chất là sự dịch chuyển các hạt mang điện (thường là electron) từ vật này sang vật khác chứ không tạo ra hay tiêu hủy điện tích ròng.</li>
+ <li><strong>Tính Lượng tử hóa của Điện tích:</strong> Mọi điện tích tự do quan sát được trong tự nhiên đều là bội số nguyên của <strong>điện tích nguyên tố $e$</strong>:
+ $$q = n\,e \qquad (n = 0, \pm 1, \pm 2, \dots), \qquad e \approx 1.602 \times 10^{-19}\text{ C}$$
+ trong đó proton mang điện tích $+e$ và electron mang điện tích $-e$.</li>
+ <li><strong>Vật dẫn điện và Vật cách điện:</strong> Trong <em>vật dẫn (conductors)</em> như kim loại, một phần electron hóa trị tách khỏi nguyên tử và chuyển động tự do trong toàn khối vật liệu; trong <em>vật cách điện hay điện môi (insulators)</em>, electron liên kết chặt với nguyên tử nên không thể dịch chuyển tự do trên khoảng cách vĩ mô (nhưng vẫn có thể bị phân cực cục bộ).</li>
+ </ul>
+ </section>
+
+ <!-- MỤC 2 -->
+ <section id="sec2">
+ <h2>2. Định luật Coulomb &amp; Nguyên lý Chồng chất Lực điện</h2>
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: vì sao lực điện mạnh hơn lực hấp dẫn cỡ $10^{36}$ lần giữa hai proton?</span>
+ <p>Cả hai đều tuân theo quy luật $1/r^2$, nhưng hằng số tương tác tĩnh điện $k_e$ lớn hơn rất nhiều so với hằng số hấp dẫn $G$ ở thang vi mô.</p>
+ </div>
+ <p><strong>Định luật Coulomb (Coulomb's law)</strong> xác định lực tương tác tĩnh điện $\vec{F}_{12}$ do điện tích điểm $q_1$ tác dụng lên điện tích điểm $q_2$ đặt cách nhau khoảng $r$ trong chân không:</p>
+
+ <div class="formula-block">
+ $$\vec{F}_{12} = k_e \frac{q_1 q_2}{r^2}\,\hat{r}_{12} = \frac{1}{4\pi\varepsilon_0}\frac{q_1 q_2}{r^2}\,\hat{r}_{12}$$
+ $$k_e = \frac{1}{4\pi\varepsilon_0} \approx 8.988 \times 10^9\text{ N}\cdot\text{m}^2/\text{C}^2, \qquad \varepsilon_0 \approx 8.854 \times 10^{-12}\text{ C}^2/(\text{N}\cdot\text{m}^2)$$
+ </div>
+ <p>trong đó $\hat{r}_{12}$ là vectơ đơn vị hướng từ $q_1$ tới $q_2$, và $\varepsilon_0$ là <strong>hằng số điện môi của chân không (permittivity of free space)</strong>. Về độ lớn, $F = k_e \frac{|q_1||q_2|}{r^2}$.</p>
+ <p><strong>Nguyên lý Chồng chất Lực điện (superposition principle):</strong> Khi có nhiều điện tích điểm $q_1, q_2, \dots, q_N$ cùng tác dụng lên điện tích $q_0$, hợp lực tĩnh điện tác dụng lên $q_0$ bằng tổng vectơ của các lực thành phần do từng điện tích gây ra độc lập:</p>
+ <div class="formula-block">
+ $$\vec{F}_0 = \sum_{i=1}^{N} \vec{F}_{i0}$$
+ </div>
+
+ <div class="callout callout-example">
+ <span class="callout-title">Ví dụ minh họa: lực Coulomb giữa hai điện tích điểm</span>
+ <p><strong>Giả thiết:</strong> $q_1 = +3.0\,\mu\text{C}$, $q_2 = -2.0\,\mu\text{C}$ đặt cách nhau $r = 0.20\text{ m}$ trong chân không. Độ lớn lực hút là $F = 8.988\times 10^9 \cdot \frac{3.0\times 10^{-6}\cdot 2.0\times 10^{-6}}{0.20^2} \approx 1.35\text{ N}$.</p>
+ </div>
+ </section>
+
+ <!-- MỤC 3 -->
+ <section id="sec3">
+ <h2>3. Vectơ Cường độ Điện trường ($\vec{E}$)</h2>
+ <p>Xung quanh mọi điện tích tồn tại một <strong>điện trường (electric field)</strong>. <strong>Vectơ cường độ điện trường $\vec{E}$</strong> tại một điểm trong không gian được định nghĩa bằng tỉ số giữa lực điện $\vec{F}_e$ tác dụng lên một điện tích thử dương nhỏ $q_0$ đặt tại điểm đó và độ lớn của $q_0$:</p>
+
+ <div class="formula-block">
+ $$\vec{E} = \frac{\vec{F}_e}{q_0} \implies \vec{F}_e = q\vec{E}$$
+ </div>
+ <p>Đơn vị của cường độ điện trường trong hệ $\text{SI}$ là $\text{N/C}$ (tương đương $\text{V/m}$). Nếu $q > 0$, lực $\vec{F}_e$ cùng chiều với $\vec{E}$; nếu $q < 0$, lực $\vec{F}_e$ ngược chiều với $\vec{E}$.</p>
+ <p>Cường độ điện trường do một <strong>điện tích điểm $q$</strong> gây ra tại điểm cách nó khoảng $r$ và của một <strong>hệ $N$ điện tích điểm</strong> lần lượt là:</p>
+ <div class="formula-block">
+ $$\vec{E} = k_e \frac{q}{r^2}\,\hat{r}, \qquad \vec{E}_{\text{tổng}} = \sum_{i=1}^{N} k_e \frac{q_i}{r_i^2}\,\hat{r}_i$$
+ </div>
+ </section>
+
+ <!-- MỤC 4 -->
+ <section id="sec4">
+ <h2>4. Điện trường của Phân bố Điện tích Liên tục (có Chứng minh)</h2>
+ <p>Khi điện tích phân bố liên tục trên một vật thể vĩ mô, ta chia vật thành các phần tử vi phân mang điện tích $dq$ (dùng mật độ điện dài $\lambda = dq/d\ell$, mật độ điện mặt $\sigma = dq/dA$, hoặc mật độ điện khối $\rho = dq/dV$) rồi lấy tích phân vectơ trên toàn vật:</p>
+
+ <div class="formula-block">
+ $$\vec{E} = \int d\vec{E} = k_e \int \frac{dq}{r^2}\,\hat{r}$$
+ </div>
+
+ <table>
+ <thead>
+ <tr>
+ <th>Cấu hình vật tích điện</th>
+ <th>Biểu thức cường độ điện trường ($E$)</th>
+ <th>Giới hạn đặc biệt quan trọng</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td><strong>Vành tròn bán kính $R$</strong> tích điện đều $Q$, tại điểm trên trục cách tâm đoạn $x$</td>
+ <td>$E_x = \dfrac{k_e Q x}{(x^2 + R^2)^{3/2}}$</td>
+ <td>Tại tâm ($x = 0$): $E = 0$; khi $x \gg R$: $E \approx \dfrac{k_e Q}{x^2}$</td>
+ </tr>
+ <tr>
+ <td><strong>Đĩa tròn bán kính $R$</strong> tích điện đều mật độ mặt $\sigma$, tại điểm trên trục cách tâm đoạn $x > 0$</td>
+ <td>$E_x = \dfrac{\sigma}{2\varepsilon_0}\left(1 - \dfrac{x}{\sqrt{x^2 + R^2}}\right)$</td>
+ <td>Khi $R \to \infty$ (mặt phẳng vô hạn): $E = \dfrac{|\sigma|}{2\varepsilon_0}$ (điện trường đều)</td>
+ </tr>
+ <tr>
+ <td><strong>Dây thẳng dài vô hạn</strong> tích điện đều mật độ dài $\lambda$, cách dây khoảng $r$</td>
+ <td>$E = \dfrac{2 k_e |\lambda|}{r} = \dfrac{|\lambda|}{2\pi\varepsilon_0 r}$</td>
+ <td>Hướng vuông góc ra xa dây nếu $\lambda > 0$, hướng vào dây nếu $\lambda < 0$</td>
+ </tr>
+ </tbody>
+ </table>
+
+ <figure>
+ <svg viewBox="0 0 620 205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ tính điện trường trên trục vành tròn tích điện đều">
+ <!-- Axis x -->
+ <line x1="120" y1="105" x2="565" y2="105" stroke="#1e293b" stroke-width="1.5" stroke-dasharray="5,3"/>
+ <text x="572" y="109" font-size="12" font-weight="bold" fill="#1e293b">x</text>
+ <!-- Ring (ellipse in perspective) -->
+ <ellipse cx="170" cy="105" rx="22" ry="68" fill="none" stroke="#c53030" stroke-width="3.2"/>
+ <circle cx="170" cy="105" r="3" fill="#1e293b"/>
+ <text x="158" y="122" font-size="11.5" font-weight="bold" fill="#1e293b">O</text>
+ <!-- Radius R -->
+ <line x1="170" y1="105" x2="170" y2="37" stroke="#9b2c2c" stroke-width="1.6"/>
+ <text x="155" y="72" font-size="11.5" font-weight="bold" fill="#9b2c2c">R</text>
+ <!-- Element dq -->
+ <circle cx="170" cy="37" r="5" fill="#dd6b20"/>
+ <text x="170" y="25" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#c05621">dq</text>
+ <!-- Point P -->
+ <circle cx="380" cy="105" r="4" fill="#1e293b"/>
+ <text x="380" y="124" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1e293b">P</text>
+ <text x="275" y="122" text-anchor="middle" font-size="11.5" fill="#1e293b">x</text>
+ <!-- Distance r from dq to P -->
+ <line x1="170" y1="37" x2="380" y2="105" stroke="#475569" stroke-width="1.6"/>
+ <text x="278" y="64" font-size="11.5" fill="#475569">r = √(x² + R²)</text>
+ <!-- Angle theta -->
+ <text x="336" y="99" font-size="11" fill="#475569">θ</text>
+ <!-- dE vector -->
+ <line x1="380" y1="105" x2="482" y2="138" stroke="#2b6cb0" stroke-width="2.2" marker-end="url(#m-blue)"/>
+ <text x="488" y="142" font-size="12" font-weight="bold" fill="#1e3a8a">dE</text>
+ <!-- dE_x vector -->
+ <line x1="380" y1="105" x2="482" y2="105" stroke="#2f855a" stroke-width="2.2" marker-end="url(#m-green)"/>
+ <text x="488" y="102" font-size="11.5" font-weight="bold" fill="#22543d">dE_x = dE cosθ</text>
+ <!-- dE_perp vector -->
+ <line x1="380" y1="105" x2="380" y2="138" stroke="#dd6b20" stroke-width="1.8" stroke-dasharray="3,2" marker-end="url(#m-orange)"/>
+ <text x="386" y="150" font-size="10.5" fill="#c05621">dE_⊥ (triệt tiêu)</text>
+ </svg>
+ <figcaption><strong>Hình 16.1:</strong> Phân tích vectơ điện trường $d\vec{E}$ do phần tử $dq$ trên vành tròn tích điện đều gây ra tại điểm $P$ trên trục. <em>Đang thấy gì:</em> thành phần vuông góc $dE_\perp$ bị triệt tiêu bởi phần tử đối xứng ở đáy vành, chỉ còn thành phần $dE_x = dE\cos\theta$ cộng lại. <em>Hãy thử:</em> đối chiếu $\cos\theta = x/r$. <em>Rút ra điều gì:</em> do tính đối xứng trục, vectơ $\vec{E}$ tổng hợp luôn nằm dọc theo trục $x$.</figcaption>
+ </figure>
+
+ <div class="callout callout-proof">
+ <span class="callout-title">Chứng minh: Điện trường trên trục vành tròn tích điện đều</span>
+ <ol>
+ <li>Mỗi phần tử $dq$ trên vành nằm cách điểm $P(x,0,0)$ một khoảng không đổi $r = \sqrt{x^2 + R^2}$, gây ra điện trường vi phân $dE = \frac{k_e\,dq}{x^2 + R^2}$.</li>
+ <li>Do đối xứng quay quanh trục $x$, các thành phần vuông góc $dE_\perp$ triệt tiêu từng đôi; chỉ còn thành phần dọc trục $dE_x = dE\cos\theta$ với $\cos\theta = \frac{x}{r} = \frac{x}{\sqrt{x^2 + R^2}}$:
+ $$dE_x = \frac{k_e\,dq}{x^2 + R^2}\cdot\frac{x}{\sqrt{x^2 + R^2}} = \frac{k_e x}{(x^2 + R^2)^{3/2}}\,dq$$</li>
+ <li>Lấy tích phân trên toàn vành (với $x$ và $R$ không đổi khi $dq$ quét hết vành):
+ $$E_x = \frac{k_e x}{(x^2 + R^2)^{3/2}}\int dq = \frac{k_e Q x}{(x^2 + R^2)^{3/2}}$$</li>
+ </ol>
+ </div>
+
+ <figure>
+ <svg viewBox="0 0 660 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Chia đĩa tròn thành các vành đồng tâm và dây thẳng dài vô hạn">
+ <!-- Left: Disk -->
+ <rect x="16" y="10" width="302" height="165" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+ <text x="167" y="29" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a365d">Đĩa tròn bán kính R (chia vành dr)</text>
+ <ellipse cx="110" cy="100" rx="22" ry="56" fill="#fed7d7" fill-opacity="0.45" stroke="#c53030" stroke-width="1.8"/>
+ <ellipse cx="110" cy="100" rx="13" ry="34" fill="none" stroke="#dd6b20" stroke-width="3.2"/>
+ <line x1="110" y1="100" x2="265" y2="100" stroke="#1e293b" stroke-width="1.4" stroke-dasharray="4,3"/>
+ <circle cx="235" cy="100" r="3.5" fill="#1e293b"/>
+ <text x="235" y="116" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">P</text>
+ <text x="172" y="115" text-anchor="middle" font-size="11" fill="#1e293b">x</text>
+ <text x="110" y="56" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#c05621">dq = σ·2πr'dr'</text>
+ <line x1="235" y1="100" x2="288" y2="100" stroke="#2f855a" stroke-width="2.2" marker-end="url(#m-green)"/>
+ <text x="280" y="92" font-size="11" font-weight="bold" fill="#22543d">E_x</text>
+
+ <!-- Right: Infinite line -->
+ <rect x="342" y="10" width="302" height="165" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+ <text x="493" y="29" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a365d">Dây thẳng vô hạn (mật độ λ)</text>
+ <line x1="365" y1="136" x2="620" y2="136" stroke="#c53030" stroke-width="3.2"/>
+ <rect x="422" y="131" width="12" height="10" fill="#dd6b20"/>
+ <text x="428" y="154" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#c05621">dx (dq = λdx)</text>
+ <line x1="493" y1="136" x2="493" y2="62" stroke="#1e293b" stroke-width="1.3" stroke-dasharray="4,3"/>
+ <text x="502" y="105" font-size="11" fill="#1e293b">r</text>
+ <circle cx="493" cy="68" r="3.5" fill="#1e293b"/>
+ <text x="493" y="55" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">P</text>
+ <line x1="428" y1="131" x2="493" y2="68" stroke="#475569" stroke-width="1.5"/>
+ <line x1="493" y1="68" x2="532" y2="38" stroke="#2b6cb0" stroke-width="2" marker-end="url(#m-blue)"/>
+ <text x="546" y="42" font-size="10.5" font-weight="bold" fill="#1e3a8a">dE</text>
+ <text x="462" y="128" font-size="10.5" fill="#475569">x</text>
+ </svg>
+ <figcaption><strong>Hình 16.2:</strong> Chia nhỏ vật mang điện liên tục để tích phân: đĩa tròn chia thành các vành đồng tâm bán kính $r'$ (trái) và dây thẳng chia thành các đoạn $dx$ (phải). <em>Đang thấy gì:</em> bài toán đĩa tròn kế thừa trực tiếp kết quả của vành tròn. <em>Hãy thử:</em> cho $R \to \infty$ ở biểu thức đĩa. <em>Rút ra điều gì:</em> điện trường của mặt phẳng vô hạn đều và không phụ thuộc khoảng cách $x$.</figcaption>
+ </figure>
+
+ <div class="callout callout-proof">
+ <span class="callout-title">Chứng minh: Điện trường đĩa tròn và dây thẳng dài vô hạn</span>
+ <ul>
+ <li><strong>Đĩa tròn bán kính $R$ (mật độ mặt $\sigma$):</strong> Chia đĩa thành các vành đồng tâm bán kính $r'$, bề rộng $dr'$, mang điện tích $dq = \sigma(2\pi r'\,dr')$. Dùng kết quả vành tròn (với $k_e = \frac{1}{4\pi\varepsilon_0}$):
+ $$E_x = \int_0^R \frac{k_e x (2\pi\sigma r'\,dr')}{(x^2 + r'^2)^{3/2}} = \frac{\sigma x}{2\varepsilon_0}\left[-\frac{1}{\sqrt{x^2 + r'^2}}\right]_0^R = \frac{\sigma}{2\varepsilon_0}\left(1 - \frac{x}{\sqrt{x^2 + R^2}}\right)$$
+ (với $x > 0$). Khi $R \to \infty$, $\frac{x}{\sqrt{x^2 + R^2}} \to 0 \implies E = \frac{|\sigma|}{2\varepsilon_0}$.</li>
+ <li><strong>Dây thẳng dài vô hạn (mật độ dài $\lambda$):</strong> Xét điểm $P$ cách dây đoạn $r$. Thành phần dọc dây triệt tiêu do đối xứng, chỉ còn thành phần vuông góc $dE_\perp = \frac{k_e \lambda\,dx}{x^2 + r^2}\cdot\frac{r}{\sqrt{x^2 + r^2}}$:
+ $$E = \int_{-\infty}^{+\infty} \frac{k_e \lambda r\,dx}{(x^2 + r^2)^{3/2}} = \frac{k_e \lambda}{r}\left[\frac{x}{\sqrt{x^2 + r^2}}\right]_{-\infty}^{+\infty} = \frac{2 k_e |\lambda|}{r} = \frac{|\lambda|}{2\pi\varepsilon_0 r}$$</li>
+ </ul>
+ </div>
+
+ <div class="callout callout-deep">
+ <span class="callout-title">Phân tích sâu: đối xứng &amp; giới hạn điểm</span>
+ <p>Với vành tròn tích điện đều, thành phần vuông góc với trục triệt tiêu từng đôi do đối xứng quay. Khi $x \gg R$, biểu thức tiến về điện trường điểm $k_e Q / x^2$.</p>
+ </div>
+ </section>
+
+ <!-- MỤC 5 -->
+ <section id="sec5">
+ <h2>5. Đường sức Điện trường &amp; Lưỡng cực Điện</h2>
+ <p><strong>Đường sức điện trường (electric field lines)</strong> là những đường cong tưởng tượng sao cho tiếp tuyến tại mỗi điểm trùng với phương và chiều của vectơ $\vec{E}$ tại điểm đó, và mật độ đường sức đi qua một đơn vị diện tích vuông góc tỉ lệ thuận với độ lớn $E$. Đường sức bắt đầu từ điện tích dương (hoặc vô cực), kết thúc ở điện tích âm (hoặc vô cực) và <em>không bao giờ cắt nhau</em>.</p>
+
+ <figure class="widget" id="w16-field">
+ <div class="controls">
+ <label>Điện tích trái $q_1$ = <output id="q1o">+3</output> <input type="range" id="q1" min="-5" max="5" step="1" value="3"></label>
+ <label>Điện tích phải $q_2$ = <output id="q2o">-3</output> <input type="range" id="q2" min="-5" max="5" step="1" value="-3"></label>
+ </div>
+ <canvas id="fieldCanvas" width="660" height="220" aria-label="Mô phỏng tương tác vectơ cường độ điện trường của hai điện tích điểm"></canvas>
+ <div class="readout" id="fOut"></div>
+ <figcaption><strong>Hình 16.3 (tương tác):</strong> Lưới vectơ cường độ điện trường $\vec{E}$ của hai điện tích điểm $q_1, q_2$. <em>Đang thấy gì:</em> mũi tên hướng ra khỏi điện tích dương và hướng vào điện tích âm. <em>Hãy thử:</em> đổi $q_2$ từ $-3$ sang $+3$ để quan sát mặt phẳng trung hòa. <em>Rút ra điều gì:</em> điện trường tổng hợp tuân theo chồng chất vectơ.</figcaption>
+ </figure>
+
+ <figure>
+ <svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Đường sức điện trường của lưỡng cực điện gồm hai điện tích +q và -q">
+ <circle cx="195" cy="110" r="16" fill="#fed7d7" stroke="#c53030" stroke-width="2.2"/>
+ <text x="195" y="115" text-anchor="middle" font-size="14" font-weight="bold" fill="#9b2c2c">+q</text>
+
+ <circle cx="405" cy="110" r="16" fill="#bee3f8" stroke="#2b6cb0" stroke-width="2.2"/>
+ <text x="405" y="115" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e3a8a">-q</text>
+
+ <line x1="211" y1="110" x2="389" y2="110" stroke="#475569" stroke-width="1.8"/>
+ <polygon points="304,110 295,106 295,114" fill="#475569"/>
+
+ <path d="M 206 98 C 255 58, 345 58, 394 98" fill="none" stroke="#475569" stroke-width="1.8"/>
+ <polygon points="304,68 295,64 295,72" fill="#475569"/>
+
+ <path d="M 206 122 C 255 162, 345 162, 394 122" fill="none" stroke="#475569" stroke-width="1.8"/>
+ <polygon points="304,152 295,148 295,156" fill="#475569"/>
+
+ <path d="M 195 94 C 225 18, 375 18, 405 94" fill="none" stroke="#475569" stroke-width="1.6"/>
+ <polygon points="304,37 295,33 295,41" fill="#475569"/>
+
+ <path d="M 195 126 C 225 202, 375 202, 405 126" fill="none" stroke="#475569" stroke-width="1.6"/>
+ <polygon points="304,183 295,179 295,187" fill="#475569"/>
+
+ <path d="M 179 110 L 85 110" fill="none" stroke="#475569" stroke-width="1.6"/>
+ <polygon points="126,110 135,106 135,114" fill="#475569"/>
+
+ <path d="M 421 110 L 515 110" fill="none" stroke="#475569" stroke-width="1.6"/>
+ <polygon points="474,110 465,106 465,114" fill="#475569"/>
+
+ <line x1="382" y1="110" x2="218" y2="110" stroke="#dd6b20" stroke-width="2.6" stroke-dasharray="4,3"/>
+ <text x="300" y="19" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#c05621">Mômen lưỡng cực điện p hướng từ -q sang +q</text>
+ </svg>
+ <figcaption><strong>Hình 16.4:</strong> Phổ đường sức điện trường của một lưỡng cực điện gồm hai điện tích $+q$ và $-q$ cách nhau đoạn $d$: đường sức đi ra từ $+q$ và đi vào $-q$. <em>Đang thấy gì:</em> mật độ đường sức lớn nhất ở vùng giữa hai điện tích. <em>Hãy thử:</em> so sánh hướng $\vec{p}$ với hướng $\vec{E}$ trên trục nối hai điện tích. <em>Rút ra điều gì:</em> đường sức không bao giờ cắt nhau và phản ánh độ lớn điện trường.</figcaption>
+ </figure>
+
+ <p><strong>Lưỡng cực điện (electric dipole)</strong> gồm hai điện tích điểm bằng nhau về độ lớn và trái dấu $+q, -q$ cách nhau một khoảng nhỏ $d$. <strong>Vectơ mômen lưỡng cực điện $\vec{p}$</strong> có độ lớn $p = q d$ và chiều hướng <em>từ điện tích âm $-q$ sang điện tích dương $+q$</em>. Khi đặt trong điện trường đều $\vec{E}$, lưỡng cực chịu mômen lực quay $\vec{\tau}$ và có thế năng tương tác $U$:</p>
+ <div class="formula-block">
+ $$\vec{\tau} = \vec{p} \times \vec{E} \quad (\tau = p E \sin\theta), \qquad U = -\vec{p} \cdot \vec{E} = -p E \cos\theta$$
+ </div>
+
+ <figure>
+ <svg viewBox="0 0 580 175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lưỡng cực điện trong điện trường đều chịu ngẫu lực tạo mômen quay">
+ <!-- Uniform E lines -->
+ <g stroke="#93c5fd" stroke-width="1.5">
+ <line x1="50" y1="38" x2="530" y2="38" marker-end="url(#m-blue)"/>
+ <line x1="50" y1="88" x2="530" y2="88" marker-end="url(#m-blue)"/>
+ <line x1="50" y1="138" x2="530" y2="138" marker-end="url(#m-blue)"/>
+ </g>
+ <text x="538" y="42" font-size="12" font-weight="bold" fill="#1e3a8a">E</text>
+ <!-- Dipole rod -->
+ <line x1="220" y1="120" x2="360" y2="55" stroke="#1e293b" stroke-width="3"/>
+ <!-- Center pivot -->
+ <circle cx="290" cy="87.5" r="3.5" fill="#1e293b"/>
+ <!-- Angle theta -->
+ <text x="318" y="83" font-size="11.5" font-weight="bold" fill="#475569">θ</text>
+ <!-- Negative charge -q -->
+ <circle cx="220" cy="120" r="13" fill="#bee3f8" stroke="#2b6cb0" stroke-width="2"/>
+ <text x="220" y="124" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">-q</text>
+ <line x1="207" y1="120" x2="145" y2="120" stroke="#c53030" stroke-width="2.2" marker-end="url(#m-red)"/>
+ <text x="150" y="110" text-anchor="middle" font-size="11" font-weight="bold" fill="#9b2c2c">F_- = -qE</text>
+ <!-- Positive charge +q -->
+ <circle cx="360" cy="55" r="13" fill="#fed7d7" stroke="#c53030" stroke-width="2"/>
+ <text x="360" y="59" text-anchor="middle" font-size="12" font-weight="bold" fill="#9b2c2c">+q</text>
+ <line x1="373" y1="55" x2="435" y2="55" stroke="#c53030" stroke-width="2.2" marker-end="url(#m-red)"/>
+ <text x="430" y="45" text-anchor="middle" font-size="11" font-weight="bold" fill="#9b2c2c">F_+ = +qE</text>
+ <!-- Label p -->
+ <line x1="255" y1="104" x2="325" y2="71" stroke="#dd6b20" stroke-width="2.2" marker-end="url(#m-orange)"/>
+ <text x="282" y="74" font-size="11.5" font-weight="bold" fill="#c05621">p</text>
+ </svg>
+ <figcaption><strong>Hình 16.5:</strong> Ngẫu lực tác dụng lên lưỡng cực điện trong điện trường đều $\vec{E}$. <em>Đang thấy gì:</em> hợp lực bằng $\vec{0}$ nhưng hai lực $\pm q\vec{E}$ tạo cánh tay đòn $\frac{d}{2}\sin\theta$ làm quay $\vec{p}$ về cùng chiều $\vec{E}$. <em>Hãy thử:</em> xét vị trí $\theta = 0^\circ$ và $\theta = 180^\circ$. <em>Rút ra điều gì:</em> $\theta = 0^\circ$ là vị trí cân bằng bền ($U_{\min} = -pE$).</figcaption>
+ </figure>
+
+ <div class="callout callout-proof">
+ <span class="callout-title">Chứng minh: Mômen lực và thế năng của lưỡng cực điện</span>
+ <ol>
+ <li><strong>Mômen lực ($\vec{\tau}$):</strong> Hai điện tích chịu hai lực ngược chiều $\vec{F}_+ = +q\vec{E}$ và $\vec{F}_- = -q\vec{E}$ nên hợp lực bằng $\vec{0}$. Mỗi lực cách tâm một cánh tay đòn $\frac{d}{2}\sin\theta$, cùng tạo mômen quay theo chiều làm giảm góc $\theta$:
+ $$\tau = 2 \cdot (qE)\left(\frac{d}{2}\sin\theta\right) = (qd)E\sin\theta = pE\sin\theta \implies \vec{\tau} = \vec{p}\times\vec{E}$$</li>
+ <li><strong>Thế năng ($U$):</strong> Công của điện trường khi lưỡng cực quay từ $\theta_0$ đến $\theta$ là $W = \int_{\theta_0}^{\theta} (-pE\sin\theta')\,d\theta' = pE(\cos\theta - \cos\theta_0)$. Chọn mốc thế năng $U = 0$ tại $\theta_0 = 90^\circ$ ($\cos\theta_0 = 0$):
+ $$U = -W = -pE\cos\theta = -\vec{p}\cdot\vec{E}$$</li>
+ </ol>
+ </div>
+ </section>
+
+ <!-- MỤC 6 -->
+ <section id="sec6">
+ <h2>6. Chuyển động của Hạt Mang điện trong Điện trường Đều</h2>
+ <p>Khi một hạt khối lượng $m$, điện tích $q$ chuyển động trong <strong>điện trường đều $\vec{E}$</strong> (bỏ qua trọng lực nếu lực điện vượt trội hơn rất nhiều), hạt chịu lực không đổi $\vec{F}_e = q\vec{E}$ nên thu được <strong>gia tốc không đổi</strong>:</p>
+ <div class="formula-block">
+ $$\vec{a} = \frac{q\vec{E}}{m}$$
+ </div>
+ <p>Nếu hạt bay vào giữa hai bản tụ phẳng song song chiều dài $L$ với vận tốc ban đầu $\vec{v}_0$ vuông góc với đường sức điện trường đều $\vec{E}$ (ví dụ chùm electron trong ống tia âm cực), quỹ đạo của hạt bên trong vùng điện trường là một <strong>cung parabol</strong> hoàn toàn tương tự chuyển động ném ngang trong trường trọng lực đều, với độ lệch ngang sau khi đi hết chiều dài $L$ của bản tụ là:</p>
+ <div class="formula-block">
+ $$\Delta y = \frac{1}{2} a_y t^2 = \frac{1}{2}\left(\frac{|q|E}{m}\right)\left(\frac{L}{v_0}\right)^2$$
+ </div>
+
+ <figure>
+ <svg viewBox="0 0 620 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Quỹ đạo parabol của hạt mang điện dương bay vào giữa hai bản tụ phẳng">
+ <!-- Plates -->
+ <rect x="140" y="26" width="290" height="10" fill="#fed7d7" stroke="#c53030" stroke-width="1.5"/>
+ <text x="285" y="19" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#9b2c2c">+  +  +  +  +  +  +  +</text>
+ <rect x="140" y="146" width="290" height="10" fill="#bee3f8" stroke="#2b6cb0" stroke-width="1.5"/>
+ <text x="285" y="172" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1e3a8a">-  -  -  -  -  -  -  -</text>
+ <!-- E field arrows -->
+ <g stroke="#93c5fd" stroke-width="1.5">
+ <line x1="200" y1="36" x2="200" y2="144" marker-end="url(#m-blue)"/>
+ <line x1="285" y1="36" x2="285" y2="144" marker-end="url(#m-blue)"/>
+ <line x1="370" y1="36" x2="370" y2="144" marker-end="url(#m-blue)"/>
+ </g>
+ <text x="294" y="62" font-size="11.5" font-weight="bold" fill="#1e3a8a">E</text>
+ <!-- Entry trajectory -->
+ <line x1="55" y1="88" x2="140" y2="88" stroke="#2f855a" stroke-width="2.2" marker-end="url(#m-green)"/>
+ <text x="90" y="80" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#22543d">v₀ (+q)</text>
+ <!-- Reference horizontal dashed line -->
+ <line x1="140" y1="88" x2="465" y2="88" stroke="#94a3b8" stroke-dasharray="4,3"/>
+ <!-- Parabolic path -->
+ <path d="M 140 88 Q 285 88, 430 132" fill="none" stroke="#dd6b20" stroke-width="2.6"/>
+ <!-- Deflection Δy -->
+ <line x1="448" y1="88" x2="448" y2="132" stroke="#c53030" stroke-width="1.8" marker-end="url(#m-red)"/>
+ <text x="458" y="114" font-size="11.5" font-weight="bold" fill="#9b2c2c">Δy</text>
+ <!-- Length L -->
+ <line x1="140" y1="166" x2="430" y2="166" stroke="#475569" stroke-width="1.2" opacity="0"/>
+ <text x="285" y="138" text-anchor="middle" font-size="11" fill="#475569">Chiều dài bản tụ L</text>
+ </svg>
+ <figcaption><strong>Hình 16.6:</strong> Hạt mang điện dương $+q$ bay vuông góc vào điện trường đều $\vec{E}$ giữa hai bản tụ phẳng. <em>Đang thấy gì:</em> vận tốc ngang $v_x = v_0$ không đổi trong khi vận tốc dọc $v_y$ tăng đều theo thời gian tạo quỹ đạo parabol. <em>Hãy thử:</em> đảo dấu điện tích sang electron ($-e$). <em>Rút ra điều gì:</em> electron sẽ bị lệch ngược lên về phía bản dương.</figcaption>
+ </figure>
+
+ <div class="callout callout-proof">
+ <span class="callout-title">Chứng minh: Quỹ đạo parabol và độ lệch $\Delta y$</span>
+ Chọn gốc tọa độ tại điểm hạt đi vào vùng điện trường ($x = 0, y = 0$), trục $x$ theo $\vec{v}_0$ và trục $y$ theo chiều lực điện $\vec{F}_e = q\vec{E}$:
+ $$x(t) = v_0 t \implies t = \frac{x}{v_0}, \qquad y(t) = \frac{1}{2}a_y t^2 = \frac{1}{2}\left(\frac{|q|E}{m}\right)\frac{x^2}{v_0^2}$$
+ Phương trình $y(x)$ có dạng $y = C x^2$ (cung parabol). Khi hạt ra khỏi bản tụ tại $x = L$, độ lệch ngang đạt $\Delta y = \frac{1}{2}\left(\frac{|q|E}{m}\right)\left(\frac{L}{v_0}\right)^2$.
+ </div>
+
+ <div class="callout callout-example">
+ <span class="callout-title">Ví dụ minh họa: độ lệch của electron qua bản tụ</span>
+ <p><strong>Giả thiết:</strong> Electron ($|q|/m \approx 1.76\times 10^{11}\text{ C/kg}$) bay vào điện trường $E = 2.0\times 10^3\text{ N/C}$ với $v_0 = 4.0\times 10^7\text{ m/s}$, chiều dài bản tụ $L = 0.050\text{ m}$. Thời gian bay $t = 1.25\times 10^{-9}\text{ s}$, độ lệch $\Delta y \approx 2.75\times 10^{-4}\text{ m}$.</p>
+ </div>
+
+ <h3>6.1. Nguyên lý hoạt động của một số ứng dụng</h3>
+ <div class="callout callout-deep">
+ <span class="callout-title">(1) Lọc bụi tĩnh điện (electrostatic precipitator)</span>
+ Ion hóa bụi mịn rồi dẫn qua bản cực tích điện trái dấu để hút giữ bụi trước khi khí thải thoát ra môi trường.
+ </div>
+ <div class="callout callout-deep">
+ <span class="callout-title">(2) Lái chùm hạt &amp; khối phổ tĩnh điện</span>
+ Điều khiển điện trường đều $\vec{E}$ để uốn quỹ đạo parabol của hạt mang điện theo tỉ số $q/m$.
+ </div>
+ </section>
+
+</div>
+
+<footer>
+ Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Phần III, Chương 16 • Tài liệu học tập &amp; tra cứu chuẩn hóa
+</footer>
+
+<script>
+(function () {
+ const c = document.getElementById('fieldCanvas');
+ if (!c) return;
+ const ctx = c.getContext('2d');
+ const s1 = document.getElementById('q1'), s2 = document.getElementById('q2');
+ const o1 = document.getElementById('q1o'), o2 = document.getElementById('q2o');
+ const out = document.getElementById('fOut');
+ function fmt(v) { return (v >= 0 ? '+' : '') + v; }
+ function draw() {
+ const q1 = parseInt(s1.value, 10), q2 = parseInt(s2.value, 10);
+ o1.textContent = fmt(q1); o2.textContent = fmt(q2);
+ ctx.clearRect(0, 0, c.width, c.height);
+ const x1 = 210, x2 = 450, yc = 110;
+ const cols = 20, rows = 7;
+ for (let r = 0; r < rows; r++) {
+ const py = 26 + r * ((c.height - 52) / (rows - 1));
+ for (let cl = 0; cl < cols; cl++) {
+ const px = 36 + cl * ((c.width - 72) / (cols - 1));
+ const dx1 = px - x1, dy1 = py - yc, r1 = Math.hypot(dx1, dy1);
+ const dx2 = px - x2, dy2 = py - yc, r2 = Math.hypot(dx2, dy2);
+ if (r1 < 18 || r2 < 18) continue;
+ let ex = 0, ey = 0;
+ if (q1 !== 0) { ex += q1 * dx1 / Math.pow(r1, 3); ey += q1 * dy1 / Math.pow(r1, 3); }
+ if (q2 !== 0) { ex += q2 * dx2 / Math.pow(r2, 3); ey += q2 * dy2 / Math.pow(r2, 3); }
+ const mag = Math.hypot(ex, ey);
+ if (mag < 1e-6) continue;
+ const len = Math.min(14, 4 + Math.log10(1 + mag * 1e5) * 4.5);
+ const ux = ex / mag, uy = ey / mag;
+ const tx = px + ux * len, ty = py + uy * len;
+ ctx.strokeStyle = '#2b6cb0'; ctx.lineWidth = 1.3;
+ ctx.beginPath(); ctx.moveTo(px - ux * 4, py - uy * 4); ctx.lineTo(tx, ty); ctx.stroke();
+ ctx.fillStyle = '#dd6b20';
+ ctx.beginPath(); ctx.arc(tx, ty, 2.2, 0, Math.PI * 2); ctx.fill();
+ }
+ }
+ for (const [x, q] of [[x1, q1], [x2, q2]]) {
+ ctx.beginPath(); ctx.arc(x, yc, 15, 0, Math.PI * 2);
+ ctx.fillStyle = q > 0 ? '#fed7d7' : (q < 0 ? '#bee3f8' : '#e2e8f0');
+ ctx.fill(); ctx.lineWidth = 2;
+ ctx.strokeStyle = q > 0 ? '#c53030' : (q < 0 ? '#2b6cb0' : '#64748b');
+ ctx.stroke();
+ ctx.fillStyle = '#1e293b'; ctx.font = 'bold 13px sans-serif';
+ ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+ ctx.fillText(q === 0 ? '0' : fmt(q) + 'q', x, yc);
+ }
+ const kind = (q1 === -q2 && q1 !== 0) ? 'Lưỡng cực điện (trái dấu bằng độ lớn)' : (q1 * q2 > 0 ? 'Hai điện tích cùng dấu' : 'Hệ điện tích tổng quát');
+ out.innerHTML = `Cấu hình: <b>${kind}</b> &nbsp;|&nbsp; Tổng điện tích: <b>${fmt(q1 + q2)}q</b>`;
+ }
+ s1.addEventListener('input', draw); s2.addEventListener('input', draw);
+ draw();
+})();
+</script>
+
+</body>
+</html>

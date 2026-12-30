@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chương 36 (Bản Nâng Cấp): Thống Nhất Vật Lý Đại Cương &amp; Biên Giới Nghiên Cứu Đương Đại</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlClass: 'tex2jax_ignore',
+        processHtmlClass: 'tex2jax_process'
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --primary: #0f294a;
+      --secondary: #1d4ed8;
+      --accent: #d97706;
+      --teal: #0f766e;
+      --bg: #f1f5f9;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --hook-bg: #eff6ff;
+      --proof-bg: #f0fdf4;
+      --proof-border: #16a34a;
+      --sim-bg: #f8fafc;
+      --app-bg: #fffbeb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.75;
+      color: var(--text);
+      background-color: var(--bg);
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a 60%, #1d4ed8);
+      color: #fff;
+      padding: 2.5rem 1.5rem;
+      border-bottom: 5px solid var(--accent);
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 1.2rem 1.2rem 3.5rem;
+    }
+    header .container { padding: 0; }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.28);
+      padding: 0.28rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.7rem;
+    }
+    h1 {
+      margin: 0.2rem 0 0.7rem;
+      font-size: 1.98rem;
+      line-height: 1.28;
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 1.04rem;
+      opacity: 0.93;
+      max-width: 840px;
+    }
+    nav.toc {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem 1.5rem;
+      margin: 1.5rem 0 2rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+    nav.toc h2 {
+      margin: 0 0 0.65rem;
+      font-size: 1.08rem;
+      color: var(--primary);
+      border: none;
+      padding: 0;
+    }
+    nav.toc ul {
+      margin: 0;
+      padding-left: 1.2rem;
+      columns: 2;
+      column-gap: 2rem;
+    }
+    nav.toc li { margin-bottom: 0.4rem; }
+    nav.toc a {
+      color: var(--secondary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav.toc a:hover { text-decoration: underline; }
+    section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.85rem 2rem;
+      margin-bottom: 1.85rem;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+    }
+    h2 {
+      color: var(--primary);
+      font-size: 1.48rem;
+      margin-top: 0;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    h3 {
+      color: var(--secondary);
+      font-size: 1.18rem;
+      margin-top: 1.5rem;
+      margin-bottom: 0.55rem;
+    }
+    /* 1. Phenomenological Hook */
+    .hook-box {
+      background: var(--hook-bg);
+      border-left: 5px solid var(--secondary);
+      border-radius: 0 10px 10px 0;
+      padding: 1.05rem 1.25rem;
+      margin: 1rem 0 1.3rem;
+    }
+    .hook-title {
+      font-weight: 700;
+      color: #1e3a8a;
+      font-size: 0.96rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.35rem;
+    }
+    /* 2. Step-by-step Derivation */
+    .derivation-box {
+      background: var(--proof-bg);
+      border: 1px solid #bbf7d0;
+      border-left: 5px solid var(--proof-border);
+      border-radius: 0 10px 10px 0;
+      padding: 1.1rem 1.3rem;
+      margin: 1.2rem 0;
+    }
+    .derivation-title {
+      font-weight: 700;
+      color: #166534;
+      margin-bottom: 0.5rem;
+      font-size: 1.02rem;
+    }
+    .step-list {
+      margin: 0.4rem 0 0;
+      padding-left: 1.25rem;
+    }
+    .step-list li {
+      margin-bottom: 0.55rem;
+    }
+    /* 3. Interactive Simulation Lab */
+    .sim-lab {
+      background: var(--sim-bg);
+      border: 1px solid #94a3b8;
+      border-radius: 12px;
+      padding: 1.25rem 1.35rem;
+      margin: 1.4rem 0;
+    }
+    .sim-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.8rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid #cbd5e1;
+    }
+    .sim-title {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 1.05rem;
+    }
+    .sim-badge {
+      background: #0f766e;
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+    }
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 0.9rem;
+    }
+    .control-item {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 0.65rem 0.85rem;
+    }
+    .control-item label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 0.35rem;
+    }
+    .control-item input[type="range"] {
+      width: 100%;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 0.85rem;
+    }
+    .preset-btn {
+      background: #e2e8f0;
+      color: #1e293b;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 0.35rem 0.7rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .preset-btn:hover {
+      background: #cbd5e1;
+    }
+    .sim-readout {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      margin-top: 0.85rem;
+      font-size: 0.92rem;
+    }
+    /* 4. Engineering Anatomy */
+    .app-anatomy {
+      background: var(--app-bg);
+      border: 1px solid #fde68a;
+      border-left: 5px solid var(--accent);
+      border-radius: 0 10px 10px 0;
+      padding: 1.1rem 1.3rem;
+      margin: 1.25rem 0;
+    }
+    .app-title {
+      font-weight: 700;
+      color: #92400e;
+      margin-bottom: 0.45rem;
+      font-size: 1.02rem;
+    }
+    .chain-flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      margin: 0.65rem 0;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .chain-node {
+      background: #fff;
+      border: 1px solid #f59e0b;
+      color: #78350f;
+      padding: 0.32rem 0.65rem;
+      border-radius: 6px;
+    }
+    .chain-arrow {
+      color: #d97706;
+      font-weight: 800;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.93rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.62rem 0.78rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #e2e8f0;
+      color: var(--primary);
+      font-weight: 700;
+    }
+    svg, canvas {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 1.6rem 1rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+    @media (max-width: 680px) {
+      nav.toc ul { columns: 1; }
+      section { padding: 1.3rem 1.1rem; }
+      h1 { font-size: 1.56rem; }
+    }
+  </style>
+</head>
+<body class="tex2jax_process">
+
+<header>
+  <div class="container">
+    <span class="badge">PHẦN IV: QUANG HỌC &amp; VẬT LÝ HIỆN ĐẠI • CHƯƠNG 36 (PHIÊN BẢN NÂNG CẤP TƯ DUY &amp; TƯƠNG TÁC)</span>
+    <h1>Chương 36: Sự Thống Nhất Của Vật Lý Đại Cương &amp; Biên Giới Nghiên Cứu Đương Đại</h1>
+    <p class="subtitle">Hành trình khám phá kiến trúc sâu xa kết nối 36 chương vật lý: vì sao đối xứng sinh ra định luật bảo toàn (Định lý Noether), cách các lý thuyết chuyển hóa lẫn nhau qua không gian pha $(v/c,\ \lambda_{\text{dB}}/L)$, phương pháp giải tích – mô phỏng số phi tuyến và giải phẫu nguyên lý các công nghệ biên giới hiện đại.</p>
+  </div>
+</header>
+
+<div class="container">
+
+  <nav class="toc">
+    <h2>Mục lục Hành trình Khám phá Chương 36</h2>
+    <ul>
+      <li><a href="#sec1">1. Nghịch Lý Bảo Toàn &amp; Định Lý Noether: Đối Xứng Sinh Ra Định Luật</a></li>
+      <li><a href="#sec2">2. Bản Đồ Giới Hạn Hiệu Lực: Khám Phá Không Gian Lý Thuyết Vật Lý</a></li>
+      <li><a href="#sec3">3. Ba Trụ Cột Phương Pháp Luận &amp; Phòng Thí Nghiệm Mô Phỏng Số</a></li>
+      <li><a href="#sec4">4. Biên Giới Nghiên Cứu Đương Đại &amp; Giải Phẫu Nguyên Lý Ứng Dụng</a></li>
+    </ul>
+  </nav>
+
+  <!-- ==================== MỤC 1 ==================== -->
+  <section id="sec1">
+    <h2>1. Nghịch Lý Bảo Toàn &amp; Định Lý Noether: Đối Xứng Sinh Ra Định Luật</h2>
+
+    <div class="hook-box">
+      <div class="hook-title">Câu hỏi dẫn nhập hiện tượng học</div>
+      <p>Trong suốt 35 chương trước, chúng ta đã gặp hàng loạt định luật bảo toàn dường như độc lập: bảo toàn cơ năng trong cơ học, nguyên lý I nhiệt động lực học, bảo toàn động lượng khi va chạm, bảo toàn mômen động lượng của hành tinh, và bảo toàn điện tích trong mạch điện. <strong>Liệu tự nhiên có một "cơ chế gốc" duy nhất buộc tất cả các đại lượng này phải bảo toàn, hay đó chỉ là những quy tắc kinh nghiệm rời rạc?</strong></p>
+    </div>
+
+    <h3>1.1. Nguồn gốc &amp; ý nghĩa vật lý của Nguyên lý Tác dụng Cực tiểu</h3>
+    <p>Năm 1918, nhà toán học Emmy Noether phát hiện ra một trong những định lý đẹp nhất của vật lý lý thuyết: <strong>Mỗi tính đối xứng liên tục của quy luật tự nhiên đều kéo theo một định luật bảo toàn tương ứng.</strong> Để thấy điều này mà không cần giải tích biến phân phức tạp, hãy xét cách cơ học hiện đại mô tả chuyển động thông qua <em>hàm Lagrange</em> $\mathcal{L}(q, \dot{q}, t) = K - U$ (hiệu giữa động năng và thế năng) và <em>tác dụng</em> $S = \int_{t_1}^{t_2} \mathcal{L}\,dt$.</p>
+    <p>Tự nhiên vận hành sao cho đại lượng $S$ đạt giá trị dừng ($\delta S = 0$), dẫn trực tiếp tới phương trình chuyển động Euler–Lagrange:</p>
+    <p style="text-align:center;">$$\frac{d}{dt}\left(\frac{\partial \mathcal{L}}{\partial \dot{q}}\right) - \frac{\partial \mathcal{L}}{\partial q} = 0$$</p>
+    <p>Ý nghĩa vật lý của phương trình này cực kỳ trực quan: đại lượng $p_q = \frac{\partial \mathcal{L}}{\partial \dot{q}}$ chính là <strong>động lượng suy rộng</strong> liên hợp với tọa độ $q$, còn $\frac{\partial \mathcal{L}}{\partial q}$ đo mức độ thay đổi của môi trường vật lý khi ta dịch chuyển hệ theo tọa độ $q$.</p>
+
+    <div class="derivation-box">
+      <div class="derivation-title">Suy luận từng bước: Từ tính đối xứng không – thời gian tới các định luật bảo toàn</div>
+      <ol class="step-list">
+        <li><strong>Đối xứng tịnh tiến không gian $\implies$ Bảo toàn động lượng:</strong> Giả sử không gian là đồng nhất, nghĩa là khi ta dịch chuyển toàn bộ hệ cô lập đi một đoạn $\delta x$, năng lượng tương tác không đổi ($\frac{\partial \mathcal{L}}{\partial x} = 0$). Thay vào phương trình Euler–Lagrange ta thu ngay:
+        $$\frac{d}{dt}\left(\frac{\partial \mathcal{L}}{\partial \dot{x}}\right) = 0 \implies p_x = \frac{\partial}{\partial \dot{x}}\left(\frac{1}{2}m\dot{x}^2 - U(x)\right) = m\dot{x} = \text{hằng số}$$
+        Ngược lại, nếu đặt hệ trên mặt phẳng nghiêng góc $\alpha$, thế năng $U(x) = mgx\sin\alpha$ phụ thuộc $x$ nên $\frac{\partial \mathcal{L}}{\partial x} = -mg\sin\alpha \neq 0$, phá vỡ đối xứng tịnh tiến và tạo ra gia tốc $m\ddot{x} = -mg\sin\alpha$.</li>
+        <li><strong>Đối xứng quay không gian $\implies$ Bảo toàn mômen động lượng:</strong> Nếu không gian là đẳng hướng, năng lượng không đổi khi quay hệ một góc $\delta\theta$ ($\frac{\partial \mathcal{L}}{\partial \theta} = 0$). Với $\mathcal{L} = \frac{1}{2}I\dot{\theta}^2 - U(r)$, ta lập tức có:
+        $$\frac{d}{dt}\left(\frac{\partial \mathcal{L}}{\partial \dot{\theta}}\right) = 0 \implies L_z = I\dot{\theta} = \text{hằng số}$$</li>
+        <li><strong>Đối xứng tịnh tiến thời gian $\implies$ Bảo toàn năng lượng:</strong> Nếu các định luật vật lý hôm nay giống hệt ngày mai ($\frac{\partial \mathcal{L}}{\partial t} = 0$), lấy đạo hàm toàn phần $\frac{d\mathcal{L}}{dt} = \frac{\partial \mathcal{L}}{\partial q}\dot{q} + \frac{\partial \mathcal{L}}{\partial \dot{q}}\ddot{q}$ và thay $\frac{\partial \mathcal{L}}{\partial q} = \frac{d}{dt}\left(\frac{\partial \mathcal{L}}{\partial \dot{q}}\right)$, ta được:
+        $$\frac{d}{dt}\left(\dot{q}\frac{\partial \mathcal{L}}{\partial \dot{q}} - \mathcal{L}\right) = 0 \implies E = \dot{x}(m\dot{x}) - \left(\frac{1}{2}m\dot{x}^2 - U\right) = K + U = \text{hằng số}$$</li>
+      </ol>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Tính đối xứng liên tục</th>
+          <th>Biểu hiện vật lý</th>
+          <th>Đại lượng bảo toàn sinh ra</th>
+          <th>Chương liên kết trong giáo trình</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Tịnh tiến thời gian ($t \to t + \delta t$)</td>
+          <td>Hằng số tự nhiên không đổi theo thời gian</td>
+          <td><strong>Năng lượng toàn phần ($E$)</strong></td>
+          <td>Chương 7–8 (Cơ năng), Ch. 18 (Nguyên lý I), Ch. 29 (Poynting)</td>
+        </tr>
+        <tr>
+          <td>Tịnh tiến không gian ($\mathbf{r} \to \mathbf{r} + \delta\mathbf{r}$)</td>
+          <td>Không gian đồng nhất (không có ngoại lực)</td>
+          <td><strong>Động lượng tuyến tính ($\mathbf{p}$)</strong></td>
+          <td>Chương 9 (Va chạm), Ch. 14 (Chất lưu), Ch. 31 (Bức xạ)</td>
+        </tr>
+        <tr>
+          <td>Quay không gian ($\theta \to \theta + \delta\theta$)</td>
+          <td>Không gian đẳng hướng (lực xuyên tâm)</td>
+          <td><strong>Mômen động lượng ($\mathbf{L}$)</strong></td>
+          <td>Chương 10–11 (Vật rắn), Ch. 13 (Quỹ đạo Kepler), Ch. 34 (Spin)</td>
+        </tr>
+        <tr>
+          <td>Biến đổi pha lượng tử ($\psi \to e^{i\alpha}\psi$)</td>
+          <td>Bất biến chuẩn điện từ $U(1)$</td>
+          <td><strong>Điện tích ($Q$)</strong></td>
+          <td>Chương 21 (Định luật Coulomb), Ch. 25 (Dòng điện), Ch. 35 (Hạt)</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ==================== MỤC 2 ==================== -->
+  <section id="sec2">
+    <h2>2. Bản Đồ Giới Hạn Hiệu Lực: Khám Phá Không Gian Lý Thuyết Vật Lý</h2>
+
+    <div class="hook-box">
+      <div class="hook-title">Câu hỏi dẫn nhập hiện tượng học</div>
+      <p>Khi học sang thuyết tương đối và cơ học lượng tử, nhiều người lầm tưởng rằng "Cơ học Newton là sai và đã bị thay thế". Thực tế, các kỹ sư NASA vẫn dùng phương trình Newton để đưa tàu thăm dò đáp chính xác xuống Sao Hỏa cách Trái Đất hàng trăm triệu kilômét. <strong>Vậy ranh giới nào quyết định khi nào mô hình cổ điển vẫn hoàn hảo, và khi nào ta bắt buộc phải bật công tắc tương đối tính hoặc lượng tử?</strong></p>
+    </div>
+
+    <p>Mọi lý thuyết vật lý đều là một <strong>mô hình xấp xỉ hiệu dụng</strong> trong một miền thang đo nhất định. Ta có thể định vị toàn bộ 36 chương vật lý bằng hai tham số không thứ nguyên cốt lõi:</p>
+    <ul>
+      <li><strong>Tham số tương đối tính $\beta = \frac{v}{c}$:</strong> So sánh vận tốc đặc trưng $v$ của vật với tốc độ ánh sáng $c \approx 3.0 \times 10^8\text{ m/s}$. Khi $\beta \ll 1$, hệ số Lorentz $\gamma = (1 - \beta^2)^{-1/2} \approx 1 + \frac{1}{2}\beta^2$ sai khác khỏi $1$ không đáng kể.</li>
+      <li><strong>Tham số lượng tử $\xi = \frac{\lambda_{\text{dB}}}{L} = \frac{h}{pL}$:</strong> So sánh bước sóng de Broglie $\lambda_{\text{dB}}$ của hạt với kích thước đặc trưng $L$ của vùng không gian giam giữ hoặc vật cản. Khi $\xi \ll 1$, giao thoa sóng vật chất bị triệt tiêu và quỹ đạo hạt trở nên xác định.</li>
+    </ul>
+
+    <!-- INTERACTIVE WIDGET 1: PHYSICS REGIME EXPLORER -->
+    <div class="sim-lab" id="regime-lab">
+      <div class="sim-header">
+        <span class="sim-title">Phòng Thí Nghiệm Tương Tác 36.1: Bản Đồ Không Gian Pha Lý Thuyết Vật Lý</span>
+        <span class="sim-badge">Tương tác trực tiếp</span>
+      </div>
+      <p style="font-size:0.9rem; margin-top:0;">Kéo thanh trượt khối lượng, vận tốc và kích thước hệ (hoặc chọn một hệ mẫu bên dưới) để quan sát điểm trạng thái di chuyển trên bản đồ bốn trụ cột của vật lý:</p>
+
+      <div class="preset-row">
+        <button class="preset-btn" onclick="setRegimePreset(1.0, 30, 1.0)">Quả bóng đá (Vĩ mô chậm)</button>
+        <button class="preset-btn" onclick="setRegimePreset(9.11e-31, 2.19e6, 5.29e-11)">Electron trong nguyên tử H</button>
+        <button class="preset-btn" onclick="setRegimePreset(1.67e-27, 2.9979e8, 100)">Proton trong máy gia tốc LHC</button>
+        <button class="preset-btn" onclick="setRegimePreset(9.11e-31, 2.95e8, 1e-12)">Tia vũ trụ / Va chạm sinh cặp</button>
+      </div>
+
+      <div class="controls-grid">
+        <div class="control-item">
+          <label><span>Log₁₀ Khối lượng $m$ (kg):</span> <span id="lbl-m">0.0</span></label>
+          <input type="range" id="sl-m" min="-31" max="5" step="0.2" value="0" oninput="updateRegime()">
+        </div>
+        <div class="control-item">
+          <label><span>Tỉ số vận tốc $\beta = v/c$:</span> <span id="lbl-v">1.00e-7</span></label>
+          <input type="range" id="sl-v" min="-8" max="-0.0001" step="0.05" value="-7" oninput="updateRegime()">
+        </div>
+        <div class="control-item">
+          <label><span>Log₁₀ Kích thước $L$ (m):</span> <span id="lbl-L">0.0</span></label>
+          <input type="range" id="sl-L" min="-15" max="7" step="0.2" value="0" oninput="updateRegime()">
+        </div>
+      </div>
+
+      <svg id="regime-svg" viewBox="0 0 640 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bản đồ tương tác 4 miền vật lý">
+        <!-- Quadrants -->
+        <rect x="65" y="130" width="265" height="90" fill="#eff6ff" stroke="#93c5fd"/>
+        <text x="197" y="168" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e3a8a">1. CƠ HỌC CỔ ĐIỂN NEWTON</text>
+        <text x="197" y="185" text-anchor="middle" font-size="9.5" fill="#3b82f6">v ≪ c  và  λ_dB ≪ L (Ch. 1–20)</text>
+
+        <rect x="330" y="130" width="275" height="90" fill="#fef3c7" stroke="#fcd34d"/>
+        <text x="467" y="168" text-anchor="middle" font-size="11" font-weight="bold" fill="#92400e">2. THUYẾT TƯƠNG ĐỐI HẸP</text>
+        <text x="467" y="185" text-anchor="middle" font-size="9.5" fill="#b45309">v ~ c  và  λ_dB ≪ L (Ch. 32)</text>
+
+        <rect x="65" y="30" width="265" height="100" fill="#f0fdf4" stroke="#86efac"/>
+        <text x="197" y="72" text-anchor="middle" font-size="11" font-weight="bold" fill="#166534">3. CƠ HỌC LƯỢNG TỬ</text>
+        <text x="197" y="89" text-anchor="middle" font-size="9.5" fill="#15803d">v ≪ c  và  λ_dB ≳ L (Ch. 33–34)</text>
+
+        <rect x="330" y="30" width="275" height="100" fill="#fae8ff" stroke="#e879f9"/>
+        <text x="467" y="72" text-anchor="middle" font-size="11" font-weight="bold" fill="#701a75">4. TRƯỜNG LƯỢNG TỬ TƯƠNG ĐỐI</text>
+        <text x="467" y="89" text-anchor="middle" font-size="9.5" fill="#86198f">v ~ c  và  λ_dB ≳ L (QFT / Hạt, Ch. 35)</text>
+
+        <!-- Axes -->
+        <line x1="65" y1="220" x2="615" y2="220" stroke="#1e293b" stroke-width="2"/>
+        <line x1="65" y1="220" x2="65" y2="20" stroke="#1e293b" stroke-width="2"/>
+        <line x1="330" y1="25" x2="330" y2="220" stroke="#64748b" stroke-width="1.4" stroke-dasharray="5,4"/>
+        <line x1="65" y1="130" x2="610" y2="130" stroke="#64748b" stroke-width="1.4" stroke-dasharray="5,4"/>
+
+        <text x="340" y="242" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0f172a">Tỉ số vận tốc v / c  (ranh giới tương đối tính β ≈ 0.1)</text>
+        <text x="22" y="125" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0f172a" transform="rotate(-90 22,125)">Tỉ số lượng tử λ_dB / L</text>
+
+        <!-- Active State Marker -->
+        <circle id="regime-dot" cx="120" cy="195" r="8" fill="#dc2626" stroke="#ffffff" stroke-width="2.5"/>
+        <text id="regime-tag" x="134" y="199" font-size="10" font-weight="bold" fill="#dc2626">Hệ đang khảo sát</text>
+      </svg>
+
+      <div class="sim-readout" id="regime-output">
+        Đang tính toán tham số vật lý...
+      </div>
+    </div>
+
+    <h3>2.1. Chứng minh nguyên lý tương ứng: Công thức tương đối tính trở về Newton khi $v \ll c$</h3>
+    <div class="derivation-box">
+      <div class="derivation-title">Suy luận từng bước: Khai triển Taylor động năng tương đối tính</div>
+      <ol class="step-list">
+        <li>Trong thuyết tương đối hẹp (Chương 32), động năng của hạt khối lượng nghỉ $m$ chuyển động với tốc độ $v$ được định nghĩa là phần năng lượng vượt quá năng lượng nghỉ:
+        $$K_{\text{rel}} = (\gamma - 1)mc^2 = \left[\left(1 - \frac{v^2}{c^2}\right)^{-1/2} - 1\right]mc^2$$</li>
+        <li>Áp dụng khai triển nhị thức Newton $(1 - x)^{-1/2} = 1 + \frac{1}{2}x + \frac{3}{8}x^2 + \cdots$ với $x = v^2/c^2 \ll 1$:
+        $$K_{\text{rel}} = \left[\left(1 + \frac{1}{2}\frac{v^2}{c^2} + \frac{3}{8}\frac{v^4}{c^4} + \cdots\right) - 1\right]mc^2 = \frac{1}{2}mv^2 + \frac{3}{8}m\frac{v^4}{c^2} + \cdots$$</li>
+        <li><strong>Ý nghĩa vật lý:</strong> Số hạng dẫn đầu chính là công thức động năng cổ điển $\frac{1}{2}mv^2$! Số hạng thứ hai $\frac{3}{8}m\frac{v^4}{c^2}$ cho biết sai số tương đối khi dùng cơ học Newton là $\frac{\Delta K}{K} \approx \frac{3}{4}\frac{v^2}{c^2}$. Với tàu vũ trụ $v = 30\text{ km/s}$ ($v/c = 10^{-4}$), sai số này chỉ là $7.5 \times 10^{-9}$ — giải thích vì sao NASA hoàn toàn tin cậy cơ học Newton cho quỹ đạo liên hành tinh.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ==================== MỤC 3 ==================== -->
+  <section id="sec3">
+    <h2>3. Ba Trụ Cột Phương Pháp Luận &amp; Phòng Thí Nghiệm Mô Phỏng Số</h2>
+
+    <div class="hook-box">
+      <div class="hook-title">Câu hỏi dẫn nhập hiện tượng học</div>
+      <p>Ở Chương 15, ta dễ dàng giải phương trình con lắc đơn $\ddot{\theta} + \frac{g}{L}\theta = 0$ bằng hàm $\cos(\omega_0 t)$ vì đã xấp xỉ $\sin\theta \approx \theta$ cho góc nhỏ. Nhưng nếu kéo con lắc lệch tới $120^\circ$ và thả trong môi trường có lực cản không khí, <strong>không một hàm sơ cấp nào có thể viết ra nghiệm đóng chính xác!</strong> Các nhà vật lý hiện đại vượt qua rào cản phi tuyến này bằng cách nào?</p>
+    </div>
+
+    <p>Vật lý thế kỷ XXI đứng vững trên sự hợp lực của ba phương pháp luận:</p>
+    <ol>
+      <li><strong>Thực nghiệm định lượng:</strong> Đặt câu hỏi cho tự nhiên thông qua phép đo có kiểm soát sai số thống kê và sai số hệ thống.</li>
+      <li><strong>Phân tích giải tích &amp; Thứ nguyên:</strong> Tìm nghiệm chính xác trong các mô hình lý tưởng hóa, phân tích tiệm cận và dùng <em>cân bằng thứ nguyên</em> để dự đoán quy luật tỉ lệ trước cả khi giải phương trình.</li>
+      <li><strong>Mô hình hóa số (Computational Physics):</strong> Rời rạc hóa thời gian thành các bước nhỏ $\Delta t$ để máy tính tích phân số các hệ phi tuyến phức tạp (từ động lực học chất lưu, dự báo thời tiết đến va chạm hai lỗ đen).</li>
+    </ol>
+
+    <div class="derivation-box">
+      <div class="derivation-title">Suy luận thuật toán: Tại sao sơ đồ Euler–Cromer vượt trội Euler tường minh?</div>
+      <ol class="step-list">
+        <li>Xét hệ dao động tắt dần phi tuyến: $\frac{d\omega}{dt} = -\frac{g}{L}\sin\theta - 2\beta\omega$ và $\frac{d\theta}{dt} = \omega$.</li>
+        <li>Nếu dùng <em>Euler tường minh</em> ($\theta_{n+1} = \theta_n + \omega_n \Delta t$), năng lượng cơ học của hệ dao động không ma sát sẽ tự động phình to giả tạo sau mỗi chu kỳ do sai số cắt cụt bậc nhất luôn bơm thêm năng lượng.</li>
+        <li>Bằng một thay đổi tinh tế — cập nhật vận tốc góc $\omega_{n+1}$ trước rồi dùng ngay giá trị mới đó để cập nhật góc $\theta_{n+1}$ (<strong>sơ đồ bán ẩn Euler–Cromer</strong>):
+        $$\omega_{n+1} = \omega_n + \left(-\frac{g}{L}\sin\theta_n - 2\beta\omega_n\right)\Delta t, \qquad \theta_{n+1} = \theta_n + \omega_{n+1}\Delta t$$
+        sơ đồ trở thành thuật toán <em>symplectic</em> (bảo toàn diện tích không gian pha), giữ cho biên độ dao động ổn định hàng triệu chu kỳ khi $\beta = 0$.</li>
+      </ol>
+    </div>
+
+    <!-- INTERACTIVE WIDGET 2: NONLINEAR PENDULUM RK4 / EULER-CROMER SIMULATION -->
+    <div class="sim-lab" id="pendulum-lab">
+      <div class="sim-header">
+        <span class="sim-title">Phòng Thí Nghiệm Tương Tác 36.2: Mô Phỏng Số Con Lắc Phi Tuyến &amp; Chân Dung Pha</span>
+        <span class="sim-badge">Tích phân số thời gian thực</span>
+      </div>
+      <p style="font-size:0.9rem; margin-top:0;">Thay đổi góc lệch ban đầu $\theta_0$ (từ vùng tuyến tính $10^\circ$ tới vùng phi tuyến mạnh $165^\circ$) và hệ số cản $\beta$ để quan sát sự khác biệt giữa <strong>đường cong phi tuyến thực (xanh đậm)</strong> và <strong>xấp xỉ góc nhỏ tuyến tính (nét đứt cam)</strong>:</p>
+
+      <div class="controls-grid">
+        <div class="control-item">
+          <label><span>Góc lệch đầu $\theta_0$ (độ):</span> <span id="lbl-theta0">120°</span></label>
+          <input type="range" id="sl-theta0" min="10" max="170" step="5" value="120" oninput="runPendulumSim()">
+        </div>
+        <div class="control-item">
+          <label><span>Hệ số cản $\beta$ ($\text{s}^{-1}$):</span> <span id="lbl-beta">0.15</span></label>
+          <input type="range" id="sl-beta" min="0" max="1.2" step="0.05" value="0.15" oninput="runPendulumSim()">
+        </div>
+      </div>
+
+      <canvas id="pendulum-canvas" width="760" height="250" style="background:#ffffff; border:1px solid #cbd5e1; border-radius:8px;"></canvas>
+
+      <div class="sim-readout" id="pendulum-output">
+        Đang chạy mô phỏng Euler–Cromer...
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MỤC 4 ==================== -->
+  <section id="sec4">
+    <h2>4. Biên Giới Nghiên Cứu Đương Đại &amp; Giải Phẫu Nguyên Lý Ứng Dụng</h2>
+
+    <p>Hoàn thành 36 chương không phải là điểm kết thúc của vật lý, mà là tấm bản đồ đưa bạn đứng ngay trước ba câu hỏi mở lớn nhất của khoa học thế kỷ XXI, đồng thời mở khóa cơ chế hoạt động của những công nghệ tiên tiến nhất hiện nay.</p>
+
+    <h3>4.1. Ba bài toán mở ở biên giới tri thức</h3>
+    <ul>
+      <li><strong>Hấp dẫn lượng tử &amp; Kỳ dị không – thời gian:</strong> Thuyết tương đối rộng mô tả lực hấp dẫn qua độ cong trơn nhẵn của không – thời gian, còn cơ học lượng tử đòi hỏi mọi trường đều thăng giáng bất định. Tại thang Planck ($l_P = \sqrt{\hbar G/c^3} \approx 1.616 \times 10^{-35}\text{ m}$), hai bức tranh này va chạm trực diện.</li>
+      <li><strong>Vật chất tối &amp; Năng lượng tối ($95\%$ vũ trụ):</strong> Các quan sát đường cong quay thiên hà (bảo toàn lực hướng tâm – hấp dẫn) và thấu kính hấp dẫn cho thấy vật chất phát sáng chỉ chiếm $\approx 5\%$ mật độ năng lượng vũ trụ; phần còn lại là vật chất tối ($\approx 27\%$) và năng lượng tối ($\approx 68\%$) thúc đẩy vũ trụ giãn nở gia tốc.</li>
+      <li><strong>Vật liệu lượng tử &amp; Tính toán lượng tử chống nhiễu:</strong> Làm thế nào duy trì trạng thái chồng chập và vướng víu lượng tử vĩ mô ở nhiệt độ cao hơn mà không bị mất kết hợp (decoherence) do tương tác nhiệt với môi trường?</li>
+    </ul>
+
+    <h3>4.2. Giải phẫu nguyên lý hoạt động của hai ứng dụng liên chuyên đề</h3>
+
+    <div class="app-anatomy">
+      <div class="app-title">Giải phẫu Kỹ thuật 1: Hệ thống Định vị Vệ tinh Toàn cầu (GPS) — Giao điểm của 4 Trụ cột Vật lý</div>
+      <p>Nhiều người nghĩ GPS chỉ là bài toán hình học đo khoảng cách bằng sóng vô tuyến $d = c\,\Delta t$. Thực tế, nếu không hiệu chỉnh đồng thời hai hiệu ứng của thuyết tương đối, vị trí hiển thị trên điện thoại của bạn sẽ trôi sai tới <strong>$\approx 11.4\text{ km}$ mỗi ngày</strong>!</p>
+      <div class="chain-flow">
+        <span class="chain-node">1. Sóng điện từ Maxwell ($c$)</span>
+        <span class="chain-arrow">→</span>
+        <span class="chain-node">2. Đồng hồ nguyên tử Cs (Lượng tử)</span>
+        <span class="chain-arrow">→</span>
+        <span class="chain-node">3. Tương đối hẹp ($v \approx 3.87\text{ km/s}$)</span>
+        <span class="chain-arrow">→</span>
+        <span class="chain-node">4. Tương đối rộng ($h \approx 20,200\text{ km}$)</span>
+      </div>
+      <ul>
+        <li><strong>Cơ chế lượng tử bên trong đồng hồ vệ tinh:</strong> Sử dụng tần số chuyển mức siêu tinh tế của nguyên tử Cesium-133 ($\Delta E = h f_0$, $f_0 = 9,192,631,770\text{ Hz}$) làm chuẩn thời gian chính xác tới cỡ nano-giây.</li>
+        <li><strong>Hiệu ứng tương đối hẹp (làm chậm đồng hồ):</strong> Vì vệ tinh chuyển động nhanh ($v \approx 3.87\text{ km/s}$), theo giãn nở thời gian $\Delta t = \gamma \Delta t_0$, đồng hồ trên vệ tinh chạy <strong>chậm hơn</strong> đồng hồ mặt đất khoảng $7.2\ \mu\text{s/ngày}$.</li>
+        <li><strong>Hiệu ứng tương đối rộng (làm nhanh đồng hồ):</strong> Ở độ cao $20,200\text{ km}$, thế hấp dẫn yếu hơn trên mặt đất ($\Delta \Phi_g > 0$), khiến thời gian trôi nhanh hơn theo tỉ số $\frac{\Delta f}{f} \approx \frac{\Delta \Phi_g}{c^2}$, làm đồng hồ vệ tinh chạy <strong>nhanh hơn</strong> mặt đất khoảng $45.9\ \mu\text{s/ngày}$.</li>
+        <li><strong>Giải pháp kỹ thuật:</strong> Tổng hợp hai hiệu ứng, đồng hồ vệ tinh chạy nhanh hơn $45.9 - 7.2 = +38.7\ \mu\text{s/ngày}$ ($38,700\text{ ns/ngày} \times 0.3\text{ m/ns} \approx 11.6\text{ km/ngày}$). Do đó, trước khi phóng lên quỹ đạo, các kỹ sư phải chỉnh tần số dao động chuẩn của đồng hồ vệ tinh thấp đi một lượng chính xác $\Delta f / f_0 = -4.465 \times 10^{-10}$ (từ $10.23\text{ MHz}$ xuống $10.22999999543\text{ MHz}$).</li>
+      </ul>
+    </div>
+
+    <div class="app-anatomy">
+      <div class="app-title">Giải phẫu Kỹ thuật 2: Máy Chụp Cộng Hưởng Từ Y Khoa (MRI) — Từ Spin Lượng Tử Đến Biến Đổi Fourier</div>
+      <p>MRI tạo ra hình ảnh mô mềm cơ thể sắc nét mà không dùng tia X ion hóa bằng cách điều khiển hàng tỉ hạt nhân hydro ($^1\text{H}$ — proton) trong phân tử nước của cơ thể:</p>
+      <div class="chain-flow">
+        <span class="chain-node">1. Nam châm siêu dẫn ($B_0 \approx 1.5\text{–}3\text{ T}$)</span>
+        <span class="chain-arrow">→</span>
+        <span class="chain-node">2. Tuế sai Larmor ($\omega_0 = \gamma_p B_0$)</span>
+        <span class="chain-arrow">→</span>
+        <span class="chain-node">3. Xung sóng vô tuyến RF cộng hưởng</span>
+        <span class="chain-arrow">→</span>
+        <span class="chain-node">4. Cảm ứng Faraday &amp; Biến đổi Fourier 2D</span>
+      </div>
+      <ul>
+        <li><strong>Từ trường siêu dẫn (Chương 28 &amp; Chất rắn):</strong> Cuộn dây hợp kim NbTi làm lạnh bằng heli lỏng ($4.2\text{ K}$) mất hoàn toàn điện trở ($R = 0$), duy trì dòng điện hàng trăm ampe tạo từ trường $B_0$ cực mạnh và đồng đều mà không tỏa nhiệt Joule.</li>
+        <li><strong>Tách mức Zeeman &amp; Tuế sai Larmor (Chương 34):</strong> Spin của proton ($s = 1/2$) tách thành hai mức năng lượng $\Delta E = \hbar \gamma_p B_0$. Khi phát xung sóng vô tuyến (RF) đúng tần số cộng hưởng $f_0 = \frac{\gamma_p B_0}{2\pi}$ ($\approx 63.9\text{ MHz}$ ở $1.5\text{ T}$), các spin hấp thụ photon và lật ngang mặt phẳng vuông góc với $\mathbf{B}_0$.</li>
+        <li><strong>Mã hóa không gian &amp; Thu tín hiệu cảm ứng (Chương 29):</strong> Các cuộn dây gradient tạo ra từ trường biến thiên tuyến tính theo tọa độ $B(x,y,z) = B_0 + G_x x + G_y y + G_z z$, khiến mỗi vị trí trong cơ thể phát ra tín hiệu cảm ứng điện từ ở một tần số và pha riêng biệt. Máy tính áp dụng <strong>Biến đổi Fourier ngược</strong> để giải mã phổ tần số này thành hình ảnh giải phẫu 3D chi tiết.</li>
+      </ul>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Chương 36 (Phiên bản Nâng cấp Sư phạm &amp; Phòng thí nghiệm Tương tác)
+</footer>
+
+<script>
+  // ==================== WIDGET 1: PHYSICS REGIME EXPLORER ====================
+  function setRegimePreset(m, v, L) {
+    const c = 2.998e8;
+    const beta = Math.min(v / c, 0.999999);
+    document.getElementById('sl-m').value = Math.log10(m);
+    document.getElementById('sl-v').value = Math.log10(beta);
+    document.getElementById('sl-L').value = Math.log10(L);
+    updateRegime();
+  }
+
+  function updateRegime() {
+    const h = 6.626e-34;
+    const c = 2.998e8;
+    const logM = parseFloat(document.getElementById('sl-m').value);
+    const logBeta = parseFloat(document.getElementById('sl-v').value);
+    const logL = parseFloat(document.getElementById('sl-L').value);
+
+    const m = Math.pow(10, logM);
+    const beta = Math.min(Math.pow(10, logBeta), 0.999999);
+    const v = beta * c;
+    const L = Math.pow(10, logL);
+
+    document.getElementById('lbl-m').textContent = logM.toFixed(1) + ' (' + m.toExponential(2) + ' kg)';
+    document.getElementById('lbl-v').textContent = beta.toExponential(2);
+    document.getElementById('lbl-L').textContent = logL.toFixed(1) + ' (' + L.toExponential(2) + ' m)';
+
+    const gamma = 1 / Math.sqrt(1 - beta * beta);
+    const p = gamma * m * v;
+    const lambdaDB = h / p;
+    const qRatio = lambdaDB / L;
+
+    // Map logBeta [-8, 0] -> SVG x [75, 595], boundary beta=0.1 (logBeta=-1) at x=330
+    let svgX;
+    if (logBeta <= -1) {
+      svgX = 75 + ((logBeta + 8) / 7) * (330 - 75);
+    } else {
+      svgX = 330 + ((logBeta + 1) / 1) * (595 - 330);
+    }
+    svgX = Math.max(72, Math.min(598, svgX));
+
+    // Map log10(qRatio) [-40, +5] -> SVG y [212, 38], boundary qRatio=0.01 (log=-2) at y=130
+    const logQ = Math.log10(qRatio);
+    let svgY;
+    if (logQ <= -2) {
+      svgY = 212 - ((Math.max(-40, logQ) + 40) / 38) * (212 - 130);
+    } else {
+      svgY = 130 - ((Math.min(5, logQ) + 2) / 7) * (130 - 38);
+    }
+    svgY = Math.max(36, Math.min(214, svgY));
+
+    const dot = document.getElementById('regime-dot');
+    const tag = document.getElementById('regime-tag');
+    dot.setAttribute('cx', svgX.toFixed(1));
+    dot.setAttribute('cy', svgY.toFixed(1));
+    tag.setAttribute('x', (svgX > 460 ? svgX - 110 : svgX + 12).toFixed(1));
+    tag.setAttribute('y', (svgY < 52 ? svgY + 14 : svgY + 4).toFixed(1));
+
+    const isRel = beta >= 0.1;
+    const isQuant = qRatio >= 0.01;
+    let regimeName = '';
+    if (!isRel && !isQuant) regimeName = 'Cơ học Cổ điển Newton (v ≪ c, λ_dB ≪ L)';
+    else if (isRel && !isQuant) regimeName = 'Thuyết Tương đối Hẹp (v ~ c, λ_dB ≪ L)';
+    else if (!isRel && isQuant) regimeName = 'Cơ học Lượng tử Phi tương đối tính (v ≪ c, λ_dB ≳ L)';
+    else regimeName = 'Lý thuyết Trường Lượng tử Tương đối tính — QFT (v ~ c, λ_dB ≳ L)';
+
+    document.getElementById('regime-output').innerHTML =
+      `<strong>Kết quả chẩn đoán mô hình:</strong> <span style="color:#1d4ed8; font-weight:700;">${regimeName}</span><br>` +
+      `• Hệ số Lorentz $\\gamma = ${gamma.toFixed(4)}$ &nbsp;|&nbsp; Bước sóng de Broglie $\\lambda_{\\text{dB}} = ${lambdaDB.toExponential(2)}\\text{ m}$ &nbsp;|&nbsp; Tỉ số lượng tử $\\lambda_{\\text{dB}}/L = ${qRatio.toExponential(2)}$`;
+
+    if (window.MathJax && MathJax.typesetPromise) {
+      MathJax.typesetPromise([document.getElementById('regime-output')]);
+    }
+  }
+
+  // ==================== WIDGET 2: NONLINEAR PENDULUM SIMULATION ====================
+  function runPendulumSim() {
+    const theta0Deg = parseFloat(document.getElementById('sl-theta0').value);
+    const beta = parseFloat(document.getElementById('sl-beta').value);
+    document.getElementById('lbl-theta0').textContent = theta0Deg + '°';
+    document.getElementById('lbl-beta').textContent = beta.toFixed(2);
+
+    const g = 9.80;
+    const L = 1.00;
+    const w0Sq = g / L;
+    const theta0 = theta0Deg * Math.PI / 180;
+    const dt = 0.01;
+    const tMax = 10.0;
+    const steps = Math.floor(tMax / dt);
+
+    let thNL = theta0, omNL = 0;
+    let thLin = theta0, omLin = 0;
+    const histNL = [{ t: 0, th: thNL, om: omNL }];
+    const histLin = [{ t: 0, th: thLin }];
+
+    // Estimate nonlinear period from zero crossings
+    let zeroTimes = [];
+
+    for (let i = 1; i <= steps; i++) {
+      const t = i * dt;
+      const prevTh = thNL;
+      // Euler-Cromer nonlinear
+      omNL = omNL + (-w0Sq * Math.sin(thNL) - 2 * beta * omNL) * dt;
+      thNL = thNL + omNL * dt;
+
+      // Euler-Cromer linear (small-angle approx)
+      omLin = omLin + (-w0Sq * thLin - 2 * beta * omLin) * dt;
+      thLin = thLin + omLin * dt;
+
+      if (prevTh > 0 && thNL <= 0) {
+        zeroTimes.push(t);
+      }
+      histNL.push({ t, th: thNL, om: omNL });
+      histLin.push({ t, th: thLin });
+    }
+
+    const canvas = document.getElementById('pendulum-canvas');
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Left panel: Time series theta(t) [x: 45..465, y: 25..220]
+    const lx0 = 45, lw = 420, ly0 = 25, lh = 195;
+    const lMidY = ly0 + lh / 2;
+    ctx.strokeStyle = '#94a3b8';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(lx0, ly0, lw, lh);
+    ctx.beginPath();
+    ctx.moveTo(lx0, lMidY);
+    ctx.lineTo(lx0 + lw, lMidY);
+    ctx.stroke();
+
+    ctx.fillStyle = '#0f172a';
+    ctx.font = 'bold 11px sans-serif';
+    ctx.fillText('1. Diễn biến góc lệch θ(t) theo thời gian (0 – 10 s)', lx0, 16);
+
+    const maxScale = Math.max(theta0 * 1.12, 0.3);
+
+    // Linear dashed curve
+    ctx.strokeStyle = '#d97706';
+    ctx.lineWidth = 1.6;
+    ctx.setLineDash([5, 4]);
+    ctx.beginPath();
+    histLin.forEach((pt, idx) => {
+      const px = lx0 + (pt.t / tMax) * lw;
+      const py = lMidY - (pt.th / maxScale) * (lh * 0.45);
+      if (idx === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    });
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Nonlinear solid curve
+    ctx.strokeStyle = '#1d4ed8';
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    histNL.forEach((pt, idx) => {
+      const px = lx0 + (pt.t / tMax) * lw;
+      const py = lMidY - (pt.th / maxScale) * (lh * 0.45);
+      if (idx === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    });
+    ctx.stroke();
+
+    // Right panel: Phase portrait (theta, omega) [x: 500..740, y: 25..220]
+    const rx0 = 500, rw = 240, ry0 = 25, rh = 195;
+    const rMidX = rx0 + rw / 2;
+    const rMidY = ry0 + rh / 2;
+    ctx.strokeStyle = '#94a3b8';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(rx0, ry0, rw, rh);
+    ctx.beginPath();
+    ctx.moveTo(rx0, rMidY); ctx.lineTo(rx0 + rw, rMidY);
+    ctx.moveTo(rMidX, ry0); ctx.lineTo(rMidX, ry0 + rh);
+    ctx.stroke();
+
+    ctx.fillStyle = '#0f172a';
+    ctx.fillText('2. Quỹ đạo không gian pha (θ, ω)', rx0, 16);
+
+    const maxOm = Math.sqrt(2 * w0Sq * (1 - Math.cos(theta0))) * 1.15 + 0.5;
+    ctx.strokeStyle = '#0f766e';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    histNL.forEach((pt, idx) => {
+      const px = rMidX + (pt.th / maxScale) * (rw * 0.44);
+      const py = rMidY - (pt.om / maxOm) * (rh * 0.44);
+      if (idx === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    });
+    ctx.stroke();
+
+    const T0 = 2 * Math.PI / Math.sqrt(w0Sq);
+    let TnlText = 'Không đủ chu kỳ (tắt dần quá nhanh)';
+    if (zeroTimes.length >= 2) {
+      const Tnl = 2 * (zeroTimes[1] - zeroTimes[0]);
+      const diffPct = ((Tnl - T0) / T0) * 100;
+      TnlText = `${Tnl.toFixed(3)} s (lệch +${diffPct.toFixed(1)}% so với chu kỳ góc nhỏ T₀ = ${T0.toFixed(3)} s)`;
+    }
+
+    document.getElementById('pendulum-output').innerHTML =
+      `<strong>Phân tích mô phỏng Euler–Cromer:</strong> Đường xanh liền = nghiệm phi tuyến $\\sin\\theta$; đường cam đứt = xấp xỉ tuyến tính $\\theta$.<br>` +
+      `• Chu kỳ dao động đo được: <strong>${TnlText}</strong>. Khi $\\beta > 0$, quỹ đạo pha bên phải xoắn ốc hội tụ về điểm cân bằng bền $(0, 0)$.`;
+
+    if (window.MathJax && MathJax.typesetPromise) {
+      MathJax.typesetPromise([document.getElementById('pendulum-output')]);
+    }
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    updateRegime();
+    runPendulumSim();
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chương 08 (Phần 2): Bài tập &amp; Lời giải Chi tiết — Cơ học Chất lưu</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlClass: 'tex2jax_ignore',
+        processHtmlClass: 'tex2jax_process'
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --primary: #1a365d;
+      --secondary: #2b6cb0;
+      --accent: #dd6b20;
+      --green: #2f855a;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --sol-bg: #f0fdf4;
+      --sol-border: #38a169;
+      --concept-bg: #ebf8ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.72;
+      color: var(--text);
+      background-color: var(--bg);
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2b6cb0);
+      color: #fff;
+      padding: 2.1rem 1.5rem;
+      border-bottom: 4px solid var(--accent);
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 1.2rem 1.2rem 3rem;
+    }
+    header .container { padding: 0; }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.6rem;
+    }
+    h1 {
+      margin: 0.2rem 0 0.6rem;
+      font-size: 1.9rem;
+      line-height: 1.3;
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 1.02rem;
+      opacity: 0.92;
+    }
+    nav.toc {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.4rem;
+      margin: 1.4rem 0 2rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    nav.toc h2 {
+      margin: 0 0 0.6rem;
+      font-size: 1.08rem;
+      color: var(--primary);
+      border: none;
+      padding: 0;
+    }
+    nav.toc ul {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+    nav.toc li { margin-bottom: 0.35rem; }
+    nav.toc a {
+      color: var(--secondary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav.toc a:hover { text-decoration: underline; }
+    section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.6rem 1.8rem;
+      margin-bottom: 1.6rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    h2 {
+      color: var(--primary);
+      font-size: 1.4rem;
+      margin-top: 0;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    .problem-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 1.25rem 1.4rem;
+      margin: 1.3rem 0;
+      background: #ffffff;
+    }
+    .problem-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.7rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+    .problem-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--primary);
+    }
+    .tag {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      background: var(--concept-bg);
+      color: var(--secondary);
+    }
+    .tag-adv {
+      background: #fffaf0;
+      color: #c05621;
+    }
+    details.solution {
+      margin-top: 0.9rem;
+      background: var(--sol-bg);
+      border-left: 4px solid var(--sol-border);
+      border-radius: 0 8px 8px 0;
+      padding: 0.85rem 1.15rem;
+    }
+    details.solution summary {
+      font-weight: 700;
+      color: #22543d;
+      cursor: pointer;
+      user-select: none;
+      padding: 0.2rem 0;
+    }
+    details.solution[open] summary {
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid #bbf7d0;
+    }
+    .formula-inline-box {
+      background: #ffffff;
+      border: 1px solid #bbf7d0;
+      border-radius: 6px;
+      padding: 0.65rem 0.95rem;
+      margin: 0.7rem 0;
+      overflow-x: auto;
+    }
+    figure {
+      margin: 1.2rem 0;
+      padding: 0.9rem;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-align: center;
+    }
+    figcaption {
+      margin-top: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: left;
+    }
+    svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 1.5rem 1rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+    @media (max-width: 680px) {
+      section { padding: 1.2rem 1.1rem; }
+      .problem-card { padding: 1rem 1.05rem; }
+      h1 { font-size: 1.52rem; }
+    }
+  </style>
+</head>
+<body class="tex2jax_process">
+
+<header>
+  <div class="container">
+    <span class="badge">PHẦN I: CƠ HỌC CỔ ĐIỂN &amp; VẬT RẮN • CHƯƠNG 08 (BÀI TẬP &amp; LỜI GIẢI)</span>
+    <h1>Bài tập &amp; Lời giải Chi tiết: Cơ học Chất lưu</h1>
+    <p class="subtitle">Hệ thống câu hỏi định tính và 6 bài toán phân hóa từ cơ bản đến nâng cao về áp suất thủy tĩnh, nguyên lý Pascal, lực đẩy Archimedes, lưu lượng kế Venturi, định lý Torricelli và định luật Poiseuille.</p>
+  </div>
+</header>
+
+<div class="container">
+
+  <nav class="toc">
+    <h2>Mục lục Hệ thống Bài tập Chương 08</h2>
+    <ul>
+      <li><a href="#phan-a">Phần A: Câu hỏi Định tính &amp; Kiểm tra Bản chất Thủy tĩnh – Thủy động (4 câu)</a></li>
+      <li><a href="#phan-b">Phần B: Bài tập Cơ bản &amp; Trung bình (Bài 8.1 – 8.4)</a></li>
+      <li><a href="#phan-c">Phần C: Bài tập Nâng cao &amp; Tích hợp Thủy động lực học (Bài 8.5 – 8.6)</a></li>
+    </ul>
+  </nav>
+
+  <!-- PHẦN A -->
+  <section id="phan-a">
+    <h2>Phần A: Câu hỏi Định tính &amp; Kiểm tra Bản chất Thủy tĩnh – Thủy động</h2>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 8.1: Tảng băng Tan trong Cốc Nước Đầy</span>
+        <span class="tag">Lực đẩy Archimedes</span>
+      </div>
+      <p>Một cục nước đá tinh khiết đang nổi cân bằng trong một cốc nước tinh khiết đầy tới miệng. Khi cục nước đá tan hết thành nước (ở cùng nhiệt độ), nước trong cốc có bị tràn ra ngoài hay mực nước hạ xuống? Giải thích.</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Mực nước giữ nguyên không đổi và không hề tràn ra ngoài!</strong></p>
+        <p><strong>Giải thích:</strong> Khi cục nước đá khối lượng $m$ nổi cân bằng, trọng lượng của nó bằng lực đẩy Archimedes: $mg = \rho_{\text{nước}} V_{\text{chìm}} g \implies V_{\text{chìm}} = \frac{m}{\rho_{\text{nước}}}$. Khi cục đá tan hết thành nước lỏng có cùng khối lượng $m$, thể tích nước lỏng mới tạo thành đúng bằng $V_{\text{tan}} = \frac{m}{\rho_{\text{nước}}} = V_{\text{chìm}}$, lấp đầy chính xác phần thể tích chìm ban đầu của cục đá.</p>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 8.2: Nghịch lý Thủy tĩnh &amp; Lực Tác dụng Lên Đáy Bình</span>
+        <span class="tag">Áp suất Thủy tĩnh</span>
+      </div>
+      <p>Ba bình chứa có hình dạng khác nhau (bình trụ thẳng đứng, bình loe rộng phía trên và bình thắt hẹp phía trên) nhưng có diện tích đáy $A$ bằng nhau và được đổ đầy nước tới cùng một độ cao $h$. Hãy so sánh áp lực của nước tác dụng lên đáy của ba bình.</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Áp lực lên đáy của cả ba bình đều bằng nhau ($F_1 = F_2 = F_3 = (P_{\text{atm}} + \rho g h)A$).</strong></p>
+        <p><strong>Giải thích:</strong> Áp suất thủy tĩnh tại độ sâu $h$ chỉ phụ thuộc vào $\rho, g, h$ ($P = P_0 + \rho g h$), không phụ thuộc vào hình dạng thành bình. Trong bình loe rộng, thành bình nghiêng đỡ bớt một phần trọng lượng nước; còn trong bình thắt hẹp, thành bình nghiêng ép phản lực hướng xuống bù vào phần trọng lượng nước thiếu hụt.</p>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 8.3: Hai Tờ Giấy Song Song Thổi Luồng Khí Ở Giữa</span>
+        <span class="tag">Phương trình Bernoulli</span>
+      </div>
+      <p>Cầm hai tờ giấy mỏng song song cách nhau khoảng $2\text{ cm}$ và thổi mạnh một luồng không khí thẳng vào khe hẹp ở giữa hai tờ giấy. Hai tờ giấy sẽ bị đẩy dạt ra xa nhau hay hút xích lại gần nhau? Tại sao?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Hai tờ giấy bị hút xích lại gần nhau.</strong></p>
+        <p><strong>Giải thích:</strong> Theo phương trình Bernoulli ($P + \frac{1}{2}\rho v^2 = \text{const}$), luồng không khí chuyển động nhanh ở khe giữa hai tờ giấy có áp suất tĩnh $P_{\text{trong}}$ nhỏ hơn áp suất khí quyển $P_{\text{atm}}$ của không khí đứng yên ở mặt ngoài mỗi tờ giấy. Chênh lệch áp suất $(P_{\text{atm}} - P_{\text{trong}}) > 0$ đẩy hai tờ giấy ép lại gần nhau.</p>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 8.4: Ảnh hưởng của Bán kính Mạch máu đến Lưu lượng Dòng chảy</span>
+        <span class="tag">Định luật Poiseuille</span>
+      </div>
+      <p>Giả sử một đoạn động mạch bị hẹp lại do mảng bám khiến bán kính hiệu dụng của lòng mạch giảm đi $20\%$ ($R_2 = 0.80\,R_1$). Nếu cơ thể muốn duy trì cùng một lưu lượng máu $Q_V$ qua đoạn mạch có chiều dài $L$ không đổi (xem máu là chất lưu nhớt chảy tầng), độ chênh lệch huyết áp $\Delta P = P_1 - P_2$ giữa hai đầu đoạn mạch phải tăng lên bao nhiêu lần?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p>Từ Định luật Hagen – Poiseuille $Q_V = \frac{\pi R^4 \Delta P}{8\eta L}$, khi $Q_V, \eta, L$ không đổi, ta có $\Delta P \propto \frac{1}{R^4}$:</p>
+        <p>$$\frac{\Delta P_2}{\Delta P_1} = \left(\frac{R_1}{R_2}\right)^4 = \left(\frac{1}{0.80}\right)^4 = (1.25)^4 \approx 2.44\text{ lần}$$</p>
+        <p>Chỉ cần bán kính mạch giảm $20\%$, tim phải tạo độ chênh áp cao gấp gần $2.44$ lần (tăng thêm $144\%$) để giữ nguyên lưu lượng máu.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- PHẦN B -->
+  <section id="phan-b">
+    <h2>Phần B: Bài tập Cơ bản &amp; Trung bình</h2>
+
+    <!-- BÀI 8.1 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 8.1: Máy Ép Thủy lực Nâng Ô tô (Nguyên lý Pascal)</span>
+        <span class="tag">Nguyên lý Pascal</span>
+      </div>
+      <p>Trong một trạm sửa chữa ô tô, kích nâng thủy lực sử dụng khí nén tác dụng một lực lên pít-tông nhỏ có tiết diện hình tròn bán kính $r_1 = 4.0\text{ cm}$. Áp suất này truyền qua dầu thủy lực ($\rho = 850\text{ kg/m}^3$) tới pít-tông lớn có bán kính $r_2 = 20.0\text{ cm}$ đặt ở cùng độ cao nâng một chiếc ô tô khối lượng $m = 1600\text{ kg}$ (lấy $g = 9.80\text{ m/s}^2$).</p>
+      <ol>
+        <li>Tính độ lớn lực $F_1$ cần tác dụng lên pít-tông nhỏ và áp suất dư (gauge pressure) bên trong dầu thủy lực để giữ cân bằng chiếc ô tô.</li>
+        <li>Nếu muốn nâng ô tô lên cao thêm $\Delta h_2 = 0.30\text{ m}$, pít-tông nhỏ phải di chuyển một quãng đường $\Delta h_1$ bằng bao nhiêu?</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 8.1</summary>
+        <p><strong>1. Lực $F_1$ và áp suất dư $\Delta P$:</strong></p>
+        <p>Tỉ số diện tích hai pít-tông là $\frac{A_2}{A_1} = \left(\frac{r_2}{r_1}\right)^2 = \left(\frac{20.0}{4.0}\right)^2 = 25$. Theo Nguyên lý Pascal:</p>
+        <div class="formula-inline-box">
+          $$F_1 = F_2 \left(\frac{A_1}{A_2}\right) = \frac{mg}{25} = \frac{1600 \times 9.80}{25} = 627.2\text{ N}$$
+          $$\Delta P = \frac{F_2}{A_2} = \frac{1600 \times 9.80}{\pi (0.20)^2} = \frac{15680}{0.12566} \approx 1.248 \times 10^5\text{ Pa} \approx 1.23\text{ atm}$$
+        </div>
+        <p><strong>2. Quãng đường dịch chuyển $\Delta h_1$ của pít-tông nhỏ:</strong></p>
+        <p>Vì dầu không nén được nên thể tích dầu dịch chuyển hai bên bằng nhau ($A_1 \Delta h_1 = A_2 \Delta h_2$):</p>
+        <p>$$\Delta h_1 = \left(\frac{A_2}{A_1}\right)\Delta h_2 = 25 \times 0.30 = 7.50\text{ m}$$</p>
+      </details>
+    </div>
+
+    <!-- BÀI 8.2 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 8.2: Cân Thủy tĩnh Xác định Khối lượng riêng Hợp kim</span>
+        <span class="tag">Lực đẩy Archimedes</span>
+      </div>
+      <p>Một mẫu hợp kim đồng chất được treo vào lực kế lò xo chính xác. Khi ở ngoài không khí (bỏ qua lực đẩy không khí), lực kế chỉ trọng lượng $W = 35.0\text{ N}$. Khi nhúng chìm hoàn toàn mẫu hợp kim vào trong nước tinh khiết ($\rho_{\text{nước}} = 1000\text{ kg/m}^3$), số chỉ của lực kế giảm xuống còn $W_{\text{bk}} = 28.0\text{ N}$ (lấy $g = 9.80\text{ m/s}^2$).</p>
+      <ol>
+        <li>Tính độ lớn lực đẩy Archimedes $B$ và thể tích $V$ của mẫu hợp kim.</li>
+        <li>Tính khối lượng riêng $\rho_{\text{hk}}$ và tỷ trọng $\text{SG}$ của mẫu hợp kim.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 8.2</summary>
+        <p><strong>1. Lực đẩy Archimedes $B$ và thể tích $V$:</strong></p>
+        <div class="formula-inline-box">
+          $$B = W - W_{\text{bk}} = 35.0 - 28.0 = 7.0\text{ N}$$
+          $$V = \frac{B}{\rho_{\text{nước}} g} = \frac{7.0}{1000 \times 9.80} \approx 7.143 \times 10^{-4}\text{ m}^3 = 714.3\text{ cm}^3$$
+        </div>
+        <p><strong>2. Khối lượng riêng $\rho_{\text{hk}}$ và tỷ trọng $\text{SG}$:</strong></p>
+        <ul>
+          <li>Khối lượng riêng: $\rho_{\text{hk}} = \frac{m}{V} = \frac{W/g}{B/(\rho_{\text{nước}} g)} = \rho_{\text{nước}}\left(\frac{W}{W - W_{\text{bk}}}\right) = 1000 \times \frac{35.0}{7.0} = 5000\text{ kg/m}^3$.</li>
+          <li>Tỷ trọng: $\text{SG} = \frac{\rho_{\text{hk}}}{\rho_{\text{nước}}} = 5.00$.</li>
+        </ul>
+      </details>
+    </div>
+
+    <!-- BÀI 8.3 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 8.3: Lưu lượng kế Venturi Đo Tốc độ Dòng Nước Trong Ống</span>
+        <span class="tag">Liên tục &amp; Bernoulli</span>
+      </div>
+      <p>Nước ($\rho = 1000\text{ kg/m}^3$) chảy ổn định qua một ống lưu lượng kế Venturi đặt nằm ngang (như Hình 8.3). Phần ống chính có đường kính $d_1 = 10.0\text{ cm}$ và phần cổ thắt có đường kính $d_2 = 5.0\text{ cm}$. Một áp kế vi sai chữ U chứa thủy ngân ($\rho_{\text{Hg}} = 13\,600\text{ kg/m}^3$) nối giữa phần ống chính và phần cổ thắt đo được độ chênh lệch chiều cao cột thủy ngân là $h = 15.0\text{ cm}$ (lấy $g = 9.80\text{ m/s}^2$).</p>
+
+      <figure>
+        <svg viewBox="0 0 640 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lưu lượng kế Venturi nằm ngang nối với áp kế vi sai chữ U chứa thủy ngân">
+          <defs>
+            <marker id="ven-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#dd6b20"/>
+            </marker>
+          </defs>
+          <!-- Horizontal Venturi tube -->
+          <path d="M 70 40 L 210 40 L 270 55 L 350 55 L 410 40 L 560 40" fill="none" stroke="#1e3a8a" stroke-width="2.4"/>
+          <path d="M 70 100 L 210 100 L 270 85 L 350 85 L 410 100 L 560 100" fill="none" stroke="#1e3a8a" stroke-width="2.4"/>
+          <path d="M 70 40 L 210 40 L 270 55 L 350 55 L 410 40 L 560 40 L 560 100 L 410 100 L 350 85 L 270 85 L 210 100 L 70 100 Z" fill="rgba(147, 197, 253, 0.35)"/>
+
+          <!-- Flow arrows -->
+          <line x1="115" y1="70" x2="170" y2="70" stroke="#dd6b20" stroke-width="2.2" marker-end="url(#ven-arr)"/>
+          <text x="135" y="62" font-size="13" font-weight="bold" fill="#c05621">v₁, P₁</text>
+          <line x1="285" y1="70" x2="340" y2="70" stroke="#dd6b20" stroke-width="2.2" marker-end="url(#ven-arr)"/>
+          <text x="295" y="47" font-size="13" font-weight="bold" fill="#c05621">v₂, P₂</text>
+
+          <!-- U-tube manometer -->
+          <!-- Left branch from x=150, y=100 down to y=195 -->
+          <path d="M 145 100 L 145 190 A 25 25 0 0 0 170 215 L 285 215 A 25 25 0 0 0 310 190 L 310 85" fill="none" stroke="#475569" stroke-width="2"/>
+          <path d="M 157 100 L 157 190 A 13 13 0 0 0 170 203 L 285 203 A 13 13 0 0 0 298 190 L 298 85" fill="none" stroke="#475569" stroke-width="2"/>
+
+          <!-- Mercury in U-tube: left level at y=175, right level at y=135 -->
+          <path d="M 145 175 L 145 190 A 25 25 0 0 0 170 215 L 285 215 A 25 25 0 0 0 310 190 L 310 135 L 298 135 L 298 190 A 13 13 0 0 1 285 203 L 170 203 A 13 13 0 0 1 157 190 L 157 175 Z" fill="#64748b"/>
+
+          <!-- Dashed level lines for h -->
+          <line x1="310" y1="135" x2="365" y2="135" stroke="#2f855a" stroke-width="1.3" stroke-dasharray="3,3"/>
+          <line x1="157" y1="175" x2="365" y2="175" stroke="#2f855a" stroke-width="1.3" stroke-dasharray="3,3"/>
+          <line x1="355" y1="135" x2="355" y2="175" stroke="#2f855a" stroke-width="1.8"/>
+          <text x="363" y="160" font-size="13" font-weight="bold" fill="#22543d">h = 15.0 cm (Hg)</text>
+        </svg>
+        <figcaption><strong>Hình 8.3:</strong> Lưu lượng kế Venturi đo tốc độ dòng chảy thông qua độ chênh lệch cột thủy ngân $h$ trong áp kế vi sai chữ U.</figcaption>
+      </figure>
+
+      <ol>
+        <li>Tính độ chênh lệch áp suất tĩnh $\Delta P = P_1 - P_2$ giữa phần ống chính và phần cổ thắt.</li>
+        <li>Tính tốc độ dòng chảy $v_1$ trong ống chính, tốc độ $v_2$ tại cổ thắt và lưu lượng thể tích $Q_V$ (theo $\text{m}^3/\text{s}$ và $\text{lít/giây}$).</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 8.3</summary>
+        <p><strong>1. Độ chênh áp suất $\Delta P = P_1 - P_2$:</strong></p>
+        <p>Xét cân bằng áp suất thủy tĩnh tại mức mặt phân cách thủy ngân thấp hơn (nhánh trái): $P_1 + \rho_{\text{nước}} g (y_0 + h) = P_2 + \rho_{\text{nước}} g y_0 + \rho_{\text{Hg}} g h$, suy ra:</p>
+        <div class="formula-inline-box">
+          $$\Delta P = P_1 - P_2 = (\rho_{\text{Hg}} - \rho_{\text{nước}})gh = (13\,600 - 1000)(9.80)(0.150) = 18\,522\text{ Pa}$$
+        </div>
+        <p><strong>2. Tốc độ dòng chảy $v_1, v_2$ và lưu lượng $Q_V$:</strong></p>
+        <ul>
+          <li>Từ phương trình liên tục: $A_1 v_1 = A_2 v_2 \implies v_2 = \left(\frac{d_1}{d_2}\right)^2 v_1 = \left(\frac{10.0}{5.0}\right)^2 v_1 = 4v_1$.</li>
+          <li>Thay vào phương trình Bernoulli nằm ngang: $P_1 - P_2 = \frac{1}{2}\rho_{\text{nước}}(v_2^2 - v_1^2) = \frac{1}{2}\rho_{\text{nước}}(16v_1^2 - v_1^2) = \frac{15}{2}\rho_{\text{nước}} v_1^2$:</li>
+        </ul>
+        <div class="formula-inline-box">
+          $$v_1 = \sqrt{\frac{2\Delta P}{15\rho_{\text{nước}}}} = \sqrt{\frac{2 \times 18\,522}{15 \times 1000}} = \sqrt{2.4696} \approx 1.57\text{ m/s}$$
+          $$v_2 = 4v_1 \approx 6.29\text{ m/s}$$
+          $$Q_V = A_1 v_1 = \frac{\pi (0.100)^2}{4}(1.5715) \approx 0.01234\text{ m}^3/\text{s} = 12.34\text{ lít/s}$$
+        </div>
+      </details>
+    </div>
+
+    <!-- BÀI 8.4 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 8.4: Tia Nước Thoát Ra Từ Bể Chứa (Định lý Torricelli)</span>
+        <span class="tag">Định lý Torricelli</span>
+      </div>
+      <p>Một bể chứa nước hình trụ thẳng đứng có tiết diện rất lớn đặt trên mặt đất nằm ngang, chứa nước tới độ cao $H = 3.20\text{ m}$. Người ta mở một lỗ thoát nhỏ ở thành bên của bể tại độ cao $y = 1.40\text{ m}$ tính từ mặt đất (tức cách mặt thoáng một đoạn $h = H - y = 1.80\text{ m}$, lấy $g = 9.80\text{ m/s}^2$).</p>
+      <ol>
+        <li>Tính tốc độ $v$ của tia nước ngay khi thoát ra khỏi lỗ theo phương nằm ngang.</li>
+        <li>Tính tầm xa ngang $R$ tính từ chân thành bể đến điểm tia nước chạm mặt đất.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 8.4</summary>
+        <p><strong>1. Tốc độ thoát $v$ tại lỗ:</strong></p>
+        <p>Theo Định lý Torricelli (với mặt thoáng rộng $v_{\text{thoáng}} \approx 0$ và cả mặt thoáng lẫn lỗ đều tiếp xúc khí quyển $P_{\text{atm}}$):</p>
+        <div class="formula-inline-box">
+          $$v = \sqrt{2gh} = \sqrt{2 \times 9.80 \times 1.80} = \sqrt{35.28} \approx 5.94\text{ m/s}$$
+        </div>
+        <p><strong>2. Tầm xa ngang $R$ trên mặt đất:</strong></p>
+        <ul>
+          <li>Thời gian rơi tự do theo phương thẳng đứng từ độ cao $y = 1.40\text{ m}$: $t = \sqrt{\frac{2y}{g}} = \sqrt{\frac{2 \times 1.40}{9.80}} \approx 0.5345\text{ s}$.</li>
+          <li>Tầm xa ngang: $R = v t = \sqrt{2gh}\sqrt{\frac{2y}{g}} = 2\sqrt{hy} = 2\sqrt{1.80 \times 1.40} = 2\sqrt{2.52} \approx 3.17\text{ m}$.</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <!-- PHẦN C -->
+  <section id="phan-c">
+    <h2>Phần C: Bài tập Nâng cao &amp; Tích hợp Thủy động lực học</h2>
+
+    <!-- BÀI 8.5 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 8.5: Ống Xiphông (Siphon) Hút Nước Qua Thành Bể</span>
+        <span class="tag tag-adv">Nâng cao • Bernoulli &amp; Giới hạn Áp suất Âm</span>
+      </div>
+      <p>Dùng một ống xiphông có tiết diện đều để hút nước ($\rho = 1000\text{ kg/m}^3$) từ một bể lớn có mặt thoáng $A$ ổn định, vượt qua đỉnh ống $B$ cao hơn mặt thoáng $A$ một đoạn $h_1 = 2.0\text{ m}$ và xả ra ngoài khí quyển tại đầu $C$ thấp hơn mặt thoáng $A$ một đoạn $h_2 = 5.0\text{ m}$. Biết áp suất khí quyển là $P_{\text{atm}} = 1.013 \times 10^5\text{ Pa}$ và $g = 9.80\text{ m/s}^2$.</p>
+      <ol>
+        <li>Tính tốc độ nước chảy ra tại đầu xả $C$ và tốc độ nước chảy qua đỉnh $B$ của ống xiphông.</li>
+        <li>Tính áp suất tuyệt đối $P_B$ của nước tại đỉnh cao nhất $B$ của ống xiphông.</li>
+        <li>Về mặt lý thuyết, chiều cao cực đại $h_{1,\max}$ của đỉnh $B$ so với mặt thoáng $A$ là bao nhiêu để cột nước trong ống không bị đứt đoạn (giả sử nước bắt đầu sôi hóa hơi khi $P_B$ giảm xuống tới áp suất hơi bão hòa $P_{\text{bh}} \approx 2.3 \times 10^3\text{ Pa}$ ở $20^\circ\text{C}$)?</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 8.5</summary>
+        <p><strong>1. Tốc độ dòng chảy tại đầu xả $C$ và đỉnh $B$:</strong></p>
+        <p>Áp dụng phương trình Bernoulli giữa mặt thoáng $A$ ($v_A \approx 0, P_A = P_{\text{atm}}, y_A = 0$) và đầu xả $C$ ($P_C = P_{\text{atm}}, y_C = -h_2$):</p>
+        <div class="formula-inline-box">
+          $$P_{\text{atm}} + 0 + 0 = P_{\text{atm}} + \frac{1}{2}\rho v_C^2 - \rho g h_2 \implies v_C = \sqrt{2g h_2} = \sqrt{2 \times 9.80 \times 5.0} = \sqrt{98} \approx 9.90\text{ m/s}$$
+        </div>
+        <p>Vì ống có tiết diện đều ($A_B = A_C$), theo phương trình liên tục thì tốc độ tại đỉnh $B$ bằng tốc độ tại $C$: $v_B = v_C \approx 9.90\text{ m/s}$.</p>
+        <p><strong>2. Áp suất tuyệt đối $P_B$ tại đỉnh $B$ ($y_B = +h_1$):</strong></p>
+        <p>Áp dụng phương trình Bernoulli giữa $A$ và $B$ (lưu ý $\frac{1}{2}\rho v_B^2 = \rho g h_2$):</p>
+        <div class="formula-inline-box">
+          $$P_{\text{atm}} = P_B + \frac{1}{2}\rho v_B^2 + \rho g h_1 = P_B + \rho g (h_1 + h_2)$$
+          $$P_B = P_{\text{atm}} - \rho g (h_1 + h_2) = 1.013 \times 10^5 - (1000)(9.80)(2.0 + 5.0) = 101\,300 - 68\,600 = 32\,700\text{ Pa} \approx 32.7\text{ kPa}$$
+        </div>
+        <p><strong>3. Chiều cao cực đại $h_{1,\max}$ của đỉnh $B$ để không bị hóa hơi:</strong></p>
+        <p>Điều kiện $P_B \ge P_{\text{bh}}$ cho ta:</p>
+        <div class="formula-inline-box">
+          $$P_{\text{atm}} - \rho g (h_{1,\max} + h_2) = P_{\text{bh}} \implies h_{1,\max} = \frac{P_{\text{atm}} - P_{\text{bh}}}{\rho g} - h_2$$
+          $$h_{1,\max} = \frac{101\,300 - 2\,300}{1000 \times 9.80} - 5.0 = 10.10 - 5.0 = 5.10\text{ m}$$
+        </div>
+      </details>
+    </div>
+
+    <!-- BÀI 8.6 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 8.6: Khối Gỗ Nổi Giữa Hai Lớp Chất Lỏng Không Trộn Lẫn</span>
+        <span class="tag tag-adv">Nâng cao • Thủy tĩnh học Nhiều Lớp</span>
+      </div>
+      <p>Một khối lập phương đồng chất cạnh $a = 0.20\text{ m}$, khối lượng riêng $\rho_{\text{gỗ}} = 820\text{ kg/m}^3$ được thả vào một bình chứa hai chất lỏng không trộn lẫn: lớp nước ở phía dưới ($\rho_1 = 1000\text{ kg/m}^3$) và lớp dầu nổi ở phía trên ($\rho_2 = 750\text{ kg/m}^3$). Khi khối gỗ nằm cân bằng thẳng đứng, toàn bộ khối gỗ nằm ngập trong hai lớp chất lỏng (mặt trên khối gỗ nằm dưới mặt thoáng dầu, mặt dưới nằm trong lớp nước).</p>
+      <ol>
+        <li>Tính chiều cao $h_1$ của phần khối gỗ ngập trong lớp nước phía dưới và chiều cao $h_2 = a - h_1$ ngập trong lớp dầu phía trên.</li>
+        <li>Tính áp lực của lớp nước tác dụng lên mặt đáy của khối gỗ nếu mặt thoáng của lớp dầu ở cách mặt đáy khối gỗ một khoảng tổng cộng là $H = 0.35\text{ m}$ (lấy $P_{\text{atm}} = 1.013 \times 10^5\text{ Pa}$ và $g = 9.80\text{ m/s}^2$).</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 8.6</summary>
+        <p><strong>1. Chiều cao $h_1$ trong nước và $h_2$ trong dầu:</strong></p>
+        <p>Tổng lực đẩy Archimedes của nước và dầu cân bằng trọng lượng khối gỗ ($\rho_{\text{gỗ}} a^3 g = \rho_1 a^2 h_1 g + \rho_2 a^2 h_2 g$). Chia hai vế cho $a^2 g$ và thay $h_2 = a - h_1$:</p>
+        <div class="formula-inline-box">
+          $$\rho_{\text{gỗ}} a = \rho_1 h_1 + \rho_2 (a - h_1) \implies (\rho_1 - \rho_2)h_1 = (\rho_{\text{gỗ}} - \rho_2)a$$
+          $$h_1 = \left(\frac{\rho_{\text{gỗ}} - \rho_2}{\rho_1 - \rho_2}\right)a = \left(\frac{820 - 750}{1000 - 750}\right)(0.20) = \frac{70}{250}(0.20) = 0.056\text{ m} = 5.6\text{ cm}$$
+          $$h_2 = a - h_1 = 0.20 - 0.056 = 0.144\text{ m} = 14.4\text{ cm}$$
+        </div>
+        <p><strong>2. Áp lực tuyệt đối lên mặt đáy khối gỗ:</strong></p>
+        <ul>
+          <li>Độ dày lớp dầu phía trên mặt phân cách nước – dầu là $H_{\text{dầu}} = H - h_1 = 0.35 - 0.056 = 0.294\text{ m}$.</li>
+          <li>Áp suất tuyệt đối tại mặt đáy khối gỗ:
+          $$P_{\text{đáy}} = P_{\text{atm}} + \rho_2 g H_{\text{dầu}} + \rho_1 g h_1 = 1.013 \times 10^5 + (750)(9.80)(0.294) + (1000)(9.80)(0.056)$$
+          $$P_{\text{đáy}} = 101\,300 + 2160.9 + 548.8 = 104\,009.7\text{ Pa} \approx 104.0\text{ kPa}$$</li>
+          <li>Áp lực lên mặt đáy diện tích $A = a^2 = 0.040\text{ m}^2$: $F_{\text{đáy}} = P_{\text{đáy}} a^2 = 104\,009.7 \times 0.040 \approx 4160.4\text{ N}$.</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Phần I, Chương 08 (Bài tập &amp; Lời giải)
+</footer>
+
+</body>
+</html>

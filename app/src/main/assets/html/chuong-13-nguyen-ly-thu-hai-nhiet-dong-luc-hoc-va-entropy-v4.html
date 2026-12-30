@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Chương 13: Nguyên lý Thứ hai Nhiệt động lực học &amp; Entropy | Giáo trình Vật lý Đại cương 36 Chương</title>
+ <script>
+ window.MathJax = {
+ tex: {
+ inlineMath: [['$', '$'], ['\\(', '\\)']],
+ displayMath: [['$$', '$$'], ['\\[', '\\]']],
+ processEscapes: true
+ },
+ options: {
+ skipHtmlClass: 'tex2jax_ignore',
+ processHtmlClass: 'tex2jax_process'
+ }
+ };
+ </script>
+ <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+ <style>
+ :root {
+ --primary: #1a365d;
+ --secondary: #2b6cb0;
+ --accent: #dd6b20;
+ --bg: #f8fafc;
+ --card-bg: #ffffff;
+ --text: #1e293b;
+ --muted: #475569;
+ --border: #cbd5e1;
+ --box-info: #ebf8ff;
+ --box-warn: #fffaf0;
+ --box-proof: #f0fdf4;
+ --box-deep: #faf5ff;
+ --box-example: #fffbeb;
+ --box-discover: #ecfeff;
+ }
+ * { box-sizing: border-box; }
+ body {
+ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+ line-height: 1.72;
+ color: var(--text);
+ background-color: var(--bg);
+ margin: 0;
+ padding: 0;
+ }
+ header {
+ background: linear-gradient(135deg, #1e3a8a, #2b6cb0);
+ color: #fff;
+ padding: 2.2rem 1.5rem;
+ border-bottom: 4px solid var(--accent);
+ }
+ .container {
+ max-width: 920px;
+ margin: 0 auto;
+ padding: 1.2rem 1.2rem 3rem;
+ }
+ header .container { padding: 0; }
+ .badge {
+ display: inline-block;
+ background: rgba(255,255,255,0.18);
+ padding: 0.25rem 0.75rem;
+ border-radius: 999px;
+ font-size: 0.85rem;
+ font-weight: 600;
+ letter-spacing: 0.03em;
+ margin-bottom: 0.6rem;
+ }
+ h1 {
+ margin: 0.2rem 0 0.6rem;
+ font-size: 1.92rem;
+ line-height: 1.3;
+ }
+ .subtitle {
+ margin: 0;
+ font-size: 1.02rem;
+ opacity: 0.92;
+ }
+ nav.toc {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 10px;
+ padding: 1.1rem 1.4rem;
+ margin: 1.4rem 0 2rem;
+ box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+ }
+ nav.toc h2 {
+ margin: 0 0 0.6rem;
+ font-size: 1.08rem;
+ color: var(--primary);
+ border: none;
+ padding: 0;
+ }
+ nav.toc ul {
+ margin: 0;
+ padding-left: 1.2rem;
+ columns: 2;
+ column-gap: 2rem;
+ }
+ nav.toc li { margin-bottom: 0.35rem; }
+ nav.toc a {
+ color: var(--secondary);
+ text-decoration: none;
+ font-weight: 500;
+ }
+ nav.toc a:hover { text-decoration: underline; }
+ section {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 12px;
+ padding: 1.6rem 1.8rem;
+ margin-bottom: 1.6rem;
+ box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+ }
+ h2 {
+ color: var(--primary);
+ font-size: 1.42rem;
+ margin-top: 0;
+ padding-bottom: 0.45rem;
+ border-bottom: 2px solid #e2e8f0;
+ }
+ h3 {
+ color: var(--secondary);
+ font-size: 1.16rem;
+ margin-top: 1.4rem;
+ margin-bottom: 0.5rem;
+ }
+ .formula-block {
+ background: #f1f5f9;
+ border-left: 4px solid var(--secondary);
+ padding: 0.85rem 1.1rem;
+ margin: 1rem 0;
+ border-radius: 0 8px 8px 0;
+ overflow-x: auto;
+ }
+ .callout {
+ padding: 1rem 1.2rem;
+ border-radius: 8px;
+ margin: 1.1rem 0;
+ border-left: 4px solid;
+ }
+ .callout-info { background: var(--box-info); border-color: #3182ce; }
+ .callout-warn { background: var(--box-warn); border-color: var(--accent); }
+ .callout-proof { background: var(--box-proof); border-color: #2f855a; }
+ .callout-deep { background: var(--box-deep); border-color: #805ad5; }
+ .callout-example { background: var(--box-example); border-color: #d69e0e; }
+ .callout-discover { background: var(--box-discover); border-color: #0891b2; }
+ .callout-title {
+ font-weight: 700;
+ margin-bottom: 0.35rem;
+ display: block;
+ color: var(--primary);
+ }
+ .callout-deep .callout-title { color: #553c9a; }
+ .callout-example .callout-title { color: #744210; }
+ .callout-discover .callout-title { color: #0e7490; }
+ .callout ol, .callout ul { margin: 0.4rem 0; padding-left: 1.3rem; }
+ .callout li { margin-bottom: 0.3rem; }
+ .callout p { margin: 0.5rem 0; }
+ .callout .formula-block { background: rgba(255,255,255,0.75); }
+ table {
+ width: 100%;
+ border-collapse: collapse;
+ margin: 1.1rem 0;
+ font-size: 0.95rem;
+ }
+ th, td {
+ border: 1px solid var(--border);
+ padding: 0.65rem 0.8rem;
+ text-align: left;
+ vertical-align: top;
+ }
+ th {
+ background: #edf2f7;
+ color: var(--primary);
+ font-weight: 700;
+ }
+ tr:nth-child(even) td { background: #f8fafc; }
+ figure {
+ margin: 1.4rem 0;
+ padding: 1rem;
+ background: #f8fafc;
+ border: 1px solid var(--border);
+ border-radius: 10px;
+ text-align: center;
+ }
+ figure.widget {
+ background: #f0f9ff;
+ border-color: #7dd3fc;
+ }
+ figcaption {
+ margin-top: 0.7rem;
+ font-size: 0.92rem;
+ color: var(--muted);
+ text-align: left;
+ }
+ .controls {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 0.6rem 1.3rem;
+ justify-content: center;
+ align-items: center;
+ margin: 0.8rem 0 0.4rem;
+ font-size: 0.92rem;
+ }
+ .controls label {
+ display: flex;
+ align-items: center;
+ gap: 0.4rem;
+ font-weight: 600;
+ color: var(--primary);
+ }
+ .controls input[type=range] { width: 150px; accent-color: #2b6cb0; }
+ .controls select { padding: 0.22rem 0.4rem; border: 1px solid var(--border); border-radius: 6px; background: #fff; }
+ .btn {
+ padding: 0.35rem 0.9rem;
+ border: 1px solid #2b6cb0;
+ background: #2b6cb0;
+ color: #fff;
+ border-radius: 6px;
+ cursor: pointer;
+ font-size: 0.92rem;
+ }
+ .btn:hover { background: #1e4e8c; }
+ .readout {
+ background: #fff;
+ border: 1px solid #bae6fd;
+ border-radius: 8px;
+ padding: 0.55rem 0.85rem;
+ margin: 0.45rem auto 0;
+ font-size: 0.93rem;
+ text-align: left;
+ line-height: 1.6;
+ }
+ canvas, svg {
+ max-width: 100%;
+ height: auto;
+ display: block;
+ margin: 0 auto;
+ }
+ footer {
+ text-align: center;
+ color: var(--muted);
+ font-size: 0.9rem;
+ padding: 1.5rem 1rem;
+ border-top: 1px solid var(--border);
+ margin-top: 2rem;
+ }
+ @media print {
+ body { background: #fff; }
+ section, figure, .callout, table { break-inside: avoid; box-shadow: none; }
+ .controls { display: none; }
+ }
+ @media (max-width: 680px) {
+ nav.toc ul { columns: 1; }
+ section { padding: 1.2rem 1.1rem; }
+ h1 { font-size: 1.55rem; }
+ }
+ </style>
+</head>
+<body class="tex2jax_process">
+
+<header>
+ <div class="container">
+ <span class="badge">PHẦN II: DAO ĐỘNG, SÓNG &amp; NHIỆT HỌC • CHƯƠNG 13</span>
+ <h1>Chương 13: Nguyên lý Thứ hai Nhiệt động lực học &amp; Entropy</h1>
+ <p class="subtitle">Chiều tự diễn biến của các quá trình nhiệt; phát biểu Kelvin – Planck và Clausius của Nguyên lý Thứ hai; động cơ nhiệt, máy lạnh và bơm nhiệt; chu trình Carnot và định lý Carnot; entropy, quá trình thuận nghịch – bất thuận nghịch và diễn giải thống kê Boltzmann.</p>
+ </div>
+</header>
+
+<div class="container">
+
+ <nav class="toc">
+ <h2>Mục lục nội dung Chương 13</h2>
+ <ul>
+ <li><a href="#sec1">1. Chiều Tự diễn biến &amp; Phát biểu Nguyên lý Thứ hai</a></li>
+ <li><a href="#sec2">2. Động cơ Nhiệt &amp; Hiệu suất Nhiệt</a></li>
+ <li><a href="#sec3">3. Máy lạnh, Bơm nhiệt &amp; Hệ số Hiệu quả (COP)</a></li>
+ <li><a href="#sec4">4. Chu trình Carnot &amp; Định lý Carnot</a></li>
+ <li><a href="#sec5">5. Entropy &amp; Nguyên lý Tăng Entropy</a></li>
+ <li><a href="#sec6">6. Diễn giải Vi mô của Entropy (Boltzmann)</a></li>
+ </ul>
+ </nav>
+
+ <!-- MỤC 1 -->
+ <section id="sec1">
+ <h2>1. Chiều Tự diễn biến &amp; Phát biểu Nguyên lý Thứ hai</h2>
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: vì sao cốc cà phê nóng luôn nguội dần về nhiệt độ phòng chứ không bao giờ tự hút nhiệt từ không khí để sôi lại?</span>
+ <p>Năng lượng toàn phần vẫn được bảo toàn ở cả hai chiều, nên <strong>Nguyên lý Thứ nhất (First Law)</strong> không cấm chiều ngược lại. Thực tế lại đặt ra "mũi tên thời gian" nhiệt động lực học: mọi quá trình tự nhiên đều có chiều ưu tiên, buộc ta bổ sung <strong>Nguyên lý Thứ hai (Second Law of Thermodynamics)</strong>.</p>
+ </div>
+ <ul>
+ <li><strong>Phát biểu Kelvin – Planck:</strong> Không thể chế tạo một động cơ nhiệt hoạt động theo chu trình khép kín mà tác dụng duy nhất là hấp thụ nhiệt lượng từ một nguồn nhiệt đơn nhất và chuyển hóa toàn bộ thành công cơ học (luôn phải nhả một phần nhiệt lượng $|Q_C| > 0$ cho nguồn lạnh).</li>
+ <li><strong>Phát biểu Clausius:</strong> Không thể thực hiện một quá trình mà kết quả duy nhất là truyền nhiệt lượng từ vật có nhiệt độ thấp sang vật có nhiệt độ cao (muốn truyền ngược chiều tự nhiên thì cần tiêu tốn công hoặc tác động bên ngoài).</li>
+ </ul>
+ <p>Hai phát biểu Kelvin – Planck và Clausius tương đương nhau về mặt vật lý: nếu vi phạm một phát biểu thì có thể ghép thiết bị để vi phạm phát biểu kia.</p>
+ </section>
+
+ <!-- MỤC 2 -->
+ <section id="sec2">
+ <h2>2. Động cơ Nhiệt &amp; Hiệu suất Nhiệt</h2>
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: vì sao nhà máy nhiệt điện luôn cần tháp giải nhiệt khổng lồ?</span>
+ <p>Dù tối ưu hóa buồng đốt đến đâu, chu trình kín vẫn phải thải bớt nhiệt ra môi trường để đưa chất tác nhân quay lại trạng thái ban đầu.</p>
+ </div>
+ <p><strong>Động cơ nhiệt (heat engine)</strong> hoạt động tuần hoàn, nhận nhiệt $Q_H > 0$ từ <em>nguồn nóng</em> ($T_H$), sinh công ròng $W_{\text{eng}} > 0$ và nhả nhiệt $|Q_C|$ cho <em>nguồn lạnh</em> ($T_C < T_H$). Từ Nguyên lý Thứ nhất cho chu trình ($\Delta U_{\text{int}} = 0$), <strong>hiệu suất nhiệt (thermal efficiency, $\eta$)</strong> là:</p>
+ <div class="formula-block">
+ $$W_{\text{eng}} = Q_H - |Q_C|, \qquad \eta = \frac{W_{\text{eng}}}{Q_H} = 1 - \frac{|Q_C|}{Q_H}$$
+ </div>
+ <p>Vì $|Q_C| > 0$ theo phát biểu Kelvin – Planck, luôn có $\eta < 1$ (tức $\eta < 100\%$).</p>
+
+ <figure>
+ <svg viewBox="0 0 660 215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ dòng năng lượng của động cơ nhiệt và máy lạnh/bơm nhiệt">
+ <!-- Panel 1: Heat Engine -->
+ <rect x="16" y="10" width="302" height="195" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+ <text x="167" y="30" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a365d">Động cơ nhiệt (Heat Engine)</text>
+ <!-- Hot reservoir -->
+ <rect x="72" y="42" width="190" height="32" rx="5" fill="#fee2e2" stroke="#c53030" stroke-width="1.8"/>
+ <text x="167" y="62" text-anchor="middle" font-size="12" font-weight="bold" fill="#9b2c2c">Nguồn nóng (T_H)</text>
+ <!-- Arrow Q_H down -->
+ <line x1="167" y1="74" x2="167" y2="100" stroke="#c53030" stroke-width="3"/>
+ <polygon points="161,96 173,96 167,106" fill="#c53030"/>
+ <text x="148" y="92" font-size="11.5" font-weight="bold" fill="#9b2c2c" text-anchor="end">Q_H</text>
+ <!-- Engine circle -->
+ <circle cx="167" cy="124" r="22" fill="#ebf8ff" stroke="#2b6cb0" stroke-width="2.2"/>
+ <text x="167" y="128" text-anchor="middle" font-size="11" font-weight="bold" fill="#1a365d">ĐC</text>
+ <!-- Arrow W_eng out right -->
+ <line x1="189" y1="124" x2="255" y2="124" stroke="#dd6b20" stroke-width="3"/>
+ <polygon points="251,118 251,130 262,124" fill="#dd6b20"/>
+ <text x="266" y="128" font-size="11.5" font-weight="bold" fill="#c05621">W_eng</text>
+ <!-- Arrow Q_C down -->
+ <line x1="167" y1="146" x2="167" y2="164" stroke="#2b6cb0" stroke-width="2.4"/>
+ <polygon points="161,160 173,160 167,170" fill="#2b6cb0"/>
+ <text x="148" y="161" font-size="11.5" font-weight="bold" fill="#1e3a8a" text-anchor="end">|Q_C|</text>
+ <!-- Cold reservoir -->
+ <rect x="72" y="170" width="190" height="28" rx="5" fill="#e0f2fe" stroke="#2b6cb0" stroke-width="1.8"/>
+ <text x="167" y="188" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">Nguồn lạnh (T_C)</text>
+
+ <!-- Panel 2: Refrigerator / Heat Pump -->
+ <rect x="342" y="10" width="302" height="195" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+ <text x="493" y="30" text-anchor="middle" font-size="13" font-weight="bold" fill="#1a365d">Máy lạnh / Bơm nhiệt</text>
+ <!-- Hot reservoir -->
+ <rect x="398" y="42" width="190" height="32" rx="5" fill="#fee2e2" stroke="#c53030" stroke-width="1.8"/>
+ <text x="493" y="62" text-anchor="middle" font-size="12" font-weight="bold" fill="#9b2c2c">Nguồn nóng (T_H)</text>
+ <!-- Arrow Q_H up -->
+ <line x1="493" y1="102" x2="493" y2="80" stroke="#c53030" stroke-width="3"/>
+ <polygon points="487,84 499,84 493,74" fill="#c53030"/>
+ <text x="474" y="92" font-size="11.5" font-weight="bold" fill="#9b2c2c" text-anchor="end">|Q_H|</text>
+ <!-- Compressor circle -->
+ <circle cx="493" cy="124" r="22" fill="#f0fdf4" stroke="#2f855a" stroke-width="2.2"/>
+ <text x="493" y="128" text-anchor="middle" font-size="11" font-weight="bold" fill="#22543d">ML</text>
+ <!-- Arrow W_in in from right -->
+ <line x1="585" y1="124" x2="522" y2="124" stroke="#dd6b20" stroke-width="3"/>
+ <polygon points="526,118 526,130 515,124" fill="#dd6b20"/>
+ <text x="589" y="128" font-size="11.5" font-weight="bold" fill="#c05621">W_in</text>
+ <!-- Arrow Q_C up -->
+ <line x1="493" y1="170" x2="493" y2="152" stroke="#2b6cb0" stroke-width="2.4"/>
+ <polygon points="487,156 499,156 493,146" fill="#2b6cb0"/>
+ <text x="474" y="161" font-size="11.5" font-weight="bold" fill="#1e3a8a" text-anchor="end">|Q_C|</text>
+ <!-- Cold reservoir -->
+ <rect x="398" y="170" width="190" height="28" rx="5" fill="#e0f2fe" stroke="#2b6cb0" stroke-width="1.8"/>
+ <text x="493" y="188" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">Nguồn lạnh (T_C)</text>
+ </svg>
+ <figcaption><strong>Hình 13.1:</strong> Sơ đồ dòng năng lượng đối chiếu động cơ nhiệt (trái) và máy lạnh/bơm nhiệt (phải). <em>Đang thấy gì:</em> chiều mũi tên nhiệt lượng $Q_H, Q_C$ và công $W_{\text{eng}}, W_{\text{in}}$ giữa hai nguồn $T_H > T_C$. <em>Hãy thử:</em> so sánh định luật bảo toàn năng lượng tại hai vòng tròn. <em>Rút ra điều gì:</em> ở động cơ nhiệt luôn phải có $|Q_C| > 0$ (Kelvin–Planck), còn ở máy lạnh luôn phải có $W_{\text{in}} > 0$ (Clausius).</figcaption>
+ </figure>
+ </section>
+
+ <!-- MỤC 3 -->
+ <section id="sec3">
+ <h2>3. Máy lạnh, Bơm nhiệt &amp; Hệ số Hiệu quả (COP)</h2>
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: điều hòa không khí và máy sưởi bơm nhiệt có chung nguyên lý không?</span>
+ <p>Cả hai đều dùng công đầu vào $W_{\text{in}} > 0$ để bơm nhiệt ngược chiều $\Delta T$ tự nhiên; khác biệt nằm ở phía nào là đối tượng phục vụ chính.</p>
+ </div>
+ <p><strong>Máy lạnh (refrigerator)</strong> và <strong>bơm nhiệt (heat pump)</strong> nhận công $W_{\text{in}} > 0$, hút nhiệt $|Q_C|$ từ nguồn lạnh ($T_C$) và xả nhiệt $|Q_H| = |Q_C| + W_{\text{in}}$ ra nguồn nóng ($T_H$):</p>
+ <ul>
+ <li><strong>Hệ số hiệu quả máy lạnh (coefficient of performance, $\text{COP}_{\text{lạnh}}$):</strong>
+ $$\text{COP}_{\text{lạnh}} = \frac{|Q_C|}{W_{\text{in}}} = \frac{|Q_C|}{|Q_H| - |Q_C|}$$</li>
+ <li><strong>Hệ số hiệu quả bơm nhiệt ($\text{COP}_{\text{sưởi}}$):</strong>
+ $$\text{COP}_{\text{sưởi}} = \frac{|Q_H|}{W_{\text{in}}} = \frac{|Q_H|}{|Q_H| - |Q_C|} = \text{COP}_{\text{lạnh}} + 1$$</li>
+ </ul>
+ </section>
+
+ <!-- MỤC 4 -->
+ <section id="sec4">
+ <h2>4. Chu trình Carnot &amp; Định lý Carnot</h2>
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: giới hạn hiệu suất tối đa của một động cơ nhiệt phụ thuộc vào nhiên liệu hay chỉ phụ thuộc nhiệt độ?</span>
+ <p>Định lý Carnot chứng minh rằng với hai nguồn nhiệt cố định $T_H, T_C$, mọi động cơ thuận nghịch đều có cùng hiệu suất cực đại, độc lập với bản chất chất tác nhân.</p>
+ </div>
+ <p><strong>Chu trình Carnot (Carnot cycle)</strong> gồm bốn quá trình thuận nghịch liên tiếp: (1) giãn nở đẳng nhiệt ở $T_H$, (2) giãn nở đoạn nhiệt từ $T_H$ xuống $T_C$, (3) nén đẳng nhiệt ở $T_C$, và (4) nén đoạn nhiệt từ $T_C$ lên $T_H$.</p>
+
+ <figure class="widget" id="w13">
+ <div class="controls">
+ <label>Nhiệt độ nguồn nóng $T_H$ = <output id="w13THo">600</output> K <input type="range" id="w13TH" min="400" max="1000" step="20" value="600"></label>
+ <label>Nhiệt độ nguồn lạnh $T_C$ = <output id="w13TCo">300</output> K <input type="range" id="w13TC" min="150" max="380" step="10" value="300"></label>
+ </div>
+ <canvas id="carnotCanvas" width="660" height="225" aria-label="Giản đồ P-V tương tác chu trình Carnot thuận nghịch"></canvas>
+ <div class="readout" id="w13out"></div>
+ <figcaption><strong>Hình 13.2 (tương tác):</strong> Chu trình Carnot thuận nghịch trên giản đồ $P\text{–}V$. <em>Đang thấy gì:</em> vòng kín gồm hai cung đẳng nhiệt ($T_H$ đỏ, $T_C$ xanh lá) nối bởi hai cung đoạn nhiệt (xanh dương); phần tô nhạt biểu diễn công ròng $W_{\text{eng}}$. <em>Hãy thử:</em> tăng $T_H$ hoặc giảm $T_C$ và quan sát $\eta_{\text{Carnot}}$. <em>Rút ra điều gì:</em> hiệu suất cực đại chỉ tiến tới $1$ khi $T_C \to 0\text{ K}$ (không đạt được).</figcaption>
+ </figure>
+
+ <div class="callout callout-info">
+ <span class="callout-title">Định lý Carnot &amp; Giới hạn hiệu quả thuận nghịch</span>
+ Không động cơ nhiệt nào hoạt động giữa $T_H$ và $T_C$ vượt quá hiệu suất Carnot (tính theo Kelvin):
+ $$\eta_{\text{Carnot}} = 1 - \frac{T_C}{T_H} = \frac{T_H - T_C}{T_H}$$
+ Tương ứng, máy lạnh Carnot thuận nghịch có $\text{COP}_{\text{lạnh, max}} = \dfrac{T_C}{T_H - T_C}$.
+ </div>
+
+ <div class="callout callout-example">
+ <span class="callout-title">Ví dụ minh họa: hiệu suất Carnot và COP cực đại</span>
+ <p><strong>Giả thiết:</strong> Hệ thuận nghịch hoạt động giữa nguồn nóng $T_H = 600\text{ K}$ và nguồn lạnh $T_C = 300\text{ K}$.</p>
+ <ol>
+ <li><strong>Động cơ Carnot:</strong> $\eta_{\text{Carnot}} = 1 - \frac{300}{600} = 0.50$ ($50\%$).</li>
+ <li><strong>Máy lạnh &amp; bơm nhiệt Carnot:</strong> $\text{COP}_{\text{lạnh,max}} = \frac{300}{600-300} = 1.00$; $\text{COP}_{\text{sưởi,max}} = 1.00 + 1 = 2.00$.</li>
+ </ol>
+ <p><strong>Nhận xét:</strong> Mọi giá trị đều không thứ nguyên; muốn tăng $\eta_{\text{Carnot}}$, cần tăng $T_H$ hoặc giảm $T_C$ theo thang Kelvin.</p>
+ </div>
+ </section>
+
+ <!-- MỤC 5 -->
+ <section id="sec5">
+ <h2>5. Entropy &amp; Nguyên lý Tăng Entropy</h2>
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: vì sao ta có thể đo sự thay đổi của một đại lượng giữa hai trạng thái cân bằng bằng cách "tưởng tượng" một đường đi thuận nghịch?</span>
+ <p>Vì <strong>entropy ($S$, đơn vị $\text{J/K}$)</strong> là hàm trạng thái, nên $\Delta S$ giữa hai trạng thái cân bằng $i$ và $f$ không phụ thuộc quá trình thực tế — ta được phép tính qua bất kỳ quá trình thuận nghịch nào nối $i$ với $f$.</p>
+ </div>
+ <div class="formula-block">
+ $$\Delta S = S_f - S_i = \int_i^f \frac{dQ_{\text{rev}}}{T}$$
+ </div>
+ <p>Với quá trình đẳng nhiệt ở $T$, $\Delta S = Q_{\text{rev}}/T$. <strong>Nguyên lý Tăng Entropy (principle of entropy increase)</strong> cho hệ cô lập phát biểu:</p>
+ <div class="formula-block">
+ $$\Delta S_{\text{cô lập}} \ge 0 \qquad (\text{dấu } = \text{ thuận nghịch; dấu } > \text{ bất thuận nghịch})$$
+ </div>
+
+ <figure>
+ <svg viewBox="0 0 660 195" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Giản đồ T-S của chu trình Carnot thuận nghịch">
+ <!-- Axes -->
+ <line x1="90" y1="162" x2="570" y2="162" stroke="#1e293b" stroke-width="2"/>
+ <line x1="90" y1="162" x2="90" y2="24" stroke="#1e293b" stroke-width="2"/>
+ <text x="530" y="182" font-size="12.5" font-weight="bold" fill="#1a365d">Entropy S</text>
+ <text x="20" y="34" font-size="12.5" font-weight="bold" fill="#1a365d">T (K)</text>
+ <!-- Shaded area W_net -->
+ <rect x="190" y="52" width="240" height="58" fill="rgba(43,108,176,0.18)" stroke="none"/>
+ <!-- Rectangle outline -->
+ <line x1="190" y1="52" x2="430" y2="52" stroke="#c53030" stroke-width="3"/>
+ <line x1="430" y1="52" x2="430" y2="110" stroke="#2b6cb0" stroke-width="2.6"/>
+ <line x1="430" y1="110" x2="190" y2="110" stroke="#2f855a" stroke-width="3"/>
+ <line x1="190" y1="110" x2="190" y2="52" stroke="#2b6cb0" stroke-width="2.6"/>
+ <!-- Reference dashed lines -->
+ <line x1="90" y1="52" x2="190" y2="52" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4,3"/>
+ <line x1="90" y1="110" x2="190" y2="110" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4,3"/>
+ <line x1="190" y1="110" x2="190" y2="162" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4,3"/>
+ <line x1="430" y1="110" x2="430" y2="162" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4,3"/>
+ <!-- Labels -->
+ <text x="64" y="56" font-size="12" font-weight="bold" fill="#9b2c2c">T_H</text>
+ <text x="64" y="114" font-size="12" font-weight="bold" fill="#22543d">T_C</text>
+ <text x="184" y="178" font-size="11.5" fill="#334155">S₁</text>
+ <text x="424" y="178" font-size="11.5" fill="#334155">S₂</text>
+ <text x="310" y="45" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#9b2c2c">1 → 2: nhận Q_H = T_H ΔS</text>
+ <text x="310" y="85" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a365d">W_net = (T_H − T_C) ΔS</text>
+ <text x="310" y="128" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#22543d">3 → 4: nhả |Q_C| = T_C ΔS</text>
+ </svg>
+ <figcaption><strong>Hình 13.3:</strong> Chu trình Carnot trên giản đồ $T\text{–}S$. <em>Đang thấy gì:</em> hai đường đẳng nhiệt nằm ngang ($T_H, T_C$) và hai đường đoạn nhiệt thuận nghịch (đẳng entropy) thẳng đứng ($S_1, S_2$). <em>Hãy thử:</em> so sánh diện tích hình chữ nhật $W_{\text{net}}$ với toàn bộ diện tích dưới đường $T_H$ ($Q_H$). <em>Rút ra điều gì:</em> tỉ số hai diện tích cho ngay $\eta_{\text{Carnot}} = 1 - T_C/T_H$.</figcaption>
+ </figure>
+
+ <div class="callout callout-warn">
+ <span class="callout-title">Lưu ý quan trọng: entropy của hệ con vẫn có thể giảm</span>
+ Khi nước đóng băng trong tủ lạnh, $\Delta S_{\text{nước}} < 0$; điều đó không vi phạm Nguyên lý Thứ hai vì môi trường (phòng và lưới điện) nhận nhiệt và công nên $\Delta S_{\text{tổng}} = \Delta S_{\text{nước}} + \Delta S_{\text{môi trường}} > 0$.
+ </div>
+ </section>
+
+ <!-- MỤC 6 -->
+ <section id="sec6">
+ <h2>6. Diễn giải Vi mô của Entropy (Boltzmann)</h2>
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: vì sao mở van bình khí chân không thì khí luôn lan đầy bình mà không bao giờ tự dồn lại một góc?</span>
+ <p>Không phải do lực bí ẩn nào đẩy khí, mà vì số cách sắp xếp vi mô tương ứng với trạng thái phân bố đều lớn hơn trạng thái dồn một góc hàng tỷ tỷ lần.</p>
+ </div>
+ <p>Gọi $\Omega$ là số <strong>vi trạng thái (microstates)</strong> ứng với cùng một trạng thái vĩ mô, công thức <strong>Boltzmann</strong> liên hệ entropy với $\Omega$ qua hằng số Boltzmann $k_B \approx 1.381 \times 10^{-23}\text{ J/K}$:</p>
+ <div class="formula-block">
+ $$S = k_B \ln \Omega$$
+ </div>
+ <p>Trong hệ cô lập, chuyển dịch tự nhiên hướng tới $\Omega$ cực đại làm $\Delta S = k_B \ln(\Omega_f / \Omega_i) > 0$.</p>
+
+ <figure class="widget" id="w13-boltz">
+ <div class="controls">
+ <label>Số hạt $N$ = <output id="bNo">10</output> <input type="range" id="bN" min="4" max="16" step="2" value="10"></label>
+ <label>Số hạt bên trái $n_L$ = <output id="bnLo">5</output> <input type="range" id="bnL" min="0" max="10" step="1" value="5"></label>
+ </div>
+ <canvas id="boltzCanvas" width="660" height="190" aria-label="Mô phỏng tương tác vi trạng thái Omega và entropy Boltzmann"></canvas>
+ <div class="readout" id="bOut"></div>
+ <figcaption><strong>Hình 13.4 (tương tác):</strong> Phân bố số vi trạng thái $\Omega(n_L) = \binom{N}{n_L}$ cho $N$ hạt phân biệt trong hai ngăn bằng nhau. <em>Đang thấy gì:</em> biểu đồ cột biểu diễn $\Omega(n_L)$, cột cam là trạng thái đang chọn. <em>Hãy thử:</em> kéo $n_L$ từ $0$ (dồn hết sang phải) về $N/2$ (cân bằng) rồi tăng $N$. <em>Rút ra điều gì:</em> trạng thái cân bằng $n_L = N/2$ có $\Omega$ và entropy $S = k_B\ln\Omega$ lớn nhất.</figcaption>
+ </figure>
+
+ <h3>6.1. Nguyên lý hoạt động của một số ứng dụng</h3>
+ <div class="callout callout-deep">
+ <span class="callout-title">(1) Chu trình Rankine &amp; tuabin phát điện</span>
+ Dùng quá trình bay hơi/ngưng tụ của nước để xấp xỉ chu trình nhiệt giữa $T_H$ và $T_C$; nâng $T_H$ (quá nhiệt hơi) và hạ $T_C$ (bình ngưng) giúp tăng $\eta$ thực tế.
+ </div>
+ <div class="callout callout-deep">
+ <span class="callout-title">(2) Bơm nhiệt dân dụng &amp; giới hạn nhiệt động lực học của tính toán</span>
+ Bơm nhiệt đạt $\text{COP}_{\text{sưởi}} > 1$ vì vận chuyển nhiệt sẵn có thay vì tạo nhiệt từ điện; ở cấp độ thông tin, xóa $1\text{ bit}$ ở nhiệt độ $T$ đòi hỏi tiêu tán tối thiểu $k_B T \ln 2$ (nguyên lý Landauer).
+ </div>
+ </section>
+
+</div>
+
+<footer>
+ Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Phần II, Chương 13 • Tài liệu học tập &amp; tra cứu chuẩn hóa
+</footer>
+
+<script>
+(function () {
+ const canvas = document.getElementById('carnotCanvas');
+ if (canvas) {
+ const ctx = canvas.getContext('2d');
+ const sTH = document.getElementById('w13TH'), sTC = document.getElementById('w13TC');
+ const oTH = document.getElementById('w13THo'), oTC = document.getElementById('w13TCo'), out = document.getElementById('w13out');
+
+ function draw() {
+ let TH = parseFloat(sTH.value), TC = parseFloat(sTC.value);
+ if (TC >= TH - 20) { TC = TH - 20; sTC.value = TC; }
+ oTH.textContent = Math.round(TH); oTC.textContent = Math.round(TC);
+
+ const gamma = 1.4, V1 = 1.0, V2 = 2.0;
+ const rAd = Math.pow(TH / TC, 1 / (gamma - 1));
+ const V3 = V2 * rAd, V4 = V1 * rAd;
+ const scaleT = TH / 300;
+ const P1 = scaleT / V1, P2 = scaleT / V2;
+ const P3 = P2 * Math.pow(V2 / V3, gamma), P4 = P1 * Math.pow(V1 / V4, gamma);
+
+ const x0 = 62, y0 = 192, w = 565, h = 158;
+ const vMax = Math.max(4.5, V3 * 1.12), pMax = Math.max(2.6, P1 * 1.15);
+ const toX = v => x0 + (v / vMax) * w;
+ const toY = p => y0 - (p / pMax) * h;
+
+ ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+ function sampleIso(va, vb, Tval, nPts) {
+ const pts = [];
+ const kIso = (Tval / 300) * V1;
+ for (let i = 0; i <= nPts; i++) {
+ const v = va + (i / nPts) * (vb - va);
+ pts.push([toX(v), toY(kIso / v)]);
+ }
+ return pts;
+ }
+ function sampleAd(va, vb, Pa, nPts) {
+ const pts = [];
+ for (let i = 0; i <= nPts; i++) {
+ const v = va + (i / nPts) * (vb - va);
+ pts.push([toX(v), toY(Pa * Math.pow(va / v, gamma))]);
+ }
+ return pts;
+ }
+
+ const c12 = sampleIso(V1, V2, TH, 30);
+ const c23 = sampleAd(V2, V3, P2, 24);
+ const c34 = sampleIso(V3, V4, TC, 30);
+ const c41 = sampleAd(V4, V1, P4, 24);
+ const loop = [...c12, ...c23.slice(1), ...c34.slice(1), ...c41.slice(1)];
+
+ ctx.beginPath();
+ loop.forEach(([px, py], idx) => idx === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py));
+ ctx.closePath();
+ ctx.fillStyle = 'rgba(43, 108, 176, 0.16)';
+ ctx.fill();
+
+ ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1.8;
+ ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x0 + w, y0); ctx.moveTo(x0, y0); ctx.lineTo(x0, 20); ctx.stroke();
+
+ function strokePts(pts, color) {
+ ctx.strokeStyle = color; ctx.lineWidth = 2.6; ctx.beginPath();
+ pts.forEach(([px, py], idx) => idx === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py));
+ ctx.stroke();
+ }
+ strokePts(c12, '#c53030');
+ strokePts(c23, '#2b6cb0');
+ strokePts(c34, '#2f855a');
+ strokePts(c41, '#2b6cb0');
+
+ ctx.fillStyle = '#1a365d'; ctx.font = 'bold 12px sans-serif';
+ ctx.fillText('Thể tích V', x0 + w - 75, y0 + 22);
+ ctx.fillText('Áp suất P', 14, 32);
+
+ const eta = 1 - TC / TH;
+ const copCold = TC / (TH - TC);
+ out.innerHTML = `η<sub>Carnot</sub> = <b>${(eta * 100).toFixed(1)}%</b> &nbsp;|&nbsp; COP<sub>lạnh,max</sub> = <b>${copCold.toFixed(2)}</b> &nbsp;|&nbsp; COP<sub>sưởi,max</sub> = <b>${(copCold + 1).toFixed(2)}</b>`;
+ }
+
+ sTH.addEventListener('input', draw);
+ sTC.addEventListener('input', draw);
+ draw();
+ }
+
+ /* W13-BOLTZ: Phân bố vi trạng thái & Entropy */
+ const bc = document.getElementById('boltzCanvas');
+ if (bc) {
+ const ctx = bc.getContext('2d');
+ const sN = document.getElementById('bN'), snL = document.getElementById('bnL');
+ const oN = document.getElementById('bNo'), onL = document.getElementById('bnLo'), out = document.getElementById('bOut');
+
+ function comb(n, k) {
+ if (k < 0 || k > n) return 0;
+ let res = 1;
+ for (let i = 1; i <= k; i++) res = res * (n - k + i) / i;
+ return Math.round(res);
+ }
+
+ function drawB() {
+ const N = parseInt(sN.value, 10);
+ snL.max = N;
+ let nL = parseInt(snL.value, 10);
+ if (nL > N) { nL = N; snL.value = N; }
+ oN.textContent = N; onL.textContent = nL;
+
+ const vals = [];
+ for (let k = 0; k <= N; k++) vals.push(comb(N, k));
+ const maxVal = Math.max(...vals);
+
+ const x0 = 52, y0 = 158, w = 576, h = 128;
+ ctx.clearRect(0, 0, bc.width, bc.height);
+
+ ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1.6;
+ ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x0 + w, y0); ctx.moveTo(x0, y0); ctx.lineTo(x0, 20); ctx.stroke();
+
+ const barW = w / (N + 1) * 0.72;
+ const step = w / (N + 1);
+ for (let k = 0; k <= N; k++) {
+ const bh = (vals[k] / maxVal) * h;
+ const bx = x0 + k * step + (step - barW) / 2;
+ ctx.fillStyle = (k === nL) ? '#dd6b20' : '#93c5fd';
+ ctx.fillRect(bx, y0 - bh, barW, bh);
+ ctx.strokeStyle = (k === nL) ? '#c05621' : '#2b6cb0';
+ ctx.strokeRect(bx, y0 - bh, barW, bh);
+ if (N <= 12 || k % 2 === 0) {
+ ctx.fillStyle = '#334155'; ctx.font = '11px sans-serif'; ctx.textAlign = 'center';
+ ctx.fillText(String(k), bx + barW / 2, y0 + 16);
+ }
+ }
+ ctx.textAlign = 'left';
+ ctx.fillStyle = '#1a365d'; ctx.font = 'bold 12px sans-serif';
+ ctx.fillText('Số hạt bên trái n_L', x0 + w - 125, y0 + 30);
+ ctx.fillText('Ω', 22, 32);
+
+ const omega = vals[nL];
+ const sOverKb = Math.log(omega);
+ out.innerHTML = `Trạng thái (n<sub>L</sub> = ${nL}, n<sub>R</sub> = ${N - nL}): &nbsp; Ω = <b>${omega.toLocaleString('vi-VN')}</b> &nbsp;|&nbsp; S / k<sub>B</sub> = ln Ω = <b>${sOverKb.toFixed(2)}</b>`;
+ }
+ sN.addEventListener('input', drawB);
+ snL.addEventListener('input', drawB);
+ drawB();
+ }
+})();
+</script>
+
+</body>
+</html>

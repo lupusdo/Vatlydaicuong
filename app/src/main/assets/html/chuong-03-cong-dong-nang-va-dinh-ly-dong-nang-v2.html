@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chương 03: Công, Động năng &amp; Định lý Làm việc – Động năng | Giáo trình Vật lý Đại cương 36 Chương</title>
+  <meta name="claude:search" content="Chương 3 của giáo trình Vật lý đại cương bằng tiếng Việt: công của lực không đổi và biến thiên, công suất và hiệu suất, động năng, định lý làm việc – động năng, lực bảo toàn và không bảo toàn. Có mục lục, nhiều hình minh họa SVG, năm mô phỏng tương tác kéo thanh trượt, ví dụ có lời giải và nguyên lý hoạt động của phanh ABS, phanh tái sinh, thang máy đối trọng, vùng biến dạng thân xe. Giao diện sáng kiểu sách giáo khoa, công thức bằng MathJax.">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlClass: 'tex2jax_ignore',
+        processHtmlClass: 'tex2jax_process'
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --primary: #1a365d;
+      --secondary: #2b6cb0;
+      --accent: #dd6b20;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --box-info: #ebf8ff;
+      --box-warn: #fffaf0;
+      --box-proof: #f0fdf4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.72;
+      color: var(--text);
+      background-color: var(--bg);
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2b6cb0);
+      color: #fff;
+      padding: 2.2rem 1.5rem;
+      border-bottom: 4px solid var(--accent);
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 1.2rem 1.2rem 3rem;
+    }
+    header .container { padding: 0; }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.6rem;
+    }
+    h1 {
+      margin: 0.2rem 0 0.6rem;
+      font-size: 1.92rem;
+      line-height: 1.3;
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 1.02rem;
+      opacity: 0.92;
+    }
+    nav.toc {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.4rem;
+      margin: 1.4rem 0 2rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    nav.toc h2 {
+      margin: 0 0 0.6rem;
+      font-size: 1.08rem;
+      color: var(--primary);
+      border: none;
+      padding: 0;
+    }
+    nav.toc ul {
+      margin: 0;
+      padding-left: 1.2rem;
+      columns: 2;
+      column-gap: 2rem;
+    }
+    nav.toc li { margin-bottom: 0.35rem; }
+    nav.toc a {
+      color: var(--secondary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav.toc a:hover { text-decoration: underline; }
+    section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.6rem 1.8rem;
+      margin-bottom: 1.6rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    h2 {
+      color: var(--primary);
+      font-size: 1.42rem;
+      margin-top: 0;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    h3 {
+      color: var(--secondary);
+      font-size: 1.16rem;
+      margin-top: 1.4rem;
+      margin-bottom: 0.5rem;
+    }
+    .formula-block {
+      background: #f1f5f9;
+      border-left: 4px solid var(--secondary);
+      padding: 0.85rem 1.1rem;
+      margin: 1rem 0;
+      border-radius: 0 8px 8px 0;
+      overflow-x: auto;
+    }
+    .callout {
+      padding: 1rem 1.2rem;
+      border-radius: 8px;
+      margin: 1.1rem 0;
+      border-left: 4px solid;
+    }
+    .callout-info {
+      background: var(--box-info);
+      border-color: #3182ce;
+    }
+    .callout-warn {
+      background: var(--box-warn);
+      border-color: var(--accent);
+    }
+    .callout-proof {
+      background: var(--box-proof);
+      border-color: #2f855a;
+    }
+    .callout-title {
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      display: block;
+      color: var(--primary);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.1rem 0;
+      font-size: 0.95rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.65rem 0.8rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #edf2f7;
+      color: var(--primary);
+      font-weight: 700;
+    }
+    tr:nth-child(even) td { background: #f8fafc; }
+    figure {
+      margin: 1.4rem 0;
+      padding: 1rem;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-align: center;
+    }
+    figcaption {
+      margin-top: 0.7rem;
+      font-size: 0.92rem;
+      color: var(--muted);
+      text-align: left;
+    }
+    svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 1.5rem 1rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+    @media (max-width: 680px) {
+      nav.toc ul { columns: 1; }
+      section { padding: 1.2rem 1.1rem; }
+      h1 { font-size: 1.55rem; }
+    }
+  
+    :root { --box-deep: #faf5ff; --box-example: #fffbeb; --box-discover: #ecfeff; }
+    .callout-deep { background: var(--box-deep); border-color: #805ad5; }
+    .callout-example { background: var(--box-example); border-color: #d69e0e; }
+    .callout-discover { background: var(--box-discover); border-color: #0891b2; }
+    .callout-deep .callout-title { color: #553c9a; }
+    .callout-example .callout-title { color: #744210; }
+    .callout-discover .callout-title { color: #0e7490; }
+    .callout ol, .callout ul { margin: 0.4rem 0 0.4rem; padding-left: 1.3rem; }
+    .callout li { margin-bottom: 0.3rem; }
+    .callout p { margin: 0.5rem 0; }
+    .callout .formula-block { background: rgba(255,255,255,0.7); }
+    svg text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+    .sr-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+    figure.widget { background: #f0f9ff; border-color: #7dd3fc; }
+    .controls { display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; justify-content: center; margin: 0.8rem 0 0.4rem; font-size: 0.92rem; }
+    .controls label { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; justify-content: center; }
+    .controls input[type=range] { width: 170px; accent-color: #2b6cb0; }
+    .controls select { padding: 0.2rem 0.3rem; border: 1px solid var(--border); border-radius: 6px; }
+    .readout { background: #fff; border: 1px solid #bae6fd; border-radius: 8px; padding: 0.55rem 0.8rem; margin: 0.4rem auto; font-size: 0.93rem; text-align: left; line-height: 1.6; }
+
+
+    @media print {
+      body { background: #fff; }
+      section, figure, .callout, table { break-inside: avoid; box-shadow: none; }
+      .controls { display: none; }
+    }
+  </style>
+</head>
+<body class="tex2jax_process">
+
+<!-- Mũi tên dùng chung cho các hình SVG mới -->
+<svg class="sr-defs" aria-hidden="true" focusable="false">
+  <defs>
+    <marker id="m-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2b6cb0"/></marker>
+    <marker id="m-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2f855a"/></marker>
+    <marker id="m-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#dd6b20"/></marker>
+    <marker id="m-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/></marker>
+    <marker id="m-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#6b46c1"/></marker>
+    <marker id="m-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/></marker>
+    <marker id="m-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1a365d"/></marker>
+  </defs>
+</svg>
+
+<header>
+  <div class="container">
+    <span class="badge">PHẦN I: CƠ HỌC CỔ ĐIỂN &amp; VẬT RẮN • CHƯƠNG 03</span>
+    <h1>Chương 03: Công, Động năng &amp; Định lý Làm việc – Động năng</h1>
+    <p class="subtitle">Công của lực không đổi và lực biến thiên (tích phân đường), công suất tức thời &amp; hiệu suất, động năng tịnh tiến, định lý làm việc – động năng và lực bảo toàn.</p>
+  </div>
+</header>
+
+<div class="container">
+
+  <nav class="toc">
+    <h2>Mục lục nội dung Chương 03</h2>
+    <ul>
+      <li><a href="#sec1">1. Công Cơ học của Lực Không đổi &amp; Lực Biến thiên</a></li>
+      <li><a href="#sec2">2. Công suất (Power) &amp; Hiệu suất Cơ học</a></li>
+      <li><a href="#sec3">3. Động năng &amp; Định lý Làm việc – Động năng</a></li>
+      <li><a href="#sec4">4. Lực Bảo toàn &amp; Lực Không bảo toàn</a></li>
+      <li><a href="#sec5">5. Bối cảnh Lịch sử &amp; Ứng dụng Kỹ thuật</a></li>
+      <li><a href="#sec6">6. Tổng kết Dòng suy luận của Chương</a></li>
+    </ul>
+  </nav>
+
+  <!-- MỤC 1 -->
+  <section id="sec1">
+    <h2>1. Công Cơ học của Lực Không đổi &amp; Lực Biến thiên</h2>
+    <p>Trong động lực học, việc giải phương trình vectơ $\sum \vec{F} = m\vec{a}$ đôi khi phức tạp khi lực thay đổi theo vị trí hoặc quỹ đạo cong. Phương pháp năng lượng tiếp cận bài toán qua các đại lượng <strong>vô hướng</strong>: <strong>công ($W$)</strong> và <strong>năng lượng ($E$)</strong>.</p>
+
+    <div class="callout callout-discover">
+      <span class="callout-title">Khám phá: vì sao nhân lực với quãng đường?</span>
+      <p><strong>Bài toán.</strong> Một xe khối lượng $m$ đang chạy thẳng với tốc độ $v_0$, chịu một lực không đổi $F$ dọc đường đi trong quãng đường $\Delta x$. Ta muốn biết tốc độ $v$ sau quãng đường đó, nhưng <em>không biết</em> (và không muốn tính) thời gian đã trôi qua. Chương 01 và 02 đã cho ta đủ dụng cụ:</p>
+      <ol>
+        <li>Định luật II Newton: $F=ma$, nên gia tốc không đổi $a=F/m$.</li>
+        <li>Phương trình động học không chứa thời gian: $v^2-v_0^2=2a\,\Delta x$.</li>
+      </ol>
+      <p>Nhân hai vế của phương trình thứ hai với $\dfrac m2$ và thay $ma=F$:</p>
+      <div class="formula-block">$$\underbrace{\tfrac12mv^2-\tfrac12mv_0^2}_{\text{chỉ gồm trạng thái chuyển động của vật}}=\underbrace{F\,\Delta x}_{\text{chỉ gồm lực và quãng đường}}$$</div>
+      <p><strong>Điều đáng chú ý.</strong> Vế phải chỉ chứa thứ ta "bỏ ra" (lực và quãng đường tác dụng), vế trái chỉ chứa thứ vật "nhận được" (sự thay đổi của $\tfrac12mv^2$). Hai vế cân bằng với nhau mà không cần đến thời gian. Điều đó gợi ý đặt tên cho hai đại lượng này:</p>
+      <ul>
+        <li><strong>Công</strong> $W:=F\,\Delta x$: lượng "tác dụng lực dọc theo quãng đường".</li>
+        <li><strong>Động năng</strong> $K:=\tfrac12mv^2$: đại lượng của chuyển động mà công làm thay đổi.</li>
+      </ul>
+      <p><strong>Vì sao nhân với quãng đường mà không phải thời gian?</strong> Từ cùng định luật II, nếu "tích lũy" lực theo <em>thời gian</em> ($F\,\Delta t$) thì ta được độ biến thiên của $mv$ (động lượng, nghiên cứu ở chương sau). Nếu tích lũy lực theo <em>quãng đường</em> ($F\,\Delta x$) thì ta được độ biến thiên của $\tfrac12mv^2$. Hai cách nhìn bổ sung nhau; cách thứ hai tiện khi biết quãng đường mà không biết thời gian.</p>
+      <p><em>Câu hỏi để đi tiếp:</em> nếu lực xiên so với hướng đi, hoặc lực thay đổi theo vị trí, hoặc quỹ đạo cong, thì "công" phải được định nghĩa thế nào? Các mục 1.1 và 1.2 trả lời lần lượt.</p>
+    </div>
+    <h3>1.1. Công của lực không đổi dọc theo độ dịch chuyển thẳng</h3>
+    <p>Khi một lực không đổi $\vec{F}$ tác dụng lên chất điểm thực hiện độ dịch chuyển thẳng $\Delta\vec{r}$, công cơ học $W$ được định nghĩa là <strong>tích vô hướng</strong> giữa vectơ lực và vectơ độ dịch chuyển:</p>
+    <div class="formula-block">
+      $$W = \vec{F} \cdot \Delta\vec{r} = F\,\Delta r\,\cos\phi$$
+    </div>
+    <p>Trong đó $\phi$ là góc hợp bởi vectơ lực $\vec{F}$ và vectơ độ dịch chuyển $\Delta\vec{r}$. Đơn vị công trong hệ SI là <strong>Joule ($\text{J}$)</strong>: $1\text{ J} = 1\text{ N}\cdot\text{m}$.</p>
+    <ul>
+      <li><strong>$\phi < 90^\circ$ ($\cos\phi > 0$):</strong> Công dương ($W > 0$) — lực có xu hướng thúc đẩy, làm tăng tốc độ chất điểm.</li>
+      <li><strong>$\phi = 90^\circ$ ($\cos 90^\circ = 0$):</strong> Công bằng không ($W = 0$) — lực vuông góc với độ dịch chuyển không sinh công (ví dụ phản lực pháp tuyến trên mặt phẳng ngang, hoặc lực hướng tâm trên quỹ đạo tròn).</li>
+      <li><strong>$\phi > 90^\circ$ ($\cos\phi < 0$):</strong> Công âm ($W < 0$) — lực cản trở chuyển động, làm giảm tốc độ (ví dụ lực ma sát trượt ngược chiều chuyển động).</li>
+    </ul>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">Phân tích sâu: vì sao chỉ thành phần dọc theo độ dời mới sinh công?</span>
+      <p>Từ Chương 01, gia tốc phân tích thành hai phần: gia tốc tiếp tuyến $a_t=\dfrac{dv}{dt}$ làm <em>đổi độ lớn</em> vận tốc, và gia tốc pháp tuyến $a_n=\dfrac{v^2}{R}$ làm <em>đổi hướng</em> vận tốc. Tương ứng, lực cũng tách thành $F_t=ma_t$ (dọc tiếp tuyến) và $F_n=ma_n$ (vuông góc tiếp tuyến).</p>
+      <p>Trong khoảng đường vô cùng nhỏ $ds=v\,dt$, ta có $v\,dv=a_t\,ds$ (vì $a_t=\dfrac{dv}{dt}$ và $ds=v\,dt$). Nhân với $m$:</p>
+      <div class="formula-block">$$d\!\left(\tfrac12mv^2\right)=m\,v\,dv=F_t\,ds=F\cos\phi\;ds$$</div>
+      <p><strong>Kết luận vật lý:</strong> thành phần $F_n$ chỉ bẻ cong quỹ đạo, không làm tốc độ thay đổi nên không góp vào $dK$. Chỉ thành phần dọc đường đi $F\cos\phi$ làm đổi động năng. Đó chính là lý do công có thừa số $\cos\phi$, và cũng là tích vô hướng $\vec F\cdot d\vec r$.</p>
+      <ul>
+        <li><strong>Lực vuông góc ($\phi=90^\circ$):</strong> $W=0$ vì lực chỉ đổi hướng. Ví dụ vệ tinh tròn đều: lực hấp dẫn luôn vuông góc vận tốc, tốc độ không đổi.</li>
+        <li><strong>Công âm:</strong> $\phi>90^\circ$ nghĩa là lực có thành phần ngược chiều chuyển động, nó "rút" động năng của vật. Dấu của công cho biết <em>hướng của dòng năng lượng</em>: công dương là vật nhận năng lượng, công âm là vật mất năng lượng.</li>
+        <li><strong>Công là đại lượng vô hướng</strong> nên công của nhiều lực cộng đại số, đơn giản hơn nhiều so với cộng vectơ lực.</li>
+      </ul>
+    </div>
+
+    <figure class="widget" id="w1">
+      <svg viewBox="0 0 680 262" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Công của lực không đổi phụ thuộc góc giữa lực và độ dịch chuyển">
+        <line x1="30" y1="190" x2="670" y2="190" stroke="#cbd5e1" stroke-width="1.6"/>
+        <line id="w1Par" x1="260" y1="190" x2="260" y2="190" stroke="#dd6b20" stroke-width="7" stroke-linecap="round" opacity="0.45"/>
+        <line id="w1Perp" x1="260" y1="190" x2="260" y2="190" stroke="#64748b" stroke-width="2" stroke-dasharray="5,4"/>
+        <line id="w1F1" x1="260" y1="190" x2="260" y2="190" stroke="#dd6b20" stroke-width="3.4" marker-end="url(#m-orange)"/>
+        <line id="w1D1" x1="260" y1="228" x2="260" y2="228" stroke="#2b6cb0" stroke-width="3.4" marker-end="url(#m-blue)"/>
+        <circle cx="260" cy="190" r="5" fill="#1a365d"/>
+        <text x="20" y="226" font-size="13" font-weight="bold" fill="#1a365d">Độ dịch chuyển Δr →</text>
+        <text x="20" y="22" font-size="13" font-weight="bold" fill="#c05621">Lực F (cam); vùng cam đậm = thành phần F∥ dọc theo Δr</text>
+        <text id="w1Txt" x="20" y="48" font-size="13" fill="#1e293b"></text>
+      </svg>
+      <div class="controls">
+        <label>F = <output id="w1Fo">50</output> N <input type="range" id="w1F" min="0" max="100" value="50"></label>
+        <label>φ = <output id="w1Po">30</output>° <input type="range" id="w1P" min="0" max="180" value="30"></label>
+        <label>Δr = <output id="w1Do">6</output> m <input type="range" id="w1D" min="0" max="10" step="0.5" value="6"></label>
+      </div>
+      <div class="readout" id="w1out"></div>
+      <figcaption><strong>Hình 3.1 (tương tác):</strong> Kéo các thanh trượt để thay đổi lực, góc và độ dời. <em>Hãy thử:</em> (a) đặt $\phi=90^\circ$ và dự đoán $W$ trước khi nhìn kết quả; (b) tăng $\phi$ vượt $90^\circ$ và để ý dấu của $W$; (c) giữ $\phi=0^\circ$ và kiểm tra rằng $W=F\,\Delta r$ như công thức khám phá ban đầu.</figcaption>
+    </figure>
+
+    <h3>1.2. Công của lực biến thiên — Tích phân đường</h3>
+    <p>Khi lực $\vec{F}(\vec{r})$ thay đổi theo vị trí dọc theo quỹ đạo cong từ điểm $A$ đến điểm $B$, ta chia quỹ đạo thành các vi phân dịch chuyển vô cùng bé $d\vec{r}$. Công vi phân là $dW = \vec{F}\cdot d\vec{r}$, và tổng công trên toàn quỹ đạo là <strong>tích phân đường</strong>:</p>
+    <div class="formula-block">
+      $$W_{A \to B} = \int_{A}^{B} \vec{F} \cdot d\vec{r} = \int_{x_A}^{x_B} F_x(x)\,dx + \int_{y_A}^{y_B} F_y(y)\,dy + \int_{z_A}^{z_B} F_z(z)\,dz$$
+    </div>
+
+    <p>Ý tưởng then chốt để tính công trên đường cong, <em>khi lực và hướng đi đổi liên tục</em>, là chia quỹ đạo thành những đoạn $d\vec r$ nhỏ đến mức trên mỗi đoạn đó lực coi như không đổi và đoạn đường coi như thẳng. Khi đó công thức đã biết $dW=\vec F\cdot d\vec r=F\cos\phi\,ds$ áp dụng được cho từng đoạn, và công toàn phần là tổng của tất cả: đó chính là tích phân đường.</p>
+
+    <figure>
+      <svg viewBox="0 0 680 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Công trên quỹ đạo cong với lực và vi phân dịch chuyển tại ba điểm">
+      <path d="M 80 190 C 200 40, 380 240, 590 90" fill="none" stroke="#64748b" stroke-width="2.6" stroke-dasharray="7,4"/>
+      <circle cx="80" cy="190" r="6" fill="#1a365d"/><text x="74" y="216" font-size="14" font-weight="bold" fill="#1a365d">A</text>
+      <circle cx="590" cy="90" r="6" fill="#1a365d"/><text x="600" y="94" font-size="14" font-weight="bold" fill="#1a365d">B</text>
+      <line x1="125.7" y1="149.9" x2="162.3" y2="129.2" stroke="#2b6cb0" stroke-width="3.4" marker-end="url(#m-blue)"/>
+      <line x1="125.7" y1="149.9" x2="157.1" y2="96.4" stroke="#dd6b20" stroke-width="3.4" marker-end="url(#m-orange)"/>
+      <circle cx="125.7" cy="149.9" r="4.5" fill="#1a365d"/>
+      <text x="155.1" y="88.4" font-size="13" font-weight="bold" fill="#c05621" text-anchor="start">φ₁ ≈ 30°: dW > 0</text>
+      <line x1="301.2" y1="140.0" x2="342.8" y2="146.0" stroke="#2b6cb0" stroke-width="3.4" marker-end="url(#m-blue)"/>
+      <line x1="301.2" y1="140.0" x2="310.1" y2="78.6" stroke="#dd6b20" stroke-width="3.4" marker-end="url(#m-orange)"/>
+      <circle cx="301.2" cy="140.0" r="4.5" fill="#1a365d"/>
+      <text x="310.1" y="70.6" font-size="13" font-weight="bold" fill="#c05621" text-anchor="middle">φ₂ = 90°: dW = 0</text>
+      <line x1="515.7" y1="130.1" x2="555.1" y2="115.3" stroke="#2b6cb0" stroke-width="3.4" marker-end="url(#m-blue)"/>
+      <line x1="515.7" y1="130.1" x2="454.6" y2="120.0" stroke="#dd6b20" stroke-width="3.4" marker-end="url(#m-orange)"/>
+      <circle cx="515.7" cy="130.1" r="4.5" fill="#1a365d"/>
+      <text x="448.6" y="112.0" font-size="13" font-weight="bold" fill="#c05621" text-anchor="end">φ₃ ≈ 150°: dW &lt; 0</text>
+      <text x="470" y="238" font-size="13" fill="#2b6cb0" font-weight="bold">dr (xanh): tiếp tuyến quỹ đạo</text><text x="470" y="258" font-size="13" fill="#c05621" font-weight="bold">F (cam): lực tại điểm đó</text>
+      </svg>
+      <figcaption><strong>Hình 3.2:</strong> Công trên quỹ đạo cong từ $A$ đến $B$. Tại mỗi điểm, vectơ lực $\vec F$ (cam) hợp với vi phân dịch chuyển $d\vec r$ (xanh, tiếp tuyến quỹ đạo) một góc $\phi$ khác nhau, nên $dW=F\cos\phi\,ds$ có thể dương, bằng 0 hoặc âm. Công toàn phần là tổng đại số của mọi $dW$ dọc quỹ đạo.</figcaption>
+    </figure>
+    <p>Trên đồ thị $F_x$ theo tọa độ $x$, công của lực biến thiên dọc trục $Ox$ bằng <strong>diện tích đại số</strong> nằm giữa đường cong $F_x(x)$ và trục hoành $Ox$ (phần trên trục $Ox$ tính dương, phần dưới trục $Ox$ tính âm).</p>
+
+    <figure>
+      <svg viewBox="0 0 680 245" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Công của lực biến thiên Fx(x) như diện tích dưới đồ thị từ xA đến xB">
+        <defs>
+          <marker id="ax-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+          </marker>
+        </defs>
+
+        <!-- Axes -->
+        <line x1="70" y1="195" x2="620" y2="195" stroke="#1e293b" stroke-width="2" marker-end="url(#ax-arr)"/>
+        <line x1="70" y1="215" x2="70" y2="25" stroke="#1e293b" stroke-width="2" marker-end="url(#ax-arr)"/>
+        <text x="626" y="200" font-size="14" font-weight="bold" fill="#1e293b">x</text>
+        <text x="52" y="30" font-size="14" font-weight="bold" fill="#1e293b">Fₓ(x)</text>
+        <text x="54" y="211" font-size="13" fill="#475569">O</text>
+
+        <!-- Shaded area under curve from xA=160 to xB=490 -->
+        <path d="M 160 195 L 160 132 C 240 65, 360 55, 490 112 L 490 195 Z" fill="#bfdbfe" fill-opacity="0.72"/>
+
+        <!-- Curve Fx(x) -->
+        <path d="M 95 152 C 130 144, 145 140, 160 132 C 240 65, 360 55, 490 112 C 530 130, 565 145, 595 154" fill="none" stroke="#1d4ed8" stroke-width="2.8"/>
+
+        <!-- Vertical dashed lines at xA and xB -->
+        <line x1="160" y1="132" x2="160" y2="195" stroke="#2b6cb0" stroke-width="1.6" stroke-dasharray="4,3"/>
+        <line x1="490" y1="112" x2="490" y2="195" stroke="#2b6cb0" stroke-width="1.6" stroke-dasharray="4,3"/>
+
+        <!-- Sample slice dx around x=310 -->
+        <rect x="302" y="75" width="16" height="120" fill="#fed7aa" stroke="#dd6b20" stroke-width="1.5"/>
+        <line x1="310" y1="65" x2="310" y2="75" stroke="#dd6b20" stroke-width="1.5"/>
+
+        <!-- Labels -->
+        <text x="152" y="214" font-size="13" font-weight="bold" fill="#1a365d">xₐ</text>
+        <text x="482" y="214" font-size="13" font-weight="bold" fill="#1a365d">xᵦ</text>
+        <text x="303" y="214" font-size="12" font-weight="bold" fill="#c05621">dx</text>
+        <text x="275" y="138" font-size="13" font-weight="bold" fill="#1e3a8a">W = ∫ Fₓ(x) dx</text>
+        <text x="370" y="54" font-size="13" font-weight="bold" fill="#1d4ed8">Fₓ(x)</text>
+      </svg>
+      <figcaption><strong>Hình 3.3:</strong> Công thực hiện bởi thành phần lực $F_x(x)$ khi chất điểm dịch chuyển từ $x_A$ đến $x_B$ bằng tổng các công vi phân $dW = F_x(x)\,dx$ (vùng cam hẹp), tức là diện tích hình phẳng giới hạn bởi đường cong $F_x(x)$, trục $Ox$ và hai đường thẳng $x = x_A$, $x = x_B$ (vùng xanh nhạt).</figcaption>
+    </figure>
+
+
+    <figure class="widget" id="w2">
+      <svg viewBox="0 0 680 262" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tổng Riemann hội tụ về tích phân công khi chia nhỏ quãng đường">
+        <line x1="70" y1="225" x2="620" y2="225" stroke="#1e293b" stroke-width="1.8" marker-end="url(#m-dark)"/>
+        <line x1="70" y1="225" x2="70" y2="24" stroke="#1e293b" stroke-width="1.8" marker-end="url(#m-dark)"/>
+        <text x="624" y="242" font-size="13" fill="#1e293b">x (m)</text>
+        <text x="30" y="26" font-size="13" fill="#1e293b">F (N)</text>
+        <g id="w2ticks" font-size="11" fill="#475569" text-anchor="middle"></g>
+        <g id="w2rects"></g>
+        <path id="w2curve" d="" fill="none" stroke="#1d4ed8" stroke-width="3"/>
+        <line id="w2X" x1="0" y1="30" x2="0" y2="225" stroke="#b91c1c" stroke-width="1.6" stroke-dasharray="5,4"/>
+      </svg>
+      <div class="controls">
+        <label>Lực: <select id="w2fn"><option value="lin">F = kx (lò xo, k = 200 N/m)</option><option value="const">F = 50 N (không đổi)</option><option value="quad">F = 400x² (N)</option></select></label>
+        <label>Quãng đường X = <output id="w2Xo">0.4</output> m <input type="range" id="w2Xr" min="0.1" max="0.5" step="0.05" value="0.4"></label>
+        <label>Số đoạn chia n = <output id="w2no">4</output> <input type="range" id="w2n" min="1" max="60" value="4"></label>
+      </div>
+      <div class="readout" id="w2out"></div>
+      <figcaption><strong>Hình 3.4 (tương tác):</strong> Mỗi hình chữ nhật là công $F(x_i)\,\Delta x$ trên một đoạn nhỏ (lấy lực ở đầu trái đoạn). Tăng $n$ và quan sát tổng các hình chữ nhật tiến về diện tích dưới đường cong, tức là tích phân $\int F\,dx$. <em>Hãy thử:</em> chọn lực không đổi, vì sao tổng đúng ngay với $n=1$? Với lò xo, sai số giảm theo $n$ thế nào?</figcaption>
+    </figure>
+    <div class="callout callout-info">
+      <span class="callout-title">Công của lực đàn hồi lò xo tuân theo Định luật Hooke</span>
+      Với lò xo lý tưởng có độ cứng $k$, lực đàn hồi tác dụng lên vật gắn ở đầu lò xo khi lò xo biến dạng đoạn $x$ so với vị trí tự nhiên là $F_{\text{đh}}(x) = -kx$. Khi vật dịch chuyển từ $x_1$ đến $x_2$, công của lực đàn hồi là:
+      $$W_{\text{đh}} = \int_{x_1}^{x_2} (-kx)\,dx = \frac{1}{2}kx_1^2 - \frac{1}{2}kx_2^2$$
+    </div>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">Phân tích sâu: nguồn gốc định luật Hooke và công của lò xo</span>
+      <ul>
+        <li><strong>Vì sao lực tỉ lệ với độ biến dạng?</strong> Khi mọi vật rắn bị biến dạng nhỏ khỏi trạng thái cân bằng, lực hồi phục $F(x)$ là một hàm trơn của $x$ và bằng $0$ tại $x=0$. Khai triển gần đúng bậc nhất: $F(x)\approx F'(0)\,x=-kx$. Vì vậy định luật Hooke không phải điều gì riêng của lò xo mà là xấp xỉ chung cho biến dạng nhỏ; dấu "−" thể hiện lực luôn kéo về vị trí cân bằng.</li>
+        <li><strong>Công là diện tích tam giác.</strong> Đồ thị lực người kéo $F_{\text{ngoài}}=+kx$ theo $x$ là đường thẳng qua gốc, nên công kéo lò xo từ $0$ đến $x$ là diện tích tam giác đáy $x$, cao $kx$ (Hình 3.5):
+          $$W_{\text{ngoài}}=\tfrac12\cdot x\cdot kx=\tfrac12kx^2,\qquad W_{\text{đh}}=-\tfrac12kx^2$$</li>
+        <li><strong>Phụ thuộc bình phương:</strong> kéo gấp đôi độ dãn thì tốn công gấp <em>bốn</em> lần, vì lực cần để kéo cũng tăng gấp đôi trong suốt đường đi.</li>
+      </ul>
+    </div>
+
+    <figure>
+      <svg viewBox="0 0 680 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lò xo biến dạng và đồ thị lực theo độ dãn với diện tích tam giác bằng công">
+        <text x="12" y="20" font-size="13" font-weight="bold" fill="#1a365d">A. Lò xo ở trạng thái tự nhiên và bị kéo dãn x</text>
+        <text x="392" y="20" font-size="13" font-weight="bold" fill="#1a365d">B. Đồ thị lực kéo theo độ dãn</text>
+        <line x1="368" y1="30" x2="368" y2="242" stroke="#cbd5e1" stroke-dasharray="4,4"/>
+        <line x1="20" y1="40" x2="20" y2="96" stroke="#475569" stroke-width="5"/>
+        <path d="M 20 70 H 50 L 58 56 L 72 84 L 86 56 L 100 84 L 114 56 L 128 84 L 136 70 H 150" fill="none" stroke="#475569" stroke-width="2.4"/>
+        <rect x="150" y="52" width="36" height="36" fill="#bfdbfe" stroke="#1e3a8a" stroke-width="2"/>
+        <text x="160" y="75" font-size="13" font-weight="bold" fill="#1a365d">m</text>
+        <text x="200" y="76" font-size="12" fill="#475569">x = 0 (tự nhiên)</text>
+        <line x1="20" y1="130" x2="20" y2="186" stroke="#475569" stroke-width="5"/>
+        <path d="M 20 160 H 50 L 62 146 L 88 174 L 114 146 L 140 174 L 166 146 L 192 174 L 204 160 H 220" fill="none" stroke="#475569" stroke-width="2.4"/>
+        <rect x="220" y="142" width="36" height="36" fill="#bfdbfe" stroke="#1e3a8a" stroke-width="2"/>
+        <text x="230" y="165" font-size="13" font-weight="bold" fill="#1a365d">m</text>
+        <line x1="150" y1="120" x2="150" y2="196" stroke="#94a3b8" stroke-dasharray="4,3"/>
+        <line x1="150" y1="200" x2="218" y2="200" stroke="#2b6cb0" stroke-width="2.6" marker-end="url(#m-blue)"/>
+        <text x="172" y="218" font-size="13" font-weight="bold" fill="#1a365d">x</text>
+        <line x1="256" y1="160" x2="316" y2="160" stroke="#2b6cb0" stroke-width="3" marker-end="url(#m-blue)"/>
+        <text x="264" y="150" font-size="12" font-weight="bold" fill="#1a365d">F ngoài = +kx</text>
+        <line x1="220" y1="172" x2="172" y2="172" stroke="#dd6b20" stroke-width="3" marker-end="url(#m-orange)"/>
+        <text x="182" y="236" font-size="12" font-weight="bold" fill="#c05621">F đh = −kx (kéo về)</text>
+
+        <line x1="410" y1="215" x2="410" y2="40" stroke="#1e293b" stroke-width="1.8" marker-end="url(#m-dark)"/>
+        <line x1="410" y1="215" x2="650" y2="215" stroke="#1e293b" stroke-width="1.8" marker-end="url(#m-dark)"/>
+        <text x="380" y="46" font-size="13" fill="#1e293b">F</text>
+        <text x="652" y="232" font-size="13" fill="#1e293b">x</text>
+        <polygon points="410,215 580,215 580,85" fill="#bfdbfe" opacity="0.7"/>
+        <line x1="410" y1="215" x2="600" y2="68" stroke="#1d4ed8" stroke-width="3"/>
+        <line x1="580" y1="215" x2="580" y2="85" stroke="#2b6cb0" stroke-dasharray="4,3"/>
+        <text x="574" y="232" font-size="12" font-weight="bold" fill="#1a365d">x</text>
+        <text x="520" y="76" font-size="12" font-weight="bold" fill="#1d4ed8">F = kx (độ dốc k)</text>
+        <text x="540" y="158" font-size="12" font-weight="bold" fill="#1a365d">kx</text>
+        <text x="440" y="190" font-size="13" font-weight="bold" fill="#1e3a8a">W = ½ · x · kx = ½kx²</text>
+      </svg>
+      <figcaption><strong>Hình 3.5:</strong> (A) Kéo lò xo từ vị trí tự nhiên đến độ dãn $x$; người kéo thắng lực đàn hồi. (B) Công của lực kéo $F=kx$ chính là diện tích tam giác dưới đồ thị, bằng $\tfrac12kx^2$.</figcaption>
+    </figure>
+
+    <div class="callout callout-example">
+      <span class="callout-title">Ví dụ 3.1: Tính chất "bình phương" của công lò xo</span>
+      Lò xo $k=200\text{ N/m}$. Nén từ trạng thái tự nhiên một đoạn $0.10\text{ m}$ cần công $\tfrac12\times200\times0.10^2=1.0\text{ J}$. Nén tiếp từ $0.10\text{ m}$ đến $0.20\text{ m}$ cần $\tfrac12\times200\times(0.20^2-0.10^2)=3.0\text{ J}$: gấp ba lần dù chỉ nén thêm cùng một đoạn, vì lực đã lớn hơn từ trước. Tổng công nén $0.20\text{ m}$ là $4.0\text{ J}=4\times1.0\text{ J}$, đúng quy luật bình phương.
+    </div>
+
+    <h3>1.3. Công của trọng lực: chỉ phụ thuộc độ chênh cao</h3>
+    <p>Trọng lực $\vec P=m\vec g$ hướng xuống, vật dịch chuyển $\Delta\vec r$ có thành phần thẳng đứng $\Delta y$ (chiều dương hướng lên). Tích vô hướng chỉ lấy thành phần thẳng đứng của độ dời:</p>
+    <div class="formula-block">$$W_g=m\vec g\cdot\Delta\vec r=(-mg)\,\Delta y=-mg\,(y_B-y_A)$$</div>
+    <p>Điều thú vị là công này <strong>không phụ thuộc vào đường đi</strong> giữa $A$ và $B$, chỉ phụ thuộc độ chênh cao. Lý do dễ thấy ở mặt nghiêng (Hình 3.6): đi dọc dốc dài $\ell$ nghiêng góc $\theta$, thành phần trọng lực dọc dốc là $mg\sin\theta$ nên $W_g=-(mg\sin\theta)\,\ell=-mg\,(\ell\sin\theta)=-mgh$. Nhờ đó, kéo vật lên theo đường dốc ít tốn lực hơn nhưng phải đi xa hơn; công của trọng lực (và công tối thiểu bạn phải bỏ ra để thắng nó) vẫn là $mgh$.</p>
+
+    <figure>
+      <svg viewBox="0 0 680 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Công của trọng lực khi đi theo mặt nghiêng và theo phương thẳng đứng đều bằng −mgh">
+        <polygon points="50,220 290,220 290,90" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+        <path d="M 96 220 A 46 46 0 0 0 90 197" fill="none" stroke="#1a365d" stroke-width="1.6"/>
+        <text x="100" y="214" font-size="13" font-weight="bold" fill="#1a365d">θ</text>
+        <circle cx="170" cy="155" r="9" fill="#fb923c" stroke="#9a3412" stroke-width="2"/>
+        <line x1="170" y1="155" x2="170" y2="205" stroke="#2b6cb0" stroke-width="3" marker-end="url(#m-blue)"/>
+        <text x="178" y="200" font-size="13" font-weight="bold" fill="#2b6cb0">mg</text>
+        <line x1="172" y1="150" x2="222" y2="123" stroke="#6b46c1" stroke-width="3" marker-end="url(#m-purple)"/>
+        <text x="200" y="122" font-size="12" font-weight="bold" fill="#6b46c1">Δr = ℓ</text>
+        <line x1="300" y1="90" x2="360" y2="90" stroke="#94a3b8" stroke-dasharray="4,3"/>
+        <line x1="330" y1="220" x2="330" y2="96" stroke="#94a3b8" stroke-width="2.4"/>
+        <circle cx="330" cy="170" r="9" fill="#fb923c" stroke="#9a3412" stroke-width="2"/>
+        <line x1="330" y1="160" x2="330" y2="118" stroke="#6b46c1" stroke-width="3" marker-end="url(#m-purple)"/>
+        <line x1="346" y1="170" x2="346" y2="214" stroke="#2b6cb0" stroke-width="3" marker-end="url(#m-blue)"/>
+        <text x="352" y="204" font-size="13" font-weight="bold" fill="#2b6cb0">mg</text>
+        <line x1="378" y1="92" x2="378" y2="218" stroke="#1e293b" stroke-width="1.6" marker-start="url(#m-dark)" marker-end="url(#m-dark)"/>
+        <text x="386" y="160" font-size="14" font-weight="bold" fill="#1a365d">h</text>
+        <text x="420" y="60" font-size="13" font-weight="bold" fill="#1a365d">Hai đường đi, cùng độ chênh cao h:</text>
+        <text x="420" y="92" font-size="13" fill="#1e293b">Dọc mặt nghiêng: W = −(mg sinθ)·ℓ</text>
+        <text x="420" y="112" font-size="13" fill="#1e293b">= −mg(ℓ sinθ) = −mgh</text>
+        <text x="420" y="144" font-size="13" fill="#1e293b">Thẳng đứng: W = −mg·h</text>
+        <text x="420" y="176" font-size="13" font-weight="bold" fill="#22543d">Chỉ phụ thuộc điểm đầu và điểm cuối,</text>
+        <text x="420" y="196" font-size="13" font-weight="bold" fill="#22543d">không phụ thuộc đường đi.</text>
+      </svg>
+      <figcaption><strong>Hình 3.6:</strong> Nâng cùng một vật lên cùng độ cao $h$ theo mặt nghiêng hoặc theo phương thẳng đứng. Đường dốc dài hơn ($\ell>h$) nhưng thành phần trọng lực dọc đường nhỏ hơn đúng tỉ lệ $\sin\theta=h/\ell$, nên công của trọng lực như nhau và bằng $-mgh$.</figcaption>
+    </figure>
+
+    <div class="callout callout-example">
+      <span class="callout-title">Ví dụ 3.2: Nhấc một vật lên cao</span>
+      Nhấc vật $m=2\text{ kg}$ lên cao $h=1.5\text{ m}$ với tốc độ rất nhỏ ($g=9.8\text{ m/s}^2$). Trọng lực thực hiện $W_g=-mgh=-29.4\text{ J}$. Vì vật gần như không đổi tốc độ nên $\Delta K\approx0$, suy ra tay phải thực hiện $W_{\text{tay}}=+29.4\text{ J}$ để cân bằng. Dù đưa vật lên thẳng hay theo đường vòng, kết quả vẫn thế (nếu bỏ qua ma sát). Ý tưởng này chính là nền tảng của khái niệm <em>thế năng hấp dẫn</em> ở chương sau.
+    </div>
+  </section>
+
+  <!-- MỤC 2 -->
+  <section id="sec2">
+    <h2>2. Công suất (Power) &amp; Hiệu suất Cơ học</h2>
+    <p>Trong kỹ thuật và đời sống, không chỉ tổng lượng công $W$ mà <strong>tốc độ sinh công</strong> mới quyết định khả năng thực hiện công nhanh hay chậm. <strong>Công suất trung bình</strong> trong khoảng thời gian $\Delta t$ là $P_{\text{tb}} = \frac{\Delta W}{\Delta t}$, và <strong>công suất tức thời</strong> là giới hạn khi $\Delta t \to 0$:</p>
+    <div class="formula-block">
+      $$P = \frac{dW}{dt} = \frac{\vec{F}\cdot d\vec{r}}{dt} = \vec{F} \cdot \vec{v}$$
+    </div>
+    <p>Đơn vị công suất trong hệ SI là <strong>Watt ($\text{W}$)</strong>: $1\text{ W} = 1\text{ J/s}$ (thường dùng $\text{kW}$, $\text{MW}$; $1\text{ mã lực Anh } 1\text{ hp} \approx 745.7\text{ W}$). Khi lực $\vec{F}$ cùng chiều vận tốc $\vec{v}$, ta có biểu thức thực hành tiện dụng $P = Fv$.</p>
+    <p><strong>Hiệu suất cơ học ($\eta$):</strong> Tỉ số giữa công suất có ích (hoặc công có ích) và công suất toàn phần (hoặc công toàn phần) cung cấp cho cơ hệ, thường $0 \le \eta \le 1$ (hoặc tính theo phần trăm):</p>
+    <div class="formula-block">
+      $$\eta = \frac{P_{\text{ích}}}{P_{\text{tp}}} = \frac{W_{\text{ích}}}{W_{\text{tp}}}$$
+    </div>
+
+    <div class="callout callout-discover">
+      <span class="callout-title">Khám phá: vì sao công chưa đủ để mô tả "mạnh" hay "yếu"?</span>
+      Hai người cùng leo một cầu thang cao $3\text{ m}$, nặng $60\text{ kg}$: một người đi bộ mất $10\text{ s}$, người kia chạy mất $5\text{ s}$. Công mỗi người phải thắng trọng lực như nhau: $W=mgh=60\times9.8\times3\approx1764\text{ J}$. Nhưng người chạy phải "xả" năng lượng nhanh gấp đôi: công suất trung bình $\approx176\text{ W}$ so với $\approx353\text{ W}$. Cùng một công, khác nhau ở <em>tốc độ sinh công</em>, nên cần thêm đại lượng $P=dW/dt$.
+    </div>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">Phân tích sâu: nguồn gốc của $P=\vec F\cdot\vec v$ và ý nghĩa thực tiễn</span>
+      <ol>
+        <li><strong>Dẫn xuất:</strong> $dW=\vec F\cdot d\vec r$. Chia cả hai vế cho $dt$ và dùng $\vec v=\dfrac{d\vec r}{dt}$: $P=\dfrac{dW}{dt}=\vec F\cdot\dfrac{d\vec r}{dt}=\vec F\cdot\vec v$. Tức công suất là tích vô hướng của lực với vận tốc tại thời điểm đó.</li>
+        <li><strong>Đọc công thức $P=Fv$:</strong> với công suất nhất định, lực và tốc độ <em>đánh đổi</em> nhau: $F=P/v$. Động cơ chỉ cung cấp một công suất giới hạn $P_{\max}$, nên muốn lực kéo lớn (leo dốc, khởi hành) thì tốc độ phải nhỏ.</li>
+        <li><strong>Nguyên lý hộp số:</strong> hộp số không tạo thêm năng lượng mà chỉ đổi tỉ lệ giữa lực (mô-men) và tốc độ ở bánh xe. Ở số thấp, bánh xe quay chậm nhưng lực kéo lớn; ở số cao thì ngược lại. Đó là lý do xe phải về số thấp khi lên dốc dài.</li>
+        <li><strong>Đơn vị kWh:</strong> điện năng tiêu thụ tính bằng $\text{kWh}$ là <em>năng lượng</em> chứ không phải công suất: $1\text{ kWh}=1000\text{ W}\times3600\text{ s}=3.6\times10^{6}\text{ J}$.</li>
+      </ol>
+    </div>
+
+    <figure class="widget" id="w3">
+      <svg viewBox="0 0 680 232" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Công suất cần thiết để xe chạy với tốc độ không đổi chia theo ba thành phần cản">
+        <text x="20" y="22" font-size="13" font-weight="bold" fill="#1a365d">Công suất cần để xe giữ tốc độ không đổi (cộng dồn các thành phần)</text>
+        <rect x="60" y="64" width="560" height="44" fill="#f1f5f9" stroke="#cbd5e1"/>
+        <rect id="w3roll" x="60" y="64" width="0" height="44" fill="#2b6cb0"/>
+        <rect id="w3slope" x="60" y="64" width="0" height="44" fill="#dd6b20"/>
+        <rect id="w3aero" x="60" y="64" width="0" height="44" fill="#6b46c1"/>
+        <g id="w3ticks" font-size="11" fill="#475569" text-anchor="middle"></g>
+        <text x="60" y="146" font-size="13" font-weight="bold" fill="#2b6cb0">■ Lăn (ma sát lăn)</text>
+        <text x="230" y="146" font-size="13" font-weight="bold" fill="#c05621">■ Leo dốc (trọng lực)</text>
+        <text x="420" y="146" font-size="13" font-weight="bold" fill="#6b46c1">■ Cản không khí</text>
+        <text id="w3tot" x="60" y="182" font-size="15" font-weight="bold" fill="#1a365d"></text>
+        <text id="w3fuel" x="60" y="206" font-size="13" fill="#1e293b"></text>
+        <text x="632" y="128" font-size="11" fill="#475569" text-anchor="end">kW</text>
+      </svg>
+      <div class="controls">
+        <label>Tốc độ v = <output id="w3vo">25</output> m/s (<output id="w3kmh">90</output> km/h) <input type="range" id="w3v" min="5" max="40" value="25"></label>
+        <label>Độ dốc θ = <output id="w3to">0</output>° <input type="range" id="w3t" min="0" max="10" step="0.5" value="0"></label>
+        <label>Khối lượng xe = <output id="w3mo">1300</output> kg <input type="range" id="w3m" min="800" max="2500" step="50" value="1300"></label>
+      </div>
+      <div class="readout" id="w3out"></div>
+      <figcaption><strong>Hình 3.7 (tương tác):</strong> Mô hình xe với hệ số lăn $0.012$, $C_dA=0.66\text{ m}^2$, mật độ không khí $1.2\text{ kg/m}^3$. Mỗi thành phần có công suất $P_i=F_iv$. <em>Hãy thử:</em> tăng tốc độ từ $20$ lên $40\text{ m/s}$ trên đường bằng, so sánh thành phần tím; bật dốc $5^\circ$ ở tốc độ thấp và để ý lực kéo $F=P/v$.</figcaption>
+    </figure>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">Phân tích sâu: hiệu suất và nơi năng lượng "biến mất"</span>
+      <ul>
+        <li>Hiệu suất $\eta=P_{\text{ích}}/P_{\text{tp}}$ luôn nhỏ hơn 1 vì phần năng lượng còn lại <em>không mất đi</em> mà chuyển thành nhiệt (ma sát cơ khí, khí thải nóng, tản nhiệt). Năng lượng được bảo toàn, nhưng nhiệt phân tán thì không thể dùng lại để sinh công một cách hữu ích.</li>
+        <li><strong>Động cơ đốt trong</strong> đốt nhiên liệu tạo khí nóng rồi dãn nở đẩy piston; một phần lớn nhiệt buộc phải thải ra ngoài (giới hạn cơ bản của mọi động cơ nhiệt, sẽ học ở nhiệt động lực học), nên hiệu suất chỉ khoảng một phần tư đến một phần ba.</li>
+        <li><strong>Động cơ điện</strong> biến điện năng thành cơ năng trực tiếp nhờ lực từ lên dòng điện, không qua chu trình nhiệt, nên hiệu suất cao hơn nhiều (thường trên $85\%$).</li>
+      </ul>
+    </div>
+
+    <figure>
+      <svg viewBox="0 0 680 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ dòng năng lượng của xe động cơ đốt trong và xe điện">
+      <text x="12" y="18" font-size="13" font-weight="bold" fill="#1a365d">A. Xe động cơ đốt trong</text><text x="372" y="18" font-size="13" font-weight="bold" fill="#1a365d">B. Xe điện</text>
+      <line x1="352" y1="26" x2="352" y2="244" stroke="#cbd5e1" stroke-dasharray="4,4"/>
+      <rect x="14" y="40" width="30" height="160" fill="#1a365d"/>
+      <text x="10" y="216" font-size="11" font-weight="bold" fill="#1a365d">Nhiên liệu 100%</text>
+      <path d="M 44 40 C 117.0 40, 117.0 30, 190 30 L 190 70.0 C 117.0 70.0, 117.0 80.0, 44 80.0 Z" fill="#2f855a" fill-opacity="0.45"/>
+      <rect x="190" y="30.0" width="16" height="40.0" fill="#2f855a"/>
+      <text x="212" y="54.0" font-size="12" fill="#1e293b">Có ích ≈ 25%</text>
+      <path d="M 44 80.0 C 117.0 80.0, 117.0 80.0, 190 80.0 L 190 136.0 C 117.0 136.0, 117.0 136.0, 44 136.0 Z" fill="#dd6b20" fill-opacity="0.45"/>
+      <rect x="190" y="80.0" width="16" height="56.0" fill="#dd6b20"/>
+      <text x="212" y="112.0" font-size="12" fill="#1e293b">Khí thải ≈ 35%</text>
+      <path d="M 44 136.0 C 117.0 136.0, 117.0 146.0, 190 146.0 L 190 194.0 C 117.0 194.0, 117.0 184.0, 44 184.0 Z" fill="#b91c1c" fill-opacity="0.45"/>
+      <rect x="190" y="146.0" width="16" height="48.0" fill="#b91c1c"/>
+      <text x="212" y="174.0" font-size="12" fill="#1e293b">Làm mát ≈ 30%</text>
+      <path d="M 44 184.0 C 117.0 184.0, 117.0 204.0, 190 204.0 L 190 220.0 C 117.0 220.0, 117.0 200.0, 44 200.0 Z" fill="#6b46c1" fill-opacity="0.45"/>
+      <rect x="190" y="204.0" width="16" height="16.0" fill="#6b46c1"/>
+      <text x="212" y="216.0" font-size="12" fill="#1e293b">Ma sát ≈ 10%</text>
+      <rect x="374" y="40" width="30" height="160" fill="#1a365d"/>
+      <text x="370" y="216" font-size="11" font-weight="bold" fill="#1a365d">Điện năng 100%</text>
+      <path d="M 404 40 C 472.0 40, 472.0 30, 540 30 L 540 170.8 C 472.0 170.8, 472.0 180.8, 404 180.8 Z" fill="#2f855a" fill-opacity="0.45"/>
+      <rect x="540" y="30.0" width="16" height="140.8" fill="#2f855a"/>
+      <text x="562" y="104.4" font-size="12" fill="#1e293b">Có ích ≈ 88%</text>
+      <path d="M 404 180.8 C 472.0 180.8, 472.0 180.8, 540 180.8 L 540 200.0 C 472.0 200.0, 472.0 200.0, 404 200.0 Z" fill="#dd6b20" fill-opacity="0.45"/>
+      <rect x="540" y="180.8" width="16" height="19.2" fill="#dd6b20"/>
+      <text x="562" y="194.4" font-size="12" fill="#1e293b">Nhiệt ≈ 12%</text>
+      </svg>
+      <figcaption><strong>Hình 3.8:</strong> Sơ đồ dòng năng lượng (Sankey) của xe động cơ đốt trong và xe điện (số liệu gần đúng, thay đổi theo thiết kế và điều kiện chạy). Độ rộng dải tỉ lệ với năng lượng; phần "có ích" tại bánh xe còn phải thắng lực cản lăn, cản gió và leo dốc như Hình 3.7.</figcaption>
+    </figure>
+  </section>
+
+  <!-- MỤC 3 -->
+  <section id="sec3">
+    <h2>3. Động năng &amp; Định lý Làm việc – Động năng</h2>
+
+    <h3>3.1. Động năng tịnh tiến của chất điểm</h3>
+    <div class="callout callout-discover">
+      <span class="callout-title">Khám phá: vì sao tốc độ gấp đôi thì phanh xa gấp bốn?</span>
+      <p>Hãy hình dung một chiếc xe phanh gấp trên mặt đường khô ($\mu\approx0.7$), chỉ tính quãng đường từ lúc phanh cho đến khi dừng. Ở $30\text{ km/h}$ xe dừng sau khoảng $5.1\text{ m}$; ở $60\text{ km/h}$ không phải $10\text{ m}$ mà khoảng $20.2\text{ m}$; ở $90\text{ km/h}$ là khoảng $45.6\text{ m}$. Tỉ lệ các quãng phanh là $1:4:9$, tức tỉ lệ với <em>bình phương</em> tốc độ.</p>
+      <p>Lực phanh (ma sát) gần như không đổi, nên công cần để dừng xe là $F\cdot d$, tỉ lệ thuận với quãng đường. Vậy "thứ" phải bị lấy đi khỏi xe cũng tỉ lệ với $v^2$. Đại lượng đó chính là $\tfrac12mv^2$ mà ta đã tìm ra ở phần khám phá đầu chương. Bạn có thể kiểm tra các con số này bằng mô phỏng ở mục 3.3.</p>
+    </div>
+    <p><strong>Động năng ($K$)</strong> là dạng năng lượng mà vật có được do chuyển động của nó. Với chất điểm khối lượng $m$ có tốc độ $v$: </p>
+    <div class="formula-block">
+      $$K = \frac{1}{2}mv^2$$
+    </div>
+    <p>Động năng là đại lượng vô hướng luôn không âm ($K \ge 0$), có đơn vị $\text{J}$.</p>
+
+
+    <div class="callout callout-deep">
+      <span class="callout-title">Phân tích sâu: vì sao động năng tỉ lệ với bình phương tốc độ?</span>
+      <ul>
+        <li><strong>Từ nguồn gốc ở mục khám phá:</strong> $v^2$ xuất hiện vì gia tốc không đổi cho $v^2-v_0^2=2a\Delta x$. Cần <em>gấp đôi quãng đường tăng tốc</em> để tăng $v^2$ thêm cùng một lượng; do đó để đạt tốc độ gấp đôi (tức $v^2$ gấp bốn) cần gấp bốn công.</li>
+        <li><strong>Ý nghĩa vật lý:</strong> $K$ là <em>công cần bỏ ra để đưa vật từ trạng thái nghỉ lên tốc độ $v$</em>, hoặc ngược lại là công mà vật có thể thực hiện khi bị hãm về nghỉ.</li>
+        <li><strong>Hệ quả đời sống:</strong> tốc độ xe tăng $50\%$ (từ $60$ lên $90\text{ km/h}$) thì năng lượng va chạm tăng $2.25$ lần; tăng gấp đôi thì gấp bốn. Đó là lý do giới hạn tốc độ có ý nghĩa an toàn rất lớn.</li>
+        <li><strong>Hai tính chất cần nhớ:</strong> $K\ge0$ và không phụ thuộc hướng chuyển động; và $K$ <em>phụ thuộc hệ quy chiếu</em>: người ngồi trên tàu chạy $30\text{ m/s}$ có $K=0$ so với tàu nhưng $K=\tfrac12m(30)^2$ so với mặt đất.</li>
+      </ul>
+    </div>
+    <h3>3.2. Thiết lập Định lý Làm việc – Động năng (Work–Kinetic Energy Theorem)</h3>
+    <div class="callout callout-proof">
+      <span class="callout-title">Chứng minh Định lý Làm việc – Động năng</span>
+      Xét chất điểm khối lượng $m$ chuyển động dọc theo quỹ đạo dưới tác dụng của hợp lực $\vec{F}_{\text{hl}} = m\vec{a}$. Công của hợp lực từ điểm $A$ (tốc độ $v_A$) đến điểm $B$ (tốc độ $v_B$) là:
+      $$W_{\text{hl}, A\to B} = \int_{A}^{B} \vec{F}_{\text{hl}} \cdot d\vec{r} = \int_{A}^{B} m\frac{d\vec{v}}{dt} \cdot (\vec{v}\,dt) = m\int_{v_A}^{v_B} \vec{v} \cdot d\vec{v}$$
+      Vì $\vec{v}\cdot d\vec{v} = \frac{1}{2}d(\vec{v}\cdot\vec{v}) = \frac{1}{2}d(v^2) = v\,dv$, ta lấy tích phân được:
+      $$W_{\text{hl}, A\to B} = m \left[\frac{1}{2}v^2\right]_{v_A}^{v_B} = \frac{1}{2}mv_B^2 - \frac{1}{2}mv_A^2 = K_B - K_A = \Delta K$$
+    </div>
+
+    <div class="callout callout-info">
+      <span class="callout-title">Phát biểu Định lý Làm việc – Động năng</span>
+      Tổng công của <strong>tất cả các lực</strong> (hợp lực) tác dụng lên một chất điểm trong một độ dời bằng <strong>độ biến thiên động năng</strong> của chất điểm đó trong độ dời ấy:
+      $$W_{\text{hl}} = \sum W = \Delta K = K_2 - K_1$$
+    </div>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">Phân tích sâu: đọc từng bước chứng minh và ý nghĩa của định lý</span>
+      <ol>
+        <li><strong>Bước 1 – "$\vec F\cdot d\vec r$ thành $m\,d\vec v\cdot\vec v$":</strong> thay $\vec F=m\dfrac{d\vec v}{dt}$ (định luật II) và $d\vec r=\vec v\,dt$. Hai đại lượng $dt$ triệt tiêu nhau, nên thời gian biến mất khỏi bài toán. Đây là điểm mạnh của phương pháp năng lượng.</li>
+        <li><strong>Bước 2 – đổi biến tích phân:</strong> biến số tích phân chuyển từ vị trí sang vận tốc, vì chỉ cần giá trị vận tốc ở hai đầu, không cần biết quỹ đạo giữa chừng.</li>
+        <li><strong>Bước 3 – $\vec v\cdot d\vec v=\tfrac12d(v^2)$:</strong> lấy đạo hàm $v^2=\vec v\cdot\vec v$ theo quy tắc tích: $d(v^2)=2\vec v\cdot d\vec v$. Tích phân $\tfrac12d(v^2)$ cho ngay $\tfrac12v^2$.</li>
+        <li><strong>Ý nghĩa vật lý:</strong> định lý là <em>định luật II Newton được "tích phân theo quãng đường"</em>: nó không chứa thông tin mới về lực, mà cho một cách tiện lợi để tìm tốc độ khi biết công. Vế trái là <em>công của hợp lực</em> (tổng công của tất cả các lực, kể cả lực không đổi hướng như lực căng, phản lực, ma sát).</li>
+        <li><strong>Giới hạn:</strong> định lý cho tốc độ nhưng <em>không cho hướng</em> của vận tốc, và áp dụng cho chất điểm (hoặc xét công của mọi lực tác dụng lên hệ).</li>
+      </ol>
+      <p><strong>Chiến lược giải bài:</strong> (1) chọn vật và hai trạng thái đầu cuối; (2) liệt kê <em>mọi</em> lực và tính công của từng lực ($W=\vec F\cdot\Delta\vec r$ hoặc tích phân); (3) cộng đại số được $W_{\text{hl}}$; (4) viết $K_{\text{đầu}}+W_{\text{hl}}=K_{\text{cuối}}$ và giải. Lực vuông góc đường đi ($N$ trên mặt ngang, lực căng của con lắc) bỏ ra ngay vì công bằng $0$.</p>
+    </div>
+
+    <figure>
+      <svg viewBox="0 0 680 282" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Biểu đồ cột năng lượng: động năng đầu cộng công các lực bằng động năng cuối">
+        <text x="20" y="18" font-size="13" font-weight="bold" fill="#1a365d">Vật 5 kg bị đẩy 20 N trên sàn nhám (μ = 0.2) qua 4 m, xuất phát từ nghỉ</text>
+        <line x1="40" y1="170" x2="470" y2="170" stroke="#1e293b" stroke-width="1.8"/>
+        <text x="476" y="174" font-size="12" fill="#475569">0 J</text>
+        <rect x="90" y="168" width="50" height="4" fill="#2b6cb0"/>
+        <rect x="190" y="42" width="50" height="128" fill="#2f855a"/>
+        <rect x="290" y="170" width="50" height="62.7" fill="#b91c1c"/>
+        <rect x="390" y="104.7" width="50" height="65.3" fill="#2b6cb0"/>
+        <g font-size="13" font-weight="bold" fill="#1e293b" text-anchor="middle">
+          <text x="115" y="196">K đầu = 0</text>
+          <text x="215" y="196" fill="#22543d">+80 J</text>
+          <text x="315" y="254" fill="#991b1b">−39.2 J</text>
+          <text x="415" y="196">K cuối = 40.8 J</text>
+        </g>
+        <g font-size="12" fill="#475569" text-anchor="middle">
+          <text x="215" y="212">W lực đẩy</text><text x="315" y="270">W ma sát</text>
+        </g>
+        <g font-size="22" font-weight="bold" fill="#64748b" text-anchor="middle"><text x="165" y="150">+</text><text x="265" y="150">+</text><text x="365" y="150">=</text></g>
+        <text x="500" y="90" font-size="13" font-weight="bold" fill="#1a365d">K đầu + ΣW = K cuối</text>
+        <text x="500" y="116" font-size="12" fill="#1e293b">W đẩy = 20 × 4 = 80 J</text>
+        <text x="500" y="136" font-size="12" fill="#1e293b">W ma sát = −μmg·d = −39.2 J</text>
+        <text x="500" y="156" font-size="12" fill="#1e293b">N và mg: W = 0 (vuông góc)</text>
+        <text x="500" y="184" font-size="12" font-weight="bold" fill="#1e293b">½mv² = 40.8 J ⇒ v ≈ 4.04 m/s</text>
+      </svg>
+      <figcaption><strong>Hình 3.9:</strong> Biểu đồ cột năng lượng: cột dương nằm trên trục, cột âm nằm dưới. Tổng đại số của các cột vế trái (động năng đầu và công các lực) bằng cột động năng cuối. Cách vẽ này giúp kiểm tra nhanh định lý làm việc – động năng trước khi giải số.</figcaption>
+    </figure>
+
+    <div class="callout callout-example">
+      <span class="callout-title">Ví dụ 3.3: Đẩy vật trên sàn nhám (lực hằng)</span>
+      Với số liệu ở Hình 3.9: $W_{\text{đẩy}}=20\times4=80\text{ J}$; $N=mg=49\text{ N}$ nên $f=\mu N=9.8\text{ N}$ và $W_f=-9.8\times4=-39.2\text{ J}$. Áp dụng định lý: $0+80-39.2=\tfrac12\times5\times v^2\Rightarrow v^2=16.32\Rightarrow v\approx4.04\text{ m/s}$. Không cần tính gia tốc hay thời gian.
+    </div>
+
+    <div class="callout callout-example">
+      <span class="callout-title">Ví dụ 3.4: Súng lò xo (lực biến thiên)</span>
+      Lò xo $k=400\text{ N/m}$ nén $0.10\text{ m}$ đẩy viên bi $m=0.20\text{ kg}$ trên mặt nhẵn nằm ngang. Công lò xo thực hiện khi trả về vị trí tự nhiên là $\tfrac12kx^2=\tfrac12\times400\times0.10^2=2.0\text{ J}$. Định lý: $2.0=\tfrac12\times0.20\times v^2\Rightarrow v=\sqrt{20}\approx4.47\text{ m/s}$. Đây là bài toán mà dùng định luật II sẽ rất khó vì lực lò xo thay đổi theo vị trí (gia tốc không đổi không còn đúng).
+    </div>
+
+    <h3>3.3. Khảo sát quãng đường phanh và lực va chạm trung bình</h3>
+    <p>Hai ứng dụng trực tiếp của định lý, cùng một cấu trúc suy luận: động năng ban đầu $K=\tfrac12mv^2$ phải bị lấy hết bởi công âm của một lực cản $F$ trên quãng đường $d$, tức $-F\,d=0-K$. Suy ra:</p>
+    <div class="formula-block">$$F_{\text{tb}}=\frac{K}{d}\qquad\text{và với ma sát}\;F=\mu mg:\quad d=\frac{v^2}{2\mu g}$$</div>
+    <p>Khối lượng $m$ triệt tiêu khi lực cản là ma sát (vì cả $K$ và $F$ đều tỉ lệ với $m$), nên quãng đường phanh <em>không phụ thuộc khối lượng</em> mà chỉ phụ thuộc $v^2$ và $\mu$. Khi lực cản do thân xe biến dạng, $F_{\text{tb}}=K/d$ cho thấy: kéo dài quãng đường dừng $d$ thì lực trung bình giảm đúng tỉ lệ nghịch.</p>
+
+    <figure class="widget" id="w4">
+      <svg viewBox="0 0 680 262" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Quãng đường phanh theo tốc độ và hình chữ nhật lực theo quãng đường dừng">
+        <text x="20" y="20" font-size="13" font-weight="bold" fill="#1a365d">A. Quãng đường phanh d = v²/(2μg)</text>
+        <text x="372" y="20" font-size="13" font-weight="bold" fill="#1a365d">B. Va chạm: diện tích F·d luôn bằng K</text>
+        <line x1="352" y1="30" x2="352" y2="256" stroke="#cbd5e1" stroke-dasharray="4,4"/>
+        <line x1="50" y1="220" x2="50" y2="36" stroke="#1e293b" stroke-width="1.6" marker-end="url(#m-dark)"/>
+        <line x1="50" y1="220" x2="330" y2="220" stroke="#1e293b" stroke-width="1.6" marker-end="url(#m-dark)"/>
+        <text x="20" y="40" font-size="11" fill="#475569">d (m)</text>
+        <text x="300" y="238" font-size="11" fill="#475569">v (m/s)</text>
+        <text id="w4ymax" x="46" y="52" font-size="11" fill="#475569" text-anchor="end"></text>
+        <text x="50" y="236" font-size="11" fill="#475569" text-anchor="middle">0</text>
+        <text x="300" y="214" font-size="11" fill="#475569" text-anchor="middle">40</text>
+        <path id="w4curve" d="" fill="none" stroke="#2b6cb0" stroke-width="3"/>
+        <line id="w4vl" x1="0" y1="220" x2="0" y2="220" stroke="#b91c1c" stroke-dasharray="4,3"/>
+        <circle id="w4pt" cx="50" cy="220" r="5" fill="#b91c1c"/>
+
+        <line x1="400" y1="220" x2="400" y2="36" stroke="#1e293b" stroke-width="1.6" marker-end="url(#m-dark)"/>
+        <line x1="400" y1="220" x2="660" y2="220" stroke="#1e293b" stroke-width="1.6" marker-end="url(#m-dark)"/>
+        <text x="376" y="40" font-size="11" fill="#475569">F</text>
+        <text x="612" y="238" font-size="11" fill="#475569">quãng đường dừng d</text>
+        <rect id="w4rect" x="400" y="220" width="0" height="0" fill="#fed7aa" stroke="#dd6b20" stroke-width="2"/>
+        <text id="w4rtxt" x="410" y="60" font-size="12" font-weight="bold" fill="#9a3412"></text>
+      </svg>
+      <div class="controls">
+        <label>Tốc độ v = <output id="w4vo">20</output> m/s <input type="range" id="w4v" min="5" max="40" value="20"></label>
+        <label>Hệ số ma sát μ = <output id="w4mo">0.7</output> <input type="range" id="w4m" min="0.1" max="1" step="0.05" value="0.7"></label>
+        <label>Quãng đường dừng khi va chạm d = <output id="w4do">0.5</output> m <input type="range" id="w4d" min="0.05" max="1" step="0.05" value="0.5"></label>
+      </div>
+      <div class="readout" id="w4out"></div>
+      <figcaption><strong>Hình 3.10 (tương tác):</strong> Xe $1000\text{ kg}$. (A) Quãng đường phanh tăng theo $v^2$ (đường cong parabol), điểm đỏ ứng với $v$ đang chọn. (B) Hình chữ nhật có cạnh $d$ và $F$; diện tích bằng $K$ không đổi nên $d$ càng nhỏ thì $F$ càng cao. <em>Hãy thử:</em> tăng $v$ gấp đôi và đo $d$ (phải gấp mấy lần?); thu $d$ từ $1\text{ m}$ xuống $0.1\text{ m}$ và so sánh lực.</figcaption>
+    </figure>
+
+    <div class="callout callout-example">
+      <span class="callout-title">Ví dụ 3.5: Phanh và va chạm</span>
+      Xe $1000\text{ kg}$, $v=20\text{ m/s}$ ($72\text{ km/h}$), $\mu=0.7$: $d=\dfrac{400}{2\times0.7\times9.8}\approx29.2\text{ m}$; ở $v=40\text{ m/s}$ thì $d\approx116.6\text{ m}$ (gấp $4$ lần). Nếu xe đâm vào tường và phần đầu xe bị bẹp $0.5\text{ m}$ thì $F_{\text{tb}}=\dfrac{K}{d}=\dfrac{200\,000}{0.5}=400\text{ kN}$, tương ứng gia tốc trung bình $\dfrac{v^2}{2d}=400\text{ m/s}^2\approx41g$. Nếu cấu trúc cứng chỉ bẹp $0.05\text{ m}$ thì lực lên tới $4\text{ MN}$, gấp mười lần.
+    </div>
+  </section>
+
+  <!-- MỤC 4 -->
+  <section id="sec4">
+    <h2>4. Lực Bảo toàn &amp; Lực Không bảo toàn</h2>
+    <div class="callout callout-discover">
+      <span class="callout-title">Khám phá: đi đường thẳng hay đường vòng, ai tốn công hơn?</span>
+      <p>Hai người kéo cùng một thùng $20\text{ kg}$ trên sàn nhám ($\mu_k=0.3$) từ $A$ đến $B$ cách nhau $10\text{ m}$: người thứ nhất kéo thẳng, người thứ hai phải đi vòng qua chướng ngại với tổng chiều dài $14\text{ m}$. Lực ma sát $f=\mu_kmg=0.3\times20\times9.8=58.8\text{ N}$ nên công ma sát là $58.8\times10=588\text{ J}$ so với $58.8\times14\approx823\text{ J}$: <em>khác nhau</em>, vì ma sát luôn ngược chiều chuyển động và "cộng dồn" theo độ dài đường đi.</p>
+      <p>Bây giờ cả hai nâng thùng lên giá cao $1.5\text{ m}$, một người dùng thang thẳng đứng, một người đẩy lên mặt dốc. Công chống lại trọng lực luôn là $mgh=20\times9.8\times1.5=294\text{ J}$ <em>bất kể đường đi</em>. Vậy có hai loại lực khác bản chất: loại có công phụ thuộc đường đi (như ma sát) và loại có công chỉ phụ thuộc điểm đầu, điểm cuối (như trọng lực). Mục này phân loại chúng và giải thích vì sao sự khác biệt ấy quan trọng.</p>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Tiêu chí so sánh</th>
+          <th>Lực Bảo toàn (Conservative Force)</th>
+          <th>Lực Không bảo toàn (Nonconservative Force)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Phụ thuộc đường đi</strong></td>
+          <td>Công giữa hai điểm $A, B$ <strong>không phụ thuộc</strong> vào hình dạng quỹ đạo nối $A$ với $B$.</td>
+          <td>Công giữa hai điểm $A, B$ <strong>phụ thuộc</strong> vào độ dài và hình dạng quỹ đạo nối $A$ với $B$.</td>
+        </tr>
+        <tr>
+          <td><strong>Công trên đường cong kín</strong></td>
+          <td>$\oint \vec{F}_c \cdot d\vec{r} = 0$</td>
+          <td>$\oint \vec{F}_{nc} \cdot d\vec{r} \ne 0$</td>
+        </tr>
+        <tr>
+          <td><strong>Ví dụ tiêu biểu</strong></td>
+          <td>Trọng lực đều gần mặt đất, lực hấp dẫn Newton, lực đàn hồi lò xo Hooke, lực tĩnh điện.</td>
+          <td>Lực ma sát trượt, lực cản nhớt của chất lưu, lực kéo/đẩy của động cơ hay con người.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">Phân tích sâu: hai cách nói tương đương và vì sao chúng đúng</span>
+      <ol>
+        <li><strong>Tương đương giữa "không phụ thuộc đường đi" và "công trên đường kín bằng 0".</strong> Xét hai đường $1$ và $2$ nối $A$ với $B$. Đi từ $A$ đến $B$ theo $1$ rồi quay về theo chiều ngược của $2$: công toàn vòng kín là $W_1-W_2$ (vì đảo chiều đường đi thì công đổi dấu). Nếu công vòng kín bằng $0$ thì $W_1=W_2$, tức không phụ thuộc đường đi. Và ngược lại.</li>
+        <li><strong>Trọng lực:</strong> $W_g=-mg\,\Delta y$ chỉ phụ thuộc độ cao hai đầu, nên đi một vòng kín về chỗ cũ thì $\Delta y=0$, $W_g=0$. Lực đàn hồi lò xo cho $W=\tfrac12kx_1^2-\tfrac12kx_2^2$ cũng chỉ phụ thuộc hai đầu.</li>
+        <li><strong>Ma sát trượt:</strong> luôn ngược chiều chuyển động, nên mọi đoạn $ds$ đều cho công âm: $W_f=-f\cdot s$ với $s$ là <em>độ dài đường đã đi</em>. Đi vòng càng dài, mất càng nhiều; đi một vòng kín về chỗ cũ vẫn mất $-f\cdot s_{\text{vòng}}\ne0$.</li>
+        <li><strong>Ý nghĩa vật lý:</strong> công của lực bảo toàn có thể được "cất" lại (thành thế năng) và lấy ra khi quay về; công của lực không bảo toàn không lấy lại được, thường chuyển thành nhiệt.</li>
+      </ol>
+    </div>
+
+    <figure class="widget" id="w5">
+      <svg viewBox="0 0 680 262" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="So sánh công của trọng lực và của lực cản khi đổi đường đi giữa hai điểm">
+        <line x1="40" y1="230" x2="640" y2="230" stroke="#cbd5e1" stroke-width="1.6"/>
+        <line x1="60" y1="150" x2="620" y2="150" stroke="#94a3b8" stroke-dasharray="4,3"/>
+        <text x="624" y="146" font-size="11" fill="#475569">độ cao của B</text>
+        <polyline id="w5path" points="" fill="none" stroke="#2b6cb0" stroke-width="3.4" stroke-linejoin="round"/>
+        <polyline id="w5back" points="" fill="none" stroke="#6b46c1" stroke-width="2.4" stroke-dasharray="6,4" stroke-linejoin="round"/>
+        <circle cx="60" cy="230" r="7" fill="#1a365d"/><text x="40" y="250" font-size="14" font-weight="bold" fill="#1a365d">A</text>
+        <circle cx="560" cy="150" r="7" fill="#1a365d"/><text x="570" y="146" font-size="14" font-weight="bold" fill="#1a365d">B</text>
+        <text x="20" y="22" font-size="13" font-weight="bold" fill="#1a365d">Vật 2 kg đi từ A đến B theo đường gấp khúc có đỉnh cao H</text>
+      </svg>
+      <div class="controls">
+        <label>Độ cao đỉnh H = <output id="w5Ho">3</output> m <input type="range" id="w5H" min="0" max="5" step="0.25" value="3"></label>
+        <label><input type="checkbox" id="w5loop"> Quay về A theo đường cũ (vòng kín)</label>
+      </div>
+      <div class="readout" id="w5out"></div>
+      <figcaption><strong>Hình 3.11 (tương tác):</strong> $B$ cao hơn $A$ là $2\text{ m}$; đường đi qua đỉnh có độ cao $H$ điều chỉnh được. Lực cản có độ lớn không đổi $3\text{ N}$ ngược chiều chuyển động (mô hình ma sát trượt). <em>Hãy thử:</em> thay đổi $H$ và so sánh hai dòng công; bật "quay về A" và xem công toàn vòng của từng lực.</figcaption>
+    </figure>
+
+    <div class="callout callout-warn">
+      <span class="callout-title">Lưu ý về cách xếp loại "lực kéo/đẩy"</span>
+      Tiêu chí ở bảng xét lực như một hàm của <em>vị trí</em>. Một lực không đổi $\vec F=\text{const}$ thì công $\vec F\cdot\Delta\vec r$ chỉ phụ thuộc hai đầu nên về mặt toán học là bảo toàn. Lực kéo của người hay động cơ được xếp vào nhóm không bảo toàn vì độ lớn và hướng của chúng thường do ta chọn theo đường đi (tức phụ thuộc đường đi), và vì chúng cần nguồn năng lượng ngoài (cơ bắp, nhiên liệu).
+    </div>
+    <p>Chính sự tồn tại của các lực bảo toàn cho phép ta định nghĩa hàm <strong>thế năng ($U$)</strong> ở Chương 04 tiếp theo, làm nền tảng cho định luật bảo toàn cơ năng.</p>
+  </section>
+
+  <!-- MỤC 5 -->
+  <section id="sec5">
+    <h2>5. Bối cảnh Lịch sử &amp; Ứng dụng Kỹ thuật</h2>
+    <p>Khái niệm "lực sống" (<em>vis viva</em>, tương ứng với $mv^2$) được Gottfried Wilhelm Leibniz và Émilie du Châtelet phát triển vào thế kỷ XVII–XVIII để tranh luận với cách nhìn thuần túy động lượng của trường phái Descartes, trước khi được chuẩn hóa thành động năng $\frac{1}{2}mv^2$ và định lý làm việc – động năng. Trong kỹ thuật hiện đại, các khái niệm này được dùng trực tiếp để tính quãng đường phanh an toàn của phương tiện, đánh giá công suất động cơ và phân tích hiệu suất truyền động cơ khí.</p>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">Thí nghiệm của Willem 's Gravesande: $mv^2$ hay $mv$?</span>
+      Tranh luận giữa Descartes (đo "lượng chuyển động" bằng $mv$) và Leibniz (đo "lực sống" bằng $mv^2$) được thực nghiệm làm sáng tỏ vào đầu thế kỷ XVIII: thả những quả cầu kim loại xuống đất sét mềm từ các độ cao khác nhau, người ta thấy vết lõm sâu tỉ lệ với <em>độ cao rơi</em> (tức tỉ lệ $v^2$), không phải $v$: tốc độ gấp đôi tạo vết sâu gấp bốn. Ngày nay ta hiểu cả hai đều đúng, chỉ là đo hai thứ khác nhau: $mv$ đo bằng xung của lực theo thời gian, $\tfrac12mv^2$ đo bằng công của lực theo quãng đường.
+    </div>
+
+    <h3>5.1. Nguyên lý hoạt động của một số ứng dụng</h3>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">(1) Phanh thường và hệ thống chống bó cứng phanh ABS</span>
+      <p>Phanh biến động năng thành nhiệt qua công âm của ma sát: $K=\tfrac12mv^2=\mu mg\,d$. Muốn dừng ngắn cần $\mu$ lớn. Bánh đang <em>lăn</em> có điểm tiếp xúc đứng yên tức thời trên mặt đường nên lực ma sát là <strong>ma sát nghỉ</strong> (hệ số $\mu_s$); khi bánh <strong>bị khóa và trượt</strong> thì ma sát là <strong>ma sát trượt</strong> (hệ số $\mu_k<\mu_s$, xem Chương 02), vừa kém hiệu quả vừa làm xe mất khả năng đánh lái.</p>
+      <p>ABS dùng cảm biến đo tốc độ quay từng bánh; khi một bánh sắp khóa, van thủy lực giảm rồi tăng lại áp suất phanh nhiều lần mỗi giây để giữ bánh luôn ở trạng thái lăn gần ngưỡng trượt. Nhờ đó ma sát giữ ở mức nghỉ cực đại và xe vẫn điều khiển được hướng.</p>
+    </div>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">(2) Phanh tái sinh của xe điện và xe hybrid</span>
+      <p>Thay vì để má phanh làm động năng thành nhiệt rồi bỏ đi, bộ điều khiển đổi vai trò động cơ điện thành <em>máy phát điện</em>. Bánh xe quay rôto trong từ trường, theo định luật cảm ứng điện từ Faraday xuất hiện suất điện động và dòng điện nạp ngược lại cho pin. Lực từ tác dụng lên dòng điện đó chống lại chuyển động của rôto, tức là sinh công âm lên xe, làm xe chậm lại; phần động năng mất đi trở thành điện năng.</p>
+      <p>Không thu hồi được toàn bộ vì có tổn hao điện, pin không nhận dòng nạp quá lớn, và ở tốc độ thấp lực hãm của máy phát yếu; khi cần dừng gấp vẫn phải dùng thêm phanh ma sát.</p>
+    </div>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">(3) Thang máy có đối trọng</span>
+      <p>Cabin (khối lượng tổng $M$) và đối trọng ($m_c$) nối qua ròng rọc, nên khi cabin đi lên thì đối trọng đi xuống cùng quãng đường $h$. Công của trọng lực lên cả hệ là $-Mgh+m_cgh=-(M-m_c)gh$. Vì đối trọng được chọn gần bằng cabin cộng nửa tải định mức, hai công gần triệt tiêu nhau; động cơ chỉ phải bù <em>phần chênh lệch</em> $(M-m_c)g$ (và ma sát), thay vì nhấc cả cabin.</p>
+    </div>
+
+    <figure>
+      <svg viewBox="0 0 680 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Thang máy có đối trọng, động cơ chỉ cần bù phần chênh lệch khối lượng">
+        <circle cx="340" cy="70" r="60" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+        <circle cx="340" cy="70" r="6" fill="#475569"/>
+        <text x="316" y="60" font-size="12" font-weight="bold" fill="#334155">Động cơ</text>
+        <line x1="280" y1="70" x2="280" y2="150" stroke="#6b46c1" stroke-width="3"/>
+        <line x1="400" y1="70" x2="400" y2="120" stroke="#6b46c1" stroke-width="3"/>
+        <rect x="230" y="150" width="100" height="80" fill="#bfdbfe" stroke="#1e3a8a" stroke-width="2.4"/>
+        <text x="246" y="196" font-size="13" font-weight="bold" fill="#1a365d">Cabin + tải</text>
+        <rect x="380" y="120" width="40" height="100" fill="#fde68a" stroke="#92400e" stroke-width="2.4"/>
+        <text x="372" y="244" font-size="12" font-weight="bold" fill="#78350f">Đối trọng</text>
+        <line x1="280" y1="232" x2="280" y2="268" stroke="#2b6cb0" stroke-width="3" marker-end="url(#m-blue)"/>
+        <text x="288" y="262" font-size="12" font-weight="bold" fill="#2b6cb0">Mg</text>
+        <line x1="400" y1="222" x2="400" y2="254" stroke="#2b6cb0" stroke-width="3" marker-end="url(#m-blue)"/>
+        <text x="408" y="252" font-size="12" font-weight="bold" fill="#2b6cb0">m_c g</text>
+        <text x="460" y="70" font-size="13" font-weight="bold" fill="#1a365d">Số liệu minh họa (bỏ qua ma sát):</text>
+        <text x="460" y="94" font-size="12" fill="#1e293b">Cabin + tải M = 1100 kg, đối trọng m_c = 950 kg</text>
+        <text x="460" y="120" font-size="12" fill="#1e293b">Không có đối trọng: P = Mgv</text>
+        <text x="460" y="138" font-size="12" fill="#1e293b">= 1100×9.8×2 ≈ 21.6 kW (v = 2 m/s)</text>
+        <text x="460" y="164" font-size="12" fill="#1e293b">Có đối trọng: P = (M − m_c)gv</text>
+        <text x="460" y="182" font-size="12" fill="#1e293b">= 150×9.8×2 ≈ 2.9 kW</text>
+        <text x="460" y="208" font-size="12" font-weight="bold" fill="#22543d">Công suất động cơ giảm khoảng 7 lần.</text>
+      </svg>
+      <figcaption><strong>Hình 3.12:</strong> Khi cabin đi lên, trọng lực thực hiện công âm lên cabin và công dương lên đối trọng. Hai công gần triệt tiêu, nên động cơ chỉ cần công suất $P=(M-m_c)g\,v$ cho phần chênh lệch (cộng thêm bù ma sát và gia tốc).</figcaption>
+    </figure>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">(4) Vùng biến dạng của thân xe, dây an toàn và túi khí</span>
+      Theo mục 3.3, lực trung bình khi dừng là $F_{\text{tb}}=K/d$: <em>cùng một động năng</em>, quãng đường dừng $d$ càng lớn thì lực càng nhỏ. Vùng biến dạng của đầu xe được thiết kế để bẹp từ từ (kéo dài $d$ của xe), còn dây an toàn dãn nhẹ và túi khí xẹp có kiểm soát để kéo dài quãng đường dừng của <em>người</em>. Điều thiết kế tránh là dừng đột ngột trên quãng đường vài centimet, khi lực đạt mức nguy hiểm (Hình 3.10, phần B).
+    </div>
+  </section>
+
+  <!-- MỤC 6 -->
+  <section id="sec6">
+    <h2>6. Tổng kết Dòng suy luận của Chương</h2>
+    <p>Toàn bộ chương đi theo một mạch suy luận duy nhất, từ một bài toán rất cụ thể đến một khái niệm tổng quát:</p>
+    <ol>
+      <li>Từ $F=ma$ và $v^2-v_0^2=2a\Delta x$ suy ra $\tfrac12mv^2-\tfrac12mv_0^2=F\Delta x$: <em>công</em> và <em>động năng</em> xuất hiện tự nhiên như hai vế của một đẳng thức, không chứa thời gian.</li>
+      <li>Khi lực xiên: chỉ thành phần dọc đường đổi tốc độ, thành phần vuông góc chỉ đổi hướng, nên $W=\vec F\cdot\Delta\vec r$.</li>
+      <li>Khi lực hoặc hướng đi thay đổi: chia nhỏ thành các đoạn gần-không-đổi rồi cộng lại, ta được tích phân đường $\int\vec F\cdot d\vec r$; trên đồ thị $F(x)$ đó là diện tích có dấu.</li>
+      <li>Chia công cho thời gian được công suất $P=\vec F\cdot\vec v$; tỉ số công ích trên công toàn phần là hiệu suất.</li>
+      <li>Tích phân định luật II theo quãng đường cho định lý làm việc – động năng $W_{\text{hl}}=\Delta K$: cách giải bài không cần thời gian hay gia tốc.</li>
+      <li>Phân loại lực theo việc công có phụ thuộc đường đi hay không mở đường cho khái niệm thế năng ở chương sau.</li>
+    </ol>
+  </section>
+
+</div>
+
+<footer>
+  Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Phần I, Chương 03 • Tài liệu học tập &amp; tra cứu chuẩn hóa
+</footer>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var NS='http://www.w3.org/2000/svg';
+  function setL(id,x1,y1,x2,y2){var e=$(id);e.setAttribute('x1',x1);e.setAttribute('y1',y1);e.setAttribute('x2',x2);e.setAttribute('y2',y2);}
+  function on(ids,fn){ids.forEach(function(i){$(i).addEventListener('input',fn);});fn();}
+  function f1(x){return (Math.round(x*10)/10).toFixed(1);}
+
+  /* ---- W1: công của lực không đổi ---- */
+  function w1(){
+    var F=+$('w1F').value,phi=+$('w1P').value,D=+$('w1D').value,r=phi*Math.PI/180;
+    $('w1Fo').textContent=F;$('w1Po').textContent=phi;$('w1Do').textContent=D;
+    var ox=260,oy=190,k=2.2,kd=40,fx=ox+F*k*Math.cos(r),fy=oy-F*k*Math.sin(r);
+    setL('w1F1',ox,oy,fx,fy);setL('w1Par',ox,oy,fx,oy);setL('w1Perp',fx,oy,fx,fy);setL('w1D1',ox,228,ox+D*kd,228);
+    var Fp=F*Math.cos(r),Fn=F*Math.sin(r),W=Fp*D,msg,col;
+    if(Math.abs(phi-90)<0.5){msg='φ = 90°: lực vuông góc với độ dời, chỉ đổi hướng, không sinh công.';col='#475569';W=0;Fp=0;}
+    else if(phi<90){msg='Công dương: lực làm tăng động năng của vật.';col='#22543d';}
+    else{msg='Công âm: lực cản trở chuyển động, rút động năng của vật.';col='#991b1b';}
+    $('w1Txt').textContent=msg;
+    $('w1out').innerHTML='<span style="color:'+col+'">W = F·Δr·cosφ = '+F+' × '+D+' × cos'+phi+'° = <b>'+f1(W)+' J</b></span><br>F∥ = F cosφ = '+f1(Fp)+' N (làm đổi tốc độ) &nbsp;|&nbsp; F⊥ = F sinφ = '+f1(Fn)+' N (chỉ làm đổi hướng)';
+  }
+  on(['w1F','w1P','w1D'],w1);
+
+  /* ---- W2: tổng Riemann ---- */
+  var fns={lin:function(x){return 200*x;},const:function(){return 50;},quad:function(x){return 400*x*x;}};
+  var ex={lin:function(X){return 100*X*X;},const:function(X){return 50*X;},quad:function(X){return 400*X*X*X/3;}};
+  var tk='';for(var i=0;i<=5;i++){tk+='<text x="'+(70+i*100)+'" y="242">'+(i/10).toFixed(1)+'</text>';}$('w2ticks').innerHTML=tk;
+  function w2(){
+    var key=$('w2fn').value,X=+$('w2Xr').value,n=+$('w2n').value,f=fns[key],ox=70,oy=225,sx=1000,sy=1.8;
+    $('w2Xo').textContent=X;$('w2no').textContent=n;
+    var d='',s=0,dx=X/n,rects='';
+    for(var i=0;i<=100;i++){var x=0.5*i/100;d+=(i?'L':'M')+(ox+x*sx).toFixed(1)+' '+(oy-f(x)*sy).toFixed(1)+' ';}
+    $('w2curve').setAttribute('d',d);
+    for(var j=0;j<n;j++){var xi=j*dx,h=f(xi)*sy;s+=f(xi)*dx;
+      rects+='<rect x="'+(ox+xi*sx).toFixed(1)+'" y="'+(oy-h).toFixed(1)+'" width="'+(dx*sx).toFixed(1)+'" height="'+h.toFixed(1)+'" fill="#bfdbfe" fill-opacity="0.75" stroke="#2b6cb0" stroke-width="'+(n>30?0.4:1.2)+'"/>';}
+    $('w2rects').innerHTML=rects;
+    var xl=ox+X*sx;$('w2X').setAttribute('x1',xl);$('w2X').setAttribute('x2',xl);
+    var E=ex[key](X),err=E>0?Math.abs(E-s)/E*100:0;
+    $('w2out').innerHTML='Tổng các hình chữ nhật Σ F(xᵢ)Δx = <b>'+s.toFixed(3)+' J</b> &nbsp;|&nbsp; Tích phân chính xác = <b>'+E.toFixed(3)+' J</b> &nbsp;|&nbsp; Sai lệch = '+err.toFixed(1)+'%';
+  }
+  on(['w2fn','w2Xr','w2n'],w2);
+
+  /* ---- W3: công suất xe ---- */
+  var t3='';for(var q=0;q<=6;q++){t3+='<text x="'+(60+q*560/6)+'" y="126">'+(q*20)+'</text>';}$('w3ticks').innerHTML=t3;
+  function w3(){
+    var v=+$('w3v').value,th=+$('w3t').value,m=+$('w3m').value,g=9.8,r=th*Math.PI/180;
+    $('w3vo').textContent=v;$('w3kmh').textContent=Math.round(v*3.6);$('w3to').textContent=th;$('w3mo').textContent=m;
+    var Fr=0.012*m*g*Math.cos(r),Fs=m*g*Math.sin(r),Fa=0.5*1.2*0.66*v*v;
+    var Pr=Fr*v/1000,Ps=Fs*v/1000,Pa=Fa*v/1000,P=Pr+Ps+Pa,sc=560/120;
+    function seg(id,x0,w){$(id).setAttribute('x',60+x0*sc);$(id).setAttribute('width',Math.max(0,w*sc));}
+    seg('w3roll',0,Pr);seg('w3slope',Pr,Ps);seg('w3aero',Pr+Ps,Pa);
+    $('w3tot').textContent='P = '+P.toFixed(1)+' kW ≈ '+(P*1000/745.7).toFixed(0)+' mã lực';
+    $('w3fuel').textContent='Nếu hiệu suất động cơ ≈ 25%, nhiên liệu phải cung cấp ≈ '+(P/0.25).toFixed(0)+' kW.';
+    $('w3out').innerHTML='Lực kéo cần ở bánh xe: F = P/v = '+(P*1000/v).toFixed(0)+' N &nbsp;|&nbsp; Lăn '+Pr.toFixed(1)+' kW, dốc '+Ps.toFixed(1)+' kW, cản gió '+Pa.toFixed(1)+' kW ('+(Pa/P*100).toFixed(0)+'% tổng)';
+  }
+  on(['w3v','w3t','w3m'],w3);
+
+  /* ---- W4: quãng đường phanh và lực va chạm ---- */
+  function w4(){
+    var v=+$('w4v').value,mu=+$('w4m').value,dc=+$('w4d').value,g=9.8,m=1000;
+    $('w4vo').textContent=v;$('w4mo').textContent=mu.toFixed(2).replace(/0$/,'');$('w4do').textContent=dc.toFixed(2).replace(/0$/,'');
+    var dmax=1600/(2*mu*g),sc=170/dmax,p='';
+    for(var i=0;i<=40;i++){var vv=i,dd=vv*vv/(2*mu*g);p+=(i?'L':'M')+(50+vv*7).toFixed(1)+' '+(220-dd*sc).toFixed(1)+' ';}
+    $('w4curve').setAttribute('d',p);$('w4ymax').textContent=dmax.toFixed(0);
+    var d=v*v/(2*mu*g),px=50+v*7,py=220-d*sc;
+    $('w4pt').setAttribute('cx',px);$('w4pt').setAttribute('cy',py);setL('w4vl',px,220,px,py);
+    var K=0.5*m*v*v,F=K/dc,a=v*v/(2*dc);
+    var rw=250*dc/1.0,rh=170*0.05/dc,R=$('w4rect');
+    R.setAttribute('x',400);R.setAttribute('y',220-rh);R.setAttribute('width',rw);R.setAttribute('height',rh);
+    $('w4rtxt').textContent='F = '+(F/1000).toFixed(0)+' kN, diện tích = K = '+(K/1000).toFixed(0)+' kJ';
+    $('w4out').innerHTML='Động năng K = <b>'+(K/1000).toFixed(0)+' kJ</b> &nbsp;|&nbsp; Quãng đường phanh d = <b>'+d.toFixed(1)+' m</b> &nbsp;|&nbsp; Va chạm: F<sub>tb</sub> = K/d = <b>'+(F/1000).toFixed(0)+' kN</b> (≈ '+(a/g).toFixed(0)+'g, gấp '+(F/(m*g)).toFixed(0)+' lần trọng lượng xe)';
+  }
+  on(['w4v','w4m','w4d'],w4);
+
+  /* ---- W5: đường đi và công ---- */
+  function w5(){
+    var H=+$('w5H').value,loop=$('w5loop').checked,m=2,g=9.8,f=3,h=2;
+    $('w5Ho').textContent=H;
+    var A=[60,230],P=[310,230-H*40],B=[560,230-h*40];
+    function pts(a){return a.map(function(q){return q[0].toFixed(0)+','+q[1].toFixed(0);}).join(' ');}
+    $('w5path').setAttribute('points',pts([A,P,B]));
+    $('w5back').setAttribute('points',loop?pts([B,P,A]):'');
+    var L1=Math.hypot(5,H),L2=Math.hypot(5,H-h),Lt=L1+L2;
+    var Wg=-m*g*h,Wf=-f*Lt,mult=loop?2:1;
+    var Wgt=loop?0:Wg,Wft=Wf*mult;
+    $('w5out').innerHTML='Đoạn lên: W<sub>g</sub> = −mgH = '+(-m*g*H).toFixed(1)+' J; đoạn xuống/lên tiếp: W<sub>g</sub> = '+(m*g*(H-h)).toFixed(1)+' J<br>'+
+      '<span style="color:#22543d"><b>Công trọng lực cả hành trình = '+Wgt.toFixed(1)+' J</b> '+(loop?'(vòng kín: bằng 0)':'(= −mgh, không đổi khi đổi H)')+'</span><br>'+
+      '<span style="color:#991b1b"><b>Công lực cản = −f·s = '+Wft.toFixed(1)+' J</b> (độ dài đường đi s = '+(Lt*mult).toFixed(2)+' m, đổi theo H)</span>';
+  }
+  on(['w5H','w5loop'],w5);
+})();
+</script>
+</body>
+</html>

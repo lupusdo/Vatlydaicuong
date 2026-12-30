@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Chuyên Đề M16: Hấp Dẫn Lượng Tử, Lỗ Đen &amp; Vật Lý Thiên Văn Tương Đối Tính</title>
+ <script>
+ window.MathJax = {
+ tex: {
+ inlineMath: [['$', '$'], ['\\(', '\\)']],
+ displayMath: [['$$', '$$'], ['\\[', '\\]']],
+ processEscapes: true
+ },
+ options: {
+ skipHtmlClass: 'tex2jax_ignore',
+ processHtmlClass: 'tex2jax_process'
+ }
+ };
+ </script>
+ <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+ <style>
+ :root {
+ --primary: #0f294a;
+ --secondary: #1d4ed8;
+ --accent: #d97706;
+ --violet: #6d28d9;
+ --bg: #f1f5f9;
+ --card-bg: #ffffff;
+ --text: #1e293b;
+ --muted: #475569;
+ --border: #cbd5e1;
+ --hook-bg: #eff6ff;
+ --proof-bg: #f0fdf4;
+ --proof-border: #16a34a;
+ --sim-bg: #f8fafc;
+ --app-bg: #fffbeb;
+ --code-bg: #0f172a;
+ --code-text: #e2e8f0;
+ --box-deep: #faf5ff;
+ --box-example: #fffbeb;
+ --box-discover: #ecfeff;
+ }
+ * { box-sizing: border-box; }
+ body {
+ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+ line-height: 1.75;
+ color: var(--text);
+ background-color: var(--bg);
+ margin: 0;
+ padding: 0;
+ }
+ header {
+ background: linear-gradient(135deg, #090d16, #4c1d95 55%, #0f172a);
+ color: #fff;
+ padding: 2.5rem 1.5rem;
+ border-bottom: 5px solid var(--accent);
+ }
+ .container {
+ max-width: 960px;
+ margin: 0 auto;
+ padding: 1.2rem 1.2rem 3.5rem;
+ }
+ header .container { padding: 0; }
+ .badge {
+ display: inline-block;
+ background: rgba(255,255,255,0.16);
+ border: 1px solid rgba(255,255,255,0.28);
+ padding: 0.28rem 0.85rem;
+ border-radius: 999px;
+ font-size: 0.84rem;
+ font-weight: 600;
+ letter-spacing: 0.03em;
+ margin-bottom: 0.7rem;
+ }
+ h1 {
+ margin: 0.2rem 0 0.7rem;
+ font-size: 1.94rem;
+ line-height: 1.28;
+ }
+ .subtitle {
+ margin: 0;
+ font-size: 1.04rem;
+ opacity: 0.94;
+ max-width: 860px;
+ }
+ nav.toc {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 12px;
+ padding: 1.2rem 1.5rem;
+ margin: 1.5rem 0 2rem;
+ box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+ }
+ nav.toc h2 {
+ margin: 0 0 0.65rem;
+ font-size: 1.08rem;
+ color: var(--primary);
+ border: none;
+ padding: 0;
+ }
+ nav.toc ul {
+ margin: 0;
+ padding-left: 1.2rem;
+ columns: 2;
+ column-gap: 2rem;
+ }
+ nav.toc li { margin-bottom: 0.4rem; }
+ nav.toc a {
+ color: var(--secondary);
+ text-decoration: none;
+ font-weight: 500;
+ }
+ nav.toc a:hover { text-decoration: underline; }
+ section {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 14px;
+ padding: 1.85rem 2rem;
+ margin-bottom: 1.85rem;
+ box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+ }
+ h2 {
+ color: var(--primary);
+ font-size: 1.48rem;
+ margin-top: 0;
+ padding-bottom: 0.5rem;
+ border-bottom: 2px solid #e2e8f0;
+ }
+ .hook-box {
+ background: var(--hook-bg);
+ border-left: 5px solid var(--secondary);
+ border-radius: 0 10px 10px 0;
+ padding: 1.05rem 1.25rem;
+ margin: 1rem 0 1.3rem;
+ }
+ .hook-title {
+ font-weight: 700;
+ color: #1e3a8a;
+ font-size: 0.96rem;
+ text-transform: uppercase;
+ letter-spacing: 0.03em;
+ margin-bottom: 0.35rem;
+ }
+ .derivation-box {
+ background: var(--proof-bg);
+ border: 1px solid #bbf7d0;
+ border-left: 5px solid var(--proof-border);
+ border-radius: 0 10px 10px 0;
+ padding: 1.1rem 1.3rem;
+ margin: 1.2rem 0;
+ }
+ .derivation-title {
+ font-weight: 700;
+ color: #166534;
+ margin-bottom: 0.5rem;
+ font-size: 1.02rem;
+ }
+ .callout {
+ padding: 0.95rem 1.15rem;
+ border-radius: 8px;
+ margin: 1rem 0;
+ border-left: 4px solid;
+ }
+ .callout-deep { background: var(--box-deep); border-color: #805ad5; }
+ .callout-example { background: var(--box-example); border-color: #d69e0e; }
+ .callout-discover { background: var(--box-discover); border-color: #0891b2; }
+ .callout-title {
+ font-weight: 700;
+ margin-bottom: 0.35rem;
+ display: block;
+ color: var(--primary);
+ }
+ .callout-deep .callout-title { color: #553c9a; }
+ .callout-example .callout-title { color: #744210; }
+ .callout-discover .callout-title { color: #0e7490; }
+ .step-list {
+ margin: 0.4rem 0 0;
+ padding-left: 1.25rem;
+ }
+ .step-list li { margin-bottom: 0.55rem; }
+ .figure-card {
+ background: #f8fafc;
+ border: 1px solid #cbd5e1;
+ border-radius: 12px;
+ padding: 1rem 1.2rem;
+ margin: 1.25rem 0;
+ }
+ .sim-lab {
+ background: var(--sim-bg);
+ border: 1px solid #94a3b8;
+ border-radius: 12px;
+ padding: 1.25rem 1.35rem;
+ margin: 1.4rem 0;
+ }
+ .sim-header {
+ display: flex;
+ flex-wrap: wrap;
+ justify-content: space-between;
+ align-items: center;
+ gap: 0.5rem;
+ margin-bottom: 0.8rem;
+ padding-bottom: 0.5rem;
+ border-bottom: 1px solid #cbd5e1;
+ }
+ .sim-title {
+ font-weight: 700;
+ color: var(--primary);
+ font-size: 1.05rem;
+ }
+ .sim-badge {
+ background: #6d28d9;
+ color: #fff;
+ font-size: 0.78rem;
+ font-weight: 700;
+ padding: 0.2rem 0.65rem;
+ border-radius: 999px;
+ }
+ .controls-grid {
+ display: grid;
+ grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+ gap: 0.9rem;
+ margin-bottom: 0.9rem;
+ }
+ .control-item {
+ background: #fff;
+ border: 1px solid #cbd5e1;
+ border-radius: 8px;
+ padding: 0.65rem 0.85rem;
+ }
+ .control-item label {
+ display: flex;
+ justify-content: space-between;
+ font-size: 0.88rem;
+ font-weight: 600;
+ color: var(--primary);
+ margin-bottom: 0.35rem;
+ }
+ .control-item input[type="range"] {
+ width: 100%;
+ accent-color: var(--violet);
+ cursor: pointer;
+ }
+ .btn-row {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 0.5rem;
+ margin-bottom: 0.85rem;
+ }
+ .sim-btn {
+ background: #6d28d9;
+ color: #ffffff;
+ border: none;
+ border-radius: 6px;
+ padding: 0.42rem 0.85rem;
+ font-size: 0.84rem;
+ font-weight: 600;
+ cursor: pointer;
+ }
+ .sim-btn:hover { background: #5b21b6; }
+ .sim-btn.secondary-btn {
+ background: #e2e8f0;
+ color: #1e293b;
+ border: 1px solid #cbd5e1;
+ }
+ .sim-btn.secondary-btn:hover { background: #cbd5e1; }
+ .sim-readout {
+ background: #fff;
+ border: 1px solid #cbd5e1;
+ border-radius: 8px;
+ padding: 0.75rem 1rem;
+ margin-top: 0.85rem;
+ font-size: 0.92rem;
+ }
+ .app-anatomy {
+ background: var(--app-bg);
+ border: 1px solid #fde68a;
+ border-left: 5px solid var(--accent);
+ border-radius: 0 10px 10px 0;
+ padding: 1.1rem 1.3rem;
+ margin: 1.25rem 0;
+ }
+ .app-title {
+ font-weight: 700;
+ color: #92400e;
+ margin-bottom: 0.45rem;
+ font-size: 1.02rem;
+ }
+ pre {
+ background: var(--code-bg);
+ color: var(--code-text);
+ padding: 1rem 1.2rem;
+ border-radius: 10px;
+ overflow-x: auto;
+ font-size: 0.88rem;
+ line-height: 1.55;
+ }
+ code { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; }
+ table {
+ width: 100%;
+ border-collapse: collapse;
+ margin: 1rem 0;
+ font-size: 0.93rem;
+ }
+ th, td {
+ border: 1px solid var(--border);
+ padding: 0.62rem 0.78rem;
+ text-align: left;
+ vertical-align: top;
+ }
+ th {
+ background: #e2e8f0;
+ color: var(--primary);
+ font-weight: 700;
+ }
+ canvas {
+ max-width: 100%;
+ height: auto;
+ display: block;
+ margin: 0 auto;
+ }
+ figcaption {
+ margin-top: 0.65rem;
+ font-size: 0.9rem;
+ color: var(--muted);
+ text-align: left;
+ }
+ footer {
+ text-align: center;
+ color: var(--muted);
+ font-size: 0.9rem;
+ padding: 1.6rem 1rem;
+ border-top: 1px solid var(--border);
+ margin-top: 2rem;
+ }
+ @media print {
+ body { background: #fff; }
+ section, .sim-lab, .callout, .derivation-box, .figure-card { break-inside: avoid; box-shadow: none; }
+ .controls-grid, .btn-row { display: none; }
+ }
+ @media (max-width: 680px) {
+ nav.toc ul { columns: 1; }
+ section { padding: 1.3rem 1.1rem; }
+ h1 { font-size: 1.56rem; }
+ }
+ </style>
+</head>
+<body class="tex2jax_process">
+
+<header>
+ <div class="container">
+ <span class="badge">CHUYÊN ĐỀ MỞ RỘNG • M16: HẤP DẪN LƯỢNG TỬ, LỖ ĐEN &amp; VẬT LÝ THIÊN VĂN TƯƠNG ĐỐI TÍNH</span>
+ <h1>Chuyên Đề M16: Hấp Dẫn Lượng Tử, Lỗ Đen &amp; Vật Lý Thiên Văn Tương Đối Tính</h1>
+ <p class="subtitle">Giao thoa giữa hình học không–thời gian cong và cơ học lượng tử: bán kính Schwarzschild, bức xạ Hawking và nhiệt động lực học lỗ đen, nghịch lý thông tin, sóng hấp dẫn và phòng thí nghiệm thang Planck tương tác.</p>
+ </div>
+</header>
+
+<div class="container">
+
+ <nav class="toc">
+ <h2>Mục lục Chuyên đề M16</h2>
+ <ul>
+ <li><a href="#sec1">1. Giới Hạn Của Thuyết Tương Đối Rộng &amp; Thang Planck</a></li>
+ <li><a href="#sec2">2. Nhiệt Động Lực Học Lỗ Đen, Bức Xạ Hawking &amp; Entropy Bekenstein–Hawking</a></li>
+ <li><a href="#sec3">3. Phòng Thí Nghiệm Tương Tác M16.1: Bán Kính, Nhiệt Độ &amp; Thời Gian Bay Hơi Lỗ Đen</a></li>
+ <li><a href="#sec4">4. Nghịch Lý Thông Tin, Sóng Hấp Dẫn &amp; Các Hướng Hấp Dẫn Lượng Tử</a></li>
+ <li><a href="#sec5">5. Liên Kết 36 Chương &amp; Mã Python Tính Thông Số Lỗ Đen Schwarzschild</a></li>
+ </ul>
+ </nav>
+
+ <!-- ==================== MỤC 1 ==================== -->
+ <section id="sec1">
+ <h2>1. Giới Hạn Của Thuyết Tương Đối Rộng &amp; Thang Planck</h2>
+
+ <div class="hook-box">
+ <div class="hook-title">Câu hỏi dẫn nhập</div>
+ <p>Thuyết tương đối rộng mô tả hấp dẫn như độ cong của không–thời gian, còn cơ học lượng tử mô tả vật chất và tương tác vi mô. Tại kỳ dị bên trong lỗ đen hay khởi đầu vũ trụ sơ khai, cả hai trụ cột đều đòi hỏi một khung thống nhất — <strong>hấp dẫn lượng tử</strong>.</p>
+ </div>
+
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: vì sao entropy lỗ đen tỷ lệ với diện tích chân trời chứ không phải thể tích?</span>
+ <p>Trong nhiệt động lực học thông thường, entropy là đại lượng quảng tính tỷ lệ với thể tích; nhưng với lỗ đen, giới hạn thông tin tối đa gắn với mặt biên chân trời sự kiện ($S_{BH} \propto A / \ell_P^2$), gợi mở nguyên lý toàn ảnh trong hấp dẫn lượng tử.</p>
+ </div>
+
+ <table>
+ <thead>
+ <tr>
+ <th>Đại lượng Planck</th>
+ <th>Biểu thức</th>
+ <th>Giá trị xấp xỉ</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td><strong>Chiều dài Planck</strong></td>
+ <td>$\ell_P = \sqrt{\dfrac{\hbar G}{c^3}}$</td>
+ <td>$\approx 1.616 \times 10^{-35}\text{ m}$</td>
+ </tr>
+ <tr>
+ <td><strong>Thời gian Planck</strong></td>
+ <td>$t_P = \sqrt{\dfrac{\hbar G}{c^5}}$</td>
+ <td>$\approx 5.391 \times 10^{-44}\text{ s}$</td>
+ </tr>
+ <tr>
+ <td><strong>Khối lượng Planck</strong></td>
+ <td>$m_P = \sqrt{\dfrac{\hbar c}{G}}$</td>
+ <td>$\approx 2.176 \times 10^{-8}\text{ kg}$</td>
+ </tr>
+ </tbody>
+ </table>
+ </section>
+
+ <!-- ==================== MỤC 2 ==================== -->
+ <section id="sec2">
+ <h2>2. Nhiệt Động Lực Học Lỗ Đen, Bức Xạ Hawking &amp; Entropy Bekenstein–Hawking</h2>
+
+ <div class="figure-card">
+ <svg viewBox="0 0 720 225" role="img" aria-label="Sơ đồ quy luật thang của lỗ đen Schwarzschild">
+ <rect x="0" y="0" width="720" height="225" rx="10" fill="#ffffff"/>
+ <text x="24" y="28" fill="#0f294a" font-size="13" font-weight="700">Quy luật thang theo khối lượng M của lỗ đen Schwarzschild</text>
+
+ <rect x="34" y="52" width="212" height="148" rx="8" fill="#f5f3ff" stroke="#6d28d9"/>
+ <text x="140" y="78" text-anchor="middle" fill="#4c1d95" font-size="11.5" font-weight="700">Chân trời sự kiện</text>
+ <text x="140" y="114" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="700">r_s ∝ M</text>
+ <text x="140" y="152" text-anchor="middle" fill="#475569" font-size="10.5">Diện tích A ∝ M²</text>
+ <text x="140" y="176" text-anchor="middle" fill="#475569" font-size="10.5">Entropy S_BH ∝ M²</text>
+
+ <rect x="254" y="52" width="212" height="148" rx="8" fill="#fffbeb" stroke="#d97706"/>
+ <text x="360" y="78" text-anchor="middle" fill="#92400e" font-size="11.5" font-weight="700">Nhiệt độ Hawking</text>
+ <text x="360" y="114" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="700">T_H ∝ 1 / M</text>
+ <text x="360" y="152" text-anchor="middle" fill="#475569" font-size="10.5">Lỗ đen càng nặng</text>
+ <text x="360" y="176" text-anchor="middle" fill="#475569" font-size="10.5">càng lạnh hơn bức xạ nền</text>
+
+ <rect x="474" y="52" width="212" height="148" rx="8" fill="#eff6ff" stroke="#1d4ed8"/>
+ <text x="580" y="78" text-anchor="middle" fill="#1e3a8a" font-size="11.5" font-weight="700">Thời gian bay hơi</text>
+ <text x="580" y="114" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="700">t_evap ∝ M³</text>
+ <text x="580" y="152" text-anchor="middle" fill="#475569" font-size="10.5">Lỗ đen sao vượt xa</text>
+ <text x="580" y="176" text-anchor="middle" fill="#475569" font-size="10.5">tuổi vũ trụ hiện nay</text>
+ </svg>
+ <figcaption><strong>Hình M16.0 (minh họa):</strong> Ba quy luật tỷ lệ cốt lõi của lỗ đen Schwarzschild theo khối lượng $M$: bán kính tăng tuyến tính, nhiệt độ giảm nghịch đảo và thời gian bay hơi tăng theo lũy thừa bậc ba.</figcaption>
+ </div>
+
+ <div class="derivation-box">
+ <div class="derivation-title">Bán kính Schwarzschild, nhiệt độ Hawking &amp; entropy chân trời</div>
+ <ol class="step-list">
+ <li>Với lỗ đen Schwarzschild không quay, không mang điện tích khối lượng $M$, bán kính chân trời sự kiện là:
+ $$r_s = \frac{2GM}{c^2}$$</li>
+ <li>Áp dụng lý thuyết trường lượng tử trên nền không–thời gian cong cho thấy lỗ đen phát ra bức xạ nhiệt với <strong>nhiệt độ Hawking</strong> tỷ lệ nghịch với khối lượng:
+ $$T_H = \frac{\hbar c^3}{8\pi G M k_B}$$</li>
+ <li><strong>Entropy Bekenstein–Hawking</strong> tỷ lệ với diện tích chân trời sự kiện $A = 4\pi r_s^2$ chứ không tỷ lệ với thể tích:
+ $$S_{BH} = \frac{k_B c^3 A}{4 \hbar G} = \frac{k_B A}{4 \ell_P^2}$$</li>
+ </ol>
+ </div>
+
+ <div class="callout callout-example">
+ <span class="callout-title">Ví dụ minh họa: Lỗ đen khối lượng Mặt Trời ($M = 1\,M_\odot$)</span>
+ <p><strong>Giả thiết:</strong> Với $M_\odot \approx 1.988 \times 10^{30}\text{ kg}$, bán kính Schwarzschild vào khoảng $r_s \approx 2.95\text{ km}$, còn nhiệt độ Hawking chỉ khoảng $T_H \approx 6.17 \times 10^{-8}\text{ K}$ — lạnh hơn rất nhiều so với bức xạ nền vũ trụ ($\sim 2.73\text{ K}$).</p>
+ </div>
+ </section>
+
+ <!-- ==================== MỤC 3 ==================== -->
+ <section id="sec3">
+ <h2>3. Phòng Thí Nghiệm Tương Tác M16.1: Bán Kính, Nhiệt Độ &amp; Thời Gian Bay Hơi Lỗ Đen</h2>
+
+ <div class="sim-lab">
+ <div class="sim-header">
+ <span class="sim-title">Mô phỏng trực tiếp: Thông số lỗ đen Schwarzschild theo khối lượng $M / M_\odot$</span>
+ <span class="sim-badge">Tương tác trực tiếp</span>
+ </div>
+ <p style="font-size:0.9rem; margin-top:0;">Kéo thanh trượt <strong>$\log_{10}(M / M_\odot)$</strong> (từ lỗ đen nguyên thủy khối lượng nhỏ đến siêu khối lượng) để theo dõi bán kính Schwarzschild $r_s$, nhiệt độ Hawking $T_H$ và thời gian bay hơi ước tính $t_{\text{evap}} \propto M^3$.</p>
+
+ <div class="btn-row">
+ <button class="sim-btn" onclick="setBhPreset(-15)">Tiểu lỗ đen (10<sup>-15</sup> M<sub>☉</sub>)</button>
+ <button class="sim-btn" onclick="setBhPreset(0)">Khối lượng Mặt Trời (1 M<sub>☉</sub>)</button>
+ <button class="sim-btn secondary-btn" onclick="setBhPreset(1)">Sao khối lớn (10 M<sub>☉</sub>)</button>
+ <button class="sim-btn secondary-btn" onclick="setBhPreset(6)">Siêu khối lượng (10<sup>6</sup> M<sub>☉</sub>)</button>
+ </div>
+
+ <div class="controls-grid">
+ <div class="control-item">
+ <label><span>$\log_{10}(M / M_\odot)$:</span> <span id="lbl-logm">0.0</span></label>
+ <input type="range" id="sl-logm" min="-20" max="10" step="0.5" value="0" oninput="runBhLab()">
+ </div>
+ </div>
+
+ <canvas id="bh-canvas" width="760" height="210" style="background:#ffffff; border:1px solid #cbd5e1; border-radius:8px;"></canvas>
+ <div class="sim-readout" id="bh-output">Đang tính toán thông số lỗ đen...</div>
+ <figcaption><strong>Hình M16.1 (tương tác):</strong> Đường cong $\log_{10}(r_s / \text{m})$ theo $\log_{10}(M / M_\odot)$ cùng điểm mốc màu cam. <em>Đang thấy gì:</em> khi tăng $M$, $r_s$ tăng tuyến tính trên thang logarit, đồng thời $T_H$ giảm và $t_{\text{evap}}$ tăng rất nhanh. <em>Hãy thử:</em> chuyển từ <em>Tiểu lỗ đen</em> sang <em>Khối lượng Mặt Trời</em> rồi <em>Siêu khối lượng</em>. <em>Rút ra điều gì:</em> chỉ các lỗ đen khối lượng rất nhỏ mới có nhiệt độ Hawking cao và bay hơi đáng kể trong khung thời gian vật lý.</figcaption>
+ </div>
+ </section>
+
+ <!-- ==================== MỤC 4 ==================== -->
+ <section id="sec4">
+ <h2>4. Nghịch Lý Thông Tin, Sóng Hấp Dẫn &amp; Các Hướng Hấp Dẫn Lượng Tử</h2>
+
+ <div class="app-anatomy">
+ <div class="app-title">Biên giới lý thuyết và quan sát thiên văn tương đối tính</div>
+ <ul>
+ <li><strong>Nghịch lý thông tin lỗ đen:</strong> Sự bay hơi nhiệt thuần túy dường như mâu thuẫn với tính bảo toàn thông tin (đơn nhất) của cơ học lượng tử; các kết quả hiện đại (như công thức trang/island và đối ngẫu AdS/CFT) gợi ý thông tin có thể thoát ra theo đường cong Page.</li>
+ <li><strong>Sóng hấp dẫn &amp; thiên văn đa kênh:</strong> Các giao thoa kế laser (như LIGO/Virgo/KAGRA) ghi nhận gợn sóng độ cong không–thời gian từ sáp nhập lỗ đen và sao neutron, mở ra phép thử trực tiếp cho hấp dẫn trường mạnh.</li>
+ <li><strong>Các chương trình hấp dẫn lượng tử:</strong> Lý thuyết dây, hấp dẫn lượng tử vòng (Loop Quantum Gravity), tiệm cận an toàn và thuyết nhân quả rời rạc tiếp tục tìm kiếm nguyên lý cơ bản phía sau thang Planck.</li>
+ </ul>
+ </div>
+
+ <div class="callout callout-deep">
+ <span class="callout-title">Vì sao lỗ đen có nhiệt dung âm và càng bay hơi càng nóng lên?</span>
+ <p>Vì $T_H \propto 1/M$, khi mất năng lượng qua bức xạ Hawking, khối lượng $M$ giảm nên nhiệt độ $T_H$ tăng — khác với vật thể nhiệt thông thường vốn nguội đi khi tỏa nhiệt.</p>
+ </div>
+ </section>
+
+ <!-- ==================== MỤC 5 ==================== -->
+ <section id="sec5">
+ <h2>5. Liên Kết 36 Chương &amp; Mã Python Tính Thông Số Lỗ Đen Schwarzschild</h2>
+
+ <p>Chuyên đề M16 khép lại chuỗi chuyên đề mở rộng bằng cách kết nối <em>Cơ học &amp; hấp dẫn Newton</em>, <em>Thuyết tương đối hẹp &amp; rộng</em>, <em>Nhiệt động lực học &amp; entropy</em> cùng <em>Cơ học lượng tử</em>.</p>
+
+ <pre><code>import math
+
+G = 6.67430e-11
+c = 2.99792458e8
+hbar = 1.054571817e-34
+k_B = 1.380649e-23
+M_sun = 1.98847e30
+
+def schwarzschild_metrics(mass_solar):
+ M = mass_solar * M_sun
+ r_s = 2.0 * G * M / (c ** 2)
+ T_H = (hbar * c ** 3) / (8.0 * math.pi * G * M * k_B)
+ # Ước lượng bậc độ lớn thời gian bay hơi theo bức xạ photon (t ~ 5120*pi*G^2*M^3 / (hbar*c^4))
+ t_evap_s = 5120.0 * math.pi * (G ** 2) * (M ** 3) / (hbar * (c ** 4))
+ return r_s, T_H, t_evap_s
+
+for exp in [-15.0, 0.0, 1.0, 6.0]:
+ r_s, T_H, t_evap = schwarzschild_metrics(10.0 ** exp)
+ print(f"M = 10^{exp:5.1f} M_sun | r_s = {r_s:.3e} m | T_H = {T_H:.3e} K | t_evap = {t_evap:.3e} s")</code></pre>
+ </section>
+
+</div>
+
+<footer>
+ Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Chuyên đề mở rộng M16 (Hấp dẫn lượng tử, lỗ đen &amp; vật lý thiên văn tương đối tính)
+</footer>
+
+<script>
+ function setBhPreset(logM) {
+ document.getElementById('sl-logm').value = logM;
+ runBhLab();
+ }
+
+ function runBhLab() {
+ const logM = parseFloat(document.getElementById('sl-logm').value);
+ document.getElementById('lbl-logm').textContent = logM.toFixed(1);
+
+ const G = 6.67430e-11, c = 2.99792458e8, hbar = 1.054571817e-34, kB = 1.380649e-23;
+ const Msun = 1.98847e30;
+ const M = Math.pow(10, logM) * Msun;
+ const rs = (2 * G * M) / (c * c);
+ const TH = (hbar * c * c * c) / (8 * Math.PI * G * M * kB);
+ const tEvapYr = (5120 * Math.PI * G * G * M * M * M) / (hbar * Math.pow(c, 4)) / (365.25 * 86400);
+
+ const canvas = document.getElementById('bh-canvas');
+ const ctx = canvas.getContext('2d');
+ ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+ const padL = 62, padR = 30, padT = 26, padB = 34;
+ const w = canvas.width - padL - padR, ch = canvas.height - padT - padB;
+ const toX = lm => padL + ((lm + 20) / 30) * w;
+
+ ctx.strokeStyle = '#cbd5e1';
+ ctx.strokeRect(padL, padT, w, ch);
+
+ // Log10(r_s in meters) curve
+ ctx.strokeStyle = '#6d28d9';
+ ctx.lineWidth = 2.4;
+ ctx.beginPath();
+ for (let i = 0; i <= 120; i++) {
+ const lm = -20 + (i / 120) * 30;
+ const r = (2 * G * Math.pow(10, lm) * Msun) / (c * c);
+ const lr = Math.log10(Math.max(r, 1e-35));
+ const y = padT + ch - ((lr + 35) / 50) * ch;
+ if (i === 0) ctx.moveTo(toX(lm), y);
+ else ctx.lineTo(toX(lm), y);
+ }
+ ctx.stroke();
+
+ const rLog = Math.log10(Math.max(rs, 1e-35));
+ const py = padT + ch - ((rLog + 35) / 50) * ch;
+ ctx.fillStyle = '#d97706';
+ ctx.beginPath();
+ ctx.arc(toX(logM), py, 6, 0, 2 * Math.PI);
+ ctx.fill();
+
+ ctx.fillStyle = '#0f172a';
+ ctx.font = '11px sans-serif';
+ ctx.fillText('log10(r_s / m)', 6, padT - 8);
+ ctx.fillText('log10(M / M_sun): -20 → 0 → +10', padL + w / 2 - 92, canvas.height - 8);
+
+ document.getElementById('bh-output').innerHTML =
+ `<strong>M = 10<sup>${logM.toFixed(1)}</sup> M<sub>☉</sub>:</strong> ` +
+ `r<sub>s</sub> = <strong>${rs.toExponential(2)} m</strong> &nbsp;|&nbsp; ` +
+ `T<sub>H</sub> = <strong>${TH.toExponential(2)} K</strong> &nbsp;|&nbsp; ` +
+ `t<sub>bay hơi</sub> ≈ <strong>${tEvapYr.toExponential(2)} năm</strong>.`;
+ }
+
+ window.addEventListener('DOMContentLoaded', runBhLab);
+</script>
+
+</body>
+</html>

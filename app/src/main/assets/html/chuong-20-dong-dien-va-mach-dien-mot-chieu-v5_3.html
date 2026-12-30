@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Chương 20: Dòng điện &amp; Mạch điện Một chiều | Giáo trình Vật lý Đại cương 36 Chương</title>
+ <script>
+ window.MathJax = {
+ tex: {
+ inlineMath: [['$', '$'], ['\\(', '\\)']],
+ displayMath: [['$$', '$$'], ['\\[', '\\]']],
+ processEscapes: true
+ },
+ options: {
+ skipHtmlClass: 'tex2jax_ignore',
+ processHtmlClass: 'tex2jax_process'
+ }
+ };
+ </script>
+ <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+ <style>
+ :root {
+ --primary: #1a365d;
+ --secondary: #2b6cb0;
+ --accent: #dd6b20;
+ --bg: #f8fafc;
+ --card-bg: #ffffff;
+ --text: #1e293b;
+ --muted: #475569;
+ --border: #cbd5e1;
+ --box-info: #ebf8ff;
+ --box-warn: #fffaf0;
+ --box-proof: #f0fdf4;
+ --box-deep: #faf5ff;
+ --box-example: #fffbeb;
+ --box-discover: #ecfeff;
+ }
+ * { box-sizing: border-box; }
+ body {
+ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+ line-height: 1.72;
+ color: var(--text);
+ background-color: var(--bg);
+ margin: 0;
+ padding: 0;
+ }
+ header {
+ background: linear-gradient(135deg, #1e3a8a, #2b6cb0);
+ color: #fff;
+ padding: 2.2rem 1.5rem;
+ border-bottom: 4px solid var(--accent);
+ }
+ .container {
+ max-width: 920px;
+ margin: 0 auto;
+ padding: 1.2rem 1.2rem 3rem;
+ }
+ header .container { padding: 0; }
+ .badge {
+ display: inline-block;
+ background: rgba(255,255,255,0.18);
+ padding: 0.25rem 0.75rem;
+ border-radius: 999px;
+ font-size: 0.85rem;
+ font-weight: 600;
+ letter-spacing: 0.03em;
+ margin-bottom: 0.6rem;
+ }
+ h1 {
+ margin: 0.2rem 0 0.6rem;
+ font-size: 1.92rem;
+ line-height: 1.3;
+ }
+ .subtitle {
+ margin: 0;
+ font-size: 1.02rem;
+ opacity: 0.92;
+ }
+ nav.toc {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 10px;
+ padding: 1.1rem 1.4rem;
+ margin: 1.4rem 0 2rem;
+ box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+ }
+ nav.toc h2 {
+ margin: 0 0 0.6rem;
+ font-size: 1.08rem;
+ color: var(--primary);
+ border: none;
+ padding: 0;
+ }
+ nav.toc ul {
+ margin: 0;
+ padding-left: 1.2rem;
+ columns: 2;
+ column-gap: 2rem;
+ }
+ nav.toc li { margin-bottom: 0.35rem; }
+ nav.toc a {
+ color: var(--secondary);
+ text-decoration: none;
+ font-weight: 500;
+ }
+ nav.toc a:hover { text-decoration: underline; }
+ section {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 12px;
+ padding: 1.6rem 1.8rem;
+ margin-bottom: 1.6rem;
+ box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+ }
+ h2 {
+ color: var(--primary);
+ font-size: 1.42rem;
+ margin-top: 0;
+ padding-bottom: 0.45rem;
+ border-bottom: 2px solid #e2e8f0;
+ }
+ h3 {
+ color: var(--secondary);
+ font-size: 1.16rem;
+ margin-top: 1.4rem;
+ margin-bottom: 0.5rem;
+ }
+ .formula-block {
+ background: #f1f5f9;
+ border-left: 4px solid var(--secondary);
+ padding: 0.85rem 1.1rem;
+ margin: 1rem 0;
+ border-radius: 0 8px 8px 0;
+ overflow-x: auto;
+ }
+ .callout {
+ padding: 1rem 1.2rem;
+ border-radius: 8px;
+ margin: 1.1rem 0;
+ border-left: 4px solid;
+ }
+ .callout-info { background: var(--box-info); border-color: #3182ce; }
+ .callout-warn { background: var(--box-warn); border-color: var(--accent); }
+ .callout-proof { background: var(--box-proof); border-color: #2f855a; }
+ .callout-deep { background: var(--box-deep); border-color: #805ad5; }
+ .callout-example { background: var(--box-example); border-color: #d69e0e; }
+ .callout-discover { background: var(--box-discover); border-color: #0891b2; }
+ .callout-title {
+ font-weight: 700;
+ margin-bottom: 0.35rem;
+ display: block;
+ color: var(--primary);
+ }
+ .callout-proof .callout-title { color: #22543d; }
+ .callout-deep .callout-title { color: #553c9a; }
+ .callout-example .callout-title { color: #744210; }
+ .callout-discover .callout-title { color: #0e7490; }
+ .callout ol, .callout ul { margin: 0.4rem 0; padding-left: 1.3rem; }
+ .callout li { margin-bottom: 0.35rem; }
+ .callout p { margin: 0.5rem 0; }
+ .callout .formula-block { background: rgba(255,255,255,0.75); }
+ table {
+ width: 100%;
+ border-collapse: collapse;
+ margin: 1.1rem 0;
+ font-size: 0.95rem;
+ }
+ th, td {
+ border: 1px solid var(--border);
+ padding: 0.65rem 0.8rem;
+ text-align: left;
+ vertical-align: top;
+ }
+ th {
+ background: #edf2f7;
+ color: var(--primary);
+ font-weight: 700;
+ }
+ tr:nth-child(even) td { background: #f8fafc; }
+ figure {
+ margin: 1.4rem 0;
+ padding: 1rem;
+ background: #f8fafc;
+ border: 1px solid var(--border);
+ border-radius: 10px;
+ text-align: center;
+ }
+ figure.widget {
+ background: #f0f9ff;
+ border-color: #7dd3fc;
+ }
+ figcaption {
+ margin-top: 0.7rem;
+ font-size: 0.92rem;
+ color: var(--muted);
+ text-align: left;
+ }
+ .controls {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 0.6rem 1.3rem;
+ justify-content: center;
+ align-items: center;
+ margin: 0.8rem 0 0.4rem;
+ font-size: 0.92rem;
+ }
+ .controls label {
+ display: flex;
+ align-items: center;
+ gap: 0.4rem;
+ font-weight: 600;
+ color: var(--primary);
+ }
+ .controls input[type=range] { width: 150px; accent-color: #2b6cb0; }
+ .readout {
+ background: #fff;
+ border: 1px solid #bae6fd;
+ border-radius: 8px;
+ padding: 0.55rem 0.85rem;
+ margin: 0.45rem auto 0;
+ font-size: 0.93rem;
+ text-align: left;
+ line-height: 1.6;
+ }
+ canvas, svg {
+ max-width: 100%;
+ height: auto;
+ display: block;
+ margin: 0 auto;
+ }
+ svg text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+ .sr-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+ footer {
+ text-align: center;
+ color: var(--muted);
+ font-size: 0.9rem;
+ padding: 1.5rem 1rem;
+ border-top: 1px solid var(--border);
+ margin-top: 2rem;
+ }
+ @media print {
+ body { background: #fff; }
+ section, figure, .callout, table { break-inside: avoid; box-shadow: none; }
+ .controls { display: none; }
+ }
+ @media (max-width: 680px) {
+ nav.toc ul { columns: 1; }
+ section { padding: 1.2rem 1.1rem; }
+ h1 { font-size: 1.55rem; }
+ }
+ </style>
+</head>
+<body class="tex2jax_process">
+
+<svg class="sr-defs" aria-hidden="true" focusable="false">
+ <defs>
+ <marker id="m-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2b6cb0"/></marker>
+ <marker id="m-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#dd6b20"/></marker>
+ <marker id="m-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2f855a"/></marker>
+ <marker id="m-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#c53030"/></marker>
+ </defs>
+</svg>
+
+<header>
+ <div class="container">
+ <span class="badge">PHẦN III: ĐIỆN HỌC &amp; TỪ HỌC • CHƯƠNG 20</span>
+ <h1>Chương 20: Dòng điện &amp; Mạch điện Một chiều</h1>
+ <p class="subtitle">Cường độ dòng điện ($I$), mật độ dòng điện ($\vec{J}$) và tốc độ trôi ($v_d$) của hạt tải điện; điện trở ($R$), điện trở suất ($\rho$) và sự phụ thuộc nhiệt độ; định luật Ohm; suất điện động ($\mathcal{E}$), điện trở trong và định luật Kirchhoff; công suất điện, định luật Joule và mạch $RC$ một chiều.</p>
+ </div>
+</header>
+
+<div class="container">
+
+ <nav class="toc">
+ <h2>Mục lục nội dung Chương 20</h2>
+ <ul>
+ <li><a href="#sec1">1. Dòng điện ($I$), Tốc độ Trôi ($v_d$) &amp; Mật độ Dòng ($\vec{J}$)</a></li>
+ <li><a href="#sec2">2. Điện trở ($R$), Điện trở Suất ($\rho$) &amp; Định luật Ohm</a></li>
+ <li><a href="#sec3">3. Suất điện động ($\mathcal{E}$), Ghép Điện trở &amp; Quy tắc Kirchhoff</a></li>
+ <li><a href="#sec4">4. Công suất Điện &amp; Định luật Joule</a></li>
+ <li><a href="#sec5">5. Mạch Điện Một chiều $RC$ (Nạp &amp; Phóng Điện)</a></li>
+ </ul>
+ </nav>
+
+ <!-- MỤC 1 -->
+ <section id="sec1">
+ <h2>1. Dòng điện ($I$), Tốc độ Trôi ($v_d$) &amp; Mật độ Dòng ($\vec{J}$)</h2>
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: vì sao bật công tắc đèn thì bóng sáng gần như tức thì dù electron trôi rất chậm?</span>
+ <p>Trường điện từ lan truyền dọc dây dẫn với tốc độ gần tốc độ ánh sáng, lập tức đẩy các electron tự do ở mọi đoạn dây chuyển động cùng lúc.</p>
+ </div>
+ <p><strong>Cường độ dòng điện (electric current — $I$)</strong> qua một tiết diện mặt cắt là tốc độ chuyển dịch điện tích qua mặt đó. Dòng điện tức thời và dòng điện trung bình được định nghĩa là (đơn vị $\text{SI}$ là <strong>ampe ($\text{A}$</strong>, với $1\text{ A} = 1\text{ C/s}$); chiều quy ước của dòng điện là chiều chuyển động của hạt tải điện dương):</p>
+
+ <div class="formula-block">
+ $$I = \frac{dq}{dt}, \qquad I_{\text{tb}} = \frac{\Delta Q}{\Delta t}$$
+ </div>
+ <p>Trong một dây dẫn có mật độ hạt tải điện $n$ (số hạt trên một đơn vị thể tích), mỗi hạt mang điện tích $q$, chuyển động với <strong>tốc độ trôi (drift speed — $v_d$)</strong> trung bình dọc theo dây có tiết diện ngang $A$, cường độ dòng điện liên hệ với $v_d$ và <strong>mật độ dòng điện (current density — $J$, đơn vị $\text{A/m}^2$)</strong> qua:</p>
+
+ <div class="formula-block">
+ $$I = n |q| v_d A, \qquad J = \frac{I}{A} = n |q| v_d \quad (\vec{J} = n q \vec{v}_d)$$
+ </div>
+ <p>Dù tín hiệu điện truyền đi với tốc độ gần tốc độ ánh sáng trong cáp dẫn, tốc độ trôi $v_d$ của từng electron tự do trong kim loại thường chỉ cỡ milimét mỗi giây do va chạm liên tục với mạng tinh thể.</p>
+ </section>
+
+ <!-- MỤC 2 -->
+ <section id="sec2">
+ <h2>2. Điện trở ($R$), Điện trở Suất ($\rho$) &amp; Định luật Ohm</h2>
+ <p>Với nhiều vật liệu dẫn điện (đặc biệt là kim loại ở nhiệt độ ổn định), cường độ dòng điện $I$ tỉ lệ thuận với hiệu điện thế $\Delta V$ đặt vào hai đầu vật dẫn — đây là <strong>định luật Ohm</strong>. <strong>Điện trở (resistance — $R$, đơn vị $\text{ohm}$ — $\Omega = \text{V/A}$)</strong> của một đoạn dây đồng chất chiều dài $\ell$, tiết diện đều $A$, làm từ vật liệu có <strong>điện trở suất (resistivity — $\rho$, đơn vị $\Omega\cdot\text{m}$)</strong> được cho bởi:</p>
+
+ <div class="formula-block">
+ $$\Delta V = I R \implies R = \frac{\Delta V}{I}, \qquad R = \rho \frac{\ell}{A}, \qquad \vec{J} = \sigma_c \vec{E}$$
+ </div>
+ <p>trong đó $\sigma_c = \frac{1}{\rho}$ là <strong>độ dẫn điện (conductivity)</strong> của vật liệu. Trong khoảng nhiệt độ không quá rộng quanh nhiệt độ tham chiếu $T_0$ (thường là $20^\circ\text{C}$), điện trở suất và điện trở của kim loại biến thiên tuyến tính theo <strong>hệ số nhiệt điện trở $\alpha$</strong>:</p>
+
+ <div class="formula-block">
+ $$\rho(T) = \rho_0\big[1 + \alpha(T - T_0)\big], \qquad R(T) = R_0\big[1 + \alpha(T - T_0)\big]$$
+ </div>
+ <p>Với kim loại, $\alpha > 0$ nên nhiệt độ tăng làm điện trở tăng; ngược lại, ở chất bán dẫn thuần, $\alpha < 0$ vì mật độ hạt tải điện tăng mạnh theo nhiệt độ.</p>
+
+ <div class="callout callout-example">
+ <span class="callout-title">Ví dụ minh họa: điện trở dây đồng khi gia nhiệt</span>
+ <p><strong>Giả thiết:</strong> Một cuộn dây có điện trở $R_0 = 10.0\ \Omega$ ở $T_0 = 20^\circ\text{C}$ và $\alpha = 3.9\times 10^{-3}\text{ K}^{-1}$. Khi tăng nhiệt độ lên $120^\circ\text{C}$, điện trở đạt $R = 10.0\big[1 + 3.9\times 10^{-3}(100)\big] = 13.9\ \Omega$.</p>
+ </div>
+ </section>
+
+ <!-- MỤC 3 -->
+ <section id="sec3">
+ <h2>3. Suất điện động ($\mathcal{E}$), Ghép Điện trở &amp; Quy tắc Kirchhoff</h2>
+ <p>Một nguồn điện thực có <strong>suất điện động (electromotive force — $\mathcal{E}$, đơn vị $\text{V}$)</strong> và <strong>điện trở trong $r$</strong> duy trì hiệu điện thế hai cực $\Delta V_{\text{cực}}$ khi có dòng điện $I$ chạy qua theo chiều từ cực âm sang cực dương bên trong nguồn:</p>
+
+ <div class="formula-block">
+ $$\Delta V_{\text{cực}} = \mathcal{E} - I r \qquad (\text{khi nguồn phát điện})$$
+ </div>
+ <p>Khi mắc các điện trở trong mạch một chiều, <strong>điện trở nối tiếp</strong> cộng trực tiếp điện trở ($R_{\text{eq}} = R_1 + R_2 + \dots$, cùng dòng điện $I$), còn <strong>điện trở song song</strong> cộng nghịch đảo điện trở ($\frac{1}{R_{\text{eq}}} = \frac{1}{R_1} + \frac{1}{R_2} + \dots$, cùng hiệu điện thế $\Delta V$). Với các mạch nhiều vòng kín và nhiều nhánh không thể thu gọn thuần túy nối tiếp – song song, ta áp dụng hai <strong>quy tắc Kirchhoff</strong>:</p>
+
+ <figure>
+ <svg viewBox="0 0 600 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ mạch vòng kín minh họa quy tắc nút và quy tắc vòng Kirchhoff">
+ <rect x="75" y="35" width="440" height="120" fill="none" stroke="#1e293b" stroke-width="2"/>
+ <rect x="63" y="72" width="24" height="46" fill="#f8fafc" stroke="none"/>
+ <line x1="75" y1="72" x2="75" y2="85" stroke="#1e293b" stroke-width="2"/>
+ <line x1="62" y1="85" x2="88" y2="85" stroke="#c53030" stroke-width="3"/>
+ <line x1="68" y1="94" x2="82" y2="94" stroke="#1e293b" stroke-width="2"/>
+ <line x1="75" y1="94" x2="75" y2="118" stroke="#1e293b" stroke-width="2"/>
+ <text x="38" y="92" font-size="12" font-weight="bold" fill="#9b2c2c">ℰ, r</text>
+
+ <rect x="210" y="25" width="60" height="20" fill="#ebf8ff" stroke="#2b6cb0" stroke-width="2"/>
+ <text x="240" y="18" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">R₁</text>
+
+ <line x1="340" y1="35" x2="340" y2="155" stroke="#1e293b" stroke-width="2"/>
+ <rect x="330" y="72" width="20" height="46" fill="#fffaf0" stroke="#dd6b20" stroke-width="2"/>
+ <text x="366" y="98" font-size="12" font-weight="bold" fill="#c05621">R₂</text>
+
+ <circle cx="340" cy="35" r="4.5" fill="#1e3a8a"/>
+ <text x="348" y="28" font-size="11" font-weight="bold" fill="#1e3a8a">Nút A</text>
+ <circle cx="340" cy="155" r="4.5" fill="#1e3a8a"/>
+ <text x="348" y="172" font-size="11" font-weight="bold" fill="#1e3a8a">Nút B</text>
+
+ <text x="405" y="65" font-size="11.5" font-weight="bold" fill="#1a365d">Quy tắc Kirchhoff:</text>
+ <text x="405" y="88" font-size="11" fill="#334155">• Nút: ∑ I_vào = ∑ I_ra</text>
+ <text x="405" y="110" font-size="11" fill="#334155">• Vòng kín: ∮ ΔV = 0</text>
+ </svg>
+ <figcaption><strong>Hình 20.1:</strong> Mạch điện một chiều nhiều nhánh: bảo toàn điện tích tại các nút ($\sum I_{\text{vào}} = \sum I_{\text{ra}}$) và tính bảo toàn điện thế quanh mọi vòng kín ($\oint \Delta V = 0$). <em>Đang thấy gì:</em> nhánh giữa $R_2$ nối nút $A$ và $B$ chia mạch thành hai vòng kín. <em>Hãy thử:</em> đảo chiều nguồn $\mathcal{E}$. <em>Rút ra điều gì:</em> dấu của $\sum I R$ và $\sum \mathcal{E}$ phụ thuộc chiều duyệt vòng đã chọn.</figcaption>
+ </figure>
+
+ <div class="formula-block">
+ $$\text{Quy tắc nút (node rule): } \sum I_{\text{vào}} = \sum I_{\text{ra}}$$
+ $$\text{Quy tắc vòng (loop rule): } \oint_{\text{vòng kín}} \Delta V = 0 \quad \left(\sum \mathcal{E} - \sum I R = 0\right)$$
+ </div>
+
+ <div class="callout callout-proof">
+ <span class="callout-title">Chứng minh: Cơ sở vật lý của hai quy tắc Kirchhoff</span>
+ <ul>
+ <li><strong>Quy tắc nút:</strong> Ở trạng thái dừng không tích tụ điện tích tại nút, bảo toàn điện tích yêu cầu tổng dòng đi vào bằng tổng dòng đi ra.</li>
+ <li><strong>Quy tắc vòng:</strong> Điện trường tĩnh điện bảo toàn nên tích phân đường quanh vòng kín bằng $0$; tổng độ tăng điện thế qua nguồn cân bằng tổng độ giảm điện thế qua điện trở.</li>
+ </ul>
+ </div>
+ </section>
+
+ <!-- MỤC 4 -->
+ <section id="sec4">
+ <h2>4. Công suất Điện &amp; Định luật Joule</h2>
+ <p>Khi một dòng điện $I$ chạy qua phần tử mạch có hiệu điện thế $\Delta V$, <strong>công suất điện (electric power — $\mathcal{P}$, đơn vị $\text{watt}$ — $\text{W} = \text{J/s}$)</strong> được truyền tải hoặc chuyển hóa là:</p>
+
+ <div class="formula-block">
+ $$\mathcal{P} = I\,\Delta V$$
+ </div>
+ <p>Nếu phần tử là một điện trở thuần $R$ (áp dụng $\Delta V = I R$), toàn bộ công suất điện chuyển hóa thành nhiệt lượng tỏa ra trên điện trở theo <strong>định luật Joule</strong>:</p>
+
+ <div class="formula-block">
+ $$\mathcal{P}_R = I^2 R = \frac{(\Delta V)^2}{R}, \qquad Q_{\text{nhiệt}} = \mathcal{P}_R t = I^2 R t$$
+ </div>
+ <p>Đối với một nguồn điện có suất điện động $\mathcal{E}$ và điện trở trong $r$ phát dòng $I$, tổng công suất hóa/cơ năng chuyển thành công suất điện là $\mathcal{P}_{\text{nguồn}} = \mathcal{E} I$, trong đó phần công suất $I^2 r$ tiêu hao nhiệt ngay bên trong nguồn và phần còn lại $\mathcal{P}_{\text{cực}} = (\mathcal{E} - I r) I = I\,\Delta V_{\text{cực}}$ cấp cho mạch ngoài.</p>
+ </section>
+
+ <!-- MỤC 5 -->
+ <section id="sec5">
+ <h2>5. Mạch Điện Một chiều $RC$ (Nạp &amp; Phóng Điện)</h2>
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: vì sao đèn báo tắt dần theo đường cong mũ chứ không tắt đột ngột?</span>
+ <p>Khi tụ phóng điện qua điện trở, hiệu điện thế giảm dần nên dòng điện cũng giảm theo, khiến tốc độ xả điện tích chậm lại theo quy luật hàm mũ.</p>
+ </div>
+ <p>Trong một mạch gồm điện trở $R$, tụ điện $C$, khóa $K$ và nguồn điện một chiều có suất điện động $\mathcal{E}$ (bỏ qua điện trở trong của nguồn), <strong>hằng số thời gian (time constant) $\tau = R C$</strong> (đo bằng giây, $\text{s}$) đặc trưng cho tốc độ biến thiên của dòng điện và điện tích trong mạch:</p>
+
+ <figure>
+ <svg viewBox="0 0 620 205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ mạch điện RC một chiều với khóa K chuyển giữa vị trí 1 nạp điện và vị trí 2 phóng điện">
+ <line x1="130" y1="44" x2="215" y2="44" stroke="#1e293b" stroke-width="2.2"/>
+ <line x1="255" y1="44" x2="310" y2="44" stroke="#1e293b" stroke-width="2.2"/>
+ <rect x="310" y="33" width="84" height="22" rx="3" fill="#fffaf0" stroke="#dd6b20" stroke-width="2.2"/>
+ <text x="352" y="24" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#c05621">R</text>
+ <line x1="394" y1="44" x2="495" y2="44" stroke="#1e293b" stroke-width="2.2"/>
+ <line x1="495" y1="44" x2="495" y2="96" stroke="#1e293b" stroke-width="2.2"/>
+ <line x1="471" y1="96" x2="519" y2="96" stroke="#2b6cb0" stroke-width="3.5"/>
+ <text x="533" y="101" font-size="12.5" font-weight="bold" fill="#1e3a8a">+q</text>
+ <line x1="471" y1="114" x2="519" y2="114" stroke="#2b6cb0" stroke-width="3.5"/>
+ <text x="533" y="119" font-size="12.5" font-weight="bold" fill="#1e3a8a">-q</text>
+ <text x="556" y="110" font-size="12.5" font-weight="bold" fill="#1a365d">C</text>
+ <line x1="495" y1="114" x2="495" y2="168" stroke="#1e293b" stroke-width="2.2"/>
+ <line x1="130" y1="168" x2="495" y2="168" stroke="#1e293b" stroke-width="2.2"/>
+ <line x1="130" y1="44" x2="130" y2="95" stroke="#1e293b" stroke-width="2.2"/>
+ <line x1="112" y1="95" x2="148" y2="95" stroke="#c53030" stroke-width="3.4"/>
+ <text x="96" y="99" text-anchor="end" font-size="12" font-weight="bold" fill="#9b2c2c">+</text>
+ <line x1="119" y1="114" x2="141" y2="114" stroke="#1e293b" stroke-width="2.6"/>
+ <text x="96" y="118" text-anchor="end" font-size="12" font-weight="bold" fill="#1e293b">-</text>
+ <text x="72" y="110" text-anchor="end" font-size="12.5" font-weight="bold" fill="#1a365d">ℰ</text>
+ <line x1="130" y1="114" x2="130" y2="168" stroke="#1e293b" stroke-width="2.2"/>
+ <circle cx="215" cy="44" r="4" fill="#1e293b"/>
+ <circle cx="255" cy="44" r="4" fill="#2f855a"/>
+ <circle cx="255" cy="84" r="4" fill="#dd6b20"/>
+ <line x1="215" y1="44" x2="251" y2="30" stroke="#1e293b" stroke-width="2.4"/>
+ <text x="228" y="23" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a365d">K</text>
+ <text x="275" y="34" font-size="11" font-weight="bold" fill="#22543d">1 (Nạp)</text>
+ <text x="275" y="88" font-size="11" font-weight="bold" fill="#c05621">2 (Phóng)</text>
+ <line x1="255" y1="84" x2="255" y2="168" stroke="#dd6b20" stroke-width="1.6" stroke-dasharray="4,3"/>
+ <line x1="418" y1="64" x2="462" y2="64" stroke="#2f855a" stroke-width="2" marker-end="url(#m-green)"/>
+ <text x="440" y="81" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#22543d">i(t)</text>
+ </svg>
+ <figcaption><strong>Hình 20.2:</strong> Sơ đồ mạch điện một chiều $RC$ nối tiếp gồm nguồn $\mathcal{E}$, khóa $K$ hai vị trí, điện trở $R$ và tụ điện $C$. <em>Đang thấy gì:</em> khi khóa $K$ ở vị trí $1$, nguồn nạp điện cho tụ qua $R$; khi chuyển sang vị trí $2$, tụ phóng điện qua $R$. <em>Hãy thử:</em> đối chiếu chiều dòng $i(t)$ ở hai chế độ. <em>Rút ra điều gì:</em> cùng một điện trở $R$ chi phối hằng số thời gian $\tau = RC$ cho cả nạp và phóng.</figcaption>
+ </figure>
+
+ <div class="formula-block">
+ $$\text{Nạp điện (từ } q(0)=0\text{): } q(t) = C\mathcal{E}\left(1 - e^{-t/(RC)}\right), \qquad i(t) = \frac{\mathcal{E}}{R} e^{-t/(RC)}$$
+ $$\text{Phóng điện (từ } q(0)=Q_0\text{): } q(t) = Q_0 e^{-t/(RC)}, \qquad |i(t)| = \frac{Q_0}{RC} e^{-t/(RC)}$$
+ </div>
+ <p>Sau khoảng thời gian $t = \tau = R C$, điện tích tụ nạp được khoảng $63.2\%$ giá trị cực đại $C\mathcal{E}$ (hoặc phóng điện còn lại khoảng $36.8\%$ điện tích ban đầu $Q_0$).</p>
+
+ <div class="callout callout-proof">
+ <span class="callout-title">Chứng minh: Công thức nạp và phóng điện mạch $RC$ bằng phương trình vi phân</span>
+ <p><strong>1. Quá trình nạp điện (khóa $K$ ở vị trí $1$, điều kiện đầu $q(0) = 0$):</strong></p>
+ <p>Áp dụng quy tắc vòng Kirchhoff theo chiều dòng nạp $i(t) = \dfrac{dq}{dt}$:</p>
+ <div class="formula-block">
+ $$\mathcal{E} - iR - \frac{q}{C} = 0 \implies R\frac{dq}{dt} + \frac{q}{C} = \mathcal{E} \implies \frac{dq}{dt} = \frac{C\mathcal{E} - q}{RC}$$
+ </div>
+ <p>Tách biến và lấy tích phân hai vế từ $(t'=0,\, q'=0)$ đến $(t,\, q)$:</p>
+ <div class="formula-block">
+ $$\int_0^q \frac{dq'}{q' - C\mathcal{E}} = -\int_0^t \frac{dt'}{RC} \implies \ln\!\left(\frac{C\mathcal{E} - q}{C\mathcal{E}}\right) = -\frac{t}{RC}$$
+ </div>
+ <p>Lấy mũ cơ số $e$ hai vế ta thu được biểu thức điện tích $q(t)$:</p>
+ <div class="formula-block">
+ $$1 - \frac{q}{C\mathcal{E}} = e^{-t/(RC)} \implies q(t) = C\mathcal{E}\left(1 - e^{-t/(RC)}\right)$$
+ </div>
+ <p>Đạo hàm $q(t)$ theo thời gian $t$ để tìm cường độ dòng điện nạp:</p>
+ <div class="formula-block">
+ $$i(t) = \frac{dq}{dt} = C\mathcal{E}\left(\frac{1}{RC} e^{-t/(RC)}\right) = \frac{\mathcal{E}}{R} e^{-t/(RC)}$$
+ </div>
+
+ <p><strong>2. Quá trình phóng điện (khóa $K$ chuyển sang vị trí $2$, điều kiện đầu $q(0) = Q_0$):</strong></p>
+ <p>Khi ngắt nguồn khỏi mạch, áp dụng quy tắc vòng Kirchhoff với $i(t) = \dfrac{dq}{dt}$ (lúc này $q$ giảm dần theo thời gian nên $\dfrac{dq}{dt} &lt; 0$):</p>
+ <div class="formula-block">
+ $$-\frac{q}{C} - iR = 0 \implies R\frac{dq}{dt} + \frac{q}{C} = 0 \implies \frac{dq}{q} = -\frac{dt}{RC}$$
+ </div>
+ <p>Lấy tích phân hai vế từ $(t'=0,\, q'=Q_0)$ đến $(t,\, q)$:</p>
+ <div class="formula-block">
+ $$\int_{Q_0}^q \frac{dq'}{q'} = -\int_0^t \frac{dt'}{RC} \implies \ln\!\left(\frac{q}{Q_0}\right) = -\frac{t}{RC} \implies q(t) = Q_0 e^{-t/(RC)}$$
+ </div>
+ <p>Đạo hàm $q(t)$ theo thời gian $t$ để tìm cường độ dòng điện phóng (dấu trừ cho biết dòng ngược chiều nạp):</p>
+ <div class="formula-block">
+ $$i(t) = \frac{dq}{dt} = -\frac{Q_0}{RC} e^{-t/(RC)} \implies |i(t)| = \frac{Q_0}{RC} e^{-t/(RC)}$$
+ </div>
+ </div>
+
+ <figure class="widget" id="w20-rc">
+ <div class="controls">
+ <label>Hằng số $\tau = RC$ (s) = <output id="tauO">2.0</output> <input type="range" id="tauS" min="0.5" max="5" step="0.5" value="2"></label>
+ <label>Chế độ: <select id="rcMode"><option value="charge">Nạp điện</option><option value="discharge">Phóng điện</option></select></label>
+ </div>
+ <canvas id="rcCanvas" width="660" height="190" aria-label="Mô phỏng tương tác đường cong nạp và phóng điện của mạch RC"></canvas>
+ <div class="readout" id="rcOut"></div>
+ <figcaption><strong>Hình 20.3 (tương tác):</strong> Đường cong $q(t)/Q_{\max}$ (xanh) và $i(t)/I_0$ (cam) của mạch $RC$. <em>Đang thấy gì:</em> tại $t = \tau$, quá trình đạt $63.2\%$ khi nạp hoặc còn $36.8\%$ khi phóng. <em>Hãy thử:</em> tăng $\tau$ từ $1.0\text{ s}$ lên $4.0\text{ s}$. <em>Rút ra điều gì:</em> $\tau = RC$ quyết định độ trễ thời gian của mạch lọc và định thời.</figcaption>
+ </figure>
+
+ <h3>5.1. Nguyên lý hoạt động của một số ứng dụng</h3>
+ <div class="callout callout-deep">
+ <span class="callout-title">(1) Mạch định thời &amp; tạo trễ xung</span>
+ Kết hợp $R$, $C$ và ngưỡng so sánh điện áp để tạo chu kỳ nháy đèn hoặc trì hoãn kích hoạt.
+ </div>
+ <div class="callout callout-deep">
+ <span class="callout-title">(2) Máy khử rung tim &amp; bộ lọc thông thấp</span>
+ Tích tụ năng lượng ở điện áp cao rồi xả xung ngắn qua cơ tim (hoặc lọc nhiễu tần số cao nhờ đặc tính $1 - e^{-t/(RC)}$).
+ </div>
+ </section>
+
+</div>
+
+<footer>
+ Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Phần III, Chương 20 • Tài liệu học tập &amp; tra cứu chuẩn hóa
+</footer>
+
+<script>
+(function () {
+ const c = document.getElementById('rcCanvas');
+ if (!c) return;
+ const ctx = c.getContext('2d');
+ const ts = document.getElementById('tauS'), to = document.getElementById('tauO');
+ const mode = document.getElementById('rcMode'), out = document.getElementById('rcOut');
+ function draw() {
+ const tau = parseFloat(ts.value), isCh = mode.value === 'charge';
+ to.textContent = tau.toFixed(1);
+ ctx.clearRect(0, 0, c.width, c.height);
+ const padL = 54, padR = 24, padT = 20, padB = 34;
+ const w = c.width - padL - padR, h = c.height - padT - padB;
+ ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.2;
+ ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + h); ctx.lineTo(padL + w, padT + h); ctx.stroke();
+ const tMax = 10;
+ const drawCurve = (fn, color) => {
+ ctx.strokeStyle = color; ctx.lineWidth = 2.4; ctx.beginPath();
+ for (let i = 0; i <= 120; i++) {
+ const t = (i / 120) * tMax;
+ const x = padL + (t / tMax) * w;
+ const y = padT + h - fn(t) * h;
+ if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+ }
+ ctx.stroke();
+ };
+ drawCurve(t => isCh ? 1 - Math.exp(-t / tau) : Math.exp(-t / tau), '#2b6cb0');
+ drawCurve(t => Math.exp(-t / tau), '#dd6b20');
+ const tx = padL + (tau / tMax) * w;
+ ctx.setLineDash([4, 3]); ctx.strokeStyle = '#2f855a';
+ ctx.beginPath(); ctx.moveTo(tx, padT); ctx.lineTo(tx, padT + h); ctx.stroke(); ctx.setLineDash([]);
+ ctx.fillStyle = '#1e293b'; ctx.font = '11.5px sans-serif';
+ ctx.fillText('t = τ', tx + 4, padT + 14);
+ ctx.fillText('0', padL - 14, padT + h + 4);
+ ctx.fillText('10 s', padL + w - 20, padT + h + 18);
+ const qTau = isCh ? 63.2 : 36.8;
+ out.innerHTML = `Chế độ: <b>${isCh ? 'Nạp điện' : 'Phóng điện'}</b> &nbsp;|&nbsp; τ = <b>${tau.toFixed(1)} s</b> &nbsp;|&nbsp; q(τ)/Q₀ = <b>${qTau}%</b> &nbsp;|&nbsp; i(τ)/I₀ = <b>36.8%</b>`;
+ }
+ ts.addEventListener('input', draw); mode.addEventListener('change', draw);
+ draw();
+})();
+</script>
+
+</body>
+</html>

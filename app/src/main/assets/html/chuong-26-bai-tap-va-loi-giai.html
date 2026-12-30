@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chương 26 (Phần 2): Bài tập &amp; Lời giải Chi tiết — Quang hình học</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlClass: 'tex2jax_ignore',
+        processHtmlClass: 'tex2jax_process'
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --primary: #1a365d;
+      --secondary: #2b6cb0;
+      --accent: #dd6b20;
+      --green: #2f855a;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --sol-bg: #f0fdf4;
+      --sol-border: #38a169;
+      --concept-bg: #ebf8ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.72;
+      color: var(--text);
+      background-color: var(--bg);
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2b6cb0);
+      color: #fff;
+      padding: 2.1rem 1.5rem;
+      border-bottom: 4px solid var(--accent);
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 1.2rem 1.2rem 3rem;
+    }
+    header .container { padding: 0; }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.6rem;
+    }
+    h1 {
+      margin: 0.2rem 0 0.6rem;
+      font-size: 1.9rem;
+      line-height: 1.3;
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 1.02rem;
+      opacity: 0.92;
+    }
+    nav.toc {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.4rem;
+      margin: 1.4rem 0 2rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    nav.toc h2 {
+      margin: 0 0 0.6rem;
+      font-size: 1.08rem;
+      color: var(--primary);
+      border: none;
+      padding: 0;
+    }
+    nav.toc ul {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+    nav.toc li { margin-bottom: 0.35rem; }
+    nav.toc a {
+      color: var(--secondary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav.toc a:hover { text-decoration: underline; }
+    section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.6rem 1.8rem;
+      margin-bottom: 1.6rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    h2 {
+      color: var(--primary);
+      font-size: 1.4rem;
+      margin-top: 0;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    .problem-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 1.25rem 1.4rem;
+      margin: 1.3rem 0;
+      background: #ffffff;
+    }
+    .problem-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.7rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+    .problem-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--primary);
+    }
+    .tag {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      background: var(--concept-bg);
+      color: var(--secondary);
+    }
+    .tag-adv {
+      background: #fffaf0;
+      color: #c05621;
+    }
+    details.solution {
+      margin-top: 0.9rem;
+      background: var(--sol-bg);
+      border-left: 4px solid var(--sol-border);
+      border-radius: 0 8px 8px 0;
+      padding: 0.85rem 1.15rem;
+    }
+    details.solution summary {
+      font-weight: 700;
+      color: #22543d;
+      cursor: pointer;
+      user-select: none;
+      padding: 0.2rem 0;
+    }
+    details.solution[open] summary {
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid #bbf7d0;
+    }
+    .formula-inline-box {
+      background: #ffffff;
+      border: 1px solid #bbf7d0;
+      border-radius: 6px;
+      padding: 0.65rem 0.95rem;
+      margin: 0.7rem 0;
+      overflow-x: auto;
+    }
+    figure {
+      margin: 1.2rem 0;
+      padding: 0.9rem;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-align: center;
+    }
+    figcaption {
+      margin-top: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: left;
+    }
+    svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 1.5rem 1rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+    @media (max-width: 680px) {
+      section { padding: 1.2rem 1.1rem; }
+      .problem-card { padding: 1rem 1.05rem; }
+      h1 { font-size: 1.52rem; }
+    }
+  </style>
+</head>
+<body class="tex2jax_process">
+
+<header>
+  <div class="container">
+    <span class="badge">PHẦN IV: QUANG HỌC &amp; VẬT LÝ HIỆN ĐẠI • CHƯƠNG 26 (BÀI TẬP &amp; LỜI GIẢI)</span>
+    <h1>Bài tập &amp; Lời giải Chi tiết: Quang hình học</h1>
+    <p class="subtitle">Hệ thống câu hỏi định tính và 6 bài toán phân hóa từ cơ bản đến nâng cao về định luật Snell và phản xạ toàn phần trong sợi quang, lăng kính và góc lệch cực tiểu, gương cầu và thấu kính mỏng, hệ hai thấu kính đồng trục, kính hiển vi ghép và kính thiên văn khúc xạ.</p>
+  </div>
+</header>
+
+<div class="container">
+
+  <nav class="toc">
+    <h2>Mục lục Hệ thống Bài tập Chương 26</h2>
+    <ul>
+      <li><a href="#phan-a">Phần A: Câu hỏi Định tính &amp; Kiểm tra Bản chất Quang hình học (4 câu)</a></li>
+      <li><a href="#phan-b">Phần B: Bài tập Cơ bản &amp; Trung bình (Bài 26.1 – 26.4)</a></li>
+      <li><a href="#phan-c">Phần C: Bài tập Nâng cao &amp; Hệ Quang học Phức hợp (Bài 26.5 – 26.6)</a></li>
+    </ul>
+  </nav>
+
+  <!-- PHẦN A -->
+  <section id="phan-a">
+    <h2>Phần A: Câu hỏi Định tính &amp; Kiểm tra Bản chất Quang hình học</h2>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 26.1: Đại Lượng Nào Không Đổi Khi Ánh Sáng Truyền Qua Mặt Phân Cách Hai Môi Trường?</span>
+        <span class="tag">Chiết suất &amp; Tần số</span>
+      </div>
+      <p>Khi một chùm ánh sáng đơn sắc truyền từ không khí ($n_1 \approx 1.00$) vào nước ($n_2 = 1.33$), các đại lượng: <strong>tần số $f$</strong>, <strong>bước sóng $\lambda$</strong>, <strong>tốc độ truyền $v$</strong> và <strong>quang lộ trên một đơn vị chiều dài hình học</strong> thay đổi như thế nào?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <ul>
+          <li><strong>Tần số $f$ không đổi:</strong> Tần số dao động của trường điện từ được quyết định bởi nguồn sáng và điều kiện biên liên tục theo thời gian tại mặt phân cách ($f_2 = f_1$).</li>
+          <li><strong>Tốc độ $v$ và bước sóng $\lambda$ giảm $n_2$ lần:</strong> $v_2 = \frac{c}{n_2} \approx 0.75 c$ và $\lambda_2 = \frac{\lambda_1}{n_2} \approx 0.75 \lambda_1$.</li>
+          <li><strong>Quang lộ trên một đơn vị chiều dài tăng $n_2$ lần:</strong> Vì $d\mathcal{L} = n\,ds$, nên trên cùng một quãng đường hình học $ds$, quang lộ trong nước lớn hơn $1.33$ lần so với trong không khí (thời gian truyền qua cùng đoạn đường $ds$ tăng $1.33$ lần).</li>
+        </ul>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 26.2: Điều Kiện Xảy Ra Phản Xạ Toàn Phần Trong Nước vs. Ngoài Không Khí</span>
+        <span class="tag">Phản xạ Toàn phần</span>
+      </div>
+      <p>Một thợ lặn ở dưới đáy bể bơi bật đèn pin chiếu tia sáng hướng lên mặt thoáng nước – không khí. Tại sao phản xạ toàn phần chỉ có thể xảy ra khi ánh sáng chiếu từ trong nước ra không khí chứ không thể xảy ra khi chiếu từ không khí vào nước? Điều gì xảy ra nếu thợ lặn nhúng chìm toàn bộ hệ thống (bể và đèn) vào trong một chất lỏng có chiết suất lớn hơn nước ($n_3 > n_{\text{nước}}$)?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <ul>
+          <li><strong>Chiếu từ nước ($n_1 = 1.33$) ra không khí ($n_2 = 1.00$):</strong> Vì $n_1 > n_2$, định luật Snell $\sin\theta_2 = \frac{n_1}{n_2}\sin\theta_1$ cho phép $\sin\theta_2$ đạt giá trị $1$ ($\theta_2 = 90^\circ$) tại góc tới hạn $\theta_c = \arcsin(1/1.33) \approx 48.8^\circ$. Mọi tia tới có $\theta_1 > \theta_c$ đều bị phản xạ toàn phần.</li>
+          <li><strong>Chiếu từ không khí vào nước:</strong> Vì $n_1 < n_2$, luôn có $\sin\theta_2 = \frac{n_1}{n_2}\sin\theta_1 < 1$, nên tia khúc xạ luôn tồn tại với mọi góc tới $\theta_1 < 90^\circ$.</li>
+          <li><strong>Khi đặt trong chất lỏng $n_3 > n_{\text{nước}}$:</strong> Ánh sáng đi từ nước sang chất lỏng có chiết suất lớn hơn ($n_{\text{nước}} < n_3$) sẽ không xảy ra phản xạ toàn phần; ngược lại, nếu tia sáng đi từ chất lỏng $n_3$ vào nước thì phản xạ toàn phần lại xảy ra với góc tới hạn $\sin\theta_c = \frac{n_{\text{nước}}}{n_3}$.</li>
+        </ul>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 26.3: Khả Năng Tạo Ảnh Thật Của Gương Lồi và Thấu Kính Phân Kỳ</span>
+        <span class="tag">Gương &amp; Thấu kính</span>
+      </div>
+      <p>Một gương cầu lồi ($f < 0$) hoặc một thấu kính phân kỳ ($f < 0$) đặt trong không khí có bao giờ tạo ra được <strong>ảnh thật</strong> ($s' > 0$) không? Nếu có, vật phải có tính chất gì?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Đáp án: Có thể tạo ra ảnh thật ($s' > 0$), nhưng chỉ khi vật là vật ảo ($s < 0$) và thỏa mãn điều kiện $|s| < |f|$ (tức $0 < -s < |f|$).</strong></p>
+        <p><strong>Giải thích:</strong> Từ phương trình $\frac{1}{s'} = \frac{1}{f} - \frac{1}{s}$, với $f = -|f| < 0$ và vật ảo $s = -|s| < 0$, ta có $\frac{1}{s'} = \frac{1}{|s|} - \frac{1}{|f|}$. Khi $|s| < |f|$ (chùm tia tới hội tụ sau thấu kính/gương tại khoảng cách nhỏ hơn tiêu cự), $\frac{1}{|s|} > \frac{1}{|f|}$, dẫn đến $s' > 0$ — tức thu được <strong>ảnh thật</strong>.</p>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 26.4: Tiêu Cự Thấu Kính Khi Chuyển Từ Không Khí Vào Trong Nước</span>
+        <span class="tag">Công thức Nhà làm Thấu kính</span>
+      </div>
+      <p>Một thấu kính thủy tinh hai mặt lồi có chiết suất $n_{\text{tk}} = 1.52$ có tiêu cự $f_{\text{kk}} > 0$ khi đặt trong không khí ($n_{\text{mt}} = 1.00$). Khi nhúng chìm thấu kính này hoàn toàn vào nước ($n_{\text{nước}} = 1.33$), tiêu cự của nó tăng lên hay giảm đi? Điều gì sẽ xảy ra nếu nhúng thấu kính vào một chất lỏng có chiết suất $n_{\text{lỏng}} = 1.60$?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <ul>
+          <li><strong>Khi nhúng vào nước ($n_{\text{nước}} = 1.33$):</strong> Thừa số chiết suất tương đối $\left(\frac{n_{\text{tk}}}{n_{\text{mt}}} - 1\right)$ giảm từ $(1.52 - 1) = 0.52$ xuống $\left(\frac{1.52}{1.33} - 1\right) \approx 0.143$, làm độ tụ giảm khoảng $3.64$ lần nên <strong>tiêu cự tăng lên</strong> ($f_{\text{nước}} > f_{\text{kk}}$).</li>
+          <li><strong>Khi nhúng vào chất lỏng $n_{\text{lỏng}} = 1.60 > n_{\text{tk}}$:</strong> Thừa số $\left(\frac{1.52}{1.60} - 1\right) = -0.05 < 0$, do đó tiêu cự đổi dấu thành âm ($f < 0$): thấu kính hai mặt lồi biến thành <strong>thấu kính phân kỳ</strong>.</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <!-- PHẦN B -->
+  <section id="phan-b">
+    <h2>Phần B: Bài tập Cơ bản &amp; Trung bình</h2>
+
+    <!-- BÀI 26.1 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 26.1: Góc Tới Hạn &amp; Khẩu Độ Chấp Nhận (Acceptance Angle) Của Sợi Quang</span>
+        <span class="tag">Khúc xạ &amp; Sợi quang</span>
+      </div>
+      <p>Một sợi quang học thẳng có lõi thủy tinh chiết suất $n_{\text{lõi}} = 1.56$ được bao bọc bởi lớp vỏ chiết suất $n_{\text{vỏ}} = 1.44$, đặt trong không khí ($n_0 = 1.00$).</p>
+      <ol>
+        <li>Tính góc tới hạn $\theta_c$ tại mặt phân cách giữa lõi và vỏ để xảy ra phản xạ toàn phần.</li>
+        <li>Một tia sáng đi từ không khí vào đầu mút sợi quang với góc tới $\alpha_{\max}$ so với trục sợi quang sao cho khi khúc xạ vào lõi, nó tới mặt phân cách lõi – vỏ đúng bằng góc tới hạn $\theta_c$. Tính góc tới cực đại $\alpha_{\max}$ này.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 26.1</summary>
+        <p><strong>1. Góc tới hạn $\theta_c$ tại mặt phân cách lõi – vỏ:</strong></p>
+        <div class="formula-inline-box">
+          $$\sin\theta_c = \frac{n_{\text{vỏ}}}{n_{\text{lõi}}} = \frac{1.44}{1.56} = \frac{12}{13} \approx 0.9231 \implies \theta_c = \arcsin\left(\frac{12}{13}\right) \approx 67.4^\circ$$
+        </div>
+        <p><strong>2. Góc tới cực đại $\alpha_{\max}$ tại đầu vào không khí – lõi:</strong></p>
+        <p>Khi tia khúc xạ trong lõi hợp với pháp tuyến của mặt lõi – vỏ góc $\theta_c$, thì góc khúc xạ $\beta$ so với trục sợi quang thỏa mãn $\beta = 90^\circ - \theta_c$, nên $\sin\beta = \cos\theta_c = \sqrt{1 - \sin^2\theta_c} = \sqrt{1 - \frac{144}{169}} = \frac{5}{13}$. Áp dụng định luật Snell tại mặt đầu vào ($n_0 \sin\alpha_{\max} = n_{\text{lõi}} \sin\beta$):</p>
+        <div class="formula-inline-box">
+          $$\sin\alpha_{\max} = n_{\text{lõi}} \sin\beta = (1.56)\left(\frac{5}{13}\right) = 0.600 \implies \alpha_{\max} = \arcsin(0.600) \approx 36.9^\circ$$
+        </div>
+      </details>
+    </div>
+
+    <!-- BÀI 26.2 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 26.2: Khúc Xạ Qua Lăng Kính &amp; Xác Định Chiết Suất Từ Góc Lệch Cực Tiểu</span>
+        <span class="tag">Lăng kính &amp; Tán sắc</span>
+      </div>
+      <p>Một lăng kính bằng thủy tinh flint có góc chiết quang $A = 60.0^\circ$ đặt trong không khí ($n_0 = 1.00$). Khi chiếu một chùm ánh sáng đơn sắc vàng đi qua lăng kính ở vị trí góc lệch cực tiểu, người ta đo được góc lệch cực tiểu $D_{\min} = 48.0^\circ$.</p>
+      <ol>
+        <li>Tính chiết suất $n_{\text{vàng}}$ của lăng kính đối với ánh sáng vàng này.</li>
+        <li>Tính góc tới $i_1 = i_2$ và góc khúc xạ bên trong $r_1 = r_2$ ứng với trạng thái góc lệch cực tiểu.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 26.2</summary>
+        <p><strong>1. Chiết suất $n_{\text{vàng}}$ của lăng kính:</strong></p>
+        <div class="formula-inline-box">
+          $$n_{\text{vàng}} = \frac{\sin\left(\dfrac{A + D_{\min}}{2}\right)}{\sin\left(\dfrac{A}{2}\right)} = \frac{\sin\left(\dfrac{60.0^\circ + 48.0^\circ}{2}\right)}{\sin\left(\dfrac{60.0^\circ}{2}\right)} = \frac{\sin 54.0^\circ}{\sin 30.0^\circ} = \frac{0.8090}{0.5000} \approx 1.62$$
+        </div>
+        <p><strong>2. Góc tới và góc khúc xạ tại trạng thái góc lệch cực tiểu:</strong></p>
+        <div class="formula-inline-box">
+          $$r_1 = r_2 = \frac{A}{2} = 30.0^\circ, \qquad i_1 = i_2 = \frac{A + D_{\min}}{2} = 54.0^\circ$$
+        </div>
+      </details>
+    </div>
+
+    <!-- BÀI 26.3 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 26.3: Sự Tạo Ảnh Qua Gương Cầu Lõm &amp; Độ Phóng Đại Ngang</span>
+        <span class="tag">Gương cầu</span>
+      </div>
+      <p>Một gương cầu lõm có bán kính cong $|R| = 40.0\text{ cm}$ ($R = -40.0\text{ cm}$ theo quy ước mặt phản xạ hướng về phía vật). Đặt một vật phẳng nhỏ cao $h = 3.00\text{ cm}$ vuông góc với trục chính, trước gương.</p>
+      <ol>
+        <li>Tính tiêu cự $f$ của gương và vị trí ảnh $s'$, độ phóng đại ngang $m$, chiều cao ảnh $h'$ khi vật đặt ở khoảng cách $s_1 = 60.0\text{ cm}$ trước gương.</li>
+        <li>Tính vị trí ảnh $s'$ và tính chất ảnh khi vật được dời lại gần gương đến khoảng cách $s_2 = 15.0\text{ cm}$.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 26.3</summary>
+        <p><strong>1. Tiêu cự $f$ và trường hợp $s_1 = 60.0\text{ cm}$:</strong></p>
+        <p>Tiêu cự gương cầu lõm là $f = \frac{|R|}{2} = 20.0\text{ cm}$ ($> 0$):</p>
+        <div class="formula-inline-box">
+          $$\frac{1}{s_1'} = \frac{1}{f} - \frac{1}{s_1} = \frac{1}{20.0} - \frac{1}{60.0} = \frac{2}{60.0} = \frac{1}{30.0} \implies s_1' = +30.0\text{ cm} \quad (\text{ảnh thật, trước gương})$$
+          $$m_1 = -\frac{s_1'}{s_1} = -\frac{30.0}{60.0} = -0.500, \qquad h_1' = m_1 h = (-0.500)(3.00\text{ cm}) = -1.50\text{ cm} \quad (\text{ngược chiều, nhỏ hơn vật})$$
+        </div>
+        <p><strong>2. Trường hợp vật đặt trong khoảng tiêu cự ($s_2 = 15.0\text{ cm} < f$):</strong></p>
+        <div class="formula-inline-box">
+          $$\frac{1}{s_2'} = \frac{1}{20.0} - \frac{1}{15.0} = -\frac{1}{60.0} \implies s_2' = -60.0\text{ cm} \quad (\text{ảnh ảo, sau gương})$$
+          $$m_2 = -\frac{-60.0}{15.0} = +4.00, \qquad h_2' = (+4.00)(3.00\text{ cm}) = +12.0\text{ cm} \quad (\text{cùng chiều, lớn gấp } 4\text{ lần vật})$$
+        </div>
+      </details>
+    </div>
+
+    <!-- BÀI 26.4 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 26.4: Công Thức Nhà Làm Thấu Kính &amp; Tạo Ảnh Qua Thấu Kính Mỏng</span>
+        <span class="tag">Thấu kính Mỏng</span>
+      </div>
+      <p>Một thấu kính mỏng có chiết suất $n_{\text{tk}} = 1.50$ đặt trong không khí ($n_{\text{mt}} = 1.00$), có mặt trước lồi bán kính cong $R_1 = +18.0\text{ cm}$ và mặt sau lõm bán kính cong $R_2 = +36.0\text{ cm}$ (tâm cong cả hai mặt đều nằm về phía sau thấu kính).</p>
+      <ol>
+        <li>Tính tiêu cự $f$ và độ tụ $P$ (theo đơn vị điốp $\text{D}$) của thấu kính.</li>
+        <li>Một vật sáng đặt vuông góc trục chính cách thấu kính $s = 24.0\text{ cm}$. Xác định vị trí ảnh $s'$ và độ phóng đại ngang $m$.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 26.4</summary>
+        <p><strong>1. Tiêu cự $f$ và độ tụ $P$:</strong></p>
+        <div class="formula-inline-box">
+          $$\frac{1}{f} = (1.50 - 1)\left(\frac{1}{18.0} - \frac{1}{36.0}\right) = (0.50)\left(\frac{1}{36.0}\right) = \frac{1}{72.0}\text{ cm}^{-1} \implies f = +72.0\text{ cm} = +0.720\text{ m}$$
+          $$P = \frac{1}{f\ (\text{m})} = \frac{1}{0.720\text{ m}} \approx +1.39\text{ D}$$
+        </div>
+        <p><strong>2. Vị trí ảnh $s'$ và độ phóng đại $m$ khi $s = 24.0\text{ cm}$:</strong></p>
+        <div class="formula-inline-box">
+          $$\frac{1}{s'} = \frac{1}{72.0} - \frac{1}{24.0} = -\frac{2}{72.0} = -\frac{1}{36.0} \implies s' = -36.0\text{ cm} \quad (\text{ảnh ảo, cùng phía vật với thấu kính})$$
+          $$m = -\frac{-36.0}{24.0} = +1.50 \quad (\text{cùng chiều, phóng đại } 1.50\text{ lần})$$
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- PHẦN C -->
+  <section id="phan-c">
+    <h2>Phần C: Bài tập Nâng cao &amp; Hệ Quang học Phức hợp</h2>
+
+    <!-- BÀI 26.5 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 26.5: Hệ Hai Thấu Kính Mỏng Đồng Trục &amp; Vị Trí Ảnh Cuối Cùng</span>
+        <span class="tag tag-adv">Nâng cao • Hệ Thấu kính Đồng trục</span>
+      </div>
+      <p>Cho hệ hai thấu kính mỏng đồng trục đặt trong không khí: thấu kính hội tụ $L_1$ có tiêu cự $f_1 = +20.0\text{ cm}$ đặt bên trái, và thấu kính phân kỳ $L_2$ có tiêu cự $f_2 = -15.0\text{ cm}$ đặt cách $L_1$ một khoảng $d = 50.0\text{ cm}$ về phía bên phải. Một vật phẳng nhỏ cao $h = 2.00\text{ cm}$ đặt vuông góc với trục chính, cách $L_1$ một khoảng $s_1 = 30.0\text{ cm}$ về phía bên trái.</p>
+
+      <figure>
+        <svg viewBox="0 0 560 165" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ hệ hai thấu kính đồng trục L1 hội tụ và L2 phân kỳ cách nhau khoảng d">
+          <!-- Optical axis -->
+          <line x1="30" y1="85" x2="530" y2="85" stroke="#64748b" stroke-width="1.3" stroke-dasharray="5,4"/>
+          <!-- Object at s1 = 30 cm left of L1 -->
+          <line x1="115" y1="85" x2="115" y2="55" stroke="#c53030" stroke-width="2.5"/>
+          <polygon points="115,55 111,63 119,63" fill="#c53030"/>
+          <text x="115" y="103" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#9b2c2c">Vật (s₁ = 30 cm)</text>
+
+          <!-- Lens L1 converging at x = 235 -->
+          <ellipse cx="235" cy="85" rx="5" ry="48" fill="#bfdbfe" stroke="#2b6cb0" stroke-width="2"/>
+          <text x="235" y="28" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e3a8a">L₁ (f₁ = +20 cm)</text>
+
+          <!-- Lens L2 diverging at x = 435 (d = 50 cm) -->
+          <path d="M 430,37 Q 437,85 430,133 M 440,37 Q 433,85 440,133" fill="none" stroke="#dd6b20" stroke-width="2.2"/>
+          <line x1="430" y1="37" x2="440" y2="37" stroke="#dd6b20" stroke-width="2"/>
+          <line x1="430" y1="133" x2="440" y2="133" stroke="#dd6b20" stroke-width="2"/>
+          <text x="435" y="28" text-anchor="middle" font-size="11" font-weight="bold" fill="#c05621">L₂ (f₂ = −15 cm)</text>
+
+          <!-- Distance d bracket -->
+          <line x1="235" y1="145" x2="435" y2="145" stroke="#2f855a" stroke-width="1.5"/>
+          <text x="335" y="159" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#22543d">d = 50.0 cm</text>
+        </svg>
+        <figcaption><strong>Hình 26.5:</strong> Hệ hai thấu kính đồng trục $L_1$ (hội tụ) và $L_2$ (phân kỳ) cách nhau $d = 50.0\text{ cm}$: ảnh $I_1$ qua $L_1$ hình thành ở phía sau $L_1$ rồi đóng vai trò làm vật cho thấu kính $L_2$.</figcaption>
+      </figure>
+
+      <ol>
+        <li>Tìm vị trí $s_1'$ và độ phóng đại ngang $m_1$ của ảnh trung gian $I_1$ tạo bởi thấu kính $L_1$.</li>
+        <li>Xác định vị trí ảnh cuối cùng $s_2'$ (tính từ thấu kính $L_2$), độ phóng đại ngang toàn phần $m_{\text{hệ}}$ và chiều cao ảnh cuối cùng $h'$.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 26.5</summary>
+        <p><strong>1. Ảnh trung gian $I_1$ qua thấu kính $L_1$:</strong></p>
+        <div class="formula-inline-box">
+          $$\frac{1}{s_1'} = \frac{1}{f_1} - \frac{1}{s_1} = \frac{1}{20.0} - \frac{1}{30.0} = \frac{1}{60.0} \implies s_1' = +60.0\text{ cm} \quad (\text{sau } L_1\ 60.0\text{ cm})$$
+          $$m_1 = -\frac{s_1'}{s_1} = -\frac{60.0}{30.0} = -2.00$$
+        </div>
+        <p><strong>2. Ảnh cuối cùng qua thấu kính $L_2$ &amp; độ phóng đại toàn phần:</strong></p>
+        <p>Khoảng cách từ $I_1$ đến $L_2$ là $s_2 = d - s_1' = 50.0 - 60.0 = -10.0\text{ cm}$ (vật ảo nằm sau $L_2$ $10.0\text{ cm}$):</p>
+        <div class="formula-inline-box">
+          $$\frac{1}{s_2'} = \frac{1}{f_2} - \frac{1}{s_2} = \frac{1}{-15.0} - \frac{1}{-10.0} = -\frac{1}{15.0} + \frac{1}{10.0} = +\frac{1}{30.0} \implies s_2' = +30.0\text{ cm} \quad (\text{sau } L_2\ 30.0\text{ cm})$$
+          $$m_2 = -\frac{s_2'}{s_2} = -\frac{30.0}{-10.0} = +3.00, \qquad m_{\text{hệ}} = m_1 m_2 = (-2.00)(+3.00) = -6.00$$
+          $$h' = m_{\text{hệ}} h = (-6.00)(2.00\text{ cm}) = -12.0\text{ cm} \quad (\text{ảnh thật cuối cùng, ngược chiều, cao } 12.0\text{ cm})$$
+        </div>
+      </details>
+    </div>
+
+    <!-- BÀI 26.6 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 26.6: Thiết Kế Kính Thiên Văn Khúc Xạ Ngắm Chừng Ở Vô Cực</span>
+        <span class="tag tag-adv">Nâng cao • Kính Thiên văn Khúc xạ</span>
+      </div>
+      <p>Một kính thiên văn khúc xạ đơn giản gồm vật kính tiêu cự $f_o$ và thị kính tiêu cự $f_e$ được chỉnh ngắm chừng ở vô cực (chùm tia song song tới vật kính cho chùm tia song song ló ra khỏi thị kính). Người ta đo được chiều dài ống kính giữa hai thấu kính là $L = 94.0\text{ cm}$ và số bội giác góc của kính thiên văn là $|M| = 46.0$.</p>
+      <ol>
+        <li>Tính tiêu cự của vật kính $f_o$ và tiêu cự của thị kính $f_e$ (theo đơn vị $\text{cm}$).</li>
+        <li>Nếu dùng kính thiên văn này quan sát Mặt Trăng có đường kính góc biểu kiến $\theta_0 = 9.00 \times 10^{-3}\text{ rad}$ (khoảng $0.516^\circ$), thì góc nhìn $\theta$ qua kính thiên văn bằng bao nhiêu radian và độ?</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 26.6</summary>
+        <p><strong>1. Tiêu cự vật kính $f_o$ và thị kính $f_e$:</strong></p>
+        <p>Khi ngắm chừng ở vô cực, ta có hệ hai phương trình: $f_o + f_e = L = 94.0\text{ cm}$ và $\frac{f_o}{f_e} = |M| = 46.0 \implies f_o = 46.0 f_e$:</p>
+        <div class="formula-inline-box">
+          $$46.0 f_e + f_e = 94.0\text{ cm} \implies 47.0 f_e = 94.0\text{ cm} \implies f_e = 2.00\text{ cm}$$
+          $$f_o = 94.0 - 2.00 = 92.0\text{ cm}$$
+        </div>
+        <p><strong>2. Góc nhìn biểu kiến của Mặt Trăng qua kính thiên văn:</strong></p>
+        <div class="formula-inline-box">
+          $$\theta = |M|\,\theta_0 = (46.0)(9.00 \times 10^{-3}\text{ rad}) = 0.414\text{ rad} \approx 23.7^\circ$$
+        </div>
+      </details>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Phần IV, Chương 26 (Bài tập &amp; Lời giải)
+</footer>
+
+</body>
+</html>

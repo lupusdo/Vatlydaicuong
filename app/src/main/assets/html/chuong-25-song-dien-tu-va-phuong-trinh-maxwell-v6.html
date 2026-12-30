@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Chương 25: Sóng Điện từ &amp; Phương trình Maxwell | Giáo trình Vật lý Đại cương 36 Chương</title>
+ <script>
+ window.MathJax = {
+ tex: {
+ inlineMath: [['$', '$'], ['\\(', '\\)']],
+ displayMath: [['$$', '$$'], ['\\[', '\\]']],
+ processEscapes: true
+ },
+ options: {
+ skipHtmlClass: 'tex2jax_ignore',
+ processHtmlClass: 'tex2jax_process'
+ }
+ };
+ </script>
+ <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+ <style>
+ :root {
+ --primary: #1a365d;
+ --secondary: #2b6cb0;
+ --accent: #dd6b20;
+ --bg: #f8fafc;
+ --card-bg: #ffffff;
+ --text: #1e293b;
+ --muted: #475569;
+ --border: #cbd5e1;
+ --box-info: #ebf8ff;
+ --box-warn: #fffaf0;
+ --box-proof: #f0fdf4;
+ --box-deep: #faf5ff;
+ --box-example: #fffbeb;
+ --box-discover: #ecfeff;
+ }
+ * { box-sizing: border-box; }
+ body {
+ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+ line-height: 1.72;
+ color: var(--text);
+ background-color: var(--bg);
+ margin: 0;
+ padding: 0;
+ }
+ header {
+ background: linear-gradient(135deg, #1e3a8a, #2b6cb0);
+ color: #fff;
+ padding: 2.2rem 1.5rem;
+ border-bottom: 4px solid var(--accent);
+ }
+ .container {
+ max-width: 920px;
+ margin: 0 auto;
+ padding: 1.2rem 1.2rem 3rem;
+ }
+ header .container { padding: 0; }
+ .badge {
+ display: inline-block;
+ background: rgba(255,255,255,0.18);
+ padding: 0.25rem 0.75rem;
+ border-radius: 999px;
+ font-size: 0.85rem;
+ font-weight: 600;
+ letter-spacing: 0.03em;
+ margin-bottom: 0.6rem;
+ }
+ h1 {
+ margin: 0.2rem 0 0.6rem;
+ font-size: 1.92rem;
+ line-height: 1.3;
+ }
+ .subtitle {
+ margin: 0;
+ font-size: 1.02rem;
+ opacity: 0.92;
+ }
+ nav.toc {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 10px;
+ padding: 1.1rem 1.4rem;
+ margin: 1.4rem 0 2rem;
+ box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+ }
+ nav.toc h2 {
+ margin: 0 0 0.6rem;
+ font-size: 1.08rem;
+ color: var(--primary);
+ border: none;
+ padding: 0;
+ }
+ nav.toc ul {
+ margin: 0;
+ padding-left: 1.2rem;
+ columns: 2;
+ column-gap: 2rem;
+ }
+ nav.toc li { margin-bottom: 0.35rem; }
+ nav.toc a {
+ color: var(--secondary);
+ text-decoration: none;
+ font-weight: 500;
+ }
+ nav.toc a:hover { text-decoration: underline; }
+ section {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 12px;
+ padding: 1.6rem 1.8rem;
+ margin-bottom: 1.6rem;
+ box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+ }
+ h2 {
+ color: var(--primary);
+ font-size: 1.42rem;
+ margin-top: 0;
+ padding-bottom: 0.45rem;
+ border-bottom: 2px solid #e2e8f0;
+ }
+ h3 {
+ color: var(--secondary);
+ font-size: 1.16rem;
+ margin-top: 1.4rem;
+ margin-bottom: 0.5rem;
+ }
+ .formula-block {
+ background: #f1f5f9;
+ border-left: 4px solid var(--secondary);
+ padding: 0.85rem 1.1rem;
+ margin: 1rem 0;
+ border-radius: 0 8px 8px 0;
+ overflow-x: auto;
+ }
+ .callout {
+ padding: 1rem 1.2rem;
+ border-radius: 8px;
+ margin: 1.1rem 0;
+ border-left: 4px solid;
+ }
+ .callout-info { background: var(--box-info); border-color: #3182ce; }
+ .callout-warn { background: var(--box-warn); border-color: var(--accent); }
+ .callout-proof { background: var(--box-proof); border-color: #2f855a; }
+ .callout-deep { background: var(--box-deep); border-color: #805ad5; }
+ .callout-example { background: var(--box-example); border-color: #d69e0e; }
+ .callout-discover { background: var(--box-discover); border-color: #0891b2; }
+ .callout-title {
+ font-weight: 700;
+ margin-bottom: 0.35rem;
+ display: block;
+ color: var(--primary);
+ }
+ .callout-proof .callout-title { color: #22543d; }
+ .callout-deep .callout-title { color: #553c9a; }
+ .callout-example .callout-title { color: #744210; }
+ .callout-discover .callout-title { color: #0e7490; }
+ .callout ol, .callout ul { margin: 0.4rem 0; padding-left: 1.3rem; }
+ .callout li { margin-bottom: 0.35rem; }
+ .callout p { margin: 0.5rem 0; }
+ .callout .formula-block { background: rgba(255,255,255,0.75); }
+ table {
+ width: 100%;
+ border-collapse: collapse;
+ margin: 1rem 0;
+ font-size: 0.95rem;
+ }
+ th, td {
+ border: 1px solid var(--border);
+ padding: 0.6rem 0.8rem;
+ text-align: left;
+ }
+ th {
+ background: #edf2f7;
+ color: var(--primary);
+ font-weight: 700;
+ }
+ figure {
+ margin: 1.4rem 0;
+ padding: 1rem;
+ background: #f8fafc;
+ border: 1px solid var(--border);
+ border-radius: 10px;
+ text-align: center;
+ }
+ figure.widget {
+ background: #f0f9ff;
+ border-color: #7dd3fc;
+ }
+ figcaption {
+ margin-top: 0.7rem;
+ font-size: 0.92rem;
+ color: var(--muted);
+ text-align: left;
+ }
+ .controls {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 0.6rem 1.3rem;
+ justify-content: center;
+ align-items: center;
+ margin: 0.8rem 0 0.4rem;
+ font-size: 0.92rem;
+ }
+ .controls label {
+ display: flex;
+ align-items: center;
+ gap: 0.4rem;
+ font-weight: 600;
+ color: var(--primary);
+ }
+ .controls input[type=range] { width: 150px; accent-color: #2b6cb0; }
+ .readout {
+ background: #fff;
+ border: 1px solid #bae6fd;
+ border-radius: 8px;
+ padding: 0.55rem 0.85rem;
+ margin: 0.45rem auto 0;
+ font-size: 0.93rem;
+ text-align: left;
+ line-height: 1.6;
+ }
+ .figure-card img { max-width: 100%; height: auto; display: block; margin: 0 auto; border-radius: 6px; }
+ canvas, svg {
+ max-width: 100%;
+ height: auto;
+ display: block;
+ margin: 0 auto;
+ }
+ svg text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+ footer {
+ text-align: center;
+ color: var(--muted);
+ font-size: 0.9rem;
+ padding: 1.5rem 1rem;
+ border-top: 1px solid var(--border);
+ margin-top: 2rem;
+ }
+ @media print {
+ body { background: #fff; }
+ section, figure, .callout { break-inside: avoid; box-shadow: none; }
+ .controls { display: none; }
+ }
+ @media (max-width: 680px) {
+ nav.toc ul { columns: 1; }
+ section { padding: 1.2rem 1.1rem; }
+ h1 { font-size: 1.55rem; }
+ }
+ </style>
+</head>
+<body class="tex2jax_process">
+
+<header>
+ <div class="container">
+ <span class="badge">PHẦN III: ĐIỆN HỌC &amp; TỪ HỌC • CHƯƠNG 25 (BẢN V6)</span>
+ <h1>Chương 25: Sóng Điện từ &amp; Phương trình Maxwell</h1>
+ <p class="subtitle">Dòng điện dịch của Maxwell và hệ phương trình Maxwell; sóng điện từ phẳng ngang, tốc độ ánh sáng trong chân không và môi trường điện môi; vectơ Poynting, cường độ bức xạ, áp suất bức xạ và quang phổ điện từ.</p>
+ </div>
+</header>
+
+<div class="container">
+
+ <nav class="toc">
+ <h2>Mục lục nội dung Chương 25</h2>
+ <ul>
+ <li><a href="#sec1">1. Dòng Điện Dịch &amp; Hệ Phương Trình Maxwell</a></li>
+ <li><a href="#sec2">2. Sóng Điện Từ Phẳng Ngang &amp; Tốc Độ Truyền Sóng</a></li>
+ <li><a href="#sec3">3. Năng Lượng Sóng Điện Từ, Vectơ Poynting &amp; Áp Suất Bức Xạ</a></li>
+ <li><a href="#sec4">4. Quang Phổ Điện Từ, Phân Cực &amp; Bức Xạ Lưỡng Cực</a></li>
+ </ul>
+ </nav>
+
+ <!-- MỤC 1 -->
+ <section id="sec1">
+ <h2>1. Dòng Điện Dịch &amp; Hệ Phương Trình Maxwell</h2>
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: điều gì xảy ra với định luật Ampère bên trong khe hở tụ điện đang nạp điện?</span>
+ <p>Dù không có dòng điện dẫn chạy qua lớp điện môi giữa hai bản tụ, điện trường biến thiên $\frac{\partial \vec{E}}{\partial t}$ vẫn đóng vai trò như một nguồn từ trường — gọi là dòng điện dịch — giúp bảo toàn tính liên tục của mạch.</p>
+ </div>
+ <p>James Clerk Maxwell nhận thấy định luật Ampère chuẩn ($\oint \vec{B}\cdot d\vec{\ell} = \mu_0 I_{\text{c}}$) chưa đầy đủ khi có điện trường biến thiên theo thời gian (ví dụ giữa hai bản tụ điện đang nạp điện). Maxwell bổ sung khái niệm <strong>dòng điện dịch (displacement current)</strong>:</p>
+
+ <div class="formula-block">
+ $$i_d = \varepsilon_0 \frac{d\Phi_E}{dt}, \qquad \vec{J}_d = \varepsilon_0 \frac{\partial \vec{E}}{\partial t}$$
+ </div>
+
+ <p>Trong chân không (không có điện tích tự do và dòng dẫn), hệ bốn <strong>phương trình Maxwell dạng tích phân</strong> thống nhất toàn bộ điện học, từ học và quang học:</p>
+
+ <table>
+ <thead>
+ <tr>
+ <th>Định luật / Phương trình</th>
+ <th>Dạng tích phân (trong chân không)</th>
+ <th>Ý nghĩa vật lý cốt lõi</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td>Định luật Gauss cho điện trường</td>
+ <td>$\oint \vec{E}\cdot d\vec{A} = \frac{q_{\text{trong}}}{\varepsilon_0}$</td>
+ <td>Điện tích là nguồn gốc của điện trường</td>
+ </tr>
+ <tr>
+ <td>Định luật Gauss cho từ trường</td>
+ <td>$\oint \vec{B}\cdot d\vec{A} = 0$</td>
+ <td>Không tồn tại đơn cực từ tự do; đường từ khép kín</td>
+ </tr>
+ <tr>
+ <td>Định luật cảm ứng Faraday</td>
+ <td>$\oint \vec{E}\cdot d\vec{\ell} = -\frac{d\Phi_B}{dt}$</td>
+ <td>Từ trường biến thiên sinh ra điện trường xoáy</td>
+ </tr>
+ <tr>
+ <td>Định luật Ampère–Maxwell</td>
+ <td>$\oint \vec{B}\cdot d\vec{\ell} = \mu_0 I_{\text{c}} + \mu_0 \varepsilon_0 \frac{d\Phi_E}{dt}$</td>
+ <td>Dòng dẫn và điện trường biến thiên sinh ra từ trường</td>
+ </tr>
+ </tbody>
+ </table>
+
+ <div class="callout callout-proof">
+ <span class="callout-title">Chứng minh: Tính nhất quán của dòng điện dịch trong tụ điện phẳng</span>
+ Với tụ điện phẳng có điện tích $q(t) = \varepsilon_0 A E(t)$, dòng điện dẫn trên dây nối là $I_{\text{c}} = \frac{dq}{dt} = \varepsilon_0 A \frac{dE}{dt} = \varepsilon_0 \frac{d\Phi_E}{dt} = i_d$. Do đó tổng $I_{\text{c}} + i_d$ không phụ thuộc vào cách chọn mặt căng trên vòng Ampère.
+ </div>
+ </section>
+
+ <!-- MỤC 2 -->
+ <section id="sec2">
+ <h2>2. Sóng Điện Từ Phẳng Ngang &amp; Tốc Độ Truyền Sóng</h2>
+ <p>Từ phương trình Faraday và Ampère–Maxwell trong chân không, $\vec{E}$ và $\vec{B}$ đều thỏa mãn phương trình sóng cổ điển, cho thấy sóng điện từ là <strong>sóng ngang</strong>: $\vec{E}$, $\vec{B}$ và hướng truyền sóng $\vec{v}$ đôi một vuông góc với nhau sao cho $\vec{E} \times \vec{B}$ chỉ chiều truyền sóng.</p>
+
+ <figure class="figure-card">
+ <img src="images/song-dien-tu-phang-c25.png" alt="Sóng điện từ phẳng ngang với vectơ điện trường E, từ trường B vuông góc và vectơ Poynting S">
+ <figcaption><strong>Hình 25.1:</strong> Sóng điện từ phẳng ngang truyền theo phương $+x$: điện trường $\vec{E}$ và từ trường $\vec{B}$ dao động cùng pha, vuông góc nhau và vuông góc với phương truyền sóng với tỉ số biên độ $E_{\max}/B_{\max} = c$. <em>Đang thấy gì:</em> $\vec{E}$ và $\vec{B}$ đạt cực đại đồng thời. <em>Hãy thử:</em> đảo chiều $\vec{E}$. <em>Rút ra điều gì:</em> hướng truyền $\vec{E}\times\vec{B}$ đảo ngược.</figcaption>
+ </figure>
+
+ <div class="formula-block">
+ $$c = \frac{1}{\sqrt{\mu_0 \varepsilon_0}} \approx 2.998 \times 10^8\text{ m/s}, \qquad \frac{E}{B} = c \quad (\text{trong chân không})$$
+ </div>
+ <p>Trong môi trường điện môi đẳng hướng có hằng số điện môi $\kappa$ (hoặc $\varepsilon_r$) và độ từ thẩm tương đối $\mu_r$, chiết suất là $n = \sqrt{\kappa \mu_r}$ và tốc độ truyền sóng là $v = \frac{c}{n} = \frac{1}{\sqrt{\mu \varepsilon}}$.</p>
+
+ <div class="callout callout-proof">
+ <span class="callout-title">Chứng minh: Liên hệ $E/B = c$ cho sóng phẳng điều hòa</span>
+ Với sóng phẳng $E_y = E_{\max}\cos(kx - \omega t)$, $B_z = B_{\max}\cos(kx - \omega t)$, định luật Faraday cho $\frac{\partial E_y}{\partial x} = -\frac{\partial B_z}{\partial t} \implies -k E_{\max} = -\omega B_{\max} \implies \frac{E_{\max}}{B_{\max}} = \frac{\omega}{k} = c$.
+ </div>
+ </section>
+
+ <!-- MỤC 3 -->
+ <section id="sec3">
+ <h2>3. Năng Lượng Sóng Điện Từ, Vectơ Poynting &amp; Áp Suất Bức Xạ</h2>
+ <p>Mật độ năng lượng điện trường $u_E = \frac{1}{2}\varepsilon_0 E^2$ và mật độ năng lượng từ trường $u_B = \frac{B^2}{2\mu_0}$ trong sóng điện từ phẳng luôn bằng nhau tại mọi điểm và mọi thời điểm ($u_E = u_B$), nên mật độ năng lượng toàn phần tức thời là $u = u_E + u_B = \varepsilon_0 E^2 = \frac{B^2}{\mu_0}$.</p>
+
+ <p>Thông lượng năng lượng trên một đơn vị diện tích vuông góc với hướng truyền sóng trong một đơn vị thời gian được mô tả bởi <strong>vectơ Poynting $\vec{S}$</strong>, và giá trị trung bình theo thời gian của độ lớn $|\vec{S}|$ chính là <strong>cường độ bức xạ $I$</strong>:</p>
+
+ <div class="formula-block">
+ $$\vec{S} = \frac{1}{\mu_0}(\vec{E} \times \vec{B}), \qquad I = |\vec{S}|_{\text{tb}} = \frac{E_{\max} B_{\max}}{2\mu_0} = \frac{E_{\max}^2}{2\mu_0 c} = \frac{c B_{\max}^2}{2\mu_0}$$
+ </div>
+
+ <p>Sóng điện từ mang động lượng và gây ra <strong>áp suất bức xạ (radiation pressure — $p_{\text{rad}}$)</strong> lên bề mặt vật cản có cường độ tới $I$:</p>
+
+ <div class="formula-block">
+ $$p_{\text{rad}} = \frac{I}{c} \quad (\text{hấp thụ hoàn toàn}), \qquad p_{\text{rad}} = \frac{2I}{c} \quad (\text{phản xạ vuông góc hoàn toàn})$$
+ </div>
+
+ <div class="callout callout-example">
+ <span class="callout-title">Ví dụ minh họa: cường độ và áp suất bức xạ Mặt Trời gần Trái Đất</span>
+ <p><strong>Giả thiết:</strong> Cường độ bức xạ trung bình $I \approx 1.36\times 10^3\text{ W/m}^2$. Biên độ điện trường là $E_{\max} = \sqrt{2\mu_0 c I} \approx 1.01\times 10^3\text{ V/m}$; áp suất bức xạ lên bề mặt hấp thụ hoàn toàn là $p_{\text{rad}} = \frac{I}{c} \approx 4.5\times 10^{-6}\text{ Pa}$.</p>
+ </div>
+
+ <figure class="widget" id="w25-em">
+ <div class="controls">
+ <label>Biên độ $E_{\max}$ (V/m) = <output id="eO">500</output> <input type="range" id="eS" min="100" max="1500" step="100" value="500"></label>
+ <label>Chiết suất $n$ = <output id="nO">1.0</output> <input type="range" id="nS" min="1.0" max="2.5" step="0.1" value="1.0"></label>
+ </div>
+ <canvas id="emCanvas" width="660" height="150" aria-label="Mô phỏng tương tác cường độ bức xạ và áp suất bức xạ sóng điện từ"></canvas>
+ <div class="readout" id="emOut"></div>
+ <figcaption><strong>Hình 25.2 (tương tác):</strong> Cường độ bức xạ $I = \frac{n E_{\max}^2}{2\mu_0 c}$ và áp suất bức xạ $p_{\text{abs}} = I/v$. <em>Đang thấy gì:</em> tăng $E_{\max}$ gấp đôi làm $I$ tăng gấp $4$ lần. <em>Hãy thử:</em> đặt $E_{\max} = 1000\text{ V/m}$, $n = 1.5$. <em>Rút ra điều gì:</em> mật độ năng lượng sóng tăng theo bình phương biên độ điện trường.</figcaption>
+ </figure>
+ </section>
+
+ <!-- MỤC 4 -->
+ <section id="sec4">
+ <h2>4. Quang Phổ Điện Từ, Phân Cực &amp; Bức Xạ Lưỡng Cực</h2>
+ <figure class="figure-card">
+ <img src="images/quang-pho-dien-tu-c25.png" alt="Biểu đồ quang phổ điện từ theo bước sóng và tần số theo thang logarit">
+ <figcaption><strong>Hình 25.2:</strong> Quang phổ điện từ sắp xếp theo bước sóng $\lambda$ và tần số $f$, phóng đại dải khả kiến ($400\text{–}700\text{ nm}$). <em>Đang thấy gì:</em> năng lượng photon tăng dần từ sóng vô tuyến sang tia gamma. <em>Hãy thử:</em> đối chiếu $f = c/\lambda$ tại vùng khả kiến. <em>Rút ra điều gì:</em> mọi sóng điện từ đều có cùng bản chất nhưng tương tác vật chất khác nhau theo bước sóng.</figcaption>
+ </figure>
+ <p>Mọi sóng điện từ đều có cùng bản chất vật lý và truyền với tốc độ $c$ trong chân không, chỉ khác nhau về bước sóng $\lambda$ và tần số $f$ theo hệ thức $\lambda f = c$. Sắp xếp theo bước sóng giảm dần (tần số tăng dần), quang phổ điện từ bao gồm: sóng vô tuyến (radio), vi ba (microwave), hồng ngoại (IR), ánh sáng khả kiến ($\sim 400\text{–}700\text{ nm}$), tử ngoại (UV), tia X và tia gamma ($\gamma$).</p>
+
+ <p>Công suất bức xạ trung bình của một lưỡng cực điện dao động điều hòa với tần số góc $\omega$ và mômen lưỡng cực cực đại $p_0$ tỷ lệ thuận với lũy thừa bậc bốn của tần số: $\mathcal{P}_{\text{tb}} = \frac{\mu_0 p_0^2 \omega^4}{12\pi c}$.</p>
+
+ <figure class="figure-card">
+ <img src="images/phan-cuc-va-brewster-c25.png" alt="Sơ đồ phân cực thẳng, phân cực tròn và phản xạ ở góc Brewster">
+ <figcaption><strong>Hình 25.3:</strong> Phân cực thẳng, phân cực tròn và phản xạ tại mặt phân cách điện môi ở góc Brewster ($\tan\theta_B = n_2/n_1$). <em>Đang thấy gì:</em> ở góc Brewster, tia phản xạ phân cực thẳng hoàn toàn và vuông góc với tia khúc xạ. <em>Hãy thử:</em> thay đổi chiết suất $n_2$. <em>Rút ra điều gì:</em> góc tới phân cực phụ thuộc tỷ số chiết suất hai môi trường.</figcaption>
+ </figure>
+
+ <h3>4.1. Nguyên lý hoạt động của một số ứng dụng</h3>
+ <div class="callout callout-deep">
+ <span class="callout-title">(1) Thông tin vô tuyến, radar &amp; viễn thám</span>
+ Sử dụng các dải bước sóng khác nhau trong quang phổ điện từ để truyền dữ liệu và đo đạc xuyên qua khí quyển.
+ </div>
+ <div class="callout callout-deep">
+ <span class="callout-title">(2) Bức xạ nhiệt, quang học &amp; buồm ánh sáng</span>
+ Tương tác năng lượng và động lượng của sóng điện từ với vật chất là nền tảng của cảm biến quang và động lực học bức xạ.
+ </div>
+ </section>
+
+</div>
+
+<footer>
+ Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Phần III, Chương 25 (v6 — kèm bộ hình 25.1–25.3) • Tài liệu học tập &amp; tra cứu chuẩn hóa
+</footer>
+
+<script>
+(function () {
+ const c = document.getElementById('emCanvas');
+ if (!c) return;
+ const ctx = c.getContext('2d');
+ const se = document.getElementById('eS'), sn = document.getElementById('nS');
+ const oe = document.getElementById('eO'), on = document.getElementById('nO');
+ const out = document.getElementById('emOut');
+ const mu0 = 4 * Math.PI * 1e-7, c0 = 2.998e8;
+ function draw() {
+ const Emax = parseFloat(se.value), n = parseFloat(sn.value);
+ oe.textContent = Emax.toFixed(0); on.textContent = n.toFixed(1);
+ const v = c0 / n;
+ const I = (n * Emax * Emax) / (2 * mu0 * c0);
+ const pAbs = I / v;
+ ctx.clearRect(0, 0, c.width, c.height);
+ const barW = Math.min(480, Math.max(20, (I / 3e6) * 480));
+ ctx.fillStyle = '#eff6ff'; ctx.fillRect(40, 32, 580, 74);
+ ctx.strokeStyle = '#94a3b8'; ctx.strokeRect(40, 32, 580, 74);
+ ctx.fillStyle = '#dd6b20'; ctx.fillRect(40, 46, barW, 46);
+ ctx.fillStyle = '#1a365d'; ctx.font = 'bold 12.5px sans-serif';
+ ctx.fillText(`I = ${I.toExponential(2)} W/m²`, 52, 74);
+ out.innerHTML = `v = <b>${(v/1e8).toFixed(2)}×10⁸ m/s</b> &nbsp;|&nbsp; I = <b>${I.toExponential(2)} W/m²</b> &nbsp;|&nbsp; p<sub>hấp thụ</sub> = <b>${pAbs.toExponential(2)} Pa</b>`;
+ }
+ se.addEventListener('input', draw); sn.addEventListener('input', draw);
+ draw();
+})();
+</script>
+
+</body>
+</html>

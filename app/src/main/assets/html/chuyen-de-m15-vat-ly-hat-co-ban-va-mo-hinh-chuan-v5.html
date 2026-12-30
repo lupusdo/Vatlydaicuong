@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Chuyên Đề M15: Vật Lý Hạt Cơ Bản, Mô Hình Chuẩn &amp; Đối Xứng</title>
+ <script>
+ window.MathJax = {
+ tex: {
+ inlineMath: [['$', '$'], ['\\(', '\\)']],
+ displayMath: [['$$', '$$'], ['\\[', '\\]']],
+ processEscapes: true
+ },
+ options: {
+ skipHtmlClass: 'tex2jax_ignore',
+ processHtmlClass: 'tex2jax_process'
+ }
+ };
+ </script>
+ <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+ <style>
+ :root {
+ --primary: #0f294a;
+ --secondary: #1d4ed8;
+ --accent: #d97706;
+ --rose: #be123c;
+ --bg: #f1f5f9;
+ --card-bg: #ffffff;
+ --text: #1e293b;
+ --muted: #475569;
+ --border: #cbd5e1;
+ --hook-bg: #eff6ff;
+ --proof-bg: #f0fdf4;
+ --proof-border: #16a34a;
+ --sim-bg: #f8fafc;
+ --app-bg: #fffbeb;
+ --code-bg: #0f172a;
+ --code-text: #e2e8f0;
+ --box-deep: #faf5ff;
+ --box-example: #fffbeb;
+ --box-discover: #ecfeff;
+ }
+ * { box-sizing: border-box; }
+ body {
+ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+ line-height: 1.75;
+ color: var(--text);
+ background-color: var(--bg);
+ margin: 0;
+ padding: 0;
+ }
+ header {
+ background: linear-gradient(135deg, #090d16, #881337 55%, #1d4ed8);
+ color: #fff;
+ padding: 2.5rem 1.5rem;
+ border-bottom: 5px solid var(--accent);
+ }
+ .container {
+ max-width: 960px;
+ margin: 0 auto;
+ padding: 1.2rem 1.2rem 3.5rem;
+ }
+ header .container { padding: 0; }
+ .badge {
+ display: inline-block;
+ background: rgba(255,255,255,0.16);
+ border: 1px solid rgba(255,255,255,0.28);
+ padding: 0.28rem 0.85rem;
+ border-radius: 999px;
+ font-size: 0.84rem;
+ font-weight: 600;
+ letter-spacing: 0.03em;
+ margin-bottom: 0.7rem;
+ }
+ h1 {
+ margin: 0.2rem 0 0.7rem;
+ font-size: 1.94rem;
+ line-height: 1.28;
+ }
+ .subtitle {
+ margin: 0;
+ font-size: 1.04rem;
+ opacity: 0.94;
+ max-width: 860px;
+ }
+ nav.toc {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 12px;
+ padding: 1.2rem 1.5rem;
+ margin: 1.5rem 0 2rem;
+ box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+ }
+ nav.toc h2 {
+ margin: 0 0 0.65rem;
+ font-size: 1.08rem;
+ color: var(--primary);
+ border: none;
+ padding: 0;
+ }
+ nav.toc ul {
+ margin: 0;
+ padding-left: 1.2rem;
+ columns: 2;
+ column-gap: 2rem;
+ }
+ nav.toc li { margin-bottom: 0.4rem; }
+ nav.toc a {
+ color: var(--secondary);
+ text-decoration: none;
+ font-weight: 500;
+ }
+ nav.toc a:hover { text-decoration: underline; }
+ section {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 14px;
+ padding: 1.85rem 2rem;
+ margin-bottom: 1.85rem;
+ box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+ }
+ h2 {
+ color: var(--primary);
+ font-size: 1.48rem;
+ margin-top: 0;
+ padding-bottom: 0.5rem;
+ border-bottom: 2px solid #e2e8f0;
+ }
+ .hook-box {
+ background: var(--hook-bg);
+ border-left: 5px solid var(--secondary);
+ border-radius: 0 10px 10px 0;
+ padding: 1.05rem 1.25rem;
+ margin: 1rem 0 1.3rem;
+ }
+ .hook-title {
+ font-weight: 700;
+ color: #1e3a8a;
+ font-size: 0.96rem;
+ text-transform: uppercase;
+ letter-spacing: 0.03em;
+ margin-bottom: 0.35rem;
+ }
+ .derivation-box {
+ background: var(--proof-bg);
+ border: 1px solid #bbf7d0;
+ border-left: 5px solid var(--proof-border);
+ border-radius: 0 10px 10px 0;
+ padding: 1.1rem 1.3rem;
+ margin: 1.2rem 0;
+ }
+ .derivation-title {
+ font-weight: 700;
+ color: #166534;
+ margin-bottom: 0.5rem;
+ font-size: 1.02rem;
+ }
+ .callout {
+ padding: 0.95rem 1.15rem;
+ border-radius: 8px;
+ margin: 1rem 0;
+ border-left: 4px solid;
+ }
+ .callout-deep { background: var(--box-deep); border-color: #805ad5; }
+ .callout-example { background: var(--box-example); border-color: #d69e0e; }
+ .callout-discover { background: var(--box-discover); border-color: #0891b2; }
+ .callout-title {
+ font-weight: 700;
+ margin-bottom: 0.35rem;
+ display: block;
+ color: var(--primary);
+ }
+ .callout-deep .callout-title { color: #553c9a; }
+ .callout-example .callout-title { color: #744210; }
+ .callout-discover .callout-title { color: #0e7490; }
+ .step-list {
+ margin: 0.4rem 0 0;
+ padding-left: 1.25rem;
+ }
+ .step-list li { margin-bottom: 0.55rem; }
+ .figure-card {
+ background: #f8fafc;
+ border: 1px solid #cbd5e1;
+ border-radius: 12px;
+ padding: 1rem 1.2rem;
+ margin: 1.25rem 0;
+ }
+ .sim-lab {
+ background: var(--sim-bg);
+ border: 1px solid #94a3b8;
+ border-radius: 12px;
+ padding: 1.25rem 1.35rem;
+ margin: 1.4rem 0;
+ }
+ .sim-header {
+ display: flex;
+ flex-wrap: wrap;
+ justify-content: space-between;
+ align-items: center;
+ gap: 0.5rem;
+ margin-bottom: 0.8rem;
+ padding-bottom: 0.5rem;
+ border-bottom: 1px solid #cbd5e1;
+ }
+ .sim-title {
+ font-weight: 700;
+ color: var(--primary);
+ font-size: 1.05rem;
+ }
+ .sim-badge {
+ background: #be123c;
+ color: #fff;
+ font-size: 0.78rem;
+ font-weight: 700;
+ padding: 0.2rem 0.65rem;
+ border-radius: 999px;
+ }
+ .controls-grid {
+ display: grid;
+ grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+ gap: 0.9rem;
+ margin-bottom: 0.9rem;
+ }
+ .control-item {
+ background: #fff;
+ border: 1px solid #cbd5e1;
+ border-radius: 8px;
+ padding: 0.65rem 0.85rem;
+ }
+ .control-item label {
+ display: flex;
+ justify-content: space-between;
+ font-size: 0.88rem;
+ font-weight: 600;
+ color: var(--primary);
+ margin-bottom: 0.35rem;
+ }
+ .control-item input[type="range"] {
+ width: 100%;
+ accent-color: var(--rose);
+ cursor: pointer;
+ }
+ .btn-row {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 0.5rem;
+ margin-bottom: 0.85rem;
+ }
+ .sim-btn {
+ background: #be123c;
+ color: #ffffff;
+ border: none;
+ border-radius: 6px;
+ padding: 0.42rem 0.85rem;
+ font-size: 0.84rem;
+ font-weight: 600;
+ cursor: pointer;
+ }
+ .sim-btn:hover { background: #9f1239; }
+ .sim-btn.secondary-btn {
+ background: #e2e8f0;
+ color: #1e293b;
+ border: 1px solid #cbd5e1;
+ }
+ .sim-btn.secondary-btn:hover { background: #cbd5e1; }
+ .sim-readout {
+ background: #fff;
+ border: 1px solid #cbd5e1;
+ border-radius: 8px;
+ padding: 0.75rem 1rem;
+ margin-top: 0.85rem;
+ font-size: 0.92rem;
+ }
+ .app-anatomy {
+ background: var(--app-bg);
+ border: 1px solid #fde68a;
+ border-left: 5px solid var(--accent);
+ border-radius: 0 10px 10px 0;
+ padding: 1.1rem 1.3rem;
+ margin: 1.25rem 0;
+ }
+ .app-title {
+ font-weight: 700;
+ color: #92400e;
+ margin-bottom: 0.45rem;
+ font-size: 1.02rem;
+ }
+ pre {
+ background: var(--code-bg);
+ color: var(--code-text);
+ padding: 1rem 1.2rem;
+ border-radius: 10px;
+ overflow-x: auto;
+ font-size: 0.88rem;
+ line-height: 1.55;
+ }
+ code { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; }
+ table {
+ width: 100%;
+ border-collapse: collapse;
+ margin: 1rem 0;
+ font-size: 0.93rem;
+ }
+ th, td {
+ border: 1px solid var(--border);
+ padding: 0.62rem 0.78rem;
+ text-align: left;
+ vertical-align: top;
+ }
+ th {
+ background: #e2e8f0;
+ color: var(--primary);
+ font-weight: 700;
+ }
+ canvas {
+ max-width: 100%;
+ height: auto;
+ display: block;
+ margin: 0 auto;
+ }
+ figcaption {
+ margin-top: 0.65rem;
+ font-size: 0.9rem;
+ color: var(--muted);
+ text-align: left;
+ }
+ footer {
+ text-align: center;
+ color: var(--muted);
+ font-size: 0.9rem;
+ padding: 1.6rem 1rem;
+ border-top: 1px solid var(--border);
+ margin-top: 2rem;
+ }
+ @media print {
+ body { background: #fff; }
+ section, .sim-lab, .callout, .derivation-box, .figure-card { break-inside: avoid; box-shadow: none; }
+ .controls-grid, .btn-row { display: none; }
+ }
+ @media (max-width: 680px) {
+ nav.toc ul { columns: 1; }
+ section { padding: 1.3rem 1.1rem; }
+ h1 { font-size: 1.56rem; }
+ }
+ </style>
+</head>
+<body class="tex2jax_process">
+
+<header>
+ <div class="container">
+ <span class="badge">CHUYÊN ĐỀ MỞ RỘNG • M15: VẬT LÝ HẠT CƠ BẢN, MÔ HÌNH CHUẨN &amp; ĐỐI XỨNG</span>
+ <h1>Chuyên Đề M15: Vật Lý Hạt Cơ Bản, Mô Hình Chuẩn &amp; Đối Xứng</h1>
+ <p class="subtitle">Cấu trúc vi mô sâu nhất của vật chất và tương tác: quark, lepton, boson chuẩn, cơ chế Higgs, định lý Noether, vi phạm CP và phòng thí nghiệm động học va chạm tương đối tính tương tác.</p>
+ </div>
+</header>
+
+<div class="container">
+
+ <nav class="toc">
+ <h2>Mục lục Chuyên đề M15</h2>
+ <ul>
+ <li><a href="#sec1">1. Thành Phần Của Mô Hình Chuẩn &amp; Các Tương Tác Cơ Bản</a></li>
+ <li><a href="#sec2">2. Đối Xứng, Định Lý Noether, Vi Phạm CP &amp; Cơ Chế Higgs</a></li>
+ <li><a href="#sec3">3. Phòng Thí Nghiệm Tương Tác M15.1: Năng Lượng Khối Tâm Va Chạm</a></li>
+ <li><a href="#sec4">4. Giam Cầm Sắc, Dao Động Neutrino &amp; Vật Lý Ngoài Mô Hình Chuẩn</a></li>
+ <li><a href="#sec5">5. Liên Kết 36 Chương &amp; Mã Python Tính $\sqrt{s}$ &amp; Ngưỡng Tạo Hạt</a></li>
+ </ul>
+ </nav>
+
+ <!-- ==================== MỤC 1 ==================== -->
+ <section id="sec1">
+ <h2>1. Thành Phần Của Mô Hình Chuẩn &amp; Các Tương Tác Cơ Bản</h2>
+
+ <div class="hook-box">
+ <div class="hook-title">Câu hỏi dẫn nhập</div>
+ <p>Ở thang khoảng cách nhỏ hơn kích thước hạt nhân ($&lt; 10^{-15}\text{ m}$), proton và neutron không còn là những hạt đơn giản mà gồm các <strong>quark</strong> liên kết bởi gluon. <strong>Mô hình Chuẩn (Standard Model)</strong> hệ thống hóa vật chất và ba tương tác vi mô (điện từ, yếu, mạnh) qua trường lượng tử tương đối tính.</p>
+ </div>
+
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: vì sao mọi vật chất bền quanh ta chủ yếu chỉ dùng thế hệ thứ nhất?</span>
+ <p>Mặc dù có ba thế hệ fermion (quark và lepton) với cấu trúc tương tác giống nhau, các hạt ở thế hệ 2 và 3 có khối lượng lớn hơn nhiều nên nhanh chóng phân rã qua tương tác yếu về thế hệ 1 nhẹ và bền hơn ($u, d, e$).</p>
+ </div>
+
+ <table>
+ <thead>
+ <tr>
+ <th>Nhóm hạt</th>
+ <th>Thế hệ / Thành viên tiêu biểu</th>
+ <th>Vai trò vật lý</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td><strong>Quark</strong> (fermion, spin $1/2$)</td>
+ <td>$u, d$ (thế hệ 1); $c, s$ (thế hệ 2); $t, b$ (thế hệ 3)</td>
+ <td>Mang điện tích phân số và "điện tích màu"; hợp thành hadron (proton, neutron, meson).</td>
+ </tr>
+ <tr>
+ <td><strong>Lepton</strong> (fermion, spin $1/2$)</td>
+ <td>$e, \nu_e$; $\mu, \nu_\mu$; $\tau, \nu_\tau$</td>
+ <td>Không tham gia tương tác mạnh; electron tham gia hóa học và điện từ học, neutrino tương tác rất yếu.</td>
+ </tr>
+ <tr>
+ <td><strong>Boson chuẩn</strong> (spin $1$)</td>
+ <td>$\gamma$ (photon), $g$ (gluon), $W^\pm, Z^0$</td>
+ <td>Trung gian truyền tương tác điện từ, mạnh và yếu.</td>
+ </tr>
+ <tr>
+ <td><strong>Boson Higgs</strong> (spin $0$)</td>
+ <td>$H$</td>
+ <td>Hệ quả kích thích của trường Higgs liên quan tới phá vỡ đối xứng điện–yếu và khối lượng hạt.</td>
+ </tr>
+ </tbody>
+ </table>
+ </section>
+
+ <!-- ==================== MỤC 2 ==================== -->
+ <section id="sec2">
+ <h2>2. Đối Xứng, Định Lý Noether, Vi Phạm CP &amp; Cơ Chế Higgs</h2>
+
+ <div class="figure-card">
+ <svg viewBox="0 0 720 225" role="img" aria-label="Sơ đồ so sánh va chạm đối đầu và va chạm bia cố định">
+ <rect x="0" y="0" width="720" height="225" rx="10" fill="#ffffff"/>
+ <text x="24" y="28" fill="#0f294a" font-size="13" font-weight="700">So sánh động học va chạm đối đầu &amp; bia cố định</text>
+
+ <!-- Left: Collider -->
+ <rect x="34" y="48" width="316" height="152" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+ <text x="52" y="72" fill="#be123c" font-size="11.5" font-weight="700">Va chạm đối đầu (Collider)</text>
+ <line x1="68" y1="122" x2="152" y2="122" stroke="#be123c" stroke-width="3"/>
+ <polygon points="158,122 146,115 146,129" fill="#be123c"/>
+ <circle cx="62" cy="122" r="9" fill="#be123c"/>
+ <line x1="312" y1="122" x2="228" y2="122" stroke="#be123c" stroke-width="3"/>
+ <polygon points="222,122 234,115 234,129" fill="#be123c"/>
+ <circle cx="318" cy="122" r="9" fill="#be123c"/>
+ <circle cx="190" cy="122" r="14" fill="#ffe4e6" stroke="#be123c" stroke-dasharray="3,2"/>
+ <text x="190" y="168" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="700">p_tot = 0 ⇒ √s = 2E (tăng tuyến tính)</text>
+
+ <!-- Right: Fixed Target -->
+ <rect x="370" y="48" width="316" height="152" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+ <text x="388" y="72" fill="#1d4ed8" font-size="11.5" font-weight="700">Va chạm bia cố định (Fixed Target)</text>
+ <line x1="408" y1="122" x2="538" y2="122" stroke="#1d4ed8" stroke-width="3"/>
+ <polygon points="544,122 532,115 532,129" fill="#1d4ed8"/>
+ <circle cx="402" cy="122" r="9" fill="#1d4ed8"/>
+ <rect x="556" y="96" width="22" height="52" rx="3" fill="#94a3b8" stroke="#334155"/>
+ <circle cx="567" cy="122" r="7" fill="#334155"/>
+ <text x="528" y="168" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="700">p_tot ≠ 0 ⇒ √s ≈ √(2mE) (chậm hơn)</text>
+ </svg>
+ <figcaption><strong>Hình M15.0 (minh họa):</strong> Ở va chạm đối đầu, tổng động lượng bằng không nên gần như toàn bộ năng lượng chùm được chuyển thành năng lượng khối tâm $\sqrt{s}$; ở bia cố định, phần lớn năng lượng phải giữ lại cho chuyển động tịnh tiến của khối tâm.</figcaption>
+ </div>
+
+ <div class="derivation-box">
+ <div class="derivation-title">Đối xứng liên tục, định lý Noether &amp; bất biến tương đối tính</div>
+ <ol class="step-list">
+ <li>Theo <strong>định lý Noether</strong>, mỗi đối xứng liên tục của tác dụng tương ứng với một đại lượng bảo toàn (tịnh tiến thời gian $\leftrightarrow$ năng lượng; tịnh tiến không gian $\leftrightarrow$ động lượng; quay $\leftrightarrow$ mômen động lượng; đối xứng chuẩn $\leftrightarrow$ dòng bảo toàn).</li>
+ <li>Trong va chạm tán xạ hai hạt khối lượng $m_1, m_2$ với xung lượng bốn chiều $p_1, p_2$, bình phương tổng năng lượng trong hệ khối tâm (biến Mandelstam $s$) là bất biến Lorentz:
+ $$s = (p_1 + p_2)^2 c^2 = (m_1^2 + m_2^2)c^4 + 2(E_1 E_2 - \mathbf{p}_1 \cdot \mathbf{p}_2 c^2)$$
+ với năng lượng khối tâm khả dụng $\sqrt{s}$.</li>
+ <li><strong>Vi phạm CP</strong> trong tương tác yếu (quan sát ở các hệ meson trung hòa như $K$ và $B$) là một thành phần cần thiết cho cơ chế giải thích bất đối xứng vật chất–phản vật chất vũ trụ, dù lượng vi phạm CP trong Mô hình Chuẩn chưa đủ lớn nếu đứng riêng lẻ.</li>
+ </ol>
+ </div>
+
+ <div class="callout callout-example">
+ <span class="callout-title">Ví dụ minh họa: Proton động năng $K = 100\text{ GeV}$</span>
+ <p><strong>Giả thiết:</strong> Hai chùm proton ($m_p \approx 0.938\text{ GeV}/c^2$) có động năng mỗi chùm $K = 100\text{ GeV}$ ($E \approx 100.94\text{ GeV}$). Khi va chạm đối đầu, $\sqrt{s} = 2E \approx 201.9\text{ GeV}$; nếu chỉ bắn một chùm vào bia proton đứng yên, $\sqrt{s} = \sqrt{2m_p(E + m_p)} \approx 13.8\text{ GeV}$ — nhỏ hơn khoảng $14.6$ lần.</p>
+ </div>
+ </section>
+
+ <!-- ==================== MỤC 3 ==================== -->
+ <section id="sec3">
+ <h2>3. Phòng Thí Nghiệm Tương Tác M15.1: Năng Lượng Khối Tâm Va Chạm</h2>
+
+ <div class="sim-lab">
+ <div class="sim-header">
+ <span class="sim-title">Mô phỏng trực tiếp: $\sqrt{s}$ trong va chạm đối đầu vs bia cố định</span>
+ <span class="sim-badge">Tương tác trực tiếp</span>
+ </div>
+ <p style="font-size:0.9rem; margin-top:0;">So sánh năng lượng khối tâm khả dụng $\sqrt{s}$ khi hai hạt khối lượng $m$ (mặc định proton $\approx 0.938\text{ GeV}/c^2$) va chạm đối đầu với tổng động năng $K_{\text{tot}} = 2K$ so với bia cố định.</p>
+
+ <div class="btn-row">
+ <button class="sim-btn" onclick="setColliderPreset(7)">Proton 7 GeV</button>
+ <button class="sim-btn" onclick="setColliderPreset(100)">100 GeV</button>
+ <button class="sim-btn secondary-btn" onclick="setColliderPreset(1000)">1 TeV</button>
+ <button class="sim-btn secondary-btn" onclick="setColliderPreset(6800)">LHC ~6.8 TeV/chùm</button>
+ </div>
+
+ <div class="controls-grid">
+ <div class="control-item">
+ <label><span>Động năng mỗi chùm $K$ (GeV):</span> <span id="lbl-kbeam">100 GeV</span></label>
+ <input type="range" id="sl-kbeam" min="1" max="7000" step="10" value="100" oninput="runColliderLab()">
+ </div>
+ </div>
+
+ <canvas id="col-canvas" width="760" height="220" style="background:#ffffff; border:1px solid #cbd5e1; border-radius:8px;"></canvas>
+ <div class="sim-readout" id="col-output">Đang tính toán năng lượng khối tâm...</div>
+ <figcaption><strong>Hình M15.1 (tương tác):</strong> So sánh năng lượng khối tâm $\sqrt{s}$ giữa máy va chạm đối đầu và thí nghiệm bia cố định theo động năng chùm $K$. <em>Đang thấy gì:</em> thanh màu đỏ (đối đầu) tăng nhanh hơn hẳn thanh màu xanh (bia cố định) khi $K$ lớn. <em>Hãy thử:</em> nhấn lần lượt <em>Proton 7 GeV</em>, <em>100 GeV</em>, <em>1 TeV</em> và <em>LHC ~6.8 TeV/chùm</em>. <em>Rút ra điều gì:</em> để tạo các hạt rất nặng (như $W^\pm, Z^0, H$), cấu hình đối đầu có hiệu suất năng lượng vượt trội.</figcaption>
+ </div>
+ </section>
+
+ <!-- ==================== MỤC 4 ==================== -->
+ <section id="sec4">
+ <h2>4. Giam Cầm Sắc, Dao Động Neutrino &amp; Vật Lý Ngoài Mô Hình Chuẩn</h2>
+
+ <div class="app-anatomy">
+ <div class="app-title">Những câu hỏi mở vượt ra ngoài Mô hình Chuẩn</div>
+ <ul>
+ <li><strong>Giam cầm sắc (Color confinement):</strong> Quark và gluon không xuất hiện tự do ở điều kiện thường; khi kéo tách hai quark, năng lượng trường sắc đủ lớn để tạo cặp quark–phản quark mới (hiện tượng tạo tia hadron — jets).</li>
+ <li><strong>Dao động neutrino:</strong> Ba hương neutrino ($\nu_e, \nu_\mu, \nu_\tau$) trộn lẫn theo ma trận PMNS, chứng tỏ neutrino có khối lượng khác không rất nhỏ — bằng chứng thực nghiệm rõ rệt ngoài Mô hình Chuẩn nguyên thủy.</li>
+ <li><strong>Vật chất tối, năng lượng tối &amp; thống nhất lực:</strong> Thành phần phi baryon chiếm phần lớn mật độ vật chất vũ trụ gợi mở các khung lý thuyết mở rộng như siêu đối xứng, hạt axion hoặc hấp dẫn lượng tử.</li>
+ </ul>
+ </div>
+
+ <div class="callout callout-deep">
+ <span class="callout-title">Vì sao máy va chạm đối đầu lại chiếm ưu thế ở năng lượng cực cao dù khó hội tụ chùm hơn?</span>
+ <p>Vì $\sqrt{s}$ tăng theo $E$ ở cấu hình đối đầu nhưng chỉ tăng theo $\sqrt{E}$ ở bia cố định, nên để đạt mức vài $\text{TeV}$ (như tại LHC), một máy bia cố định sẽ đòi hỏi năng lượng chùm lên tới cỡ hàng chục nghìn $\text{TeV}$ — vượt xa khả năng kỹ thuật hiện nay.</p>
+ </div>
+ </section>
+
+ <!-- ==================== MỤC 5 ==================== -->
+ <section id="sec5">
+ <h2>5. Liên Kết 36 Chương &amp; Mã Python Tính $\sqrt{s}$ &amp; Ngưỡng Tạo Hạt</h2>
+
+ <p>Chuyên đề M15 nối kết <em>Thuyết tương đối hẹp (động lượng–năng lượng bốn chiều)</em>, <em>Cơ học lượng tử (toán tử, đối xứng, spin)</em> và <em>Vật lý hạt nhân</em>.</p>
+
+ <pre><code>import math
+
+m_p = 0.938272 # GeV/c^2
+
+def sqrt_s_collider(K_beam_gev, m_gev=m_p):
+ E = K_beam_gev + m_gev
+ return 2.0 * E # đối đầu hai hạt cùng khối lượng m
+
+def sqrt_s_fixed_target(K_proj_gev, m_gev=m_p):
+ E = K_proj_gev + m_gev
+ return math.sqrt(2.0 * m_gev * (E + m_gev))
+
+for K in [7.0, 100.0, 1000.0, 6800.0]:
+ print(f"K={K:6.1f} GeV | Đối đầu sqrt(s)={sqrt_s_collider(K):9.2f} GeV | Bia cố định sqrt(s)={sqrt_s_fixed_target(K):7.2f} GeV")</code></pre>
+ </section>
+
+</div>
+
+<footer>
+ Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Chuyên đề mở rộng M15 (Vật lý hạt cơ bản, Mô hình Chuẩn &amp; đối xứng)
+</footer>
+
+<script>
+ function setColliderPreset(kVal) {
+ document.getElementById('sl-kbeam').value = kVal;
+ runColliderLab();
+ }
+
+ function runColliderLab() {
+ const K = parseFloat(document.getElementById('sl-kbeam').value);
+ document.getElementById('lbl-kbeam').textContent = `${K.toFixed(0)} GeV`;
+
+ const mp = 0.938272;
+ const E = K + mp;
+ const sCol = 2.0 * E;
+ const sFixed = Math.sqrt(2.0 * mp * (E + mp));
+
+ const canvas = document.getElementById('col-canvas');
+ const ctx = canvas.getContext('2d');
+ ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+ const padL = 175, padR = 85, barH = 42, w = canvas.width - padL - padR;
+ const maxVal = Math.max(sCol, 1.0);
+
+ ctx.fillStyle = '#0f172a';
+ ctx.font = '12px sans-serif';
+ ctx.fillText('Đối đầu √s', 20, 76);
+ ctx.fillText('Bia cố định √s', 20, 146);
+
+ ctx.fillStyle = '#e2e8f0';
+ ctx.fillRect(padL, 50, w, barH);
+ ctx.fillRect(padL, 120, w, barH);
+
+ ctx.fillStyle = '#be123c';
+ ctx.fillRect(padL, 50, w * (sCol / maxVal), barH);
+
+ ctx.fillStyle = '#1d4ed8';
+ ctx.fillRect(padL, 120, w * (Math.min(sFixed / maxVal, 1.0)), barH);
+
+ const fmt = v => v >= 1000 ? `${(v / 1000).toFixed(2)} TeV` : `${v.toFixed(1)} GeV`;
+ ctx.fillStyle = '#0f172a';
+ ctx.fillText(fmt(sCol), padL + w + 8, 76);
+ ctx.fillText(fmt(sFixed), padL + w + 8, 146);
+
+ document.getElementById('col-output').innerHTML =
+ `<strong>Động năng mỗi chùm K = ${K.toFixed(0)} GeV:</strong> ` +
+ `Va chạm đối đầu <strong><span style="color:#be123c">√s = ${fmt(sCol)}</span></strong> &nbsp;|&nbsp; ` +
+ `Bia cố định <strong><span style="color:#1d4ed8">√s = ${fmt(sFixed)}</span></strong>.`;
+ }
+
+ window.addEventListener('DOMContentLoaded', runColliderLab);
+</script>
+
+</body>
+</html>

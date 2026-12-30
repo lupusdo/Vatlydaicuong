@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chương 30 (Phần 2): Bài tập &amp; Lời giải Chi tiết — Vật Lý Lượng Tử Sơ Khai</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlClass: 'tex2jax_ignore',
+        processHtmlClass: 'tex2jax_process'
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --primary: #1a365d;
+      --secondary: #2b6cb0;
+      --accent: #dd6b20;
+      --green: #2f855a;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --sol-bg: #f0fdf4;
+      --sol-border: #38a169;
+      --concept-bg: #ebf8ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.72;
+      color: var(--text);
+      background-color: var(--bg);
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2b6cb0);
+      color: #fff;
+      padding: 2.1rem 1.5rem;
+      border-bottom: 4px solid var(--accent);
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 1.2rem 1.2rem 3rem;
+    }
+    header .container { padding: 0; }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.6rem;
+    }
+    h1 {
+      margin: 0.2rem 0 0.6rem;
+      font-size: 1.9rem;
+      line-height: 1.3;
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 1.02rem;
+      opacity: 0.92;
+    }
+    nav.toc {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.4rem;
+      margin: 1.4rem 0 2rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    nav.toc h2 {
+      margin: 0 0 0.6rem;
+      font-size: 1.08rem;
+      color: var(--primary);
+      border: none;
+      padding: 0;
+    }
+    nav.toc ul {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+    nav.toc li { margin-bottom: 0.35rem; }
+    nav.toc a {
+      color: var(--secondary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav.toc a:hover { text-decoration: underline; }
+    section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.6rem 1.8rem;
+      margin-bottom: 1.6rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    h2 {
+      color: var(--primary);
+      font-size: 1.4rem;
+      margin-top: 0;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    .problem-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 1.25rem 1.4rem;
+      margin: 1.3rem 0;
+      background: #ffffff;
+    }
+    .problem-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.7rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+    .problem-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--primary);
+    }
+    .tag {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      background: var(--concept-bg);
+      color: var(--secondary);
+    }
+    .tag-adv {
+      background: #fffaf0;
+      color: #c05621;
+    }
+    details.solution {
+      margin-top: 0.9rem;
+      background: var(--sol-bg);
+      border-left: 4px solid var(--sol-border);
+      border-radius: 0 8px 8px 0;
+      padding: 0.85rem 1.15rem;
+    }
+    details.solution summary {
+      font-weight: 700;
+      color: #22543d;
+      cursor: pointer;
+      user-select: none;
+      padding: 0.2rem 0;
+    }
+    details.solution[open] summary {
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid #bbf7d0;
+    }
+    .formula-inline-box {
+      background: #ffffff;
+      border: 1px solid #bbf7d0;
+      border-radius: 6px;
+      padding: 0.65rem 0.95rem;
+      margin: 0.7rem 0;
+      overflow-x: auto;
+    }
+    figure {
+      margin: 1.2rem 0;
+      padding: 0.9rem;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-align: center;
+    }
+    figcaption {
+      margin-top: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: left;
+    }
+    svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 1.5rem 1rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+    @media (max-width: 680px) {
+      section { padding: 1.2rem 1.1rem; }
+      .problem-card { padding: 1rem 1.05rem; }
+      h1 { font-size: 1.52rem; }
+    }
+  </style>
+</head>
+<body class="tex2jax_process">
+
+<header>
+  <div class="container">
+    <span class="badge">PHẦN IV: QUANG HỌC &amp; VẬT LÝ HIỆN ĐẠI • CHƯƠNG 30 (BÀI TẬP &amp; LỜI GIẢI)</span>
+    <h1>Bài tập &amp; Lời giải Chi tiết: Vật Lý Lượng Tử Sơ Khai</h1>
+    <p class="subtitle">Hệ thống câu hỏi định tính và 6 bài toán phân hóa từ cơ bản đến nâng cao về bức xạ vật đen (Stefan–Boltzmann và dịch chuyển Wien), hiệu ứng quang điện và thế hãm, tán xạ Compton và động năng electron giật lùi, bức xạ hãm tia X, bước sóng vật chất de Broglie tương đối tính và nguyên lý bất định Heisenberg.</p>
+  </div>
+</header>
+
+<div class="container">
+
+  <nav class="toc">
+    <h2>Mục lục Hệ thống Bài tập Chương 30</h2>
+    <ul>
+      <li><a href="#phan-a">Phần A: Câu hỏi Định tính &amp; Kiểm tra Bản chất Lượng tử (4 câu)</a></li>
+      <li><a href="#phan-b">Phần B: Bài tập Cơ bản &amp; Trung bình (Bài 30.1 – 30.4)</a></li>
+      <li><a href="#phan-c">Phần C: Bài tập Nâng cao &amp; Động lực học Photon – Sóng Vật Chất (Bài 30.5 – 30.6)</a></li>
+    </ul>
+  </nav>
+
+  <!-- PHẦN A -->
+  <section id="phan-a">
+    <h2>Phần A: Câu hỏi Định tính &amp; Kiểm tra Bản chất Lượng tử</h2>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 30.1: Ảnh Hưởng Của Cường Độ Và Tần Số Ánh Sáng Trong Hiệu Ứng Quang Điện</span>
+        <span class="tag">Hiệu ứng quang điện</span>
+      </div>
+      <p>Chiếu một chùm ánh sáng đơn sắc có tần số $f > f_0$ (lớn hơn tần số ngưỡng) vào catốt kim loại của một tế bào quang điện. Nếu giữ nguyên tần số $f$ nhưng <strong>tăng gấp đôi cường độ chùm sáng</strong>, thì hai đại lượng sau thay đổi như thế nào: (a) hiệu điện thế hãm $V_{\text{hãm}}$, và (b) cường độ dòng quang điện bão hòa $I_{\text{bh}}$?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <ul>
+          <li><strong>(a) Hiệu điện thế hãm $V_{\text{hãm}}$ không đổi:</strong> Theo phương trình Einstein $eV_{\text{hãm}} = K_{\max} = hf - \Phi$, động năng cực đại của mỗi quang electron chỉ phụ thuộc vào năng lượng $hf$ của từng photon riêng lẻ và công thoát $\Phi$ của kim loại, hoàn toàn độc lập với số lượng photon chiếu tới.</li>
+          <li><strong>(b) Cường độ dòng quang điện bão hòa $I_{\text{bh}}$ tăng gấp đôi:</strong> Tăng gấp đôi cường độ chùm sáng đơn sắc (ở cùng tần số $f$) làm số photon đập vào catốt trong mỗi giây tăng gấp đôi, do đó số quang electron bật ra trong mỗi giây (và dòng bão hòa $I_{\text{bh}} = n_e e$) cũng tăng gấp đôi.</li>
+        </ul>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 30.2: Tại Sao Hiệu Ứng Compton Không Quan Sát Được Với Ánh Sáng Khả Kiến?</span>
+        <span class="tag">Tán xạ Compton</span>
+      </div>
+      <p>Công thức dịch chuyển bước sóng Compton $\Delta\lambda = \lambda_C(1 - \cos\theta)$ với $\lambda_C = 0.002426\text{ nm}$ không chứa bước sóng tới $\lambda_0$ ở vế phải. Vậy tại sao người ta phải dùng tia X ($\lambda_0 \sim 0.05\text{ nm}$) hay tia gamma chứ không thể quan sát sự dịch chuyển Compton bằng ánh sáng khả kiến ($\lambda_0 \sim 500\text{ nm}$)?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Đáp án: Độ dịch chuyển tỉ đối $\frac{\Delta\lambda}{\lambda_0}$ đối với ánh sáng khả kiến quá nhỏ ($\sim 10^{-5}$), đồng thời photon ánh sáng khả kiến không đủ năng lượng để xem electron nguyên tử là "tự do".</strong></p>
+        <p><strong>Giải thích:</strong> Độ dịch chuyển cực đại tại $\theta = 180^\circ$ là $\Delta\lambda_{\max} = 2\lambda_C \approx 0.00485\text{ nm}$. Với tia X có $\lambda_0 = 0.05\text{ nm}$, tỉ số $\Delta\lambda_{\max}/\lambda_0 \approx 9.7\%$ rất dễ tách phổ; còn với ánh sáng khả kiến ($\lambda_0 = 500\text{ nm}$), $\Delta\lambda_{\max}/\lambda_0 \approx 10^{-5}$ bị chìm hoàn toàn trong bề rộng tự nhiên của vạch phổ. Hơn nữa, photon khả kiến chỉ mang năng lượng $\sim 2.5\text{ eV}$, nhỏ hơn năng lượng liên kết của electron trong nguyên tử nên photon tán xạ đàn hồi trên toàn bộ nguyên tử nặng (tán xạ Rayleigh, $\Delta\lambda \approx 0$).</p>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 30.3: So Sánh Bước Sóng de Broglie Của Electron Và Proton Có Cùng Động Năng</span>
+        <span class="tag">Sóng vật chất de Broglie</span>
+      </div>
+      <p>Một electron ($m_e$) và một proton ($m_p \approx 1836\,m_e$) được gia tốc từ trạng thái nghỉ qua cùng một hiệu điện thế $U$ (ở chế độ phi tương đối tính $v \ll c$). Hạt nào có bước sóng de Broglie dài hơn và dài hơn bao nhiêu lần?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Đáp án: Electron có bước sóng de Broglie dài hơn proton $\sqrt{1836} \approx 42.85$ lần.</strong></p>
+        <p><strong>Giải thích:</strong> Khi gia tốc qua cùng hiệu điện thế $U$, hai hạt có cùng độ lớn điện tích $|q| = e$ thu được cùng động năng $K = eU$. Vì động lượng $p = \sqrt{2mK}$, bước sóng de Broglie là $\lambda = \frac{h}{\sqrt{2mK}} \propto \frac{1}{\sqrt{m}}$. Do đó $\frac{\lambda_e}{\lambda_p} = \sqrt{\frac{m_p}{m_e}} = \sqrt{1836} \approx 42.85$.</p>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 30.4: Tại Sao Electron Không Thể Tồn Tại Bên Trong Hạt Nhân Nguyên Tử?</span>
+        <span class="tag">Nguyên lý bất định Heisenberg</span>
+      </div>
+      <p>Dựa trên nguyên lý bất định Heisenberg $\Delta x\,\Delta p_x \ge \hbar/2$, giải thích tại sao các electron không thể là thành phần cấu tạo nằm bên trong hạt nhân nguyên tử (có kích thước điển hình $d \sim 10^{-14}\text{ m}$), mặc dù hạt nhân có thể phóng ra electron trong phân rã beta ($\beta^-$).</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Đáp án: Nếu electron bị giam trong vùng kích thước $\Delta x \sim 10^{-14}\text{ m}$, độ bất định động lượng $\Delta p \gtrsim \frac{\hbar}{2\Delta x}$ đòi hỏi electron có động năng tối thiểu khoảng $10\text{ MeV} - 20\text{ MeV}$, lớn hơn nhiều so với thế năng hút tĩnh điện của hạt nhân ($\sim 1\text{ MeV}$).</strong></p>
+        <p><strong>Giải thích:</strong> Với $p \gtrsim \frac{1.055 \times 10^{-34}}{2 \times 10^{-14}} \approx 5.3 \times 10^{-21}\text{ kg}\cdot\text{m/s}$, năng lượng tương đối tính $E \approx pc \approx 10\text{ MeV}$ sẽ lập tức làm electron thoát khỏi hạt nhân. Do vậy, electron phát ra trong phân rã $\beta^-$ được sinh ra tức thời tại thời điểm một neutron biến đổi thành proton ($n \to p + e^- + \bar{\nu}_e$), chứ không tồn tại sẵn trong hạt nhân.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- PHẦN B -->
+  <section id="phan-b">
+    <h2>Phần B: Bài tập Cơ bản &amp; Trung bình</h2>
+
+    <!-- BÀI 30.1 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 30.1: Bức Xạ Vật Đen Của Ngôi Sao Và Nhiệt Độ Bề Mặt</span>
+        <span class="tag">Bức xạ vật đen • Wien &amp; Stefan–Boltzmann</span>
+      </div>
+      <p>Phổ phát xạ của ngôi sao Rigel (sao siêu khổng lồ xanh trong chòm Lạp Hộ) đạt cực đại cường độ ở bước sóng $\lambda_{\max} = 240\text{ nm}$ ($2.40 \times 10^{-7}\text{ m}$). Coi ngôi sao như một vật đen tuyệt đối hình cầu có bán kính $R = 5.50 \times 10^{10}\text{ m}$. Cho hằng số Wien $b = 2.898 \times 10^{-3}\text{ m}\cdot\text{K}$ và hằng số Stefan–Boltzmann $\sigma = 5.670 \times 10^{-8}\text{ W/(m}^2\cdot\text{K}^4)$.</p>
+      <ol>
+        <li>Tính nhiệt độ bề mặt hiệu dụng $T$ của sao Rigel.</li>
+        <li>Tính cường độ bức xạ toàn phần $I$ tại bề mặt ngôi sao và tổng công suất phát xạ (độ sáng $L = 4\pi R^2 I$) của sao Rigel.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 30.1</summary>
+        <p><strong>1. Nhiệt độ bề mặt $T$ theo định luật dịch chuyển Wien:</strong></p>
+        <div class="formula-inline-box">
+          $$T = \frac{b}{\lambda_{\max}} = \frac{2.898 \times 10^{-3}\text{ m}\cdot\text{K}}{2.40 \times 10^{-7}\text{ m}} = 12\,075\text{ K} \approx 1.21 \times 10^4\text{ K}$$
+        </div>
+        <p><strong>2. Cường độ bức xạ bề mặt $I$ và tổng công suất phát xạ $L$:</strong></p>
+        <div class="formula-inline-box">
+          $$I = \sigma T^4 = (5.670 \times 10^{-8})(12\,075)^4 \approx 1.205 \times 10^9\text{ W/m}^2$$
+          $$L = 4\pi R^2 I = 4\pi (5.50 \times 10^{10}\text{ m})^2 (1.205 \times 10^9\text{ W/m}^2) \approx 4.58 \times 10^{31}\text{ W}$$
+        </div>
+      </details>
+    </div>
+
+    <!-- BÀI 30.2 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 30.2: Xác Định Hằng Số Planck Và Công Thoát Từ Thí Nghiệm Quang Điện</span>
+        <span class="tag">Hiệu ứng quang điện</span>
+      </div>
+      <p>Trong thí nghiệm khảo sát hiệu ứng quang điện với catốt bằng natri ($\text{Na}$), người ta đo được hiệu điện thế hãm $V_{\text{hãm},1} = 1.85\text{ V}$ khi chiếu ánh sáng có bước sóng $\lambda_1 = 300\text{ nm}$ và $V_{\text{hãm},2} = 0.82\text{ V}$ khi chiếu ánh sáng có bước sóng $\lambda_2 = 400\text{ nm}$. Lấy $c = 3.00 \times 10^8\text{ m/s}$ và $e = 1.602 \times 10^{-19}\text{ C}$.</p>
+      <ol>
+        <li>Từ hai điểm dữ liệu trên, xác định giá trị thực nghiệm của hằng số Planck $h$ (theo $\text{J}\cdot\text{s}$).</li>
+        <li>Tính công thoát $\Phi$ (theo $\text{eV}$) và bước sóng giới hạn đỏ $\lambda_0$ (theo $\text{nm}$) của kim loại natri.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 30.2</summary>
+        <p><strong>1. Xác định hằng số Planck $h$:</strong></p>
+        <p>Từ hai phương trình quang điện $eV_{\text{hãm},1} = \frac{hc}{\lambda_1} - \Phi$ và $eV_{\text{hãm},2} = \frac{hc}{\lambda_2} - \Phi$, trừ vế theo vế ta khử được $\Phi$:</p>
+        <div class="formula-inline-box">
+          $$e(V_{\text{hãm},1} - V_{\text{hãm},2}) = hc\left(\frac{1}{\lambda_1} - \frac{1}{\lambda_2}\right) \implies h = \frac{e(V_{\text{hãm},1} - V_{\text{hãm},2})}{c\left(\frac{1}{\lambda_1} - \frac{1}{\lambda_2}\right)}$$
+          $$h = \frac{(1.602 \times 10^{-19}\text{ C})(1.85 - 0.82)\text{ V}}{(3.00 \times 10^8\text{ m/s})\left(\frac{1}{3.00 \times 10^{-7}} - \frac{1}{4.00 \times 10^{-7}}\right)\text{ m}^{-1}} = \frac{1.650 \times 10^{-19}}{2.50 \times 10^{14}} = 6.60 \times 10^{-34}\text{ J}\cdot\text{s}$$
+        </div>
+        <p><strong>2. Công thoát $\Phi$ và giới hạn đỏ $\lambda_0$:</strong></p>
+        <div class="formula-inline-box">
+          $$E_1 = \frac{hc}{e\lambda_1} = \frac{(6.60 \times 10^{-34})(3.00 \times 10^8)}{(1.602 \times 10^{-19})(300 \times 10^{-9})} \approx 4.12\text{ eV} \implies \Phi = E_1 - eV_{\text{hãm},1} = 4.12 - 1.85 = 2.27\text{ eV}$$
+          $$\lambda_0 = \frac{hc}{e\Phi} = \frac{1236\text{ eV}\cdot\text{nm}}{2.27\text{ eV}} \approx 544\text{ nm}$$
+        </div>
+      </details>
+    </div>
+
+    <!-- BÀI 30.3 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 30.3: Tán Xạ Compton Tia X Và Động Năng Electron Giật Lùi</span>
+        <span class="tag">Tán xạ Compton</span>
+      </div>
+      <p>Chùm photon tia X có bước sóng ban đầu $\lambda_0 = 0.0400\text{ nm}$ ($4.00 \times 10^{-11}\text{ m}$) tán xạ trên các electron tự do trong bia graphit và được quan sát ở góc tán xạ $\theta = 120^\circ$ so với phương tới. Lấy $hc = 1240\text{ eV}\cdot\text{nm}$ và bước sóng Compton $\lambda_C = 0.002426\text{ nm}$.</p>
+      <ol>
+        <li>Tính bước sóng $\lambda'$ của chùm tia X tán xạ ở góc $\theta = 120^\circ$.</li>
+        <li>Tính năng lượng $E_0$ của photon tới, năng lượng $E'$ của photon tán xạ và động năng $K_e$ truyền cho electron giật lùi (theo đơn vị $\text{keV}$).</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 30.3</summary>
+        <p><strong>1. Bước sóng photon tán xạ $\lambda'$:</strong></p>
+        <div class="formula-inline-box">
+          $$\Delta\lambda = \lambda_C(1 - \cos 120^\circ) = (0.002426\text{ nm})(1 - (-0.5)) = 1.5 \times 0.002426\text{ nm} = 0.003639\text{ nm}$$
+          $$\lambda' = \lambda_0 + \Delta\lambda = 0.0400\text{ nm} + 0.003639\text{ nm} \approx 0.04364\text{ nm}$$
+        </div>
+        <p><strong>2. Năng lượng photon và động năng electron giật lùi $K_e$:</strong></p>
+        <div class="formula-inline-box">
+          $$E_0 = \frac{hc}{\lambda_0} = \frac{1240\text{ eV}\cdot\text{nm}}{0.0400\text{ nm}} = 31\,000\text{ eV} = 31.00\text{ keV}$$
+          $$E' = \frac{hc}{\lambda'} = \frac{1240\text{ eV}\cdot\text{nm}}{0.04364\text{ nm}} \approx 28\,414\text{ eV} = 28.41\text{ keV}$$
+          $$K_e = E_0 - E' = 31.00\text{ keV} - 28.41\text{ keV} = 2.59\text{ keV}$$
+        </div>
+      </details>
+    </div>
+
+    <!-- BÀI 30.4 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 30.4: Ống Phát Tia X Và Bước Sóng Cắt Ngắn Nhất (Bremsstrahlung)</span>
+        <span class="tag">Bức xạ hãm tia X</span>
+      </div>
+      <p>Một ống phát tia X y tế hoạt động ở hiệu điện thế anốt – catốt $U = 85.0\text{ kV}$ với cường độ dòng điện chùm electron $I = 12.0\text{ mA}$. Chỉ có $1.0\%$ động năng của chùm electron chuyển hóa thành bức xạ tia X, phần còn lại tỏa nhiệt làm nóng anốt.</p>
+      <ol>
+        <li>Tính bước sóng cắt ngắn nhất $\lambda_{\min}$ và tần số cực đại $f_{\max}$ của phổ tia X phát ra.</li>
+        <li>Tính công suất nhiệt cần hệ thống làm mát giải tỏa khỏi anốt của ống tia X.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 30.4</summary>
+        <p><strong>1. Bước sóng cắt ngắn nhất $\lambda_{\min}$ và tần số cực đại $f_{\max}$:</strong></p>
+        <div class="formula-inline-box">
+          $$\lambda_{\min} = \frac{hc}{eU} = \frac{1240\text{ V}\cdot\text{nm}}{85\,000\text{ V}} \approx 0.01459\text{ nm} = 14.6\text{ pm}$$
+          $$f_{\max} = \frac{eU}{h} = \frac{(1.602 \times 10^{-19}\text{ C})(8.50 \times 10^4\text{ V})}{6.626 \times 10^{-34}\text{ J}\cdot\text{s}} \approx 2.06 \times 10^{19}\text{ Hz}$$
+        </div>
+        <p><strong>2. Công suất nhiệt tỏa ra tại anốt:</strong></p>
+        <div class="formula-inline-box">
+          $$P_{\text{toàn phần}} = U I = (85.0 \times 10^3\text{ V})(12.0 \times 10^{-3}\text{ A}) = 1020\text{ W}$$
+          $$P_{\text{nhiệt}} = 0.99\,P_{\text{toàn phần}} = 0.99 \times 1020\text{ W} \approx 1010\text{ W} = 1.01\text{ kW}$$
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- PHẦN C -->
+  <section id="phan-c">
+    <h2>Phần C: Bài tập Nâng cao &amp; Động lực học Photon – Sóng Vật Chất</h2>
+
+    <!-- BÀI 30.5 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 30.5: Bước Sóng de Broglie Tương Đối Tính Của Electron Trong Kính Hiển Vi Điện Tử</span>
+        <span class="tag tag-adv">Nâng cao • Sóng vật chất Tương đối tính</span>
+      </div>
+      <p>Để đạt độ phân giải cấp độ hạ nguyên tử, một kính hiển vi điện tử truyền qua (TEM) gia tốc chùm electron từ trạng thái nghỉ qua hiệu điện thế $U = 300\text{ kV}$ ($K = 300\text{ keV}$). Cho năng lượng nghỉ của electron $E_0 = m_e c^2 = 511\text{ keV}$ và $hc = 1240\text{ keV}\cdot\text{pm}$.</p>
+      <ol>
+        <li>Tính động lượng tương đối tính $p$ (theo đơn vị $\text{keV}/c$) và bước sóng de Broglie tương đối tính $\lambda_{\text{tương đối}}$ (theo $\text{pm}$) của chùm electron này.</li>
+        <li>Tính bước sóng $\lambda_{\text{cổ điển}} = \frac{h}{\sqrt{2m_e K}}$ nếu bỏ qua hiệu ứng tương đối tính, và xác định sai số tương đối của phép tính cổ điển.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 30.5</summary>
+        <p><strong>1. Động lượng và bước sóng de Broglie tương đối tính:</strong></p>
+        <p>Từ hệ thức năng lượng – động lượng tương đối tính $E^2 = (E_0 + K)^2 = (pc)^2 + E_0^2$, ta suy ra trực tiếp:
+        $$pc = \sqrt{(E_0 + K)^2 - E_0^2} = \sqrt{K(K + 2E_0)}$$</p>
+        <div class="formula-inline-box">
+          $$pc = \sqrt{300\,(300 + 2 \times 511)}\text{ keV} = \sqrt{300 \times 1322}\text{ keV} = \sqrt{396\,600}\text{ keV} \approx 629.8\text{ keV} \implies p \approx 630\text{ keV}/c$$
+          $$\lambda_{\text{tương đối}} = \frac{h}{p} = \frac{hc}{pc} = \frac{1240\text{ keV}\cdot\text{pm}}{629.8\text{ keV}} \approx 1.969\text{ pm}$$
+        </div>
+        <p><strong>2. So sánh với công thức cổ điển:</strong></p>
+        <div class="formula-inline-box">
+          $$\lambda_{\text{cổ điển}} = \frac{hc}{\sqrt{2 E_0 K}} = \frac{1240\text{ keV}\cdot\text{pm}}{\sqrt{2 \times 511 \times 300}\text{ keV}} = \frac{1240}{\sqrt{306\,600}} \approx 2.239\text{ pm}$$
+          $$\text{Sai số tương đối} = \frac{2.239 - 1.969}{1.969} \approx +13.7\%$$
+        </div>
+      </details>
+    </div>
+
+    <!-- BÀI 30.6 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 30.6: Nguyên Lý Bất Định Heisenberg Và Độ Rộng Tự Nhiên Của Vạch Quang Phổ</span>
+        <span class="tag tag-adv">Nâng cao • Nguyên lý bất định</span>
+      </div>
+      <p>Một nguyên tử phát xạ ánh sáng bước sóng $\lambda = 589.0\text{ nm}$ (vạch vàng natri $D_2$) khi chuyển từ trạng thái kích thích có thời gian sống trung bình $\Delta t = 16.0\text{ ns}$ ($1.60 \times 10^{-8}\text{ s}$) về trạng thái cơ bản bền vững ($\Delta E_{\text{cơ bản}} = 0$). Cho $\hbar = 1.055 \times 10^{-34}\text{ J}\cdot\text{s}$, $h = 6.626 \times 10^{-34}\text{ J}\cdot\text{s}$ và $c = 3.00 \times 10^8\text{ m/s}$.</p>
+      <ol>
+        <li>Áp dụng hệ thức bất định năng lượng – thời gian $\Delta E\,\Delta t \approx \frac{\hbar}{2}$, ước lượng độ bất định năng lượng tối thiểu $\Delta E$ (theo $\text{eV}$) của trạng thái kích thích.</li>
+        <li>Tính độ mở rộng tần số tự nhiên $\Delta f = \Delta E / h$ và độ rộng bước sóng tự nhiên $\Delta\lambda \approx \frac{\lambda^2}{c}\Delta f$ (theo $\text{fm} = 10^{-15}\text{ m}$) của vạch quang phổ phát ra.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 30.6</summary>
+        <p><strong>1. Độ bất định năng lượng tối thiểu $\Delta E$:</strong></p>
+        <div class="formula-inline-box">
+          $$\Delta E \approx \frac{\hbar}{2\Delta t} = \frac{1.055 \times 10^{-34}\text{ J}\cdot\text{s}}{2 \times 1.60 \times 10^{-8}\text{ s}} \approx 3.297 \times 10^{-27}\text{ J} = \frac{3.297 \times 10^{-27}}{1.602 \times 10^{-19}}\text{ eV} \approx 2.06 \times 10^{-8}\text{ eV}$$
+        </div>
+        <p><strong>2. Độ rộng tần số tự nhiên $\Delta f$ và độ rộng bước sóng tự nhiên $\Delta\lambda$:</strong></p>
+        <div class="formula-inline-box">
+          $$\Delta f = \frac{\Delta E}{h} = \frac{1}{4\pi\,\Delta t} = \frac{1}{4\pi (1.60 \times 10^{-8}\text{ s})} \approx 4.97 \times 10^6\text{ Hz} \approx 4.97\text{ MHz}$$
+          $$\Delta\lambda \approx \frac{\lambda^2}{c}\,\Delta f = \frac{(5.890 \times 10^{-7}\text{ m})^2}{3.00 \times 10^8\text{ m/s}}(4.97 \times 10^6\text{ Hz}) \approx 5.75 \times 10^{-15}\text{ m} = 5.75\text{ fm}$$
+        </div>
+      </details>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Phần IV, Chương 30 (Bài tập &amp; Lời giải)
+</footer>
+
+</body>
+</html>

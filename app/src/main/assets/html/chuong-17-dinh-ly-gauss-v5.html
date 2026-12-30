@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Chương 17: Định lý Gauss | Giáo trình Vật lý Đại cương 36 Chương</title>
+ <script>
+ window.MathJax = {
+ tex: {
+ inlineMath: [['$', '$'], ['\\(', '\\)']],
+ displayMath: [['$$', '$$'], ['\\[', '\\]']],
+ processEscapes: true
+ },
+ options: {
+ skipHtmlClass: 'tex2jax_ignore',
+ processHtmlClass: 'tex2jax_process'
+ }
+ };
+ </script>
+ <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+ <style>
+ :root {
+ --primary: #1a365d;
+ --secondary: #2b6cb0;
+ --accent: #dd6b20;
+ --bg: #f8fafc;
+ --card-bg: #ffffff;
+ --text: #1e293b;
+ --muted: #475569;
+ --border: #cbd5e1;
+ --box-info: #ebf8ff;
+ --box-warn: #fffaf0;
+ --box-proof: #f0fdf4;
+ --box-deep: #faf5ff;
+ --box-example: #fffbeb;
+ --box-discover: #ecfeff;
+ }
+ * { box-sizing: border-box; }
+ body {
+ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+ line-height: 1.72;
+ color: var(--text);
+ background-color: var(--bg);
+ margin: 0;
+ padding: 0;
+ }
+ header {
+ background: linear-gradient(135deg, #1e3a8a, #2b6cb0);
+ color: #fff;
+ padding: 2.2rem 1.5rem;
+ border-bottom: 4px solid var(--accent);
+ }
+ .container {
+ max-width: 920px;
+ margin: 0 auto;
+ padding: 1.2rem 1.2rem 3rem;
+ }
+ header .container { padding: 0; }
+ .badge {
+ display: inline-block;
+ background: rgba(255,255,255,0.18);
+ padding: 0.25rem 0.75rem;
+ border-radius: 999px;
+ font-size: 0.85rem;
+ font-weight: 600;
+ letter-spacing: 0.03em;
+ margin-bottom: 0.6rem;
+ }
+ h1 {
+ margin: 0.2rem 0 0.6rem;
+ font-size: 1.92rem;
+ line-height: 1.3;
+ }
+ .subtitle {
+ margin: 0;
+ font-size: 1.02rem;
+ opacity: 0.92;
+ }
+ nav.toc {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 10px;
+ padding: 1.1rem 1.4rem;
+ margin: 1.4rem 0 2rem;
+ box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+ }
+ nav.toc h2 {
+ margin: 0 0 0.6rem;
+ font-size: 1.08rem;
+ color: var(--primary);
+ border: none;
+ padding: 0;
+ }
+ nav.toc ul {
+ margin: 0;
+ padding-left: 1.2rem;
+ columns: 2;
+ column-gap: 2rem;
+ }
+ nav.toc li { margin-bottom: 0.35rem; }
+ nav.toc a {
+ color: var(--secondary);
+ text-decoration: none;
+ font-weight: 500;
+ }
+ nav.toc a:hover { text-decoration: underline; }
+ section {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 12px;
+ padding: 1.6rem 1.8rem;
+ margin-bottom: 1.6rem;
+ box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+ }
+ h2 {
+ color: var(--primary);
+ font-size: 1.42rem;
+ margin-top: 0;
+ padding-bottom: 0.45rem;
+ border-bottom: 2px solid #e2e8f0;
+ }
+ h3 {
+ color: var(--secondary);
+ font-size: 1.16rem;
+ margin-top: 1.4rem;
+ margin-bottom: 0.5rem;
+ }
+ .formula-block {
+ background: #f1f5f9;
+ border-left: 4px solid var(--secondary);
+ padding: 0.85rem 1.1rem;
+ margin: 1rem 0;
+ border-radius: 0 8px 8px 0;
+ overflow-x: auto;
+ }
+ .callout {
+ padding: 1rem 1.2rem;
+ border-radius: 8px;
+ margin: 1.1rem 0;
+ border-left: 4px solid;
+ }
+ .callout-info { background: var(--box-info); border-color: #3182ce; }
+ .callout-warn { background: var(--box-warn); border-color: var(--accent); }
+ .callout-proof { background: var(--box-proof); border-color: #2f855a; }
+ .callout-deep { background: var(--box-deep); border-color: #805ad5; }
+ .callout-example { background: var(--box-example); border-color: #d69e0e; }
+ .callout-discover { background: var(--box-discover); border-color: #0891b2; }
+ .callout-title {
+ font-weight: 700;
+ margin-bottom: 0.35rem;
+ display: block;
+ color: var(--primary);
+ }
+ .callout-proof .callout-title { color: #22543d; }
+ .callout-deep .callout-title { color: #553c9a; }
+ .callout-example .callout-title { color: #744210; }
+ .callout-discover .callout-title { color: #0e7490; }
+ .callout ol, .callout ul { margin: 0.4rem 0; padding-left: 1.3rem; }
+ .callout li { margin-bottom: 0.3rem; }
+ .callout p { margin: 0.5rem 0; }
+ .callout .formula-block { background: rgba(255,255,255,0.75); }
+ table {
+ width: 100%;
+ border-collapse: collapse;
+ margin: 1.1rem 0;
+ font-size: 0.95rem;
+ }
+ th, td {
+ border: 1px solid var(--border);
+ padding: 0.65rem 0.8rem;
+ text-align: left;
+ vertical-align: top;
+ }
+ th {
+ background: #edf2f7;
+ color: var(--primary);
+ font-weight: 700;
+ }
+ tr:nth-child(even) td { background: #f8fafc; }
+ figure {
+ margin: 1.4rem 0;
+ padding: 1rem;
+ background: #f8fafc;
+ border: 1px solid var(--border);
+ border-radius: 10px;
+ text-align: center;
+ }
+ figure.widget {
+ background: #f0f9ff;
+ border-color: #7dd3fc;
+ }
+ figcaption {
+ margin-top: 0.7rem;
+ font-size: 0.92rem;
+ color: var(--muted);
+ text-align: left;
+ }
+ .controls {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 0.6rem 1.3rem;
+ justify-content: center;
+ align-items: center;
+ margin: 0.8rem 0 0.4rem;
+ font-size: 0.92rem;
+ }
+ .controls label {
+ display: flex;
+ align-items: center;
+ gap: 0.4rem;
+ font-weight: 600;
+ color: var(--primary);
+ }
+ .controls input[type=range] { width: 150px; accent-color: #2b6cb0; }
+ .readout {
+ background: #fff;
+ border: 1px solid #bae6fd;
+ border-radius: 8px;
+ padding: 0.55rem 0.85rem;
+ margin: 0.45rem auto 0;
+ font-size: 0.93rem;
+ text-align: left;
+ line-height: 1.6;
+ }
+ canvas, svg {
+ max-width: 100%;
+ height: auto;
+ display: block;
+ margin: 0 auto;
+ }
+ svg text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+ .sr-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+ footer {
+ text-align: center;
+ color: var(--muted);
+ font-size: 0.9rem;
+ padding: 1.5rem 1rem;
+ border-top: 1px solid var(--border);
+ margin-top: 2rem;
+ }
+ @media print {
+ body { background: #fff; }
+ section, figure, .callout, table { break-inside: avoid; box-shadow: none; }
+ .controls { display: none; }
+ }
+ @media (max-width: 680px) {
+ nav.toc ul { columns: 1; }
+ section { padding: 1.2rem 1.1rem; }
+ h1 { font-size: 1.55rem; }
+ }
+ </style>
+</head>
+<body class="tex2jax_process">
+
+<svg class="sr-defs" aria-hidden="true" focusable="false">
+ <defs>
+ <marker id="m-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2b6cb0"/></marker>
+ <marker id="m-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#dd6b20"/></marker>
+ </defs>
+</svg>
+
+<header>
+ <div class="container">
+ <span class="badge">PHẦN III: ĐIỆN HỌC &amp; TỪ HỌC • CHƯƠNG 17</span>
+ <h1>Chương 17: Định lý Gauss</h1>
+ <p class="subtitle">Thông lượng điện trường ($\Phi_E$); phát biểu, chứng minh và ý nghĩa vật lý của định lý Gauss cho mặt kín; chứng minh và tính điện trường của các phân bố có tính đối xứng cao (cầu, trụ, mặt phẳng); tính chất tĩnh điện của vật dẫn cân bằng và lồng chắn Faraday.</p>
+ </div>
+</header>
+
+<div class="container">
+
+ <nav class="toc">
+ <h2>Mục lục nội dung Chương 17</h2>
+ <ul>
+ <li><a href="#sec1">1. Thông lượng Điện trường ($\Phi_E$)</a></li>
+ <li><a href="#sec2">2. Phát biểu &amp; Chứng minh Định lý Gauss</a></li>
+ <li><a href="#sec3">3. Ứng dụng &amp; Chứng minh cho Hệ Có Đối xứng Cao</a></li>
+ <li><a href="#sec4">4. Vật Dẫn ở Trạng thái Cân bằng Tĩnh điện</a></li>
+ </ul>
+ </nav>
+
+ <!-- MỤC 1 -->
+ <section id="sec1">
+ <h2>1. Thông lượng Điện trường ($\Phi_E$)</h2>
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: vì sao xoay khung hứng gió nghiêng đi lại làm lượng gió đi qua giảm?</span>
+ <p>Lượng gió (hay số đường sức điện trường) xuyên qua một bề mặt phụ thuộc không chỉ vào độ lớn trường và diện tích mà còn vào góc nghiêng giữa pháp tuyến bề mặt và vectơ trường.</p>
+ </div>
+ <p><strong>Thông lượng điện trường (electric flux — $\Phi_E$)</strong> qua một bề mặt là thước đo số đường sức điện trường xuyên qua bề mặt đó. Xét một phần tử diện tích phẳng rất nhỏ có độ lớn $dA$ và <strong>vectơ diện tích pháp tuyến</strong> $d\vec{A} = dA\,\hat{n}$ (với $\hat{n}$ là vectơ pháp tuyến đơn vị vuông góc với phần tử diện tích), thông lượng vi phân qua $dA$ trong điện trường $\vec{E}$ là:</p>
+
+ <div class="formula-block">
+ $$d\Phi_E = \vec{E} \cdot d\vec{A} = E\,dA\cos\theta$$
+ </div>
+ <p>trong đó $\theta$ là góc giữa $\vec{E}$ và $d\vec{A}$. Với một mặt cong $S$ bất kỳ (hoặc mặt kín $\oint_S$ quy ước pháp tuyến hướng ra ngoài thể tích bao bọc), thông lượng điện trường toàn phần được tính bằng tích phân mặt:</p>
+
+ <div class="formula-block">
+ $$\Phi_E = \int_S \vec{E} \cdot d\vec{A}, \qquad \Phi_{E,\text{kín}} = \oint \vec{E} \cdot d\vec{A}$$
+ </div>
+ <p>Đơn vị của thông lượng điện trường trong hệ $\text{SI}$ là $\text{N}\cdot\text{m}^2/\text{C}$ (hay $\text{V}\cdot\text{m}$). Thông lượng qua mặt kín mang dấu dương nếu đường sức đi ra khỏi thể tích, mang dấu âm nếu đi vào trong, và bằng $0$ nếu số đường sức đi vào bằng số đường sức đi ra.</p>
+
+ <figure class="widget" id="w17-flux">
+ <div class="controls">
+ <label>Góc $\theta$ giữa $\vec{E}$ và $\hat{n}$ = <output id="angO">0°</output> <input type="range" id="angS" min="0" max="180" step="5" value="0"></label>
+ </div>
+ <canvas id="fluxCanvas" width="660" height="170" aria-label="Mô phỏng tương tác thông lượng điện trường theo góc nghiêng pháp tuyến"></canvas>
+ <div class="readout" id="fluxOut"></div>
+ <figcaption><strong>Hình 17.1 (tương tác):</strong> Thông lượng $\Phi_E = E A \cos\theta$ qua bề mặt phẳng. <em>Đang thấy gì:</em> khi $\theta = 0^\circ$ (pháp tuyến song song $\vec{E}$), thông lượng cực đại; khi $\theta = 90^\circ$, $\Phi_E = 0$. <em>Hãy thử:</em> kéo góc $\theta$ từ $0^\circ$ sang $90^\circ$ rồi $180^\circ$. <em>Rút ra điều gì:</em> dấu của $\Phi_E$ phản ánh chiều xuyên qua của đường sức.</figcaption>
+ </figure>
+
+ <div class="callout callout-example">
+ <span class="callout-title">Ví dụ minh họa: thông lượng điện trường đều</span>
+ <p><strong>Giả thiết:</strong> Điện trường đều $E = 500\text{ N/C}$ đi qua mặt phẳng diện tích $A = 0.040\text{ m}^2$ với góc $\theta = 60^\circ$. Thông lượng là $\Phi_E = 500 \cdot 0.040 \cdot \cos 60^\circ = 10\text{ N}\cdot\text{m}^2/\text{C}$.</p>
+ </div>
+ </section>
+
+ <!-- MỤC 2 -->
+ <section id="sec2">
+ <h2>2. Phát biểu &amp; Chứng minh Định lý Gauss</h2>
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: vì sao đổi hình dạng mặt kín bao quanh một điện tích điểm mà tổng thông lượng không đổi?</span>
+ <p>Ở xa hơn diện tích mặt cầu tăng theo $r^2$, bù chính xác cho sự suy giảm $1/r^2$ của điện trường điểm, nên tích phân mặt giữ nguyên giá trị $q_{\text{in}}/\varepsilon_0$.</p>
+ </div>
+ <p><strong>Định lý Gauss (Gauss's law)</strong> khẳng định rằng thông lượng điện trường toàn phần gửi qua <em>bất kỳ mặt kín nào</em> bằng tổng điện tích $q_{\text{in}}$ nằm bên trong mặt kín đó chia cho hằng số điện môi của chân không $\varepsilon_0$:</p>
+
+ <div class="formula-block">
+ $$\Phi_{E,\text{kín}} = \oint \vec{E} \cdot d\vec{A} = \frac{q_{\text{in}}}{\varepsilon_0}$$
+ </div>
+
+ <div class="callout callout-proof">
+ <span class="callout-title">Chứng minh: Định lý Gauss từ định luật Coulomb</span>
+ <ol>
+ <li><strong>Trường hợp mặt cầu đồng tâm:</strong> Xét điện tích điểm $q$ đặt tại tâm mặt cầu bán kính $r$. Tại mọi điểm trên mặt cầu, vectơ $\vec{E} = \frac{1}{4\pi\varepsilon_0}\frac{q}{r^2}\hat{r}$ luôn cùng phương, cùng chiều với $d\vec{A} = dA\,\hat{r}$ ($\theta = 0^\circ$) và có độ lớn không đổi:
+ $$\Phi_E = \oint \vec{E}\cdot d\vec{A} = \oint E\,dA = \left(\frac{q}{4\pi\varepsilon_0 r^2}\right)\underbrace{\oint dA}_{4\pi r^2} = \frac{q}{\varepsilon_0}$$</li>
+ <li><strong>Mở rộng cho mặt kín $S$ bất kỳ:</strong> Mọi phần tử diện tích $dA$ trên mặt kín $S$ nghiêng góc $\theta$ so với $\hat{r}$ chắn cùng một góc khối vi phân $d\Omega = \frac{dA\cos\theta}{r^2}$ như trên mặt cầu. Do đó:
+ $$\oint_S \vec{E}\cdot d\vec{A} = \frac{q}{4\pi\varepsilon_0}\oint_S \frac{dA\cos\theta}{r^2} = \frac{q}{4\pi\varepsilon_0}\underbrace{\oint_S d\Omega}_{4\pi} = \frac{q}{\varepsilon_0}$$</li>
+ <li><strong>Hệ nhiều điện tích:</strong> Theo nguyên lý chồng chất, cộng thông lượng của từng điện tích: các điện tích bên ngoài $q_{\text{out}}$ đóng góp $\Phi = 0$, còn các điện tích bên trong cho $\Phi_{E,\text{kín}} = \frac{\sum q_{\text{in}}}{\varepsilon_0}$.</li>
+ </ol>
+ </div>
+
+ <figure>
+ <svg viewBox="0 0 580 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mặt Gauss kín bao quanh điện tích bên trong q_in và điện tích bên ngoài q_out">
+ <path d="M 145 105 C 145 42, 265 30, 355 55 C 435 78, 445 155, 365 175 C 275 196, 145 168, 145 105 Z" fill="#ebf8ff" fill-opacity="0.55" stroke="#2b6cb0" stroke-width="2.5" stroke-dasharray="7,4"/>
+ <text x="382" y="52" font-size="12.5" font-weight="bold" fill="#1e3a8a">Mặt Gauss kín S</text>
+
+ <circle cx="255" cy="110" r="14" fill="#fed7d7" stroke="#c53030" stroke-width="2"/>
+ <text x="255" y="115" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#9b2c2c">+q_in</text>
+
+ <line x1="269" y1="110" x2="505" y2="110" stroke="#475569" stroke-width="1.6"/>
+ <polygon points="434,110 425,106 425,114" fill="#475569"/>
+
+ <path d="M 265 98 L 475 35" fill="none" stroke="#475569" stroke-width="1.5"/>
+ <polygon points="418,52 408,51 411,59" fill="#475569"/>
+
+ <path d="M 265 122 L 475 182" fill="none" stroke="#475569" stroke-width="1.5"/>
+ <polygon points="418,166 411,159 408,167" fill="#475569"/>
+
+ <circle cx="80" cy="110" r="13" fill="#bee3f8" stroke="#2b6cb0" stroke-width="2"/>
+ <text x="80" y="115" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">-q_out</text>
+ <text x="80" y="142" text-anchor="middle" font-size="11.5" fill="#475569">(không góp vào q_in)</text>
+ </svg>
+ <figcaption><strong>Hình 17.2:</strong> Định lý Gauss: thông lượng qua mặt kín $S$ chỉ phụ thuộc điện tích $q_{\text{in}}$ nằm bên trong mặt kín; đường sức từ điện tích $q_{\text{out}}$ bên ngoài đi vào và đi ra mặt kín với tổng thông lượng bằng $0$. <em>Đang thấy gì:</em> các đường sức từ $+q_{\text{in}}$ xuyên ra ngoài mặt Gauss. <em>Hãy thử:</em> đối chiếu với trường hợp mọi điện tích đều nằm ngoài $S$. <em>Rút ra điều gì:</em> $q_{\text{out}}$ tham gia tạo $\vec{E}$ nhưng không làm đổi tổng thông lượng kín.</figcaption>
+ </figure>
+
+ <div class="callout callout-info">
+ <span class="callout-title">Lưu ý quan trọng khi áp dụng Định lý Gauss</span>
+ Định lý Gauss luôn đúng với mọi mặt kín và mọi phân bố điện tích tĩnh, nhưng nó chỉ cho phép <strong>tính nhanh độ lớn $\vec{E}$</strong> khi phân bố điện tích có tính <em>đối xứng cầu, đối xứng trụ hoặc đối xứng phẳng</em> để ta chọn được mặt Gauss sao cho $\vec{E}$ có độ lớn không đổi và góc $\theta$ giữa $\vec{E}$ và $d\vec{A}$ không đổi trên từng phần mặt. Điện tích $q_{\text{out}}$ nằm ngoài mặt Gauss vẫn góp phần tạo ra $\vec{E}$ tại các điểm trên mặt Gauss, nhưng tổng thông lượng do $q_{\text{out}}$ gửi qua mặt kín luôn bằng $0$.
+ </div>
+ </section>
+
+ <!-- MỤC 3 -->
+ <section id="sec3">
+ <h2>3. Ứng dụng &amp; Chứng minh cho Hệ Có Đối xứng Cao</h2>
+ <p>Bằng cách chọn mặt Gauss đồng dạng với tính đối xứng của hệ, ta rút ra nhanh các biểu thức cường độ điện trường chuẩn hóa sau:</p>
+
+ <table>
+ <thead>
+ <tr>
+ <th>Hệ phân bố điện tích đối xứng</th>
+ <th>Mặt Gauss lựa chọn</th>
+ <th>Biểu thức cường độ điện trường ($E$)</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td><strong>Quả cầu tích điện đều</strong> tổng điện tích $Q$, bán kính $R$</td>
+ <td>Mặt cầu đồng tâm bán kính $r$</td>
+ <td>Ngoài cầu ($r \ge R$): $E = \dfrac{k_e Q}{r^2}$;<br>Trong cầu đặc ($r < R$): $E = \dfrac{k_e Q r}{R^3} = \dfrac{\rho r}{3\varepsilon_0}$</td>
+ </tr>
+ <tr>
+ <td><strong>Vỏ cầu mỏng tích điện đều</strong> tổng điện tích $Q$, bán kính $R$</td>
+ <td>Mặt cầu đồng tâm bán kính $r$</td>
+ <td>Ngoài vỏ ($r > R$): $E = \dfrac{k_e Q}{r^2}$;<br>Bên trong vỏ ($r < R$): $E = 0$</td>
+ </tr>
+ <tr>
+ <td><strong>Dây thẳng dài vô hạn</strong> mật độ điện dài $\lambda$</td>
+ <td>Mặt trụ đồng trục bán kính $r$, chiều dài $\ell$</td>
+ <td>$E = \dfrac{|\lambda|}{2\pi\varepsilon_0 r}$ (hướng vuông góc với trục dây)</td>
+ </tr>
+ <tr>
+ <td><strong>Tấm phẳng mỏng vô hạn</strong> mật độ điện mặt $\sigma$</td>
+ <td>Hình trụ có hai đáy song song hai mặt tấm</td>
+ <td>$E = \dfrac{|\sigma|}{2\varepsilon_0}$ (điện trường đều, không phụ thuộc khoảng cách tới tấm)</td>
+ </tr>
+ </tbody>
+ </table>
+
+ <figure>
+ <svg viewBox="0 0 660 195" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mặt Gauss hình cầu và đồ thị cường độ điện trường của quả cầu đặc tích điện đều">
+ <!-- Left: Sphere + Gaussian surfaces -->
+ <circle cx="150" cy="100" r="56" fill="#fed7d7" fill-opacity="0.65" stroke="#c53030" stroke-width="2"/>
+ <circle cx="150" cy="100" r="32" fill="none" stroke="#2b6cb0" stroke-width="1.8" stroke-dasharray="5,3"/>
+ <circle cx="150" cy="100" r="78" fill="none" stroke="#2b6cb0" stroke-width="1.8" stroke-dasharray="5,3"/>
+ <line x1="150" y1="100" x2="206" y2="100" stroke="#9b2c2c" stroke-width="1.5"/>
+ <text x="180" y="94" font-size="11" font-weight="bold" fill="#9b2c2c">R</text>
+ <text x="150" y="16" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a365d">Mặt Gauss (r &lt; R và r &gt; R)</text>
+ <text x="150" y="138" text-anchor="middle" font-size="10.5" fill="#1e3a8a">r &lt; R</text>
+ <text x="234" y="148" font-size="10.5" fill="#1e3a8a">r &gt; R</text>
+
+ <!-- Right: Graph E(r) -->
+ <line x1="340" y1="162" x2="625" y2="162" stroke="#1e293b" stroke-width="1.8"/>
+ <line x1="340" y1="162" x2="340" y2="30" stroke="#1e293b" stroke-width="1.8"/>
+ <text x="630" y="166" font-size="11.5" font-weight="bold" fill="#1e293b">r</text>
+ <text x="332" y="26" font-size="11.5" font-weight="bold" fill="#1e293b">E</text>
+ <line x1="435" y1="162" x2="435" y2="52" stroke="#94a3b8" stroke-dasharray="4,3"/>
+ <text x="435" y="178" text-anchor="middle" font-size="11" font-weight="bold" fill="#9b2c2c">R</text>
+ <path d="M 340 162 L 435 52 Q 495 125 615 148" fill="none" stroke="#2b6cb0" stroke-width="2.6"/>
+ <text x="378" y="96" font-size="11" fill="#2b6cb0" font-weight="bold">E ∝ r</text>
+ <text x="515" y="114" font-size="11" fill="#dd6b20" font-weight="bold">E ∝ 1/r²</text>
+ <text x="485" y="16" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a365d">Đồ thị E(r) của quả cầu đặc</text>
+ </svg>
+ <figcaption><strong>Hình 17.3:</strong> Mặt Gauss hình cầu đồng tâm cho quả cầu đặc tích điện đều (trái) và đồ thị cường độ điện trường $E(r)$ (phải). <em>Đang thấy gì:</em> $E$ tăng tuyến tính từ $0$ đến cực đại tại $r = R$, sau đó giảm theo $1/r^2$ khi $r &gt; R$. <em>Hãy thử:</em> so sánh với vỏ cầu rỗng (phần $r &lt; R$ luôn bằng $0$). <em>Rút ra điều gì:</em> bên ngoài quả cầu tích điện đều, điện trường giống hệt điện tích điểm đặt tại tâm.</figcaption>
+ </figure>
+
+ <div class="callout callout-proof">
+ <span class="callout-title">Chứng minh: Điện trường quả cầu đặc và vỏ cầu mỏng</span>
+ <p>Chọn mặt Gauss là mặt cầu đồng tâm bán kính $r$, ta có $\oint \vec{E}\cdot d\vec{A} = E(4\pi r^2) = \frac{q_{\text{in}}}{\varepsilon_0}$.</p>
+ <ul>
+ <li><strong>Quả cầu đặc bán kính $R$, mật độ điện khối $\rho = \frac{Q}{\frac{4}{3}\pi R^3}$:</strong>
+ <ul>
+ <li>Khi $r \ge R$: $q_{\text{in}} = Q \implies E = \frac{Q}{4\pi\varepsilon_0 r^2} = \frac{k_e Q}{r^2}$.</li>
+ <li>Khi $r < R$: $q_{\text{in}} = \rho\left(\frac{4}{3}\pi r^3\right) = Q\frac{r^3}{R^3} \implies E = \frac{k_e Q r}{R^3} = \frac{\rho r}{3\varepsilon_0}$.</li>
+ </ul>
+ </li>
+ <li><strong>Vỏ cầu mỏng bán kính $R$:</strong> Khi $r < R$, $q_{\text{in}} = 0 \implies E = 0$; khi $r > R$, $q_{\text{in}} = Q \implies E = \frac{k_e Q}{r^2}$.</li>
+ </ul>
+ </div>
+
+ <figure>
+ <svg viewBox="0 0 660 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mặt Gauss hình trụ cho dây thẳng dài vô hạn và cho tấm phẳng vô hạn">
+ <!-- Left: Infinite line -->
+ <rect x="16" y="10" width="302" height="165" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+ <text x="167" y="29" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a365d">Dây thẳng vô hạn (mặt trụ đồng trục)</text>
+ <line x1="167" y1="42" x2="167" y2="162" stroke="#c53030" stroke-width="3.2"/>
+ <rect x="115" y="64" width="104" height="74" fill="#ebf8ff" fill-opacity="0.55" stroke="#2b6cb0" stroke-width="1.8" stroke-dasharray="5,3"/>
+ <line x1="219" y1="101" x2="275" y2="101" stroke="#dd6b20" stroke-width="2" marker-end="url(#m-orange)"/>
+ <text x="247" y="94" text-anchor="middle" font-size="11" font-weight="bold" fill="#c05621">E</text>
+ <line x1="115" y1="101" x2="59" y2="101" stroke="#dd6b20" stroke-width="2" marker-end="url(#m-orange)"/>
+ <text x="87" y="94" text-anchor="middle" font-size="11" font-weight="bold" fill="#c05621">E</text>
+ <text x="228" y="128" font-size="10.5" fill="#1e3a8a">ℓ</text>
+ <text x="193" y="59" font-size="10.5" fill="#1e3a8a">r</text>
+
+ <!-- Right: Infinite sheet -->
+ <rect x="342" y="10" width="302" height="165" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+ <text x="493" y="29" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a365d">Tấm phẳng vô hạn (trụ xuyên qua tấm)</text>
+ <polygon points="480,46 506,46 506,162 480,162" fill="#fed7d7" fill-opacity="0.7" stroke="#c53030" stroke-width="1.8"/>
+ <rect x="424" y="76" width="138" height="52" fill="#ebf8ff" fill-opacity="0.55" stroke="#2b6cb0" stroke-width="1.8" stroke-dasharray="5,3"/>
+ <line x1="562" y1="102" x2="616" y2="102" stroke="#dd6b20" stroke-width="2" marker-end="url(#m-orange)"/>
+ <text x="589" y="95" text-anchor="middle" font-size="11" font-weight="bold" fill="#c05621">E</text>
+ <line x1="424" y1="102" x2="370" y2="102" stroke="#dd6b20" stroke-width="2" marker-end="url(#m-orange)"/>
+ <text x="397" y="95" text-anchor="middle" font-size="11" font-weight="bold" fill="#c05621">E</text>
+ <text x="551" y="70" font-size="10.5" fill="#1e3a8a">A</text>
+ <text x="493" y="156" text-anchor="middle" font-size="10.5" fill="#9b2c2c">σ</text>
+ </svg>
+ <figcaption><strong>Hình 17.4:</strong> Mặt Gauss hình trụ cho dây thẳng dài vô hạn (trái) và tấm phẳng mỏng vô hạn (phải). <em>Đang thấy gì:</em> với dây, thông lượng chỉ đi qua mặt xung quanh; với tấm phẳng, thông lượng chỉ đi qua hai đáy diện tích $A$. <em>Hãy thử:</em> đổi độ dài $\ell$ hoặc diện tích $A$. <em>Rút ra điều gì:</em> $\ell$ và $A$ triệt tiêu ở hai vế khi tính $E$.</figcaption>
+ </figure>
+
+ <div class="callout callout-proof">
+ <span class="callout-title">Chứng minh: Điện trường dây thẳng vô hạn và tấm phẳng vô hạn</span>
+ <ul>
+ <li><strong>Dây thẳng dài vô hạn (mật độ $\lambda$):</strong> Trên hai đáy mặt trụ, $\vec{E} \perp d\vec{A}$ nên thông lượng bằng $0$. Chỉ mặt xung quanh (diện tích $2\pi r\ell$) đóng góp:
+ $$E(2\pi r\ell) = \frac{\lambda \ell}{\varepsilon_0} \implies E = \frac{|\lambda|}{2\pi\varepsilon_0 r}$$</li>
+ <li><strong>Tấm phẳng mỏng vô hạn (mật độ $\sigma$):</strong> Trên mặt xung quanh của trụ xuyên qua tấm, $\vec{E} \perp d\vec{A}$ nên $\Phi = 0$. Hai đáy (mỗi đáy diện tích $A$) đều cho thông lượng $EA$:
+ $$2EA = \frac{\sigma A}{\varepsilon_0} \implies E = \frac{|\sigma|}{2\varepsilon_0}$$</li>
+ </ul>
+ </div>
+
+ <div class="callout callout-example">
+ <span class="callout-title">Ví dụ minh họa: điện trường trong và ngoài vỏ cầu</span>
+ <p><strong>Giả thiết:</strong> Vỏ cầu kim loại mỏng bán kính $R = 0.15\text{ m}$ mang điện tích $Q = 6.0\times 10^{-8}\text{ C}$. Tại $r = 0.05\text{ m} < R$, $E = 0$; tại $r = 0.30\text{ m} > R$, $E = \frac{8.988\times 10^9 \cdot 6.0\times 10^{-8}}{0.30^2} \approx 5.99\times 10^3\text{ N/C}$.</p>
+ </div>
+ </section>
+
+ <!-- MỤC 4 -->
+ <section id="sec4">
+ <h2>4. Vật Dẫn ở Trạng thái Cân bằng Tĩnh điện</h2>
+ <p>Khi một <strong>vật dẫn</strong> đạt trạng thái <em>cân bằng tĩnh điện</em> (không còn dòng chuyển dịch điện tích ròng bên trong vật dẫn), nó có bốn tính chất cơ bản hệ quả trực tiếp từ định luật Gauss và bản chất điện trường tĩnh:</p>
+ <ul>
+ <li><strong>Điện trường bên trong khối vật dẫn bằng không:</strong> $\vec{E}_{\text{trong}} = \vec{0}$ tại mọi điểm bên trong phần vật chất của vật dẫn (nếu $\vec{E} \neq \vec{0}$, các electron tự do sẽ tiếp tục dịch chuyển).</li>
+ <li><strong>Điện tích dư chỉ phân bố trên bề mặt ngoài:</strong> Áp dụng định lý Gauss cho một mặt kín nằm ngay sát bên trong bề mặt vật dẫn ($\oint \vec{E}\cdot d\vec{A} = 0$) suy ra $q_{\text{in}} = 0$; mọi điện tích dư đều nằm ở mặt ngoài.</li>
+ <li><strong>Điện trường ngay sát bề mặt vật dẫn vuông góc với bề mặt:</strong> Độ lớn cường độ điện trường ngay ngoài bề mặt vật dẫn có mật độ điện mặt cục bộ $\sigma$ là:
+ $$E_{\text{mặt}} = \frac{|\sigma|}{\varepsilon_0}$$
+ (lưu ý hệ số $\varepsilon_0$ ở mẫu số, gấp đôi giá trị $E = \frac{|\sigma|}{2\varepsilon_0}$ của một lớp mặt phẳng tích điện đơn lẻ vì điện trường bên trong vật dẫn đã triệt tiêu về $0$).</li>
+ <li><strong>Hiệu ứng Lồng chắn Faraday (Faraday cage):</strong> Trong một khoang rỗng hoàn toàn bên trong vật dẫn cân bằng tĩnh điện (không chứa điện tích tự do bên trong khoang), điện trường bên trong khoang bằng không ($\vec{E}_{\text{khoang}} = \vec{0}$), giúp bảo vệ thiết bị nhạy cảm khỏi các tác động tĩnh điện từ bên ngoài.</li>
+ </ul>
+
+ <figure>
+ <svg viewBox="0 0 580 165" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hộp trụ Gauss xuyên qua bề mặt vật dẫn cân bằng tĩnh điện">
+ <rect x="110" y="76" width="360" height="72" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5"/>
+ <text x="200" y="122" font-size="12" font-weight="bold" fill="#334155">Bên trong vật dẫn (E = 0)</text>
+ <text x="290" y="68" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#9b2c2c">+  +  +  +  +  +  +  +  (σ)</text>
+ <rect x="260" y="34" width="60" height="68" fill="#ebf8ff" fill-opacity="0.55" stroke="#2b6cb0" stroke-width="2" stroke-dasharray="5,3"/>
+ <line x1="290" y1="34" x2="290" y2="8" stroke="#dd6b20" stroke-width="2.2" marker-end="url(#m-orange)"/>
+ <text x="304" y="20" font-size="11.5" font-weight="bold" fill="#c05621">E_mặt</text>
+ <text x="332" y="54" font-size="11" fill="#1e3a8a">Đáy ngoài (A)</text>
+ </svg>
+ <figcaption><strong>Hình 17.5:</strong> Mặt trụ Gauss nhỏ (pillbox) xuyên qua bề mặt vật dẫn cân bằng tĩnh điện. <em>Đang thấy gì:</em> đáy trong nằm trong khối vật dẫn nơi $E = 0$, chỉ đáy ngoài có thông lượng $E_{\text{mặt}} A$. <em>Hãy thử:</em> đối chiếu với tấm phẳng mỏng vô hạn (Hình 17.4). <em>Rút ra điều gì:</em> do chỉ còn một đáy có thông lượng, $E_{\text{mặt}} = |\sigma|/\varepsilon_0$.</figcaption>
+ </figure>
+
+ <div class="callout callout-proof">
+ <span class="callout-title">Chứng minh: Điện trường ngay sát bề mặt vật dẫn</span>
+ Xét một hình trụ Gauss rất nhỏ (diện tích đáy $A$) xuyên qua bề mặt vật dẫn: đáy trong nằm bên trong vật dẫn ($\vec{E}_{\text{trong}} = \vec{0} \implies \Phi_{\text{trong}} = 0$), mặt xung quanh song song $\vec{E}_{\text{mặt}}$ ($\Phi_{\text{xq}} = 0$). Chỉ đáy ngoài đóng góp:
+ $$E_{\text{mặt}} A = \frac{q_{\text{in}}}{\varepsilon_0} = \frac{\sigma A}{\varepsilon_0} \implies E_{\text{mặt}} = \frac{|\sigma|}{\varepsilon_0}$$
+ </div>
+
+ <h3>4.1. Nguyên lý hoạt động của một số ứng dụng</h3>
+ <div class="callout callout-deep">
+ <span class="callout-title">(1) Lồng chắn Faraday &amp; bảo vệ thiết bị điện tử</span>
+ Vỏ kim loại khép kín triệt tiêu điện trường tĩnh bên trong khoang, bảo vệ mạch đo nhạy cảm và cabin thiết bị.
+ </div>
+ <div class="callout callout-deep">
+ <span class="callout-title">(2) Cảm biến điện dung &amp; đo mật độ điện mặt</span>
+ Liên hệ $\Phi_E = q_{\text{in}}/\varepsilon_0$ và $E_{\text{mặt}} = |\sigma|/\varepsilon_0$ là nền tảng cho các đầu dò tĩnh điện không tiếp xúc.
+ </div>
+ </section>
+
+</div>
+
+<footer>
+ Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Phần III, Chương 17 • Tài liệu học tập &amp; tra cứu chuẩn hóa
+</footer>
+
+<script>
+(function () {
+ const c = document.getElementById('fluxCanvas');
+ if (!c) return;
+ const ctx = c.getContext('2d');
+ const s = document.getElementById('angS'), o = document.getElementById('angO');
+ const out = document.getElementById('fluxOut');
+ function draw() {
+ const deg = parseFloat(s.value);
+ o.textContent = deg + '°';
+ const rad = deg * Math.PI / 180;
+ ctx.clearRect(0, 0, c.width, c.height);
+ ctx.strokeStyle = '#93c5fd'; ctx.lineWidth = 1.6;
+ for (let y = 36; y <= 134; y += 24.5) {
+ ctx.beginPath(); ctx.moveTo(40, y); ctx.lineTo(620, y); ctx.stroke();
+ ctx.beginPath(); ctx.moveTo(610, y - 5); ctx.lineTo(620, y); ctx.lineTo(610, y + 5); ctx.stroke();
+ }
+ const cx = 330, cy = 85, half = 52;
+ const nx = Math.cos(rad), ny = Math.sin(rad);
+ const tx = -ny, ty = nx;
+ ctx.strokeStyle = '#1a365d'; ctx.lineWidth = 3.2;
+ ctx.beginPath(); ctx.moveTo(cx - tx * half, cy - ty * half); ctx.lineTo(cx + tx * half, cy + ty * half); ctx.stroke();
+ ctx.strokeStyle = '#dd6b20'; ctx.lineWidth = 2.4;
+ ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + nx * 56, cy + ny * 56); ctx.stroke();
+ ctx.fillStyle = '#dd6b20';
+ ctx.beginPath(); ctx.arc(cx + nx * 56, cy + ny * 56, 4, 0, Math.PI * 2); ctx.fill();
+ const cosv = Math.cos(rad);
+ const mode = Math.abs(cosv) < 0.05 ? 'Song song E (Φ = 0)' : (cosv > 0 ? 'Đi ra/cùng chiều pháp tuyến' : 'Ngược chiều pháp tuyến');
+ out.innerHTML = `cos(θ) = <b>${cosv.toFixed(2)}</b> &nbsp;|&nbsp; Trạng thái: <b>${mode}</b>`;
+ }
+ s.addEventListener('input', draw);
+ draw();
+})();
+</script>
+
+</body>
+</html>

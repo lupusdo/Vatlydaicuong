@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Chương 22: Nguồn gốc Từ trường &amp; Định luật Ampère | Giáo trình Vật lý Đại cương 36 Chương</title>
+ <script>
+ window.MathJax = {
+ tex: {
+ inlineMath: [['$', '$'], ['\\(', '\\)']],
+ displayMath: [['$$', '$$'], ['\\[', '\\]']],
+ processEscapes: true
+ },
+ options: {
+ skipHtmlClass: 'tex2jax_ignore',
+ processHtmlClass: 'tex2jax_process'
+ }
+ };
+ </script>
+ <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+ <style>
+ :root {
+ --primary: #1a365d;
+ --secondary: #2b6cb0;
+ --accent: #dd6b20;
+ --bg: #f8fafc;
+ --card-bg: #ffffff;
+ --text: #1e293b;
+ --muted: #475569;
+ --border: #cbd5e1;
+ --box-info: #ebf8ff;
+ --box-warn: #fffaf0;
+ --box-proof: #f0fdf4;
+ --box-deep: #faf5ff;
+ --box-example: #fffbeb;
+ --box-discover: #ecfeff;
+ }
+ * { box-sizing: border-box; }
+ body {
+ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+ line-height: 1.72;
+ color: var(--text);
+ background-color: var(--bg);
+ margin: 0;
+ padding: 0;
+ }
+ header {
+ background: linear-gradient(135deg, #1e3a8a, #2b6cb0);
+ color: #fff;
+ padding: 2.2rem 1.5rem;
+ border-bottom: 4px solid var(--accent);
+ }
+ .container {
+ max-width: 920px;
+ margin: 0 auto;
+ padding: 1.2rem 1.2rem 3rem;
+ }
+ header .container { padding: 0; }
+ .badge {
+ display: inline-block;
+ background: rgba(255,255,255,0.18);
+ padding: 0.25rem 0.75rem;
+ border-radius: 999px;
+ font-size: 0.85rem;
+ font-weight: 600;
+ letter-spacing: 0.03em;
+ margin-bottom: 0.6rem;
+ }
+ h1 {
+ margin: 0.2rem 0 0.6rem;
+ font-size: 1.92rem;
+ line-height: 1.3;
+ }
+ .subtitle {
+ margin: 0;
+ font-size: 1.02rem;
+ opacity: 0.92;
+ }
+ nav.toc {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 10px;
+ padding: 1.1rem 1.4rem;
+ margin: 1.4rem 0 2rem;
+ box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+ }
+ nav.toc h2 {
+ margin: 0 0 0.6rem;
+ font-size: 1.08rem;
+ color: var(--primary);
+ border: none;
+ padding: 0;
+ }
+ nav.toc ul {
+ margin: 0;
+ padding-left: 1.2rem;
+ columns: 2;
+ column-gap: 2rem;
+ }
+ nav.toc li { margin-bottom: 0.35rem; }
+ nav.toc a {
+ color: var(--secondary);
+ text-decoration: none;
+ font-weight: 500;
+ }
+ nav.toc a:hover { text-decoration: underline; }
+ section {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 12px;
+ padding: 1.6rem 1.8rem;
+ margin-bottom: 1.6rem;
+ box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+ }
+ h2 {
+ color: var(--primary);
+ font-size: 1.42rem;
+ margin-top: 0;
+ padding-bottom: 0.45rem;
+ border-bottom: 2px solid #e2e8f0;
+ }
+ h3 {
+ color: var(--secondary);
+ font-size: 1.16rem;
+ margin-top: 1.4rem;
+ margin-bottom: 0.5rem;
+ }
+ .formula-block {
+ background: #f1f5f9;
+ border-left: 4px solid var(--secondary);
+ padding: 0.85rem 1.1rem;
+ margin: 1rem 0;
+ border-radius: 0 8px 8px 0;
+ overflow-x: auto;
+ }
+ .callout {
+ padding: 1rem 1.2rem;
+ border-radius: 8px;
+ margin: 1.1rem 0;
+ border-left: 4px solid;
+ }
+ .callout-info { background: var(--box-info); border-color: #3182ce; }
+ .callout-warn { background: var(--box-warn); border-color: var(--accent); }
+ .callout-proof { background: var(--box-proof); border-color: #2f855a; }
+ .callout-deep { background: var(--box-deep); border-color: #805ad5; }
+ .callout-example { background: var(--box-example); border-color: #d69e0e; }
+ .callout-discover { background: var(--box-discover); border-color: #0891b2; }
+ .callout-title {
+ font-weight: 700;
+ margin-bottom: 0.35rem;
+ display: block;
+ color: var(--primary);
+ }
+ .callout-proof .callout-title { color: #22543d; }
+ .callout-deep .callout-title { color: #553c9a; }
+ .callout-example .callout-title { color: #744210; }
+ .callout-discover .callout-title { color: #0e7490; }
+ .callout ol, .callout ul { margin: 0.4rem 0; padding-left: 1.3rem; }
+ .callout li { margin-bottom: 0.35rem; }
+ .callout p { margin: 0.5rem 0; }
+ .callout .formula-block { background: rgba(255,255,255,0.75); }
+ figure {
+ margin: 1.4rem 0;
+ padding: 1rem;
+ background: #f8fafc;
+ border: 1px solid var(--border);
+ border-radius: 10px;
+ text-align: center;
+ }
+ figure.widget {
+ background: #f0f9ff;
+ border-color: #7dd3fc;
+ }
+ figcaption {
+ margin-top: 0.7rem;
+ font-size: 0.92rem;
+ color: var(--muted);
+ text-align: left;
+ }
+ .controls {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 0.6rem 1.3rem;
+ justify-content: center;
+ align-items: center;
+ margin: 0.8rem 0 0.4rem;
+ font-size: 0.92rem;
+ }
+ .controls label {
+ display: flex;
+ align-items: center;
+ gap: 0.4rem;
+ font-weight: 600;
+ color: var(--primary);
+ }
+ .controls input[type=range] { width: 150px; accent-color: #2b6cb0; }
+ .readout {
+ background: #fff;
+ border: 1px solid #bae6fd;
+ border-radius: 8px;
+ padding: 0.55rem 0.85rem;
+ margin: 0.45rem auto 0;
+ font-size: 0.93rem;
+ text-align: left;
+ line-height: 1.6;
+ }
+ canvas, svg {
+ max-width: 100%;
+ height: auto;
+ display: block;
+ margin: 0 auto;
+ }
+ svg text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+ footer {
+ text-align: center;
+ color: var(--muted);
+ font-size: 0.9rem;
+ padding: 1.5rem 1rem;
+ border-top: 1px solid var(--border);
+ margin-top: 2rem;
+ }
+ @media print {
+ body { background: #fff; }
+ section, figure, .callout { break-inside: avoid; box-shadow: none; }
+ .controls { display: none; }
+ }
+ @media (max-width: 680px) {
+ nav.toc ul { columns: 1; }
+ section { padding: 1.2rem 1.1rem; }
+ h1 { font-size: 1.55rem; }
+ }
+ </style>
+</head>
+<body class="tex2jax_process">
+
+<header>
+ <div class="container">
+ <span class="badge">PHẦN III: ĐIỆN HỌC &amp; TỪ HỌC • CHƯƠNG 22</span>
+ <h1>Chương 22: Nguồn gốc Từ trường &amp; Định luật Ampère</h1>
+ <p class="subtitle">Định luật Biot–Savart cho phần tử dòng điện, dây dẫn thẳng dài vô hạn, vòng dây tròn và ống dây (solenoid); lực tương tác giữa hai dòng điện song song; định luật Ampère cho tích phân đường của cảm ứng từ; từ thông ($\Phi_B$) và định luật Gauss cho từ trường.</p>
+ </div>
+</header>
+
+<div class="container">
+
+ <nav class="toc">
+ <h2>Mục lục nội dung Chương 22</h2>
+ <ul>
+ <li><a href="#sec1">1. Định luật Biot–Savart &amp; Các Cấu hình Dòng điện Tiêu biểu</a></li>
+ <li><a href="#sec2">2. Lực Tương tác Giữa Hai Dòng Điện Song Song</a></li>
+ <li><a href="#sec3">3. Định luật Ampère &amp; Từ trường Trong Ống Dây</a></li>
+ <li><a href="#sec4">4. Từ thông ($\Phi_B$) &amp; Định luật Gauss cho Từ trường</a></li>
+ </ul>
+ </nav>
+
+ <!-- MỤC 1 -->
+ <section id="sec1">
+ <h2>1. Định luật Biot–Savart &amp; Các Cấu hình Dòng điện Tiêu biểu</h2>
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: vì sao đường sức từ của dây dẫn thẳng lại quấn quanh dây thay vì tỏa tròn?</span>
+ <p>Tích có hướng $d\vec{\ell} \times \hat{r}$ trong định luật Biot–Savart làm $d\vec{B}$ luôn vuông góc với cả dòng điện lẫn phương nối tới điểm xét, tạo nên các vòng từ khép kín quanh dây dẫn.</p>
+ </div>
+ <p>Tương tự định luật Coulomb đối với điện trường của điện tích tĩnh, <strong>định luật Biot–Savart</strong> xác định cảm ứng từ vi phân $d\vec{B}$ tại điểm $P$ cách phần tử dòng điện $I\,d\vec{\ell}$ một vectơ vị trí $\vec{r}$ trong chân không (hoặc môi trường có độ từ thẩm tương đối $\kappa_m \approx 1$):</p>
+
+ <div class="formula-block">
+ $$d\vec{B} = \frac{\mu_0}{4\pi} \frac{I\,d\vec{\ell} \times \hat{r}}{r^2}$$
+ </div>
+ <p>với $\mu_0 = 4\pi \times 10^{-7}\text{ T}\cdot\text{m/A}$ là <strong>độ từ thẩm chân không (permeability of free space)</strong>. Tích phân $d\vec{B}$ trên toàn bộ dây dẫn cho ta cảm ứng từ của các cấu hình cơ bản:</p>
+ <ul>
+ <li><strong>Dây dẫn thẳng dài vô hạn</strong> mang dòng điện $I$, cách điểm xét khoảng vuông góc $a$:
+ $$B = \frac{\mu_0 I}{2\pi a}$$</li>
+ <li><strong>Tâm vòng dây tròn</strong> bán kính $R$ mang dòng điện $I$:
+ $$B_{\text{tâm}} = \frac{\mu_0 I}{2R}$$</li>
+ <li><strong>Trên trục vòng dây tròn</strong> cách tâm khoảng $x$ (vuông góc mặt phẳng vòng dây):
+ $$B(x) = \frac{\mu_0 I R^2}{2(R^2 + x^2)^{3/2}}$$</li>
+ </ul>
+
+ <figure>
+ <svg viewBox="0 0 600 175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Phổ đường sức từ đồng tâm quanh dây dẫn thẳng dài mang dòng điện">
+ <line x1="165" y1="22" x2="165" y2="156" stroke="#c05621" stroke-width="4.5"/>
+ <polygon points="165,22 158,36 172,36" fill="#c05621"/>
+ <text x="178" y="34" font-size="13" font-weight="bold" fill="#c05621">I</text>
+
+ <ellipse cx="165" cy="92" rx="46" ry="15" fill="none" stroke="#2b6cb0" stroke-width="2"/>
+ <ellipse cx="165" cy="92" rx="84" ry="27" fill="none" stroke="#0891b2" stroke-width="1.8" stroke-dasharray="6,4"/>
+ <polygon points="211,92 203,87 203,97" fill="#2b6cb0"/>
+ <polygon points="249,92 241,87 241,97" fill="#0891b2"/>
+
+ <rect x="310" y="34" width="250" height="110" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+ <text x="326" y="60" font-size="12.5" font-weight="bold" fill="#1a365d">Định luật Biot–Savart:</text>
+ <text x="326" y="85" font-size="12" fill="#1e293b">• Đường sức từ khép kín quanh dây</text>
+ <text x="326" y="108" font-size="12" fill="#1e293b">• B = μ₀ I / (2π a) giảm theo 1/a</text>
+ <text x="326" y="130" font-size="12" fill="#22543d">• Chiều theo quy tắc nắm tay phải</text>
+ </svg>
+ <figcaption><strong>Hình 22.1:</strong> Đường sức từ đồng tâm quanh dây dẫn thẳng dài mang dòng điện $I$. <em>Đang thấy gì:</em> mật độ đường sức thưa dần khi ra xa trục dây. <em>Hãy thử:</em> đảo chiều dòng $I$. <em>Rút ra điều gì:</em> chiều quay của $\vec{B}$ đảo ngược theo quy tắc nắm tay phải.</figcaption>
+ </figure>
+
+ <div class="callout callout-proof">
+ <span class="callout-title">Chứng minh: Cảm ứng từ của dây thẳng dài vô hạn và trên trục vòng dây tròn</span>
+ <ol>
+ <li><strong>Dây thẳng dài vô hạn:</strong> Với điểm cách dây khoảng $a$, $r = a/\sin\theta$ và $\ell = a\cot\theta \implies d\ell = -a\,d\theta/\sin^2\theta$. Tích phân $\int_0^\pi \frac{\mu_0 I}{4\pi a}\sin\theta\,d\theta = \frac{\mu_0 I}{2\pi a}$.</li>
+ <li><strong>Trên trục vòng dây tròn:</strong> Mọi thành phần vuông góc trục triệt tiêu do đối xứng; thành phần dọc trục là $dB_x = dB\cos\alpha$ với $\cos\alpha = R/\sqrt{R^2+x^2}$ và $r^2 = R^2+x^2$. Tích phân trên chu vi $2\pi R$ cho $B(x) = \frac{\mu_0 I R^2}{2(R^2+x^2)^{3/2}}$.</li>
+ </ol>
+ </div>
+
+ <div class="callout callout-example">
+ <span class="callout-title">Ví dụ minh họa: từ trường gần dây dẫn cao áp</span>
+ <p><strong>Giả thiết:</strong> Dây thẳng dài mang dòng $I = 100\text{ A}$, điểm xét cách dây $a = 0.50\text{ m}$ trong không khí. Độ lớn cảm ứng từ là $B = \frac{(4\pi\times 10^{-7})(100)}{2\pi(0.50)} = 4.0\times 10^{-5}\text{ T} = 40\ \mu\text{T}$ (nhỏ hơn từ trường Trái Đất khoảng $50\ \mu\text{T}$).</p>
+ </div>
+ </section>
+
+ <!-- MỤC 2 -->
+ <section id="sec2">
+ <h2>2. Lực Tương tác Giữa Hai Dòng Điện Song Song</h2>
+ <p>Hai dây dẫn thẳng dài song song cách nhau khoảng $d$, mang dòng điện $I_1$ và $I_2$, tương tác với nhau thông qua từ trường do dây này sinh ra tại vị trí dây kia. Lực từ trên mỗi đơn vị chiều dài $\ell$ của mỗi dây có độ lớn:</p>
+
+ <div class="formula-block">
+ $$\frac{F_B}{\ell} = \frac{\mu_0 I_1 I_2}{2\pi d}$$
+ </div>
+ <p>Hai dòng điện <strong>cùng chiều hút nhau</strong>, còn hai dòng điện <strong>ngược chiều đẩy nhau</strong>. Biểu thức này là nền tảng định nghĩa đơn vị ampe ($\text{A}$) trong hệ $\text{SI}$.</p>
+
+ <figure>
+ <svg viewBox="0 0 600 155" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lực hút giữa hai dòng điện song song cùng chiều">
+ <line x1="150" y1="24" x2="150" y2="138" stroke="#2b6cb0" stroke-width="4"/>
+ <polygon points="150,24 143,38 157,38" fill="#2b6cb0"/>
+ <text x="164" y="38" font-size="12.5" font-weight="bold" fill="#1e3a8a">I₁</text>
+
+ <line x1="330" y1="24" x2="330" y2="138" stroke="#2b6cb0" stroke-width="4"/>
+ <polygon points="330,24 323,38 337,38" fill="#2b6cb0"/>
+ <text x="344" y="38" font-size="12.5" font-weight="bold" fill="#1e3a8a">I₂</text>
+
+ <line x1="150" y1="84" x2="215" y2="84" stroke="#dd6b20" stroke-width="2.6"/>
+ <polygon points="215,84 203,78 203,90" fill="#dd6b20"/>
+ <text x="172" y="72" font-size="12" font-weight="bold" fill="#c05621">F⃗₁₂</text>
+
+ <line x1="330" y1="84" x2="265" y2="84" stroke="#dd6b20" stroke-width="2.6"/>
+ <polygon points="265,84 277,78 277,90" fill="#dd6b20"/>
+ <text x="292" y="72" font-size="12" font-weight="bold" fill="#c05621">F⃗₂₁</text>
+
+ <line x1="150" y1="126" x2="330" y2="126" stroke="#475569" stroke-width="1.5" stroke-dasharray="4,3"/>
+ <text x="240" y="143" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#334155">Khoảng cách d</text>
+ </svg>
+ <figcaption><strong>Hình 22.2:</strong> Hai dòng điện thẳng song song cùng chiều hút nhau với lực trên mỗi đơn vị dài $F_B/\ell = \mu_0 I_1 I_2/(2\pi d)$. <em>Đang thấy gì:</em> $\vec{F}_{12}$ và $\vec{F}_{21}$ hướng vào nhau. <em>Hãy thử:</em> đảo chiều $I_2$. <em>Rút ra điều gì:</em> hai dòng ngược chiều đẩy nhau.</figcaption>
+ </figure>
+
+ <div class="callout callout-proof">
+ <span class="callout-title">Chứng minh: Lực tương tác trên một đơn vị chiều dài</span>
+ Dây 1 tạo cảm ứng từ $B_1 = \frac{\mu_0 I_1}{2\pi d}$ tại dây 2. Áp dụng lực Laplace lên đoạn dây 2 dài $\ell$ vuông góc $\vec{B}_1$: $F_B = I_2 \ell B_1 = \frac{\mu_0 I_1 I_2 \ell}{2\pi d} \implies \frac{F_B}{\ell} = \frac{\mu_0 I_1 I_2}{2\pi d}$.
+ </div>
+ </section>
+
+ <!-- MỤC 3 -->
+ <section id="sec3">
+ <h2>3. Định luật Ampère &amp; Từ trường Trong Ống Dây</h2>
+ <p><strong>Định luật Ampère</strong> phát biểu rằng tích phân đường (lưu số) của cảm ứng từ $\vec{B}$ dọc theo một đường cong kín bất kỳ (vòng Ampère) tỉ lệ với tổng cường độ dòng điện xuyên qua diện tích căng trên đường cong kín đó:</p>
+
+ <div class="formula-block">
+ $$\oint \vec{B} \cdot d\vec{\ell} = \mu_0 I_{\text{kín}}$$
+ </div>
+
+ <figure>
+ <svg viewBox="0 0 600 175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Đường sức từ bên trong ống dây dài lý tưởng mang dòng điện và vòng Ampère hình chữ nhật">
+ <rect x="95" y="45" width="330" height="85" fill="#ebf8ff" stroke="#2b6cb0" stroke-width="2" rx="4"/>
+ <line x1="125" y1="45" x2="125" y2="130" stroke="#c05621" stroke-width="2.5"/>
+ <line x1="165" y1="45" x2="165" y2="130" stroke="#c05621" stroke-width="2.5"/>
+ <line x1="205" y1="45" x2="205" y2="130" stroke="#c05621" stroke-width="2.5"/>
+ <line x1="245" y1="45" x2="245" y2="130" stroke="#c05621" stroke-width="2.5"/>
+ <line x1="285" y1="45" x2="285" y2="130" stroke="#c05621" stroke-width="2.5"/>
+ <line x1="325" y1="45" x2="325" y2="130" stroke="#c05621" stroke-width="2.5"/>
+ <line x1="365" y1="45" x2="365" y2="130" stroke="#c05621" stroke-width="2.5"/>
+ <line x1="400" y1="45" x2="400" y2="130" stroke="#c05621" stroke-width="2.5"/>
+
+ <line x1="110" y1="87" x2="415" y2="87" stroke="#1a365d" stroke-width="2.4"/>
+ <polygon points="415,87 405,82 405,92" fill="#1a365d"/>
+ <text x="260" y="75" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a365d">B = μ₀ n I (n = N / ℓ)</text>
+
+ <rect x="210" y="87" width="90" height="65" fill="none" stroke="#2f855a" stroke-width="2" stroke-dasharray="5,3"/>
+ <text x="442" y="92" font-size="11.5" font-weight="bold" fill="#2f855a">Vòng Ampère</text>
+ <text x="442" y="110" font-size="11" fill="#334155">∮ B⃗·dℓ⃗ = μ₀ (n L) I</text>
+ </svg>
+ <figcaption><strong>Hình 22.3:</strong> Bên trong một ống dây dài lý tưởng có mật độ vòng dây $n = N/\ell$ và dòng điện $I$, từ trường gần như đều dọc theo trục với độ lớn $B = \mu_0 n I$. <em>Đang thấy gì:</em> cạnh nằm trong ống dây góp phần vào tích phân $\oint \vec{B}\cdot d\vec{\ell}$. <em>Hãy thử:</em> tăng mật độ vòng dây $n$ gấp đôi. <em>Rút ra điều gì:</em> $B$ bên trong ống dây tăng gấp đôi.</figcaption>
+ </figure>
+
+ <p>Áp dụng định luật Ampère cho <strong>ống dây thẳng dài (solenoid)</strong> có $N$ vòng dây trên chiều dài $\ell$ (mật độ vòng dây $n = N/\ell$) mang dòng điện $I$, cảm ứng từ đều bên trong ống dây là $B = \mu_0 n I$. Với <strong>hình xuyến (toroid)</strong> có tổng $N$ vòng và bán kính trung bình $r$, cảm ứng từ bên trong lõi xuyến là $B = \frac{\mu_0 N I}{2\pi r}$.</p>
+
+ <figure class="widget" id="w22-sol">
+ <div class="controls">
+ <label>Mật độ vòng $n$ (vòng/m) = <output id="nO">1000</output> <input type="range" id="nS" min="200" max="2500" step="100" value="1000"></label>
+ <label>Dòng điện $I$ (A) = <output id="iO">2.0</output> <input type="range" id="iS" min="0.5" max="5.0" step="0.5" value="2.0"></label>
+ </div>
+ <canvas id="solCanvas" width="660" height="150" aria-label="Mô phỏng tương tác cảm ứng từ bên trong ống dây dài"></canvas>
+ <div class="readout" id="solOut"></div>
+ <figcaption><strong>Hình 22.4 (tương tác):</strong> Cảm ứng từ $B = \mu_0 n I$ bên trong ống dây dài lý tưởng. <em>Đang thấy gì:</em> tăng $n$ hoặc $I$ làm $B$ tăng tuyến tính. <em>Hãy thử:</em> đặt $n = 2000\text{ vòng/m}$, $I = 3.0\text{ A}$. <em>Rút ra điều gì:</em> ống dây tạo ra vùng từ trường đều dễ kiểm soát.</figcaption>
+ </figure>
+ </section>
+
+ <!-- MỤC 4 -->
+ <section id="sec4">
+ <h2>4. Từ thông ($\Phi_B$) &amp; Định luật Gauss cho Từ trường</h2>
+ <p><strong>Từ thông (magnetic flux — $\Phi_B$, đơn vị $\text{SI}$ là weber — $\text{Wb} = \text{T}\cdot\text{m}^2$)</strong> gửi qua một mặt diện tích được định nghĩa tương tự điện thông, nhưng dùng vectơ cảm ứng từ $\vec{B}$:</p>
+
+ <div class="formula-block">
+ $$\Phi_B = \int \vec{B} \cdot d\vec{A}, \qquad \Phi_B = B A \cos\theta \quad (\text{từ trường đều qua mặt phẳng } A)$$
+ </div>
+ <p>Khác với điện tích tự do tạo ra điện trường phân kỳ hoặc hội tụ, trong tự nhiên chưa từng quan sát được <strong>đơn cực từ (magnetic monopole)</strong> độc lập; mọi đường sức từ đều khép kín. Do đó, từ thông gửi qua <strong>mặt kín bất kỳ</strong> luôn bằng không — đây là nội dung <strong>định luật Gauss cho từ trường</strong> (một trong bốn phương trình Maxwell cơ bản):</p>
+
+ <div class="formula-block">
+ $$\oint \vec{B} \cdot d\vec{A} = 0$$
+ </div>
+
+ <figure>
+ <svg viewBox="0 0 600 155" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mặt kín Gauss cho từ trường với từ thông vào bằng từ thông ra">
+ <ellipse cx="185" cy="78" rx="95" ry="50" fill="#f0fdf4" stroke="#2f855a" stroke-width="2.2"/>
+ <line x1="45" y1="58" x2="325" y2="58" stroke="#2b6cb0" stroke-width="1.8" stroke-dasharray="5,4"/>
+ <polygon points="325,58 314,53 314,63" fill="#2b6cb0"/>
+ <line x1="45" y1="98" x2="325" y2="98" stroke="#2b6cb0" stroke-width="1.8" stroke-dasharray="5,4"/>
+ <polygon points="325,98 314,93 314,103" fill="#2b6cb0"/>
+ <text x="185" y="143" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#22543d">Mặt kín S: Φ_vào + Φ_ra = 0</text>
+
+ <rect x="360" y="36" width="205" height="86" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+ <text x="376" y="64" font-size="12" font-weight="bold" fill="#1a365d">∮ B⃗ · dA⃗ = 0</text>
+ <text x="376" y="88" font-size="11.5" fill="#1e293b">• Không có đơn cực từ</text>
+ <text x="376" y="108" font-size="11.5" fill="#1e293b">• Đường sức luôn khép kín</text>
+ </svg>
+ <figcaption><strong>Hình 22.5:</strong> Định luật Gauss cho từ trường qua mặt kín $S$. <em>Đang thấy gì:</em> số đường sức đi vào đúng bằng số đường sức đi ra. <em>Hãy thử:</em> thay đổi kích thước mặt kín $S$. <em>Rút ra điều gì:</em> từ thông toàn phần qua mọi mặt kín luôn bằng $0$.</figcaption>
+ </figure>
+
+ <div class="callout callout-proof">
+ <span class="callout-title">Chứng minh: Hệ quả của đường sức từ khép kín</span>
+ Vì không có nguồn đơn cực từ $\rho_m = 0$, mọi đường sức từ đi vào mặt kín $S$ đều phải đi ra khỏi $S$, do đó $\oint_S \vec{B}\cdot d\vec{A} = 0$.
+ </div>
+
+ <h3>4.1. Nguyên lý hoạt động của một số ứng dụng</h3>
+ <div class="callout callout-deep">
+ <span class="callout-title">(1) Nam châm điện &amp; cuộn Helmholtz</span>
+ Sử dụng ống dây/cặp vòng dây đồng trục để tạo từ trường đều phục vụ hiệu chuẩn cảm biến và thí nghiệm vật lý.
+ </div>
+ <div class="callout callout-deep">
+ <span class="callout-title">(2) Cáp đồng trục &amp; khử nhiễu từ</span>
+ Dòng điện ngược chiều trong lõi và vỏ cáp làm triệt tiêu từ trường ngoài theo định luật Ampère.
+ </div>
+ </section>
+
+</div>
+
+<footer>
+ Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Phần III, Chương 22 • Tài liệu học tập &amp; tra cứu chuẩn hóa
+</footer>
+
+<script>
+(function () {
+ const c = document.getElementById('solCanvas');
+ if (!c) return;
+ const ctx = c.getContext('2d');
+ const sn = document.getElementById('nS'), si = document.getElementById('iS');
+ const on = document.getElementById('nO'), oi = document.getElementById('iO');
+ const out = document.getElementById('solOut');
+ const mu0 = 4 * Math.PI * 1e-7;
+ function draw() {
+ const n = parseFloat(sn.value), I = parseFloat(si.value);
+ on.textContent = n.toFixed(0); oi.textContent = I.toFixed(1);
+ const B = mu0 * n * I;
+ const BmT = B * 1e3;
+ ctx.clearRect(0, 0, c.width, c.height);
+ ctx.fillStyle = '#eff6ff';
+ ctx.fillRect(50, 34, 340, 82);
+ ctx.strokeStyle = '#2b6cb0'; ctx.lineWidth = 2;
+ ctx.strokeRect(50, 34, 340, 82);
+ const barW = Math.min(200, Math.max(12, BmT * 12));
+ ctx.fillStyle = '#dd6b20';
+ ctx.fillRect(425, 62, barW, 24);
+ ctx.fillStyle = '#1a365d'; ctx.font = 'bold 12.5px sans-serif';
+ ctx.fillText(`B = ${BmT.toFixed(2)} mT`, 425, 48);
+ ctx.fillText('Ống dây dài (n, I)', 160, 80);
+ out.innerHTML = `n = <b>${n.toFixed(0)} vòng/m</b> &nbsp;|&nbsp; I = <b>${I.toFixed(1)} A</b> &nbsp;|&nbsp; B = <b>${BmT.toFixed(2)} mT</b> (${(B*1e6).toFixed(0)} μT)`;
+ }
+ sn.addEventListener('input', draw); si.addEventListener('input', draw);
+ draw();
+})();
+</script>
+
+</body>
+</html>

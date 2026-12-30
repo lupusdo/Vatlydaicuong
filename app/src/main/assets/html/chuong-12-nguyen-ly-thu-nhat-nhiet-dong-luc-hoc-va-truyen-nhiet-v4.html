@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Chương 12: Nguyên lý Thứ nhất Nhiệt động lực học &amp; Truyền nhiệt | Giáo trình Vật lý Đại cương 36 Chương</title>
+ <script>
+ window.MathJax = {
+ tex: {
+ inlineMath: [['$', '$'], ['\\(', '\\)']],
+ displayMath: [['$$', '$$'], ['\\[', '\\]']],
+ processEscapes: true
+ },
+ options: {
+ skipHtmlClass: 'tex2jax_ignore',
+ processHtmlClass: 'tex2jax_process'
+ }
+ };
+ </script>
+ <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+ <style>
+ :root {
+ --primary: #1a365d;
+ --secondary: #2b6cb0;
+ --accent: #dd6b20;
+ --bg: #f8fafc;
+ --card-bg: #ffffff;
+ --text: #1e293b;
+ --muted: #475569;
+ --border: #cbd5e1;
+ --box-info: #ebf8ff;
+ --box-warn: #fffaf0;
+ --box-proof: #f0fdf4;
+ --box-deep: #faf5ff;
+ --box-example: #fffbeb;
+ --box-discover: #ecfeff;
+ }
+ * { box-sizing: border-box; }
+ body {
+ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+ line-height: 1.72;
+ color: var(--text);
+ background-color: var(--bg);
+ margin: 0;
+ padding: 0;
+ }
+ header {
+ background: linear-gradient(135deg, #1e3a8a, #2b6cb0);
+ color: #fff;
+ padding: 2.2rem 1.5rem;
+ border-bottom: 4px solid var(--accent);
+ }
+ .container {
+ max-width: 920px;
+ margin: 0 auto;
+ padding: 1.2rem 1.2rem 3rem;
+ }
+ header .container { padding: 0; }
+ .badge {
+ display: inline-block;
+ background: rgba(255,255,255,0.18);
+ padding: 0.25rem 0.75rem;
+ border-radius: 999px;
+ font-size: 0.85rem;
+ font-weight: 600;
+ letter-spacing: 0.03em;
+ margin-bottom: 0.6rem;
+ }
+ h1 {
+ margin: 0.2rem 0 0.6rem;
+ font-size: 1.92rem;
+ line-height: 1.3;
+ }
+ .subtitle {
+ margin: 0;
+ font-size: 1.02rem;
+ opacity: 0.92;
+ }
+ nav.toc {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 10px;
+ padding: 1.1rem 1.4rem;
+ margin: 1.4rem 0 2rem;
+ box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+ }
+ nav.toc h2 {
+ margin: 0 0 0.6rem;
+ font-size: 1.08rem;
+ color: var(--primary);
+ border: none;
+ padding: 0;
+ }
+ nav.toc ul {
+ margin: 0;
+ padding-left: 1.2rem;
+ columns: 2;
+ column-gap: 2rem;
+ }
+ nav.toc li { margin-bottom: 0.35rem; }
+ nav.toc a {
+ color: var(--secondary);
+ text-decoration: none;
+ font-weight: 500;
+ }
+ nav.toc a:hover { text-decoration: underline; }
+ section {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 12px;
+ padding: 1.6rem 1.8rem;
+ margin-bottom: 1.6rem;
+ box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+ }
+ h2 {
+ color: var(--primary);
+ font-size: 1.42rem;
+ margin-top: 0;
+ padding-bottom: 0.45rem;
+ border-bottom: 2px solid #e2e8f0;
+ }
+ h3 {
+ color: var(--secondary);
+ font-size: 1.16rem;
+ margin-top: 1.4rem;
+ margin-bottom: 0.5rem;
+ }
+ .formula-block {
+ background: #f1f5f9;
+ border-left: 4px solid var(--secondary);
+ padding: 0.85rem 1.1rem;
+ margin: 1rem 0;
+ border-radius: 0 8px 8px 0;
+ overflow-x: auto;
+ }
+ .callout {
+ padding: 1rem 1.2rem;
+ border-radius: 8px;
+ margin: 1.1rem 0;
+ border-left: 4px solid;
+ }
+ .callout-info { background: var(--box-info); border-color: #3182ce; }
+ .callout-warn { background: var(--box-warn); border-color: var(--accent); }
+ .callout-proof { background: var(--box-proof); border-color: #2f855a; }
+ .callout-deep { background: var(--box-deep); border-color: #805ad5; }
+ .callout-example { background: var(--box-example); border-color: #d69e0e; }
+ .callout-discover { background: var(--box-discover); border-color: #0891b2; }
+ .callout-title {
+ font-weight: 700;
+ margin-bottom: 0.35rem;
+ display: block;
+ color: var(--primary);
+ }
+ .callout-deep .callout-title { color: #553c9a; }
+ .callout-example .callout-title { color: #744210; }
+ .callout-discover .callout-title { color: #0e7490; }
+ .callout ol, .callout ul { margin: 0.4rem 0; padding-left: 1.3rem; }
+ .callout li { margin-bottom: 0.3rem; }
+ .callout p { margin: 0.5rem 0; }
+ .callout .formula-block { background: rgba(255,255,255,0.75); }
+ table {
+ width: 100%;
+ border-collapse: collapse;
+ margin: 1.1rem 0;
+ font-size: 0.95rem;
+ }
+ th, td {
+ border: 1px solid var(--border);
+ padding: 0.65rem 0.8rem;
+ text-align: left;
+ vertical-align: top;
+ }
+ th {
+ background: #edf2f7;
+ color: var(--primary);
+ font-weight: 700;
+ }
+ tr:nth-child(even) td { background: #f8fafc; }
+ figure {
+ margin: 1.4rem 0;
+ padding: 1rem;
+ background: #f8fafc;
+ border: 1px solid var(--border);
+ border-radius: 10px;
+ text-align: center;
+ }
+ figure.widget {
+ background: #f0f9ff;
+ border-color: #7dd3fc;
+ }
+ figcaption {
+ margin-top: 0.7rem;
+ font-size: 0.92rem;
+ color: var(--muted);
+ text-align: left;
+ }
+ .controls {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 0.6rem 1.3rem;
+ justify-content: center;
+ align-items: center;
+ margin: 0.8rem 0 0.4rem;
+ font-size: 0.92rem;
+ }
+ .controls label {
+ display: flex;
+ align-items: center;
+ gap: 0.4rem;
+ font-weight: 600;
+ color: var(--primary);
+ }
+ .controls input[type=range] { width: 150px; accent-color: #2b6cb0; }
+ .controls select { padding: 0.22rem 0.4rem; border: 1px solid var(--border); border-radius: 6px; background: #fff; }
+ .btn {
+ padding: 0.35rem 0.9rem;
+ border: 1px solid #2b6cb0;
+ background: #2b6cb0;
+ color: #fff;
+ border-radius: 6px;
+ cursor: pointer;
+ font-size: 0.92rem;
+ }
+ .btn:hover { background: #1e4e8c; }
+ .readout {
+ background: #fff;
+ border: 1px solid #bae6fd;
+ border-radius: 8px;
+ padding: 0.55rem 0.85rem;
+ margin: 0.45rem auto 0;
+ font-size: 0.93rem;
+ text-align: left;
+ line-height: 1.6;
+ }
+ canvas, svg {
+ max-width: 100%;
+ height: auto;
+ display: block;
+ margin: 0 auto;
+ }
+ footer {
+ text-align: center;
+ color: var(--muted);
+ font-size: 0.9rem;
+ padding: 1.5rem 1rem;
+ border-top: 1px solid var(--border);
+ margin-top: 2rem;
+ }
+ @media print {
+ body { background: #fff; }
+ section, figure, .callout, table { break-inside: avoid; box-shadow: none; }
+ .controls { display: none; }
+ }
+ @media (max-width: 680px) {
+ nav.toc ul { columns: 1; }
+ section { padding: 1.2rem 1.1rem; }
+ h1 { font-size: 1.55rem; }
+ }
+ </style>
+</head>
+<body class="tex2jax_process">
+
+<header>
+ <div class="container">
+ <span class="badge">PHẦN II: DAO ĐỘNG, SÓNG &amp; NHIỆT HỌC • CHƯƠNG 12</span>
+ <h1>Chương 12: Nguyên lý Thứ nhất Nhiệt động lực học &amp; Truyền nhiệt</h1>
+ <p class="subtitle">Nhiệt lượng, nhiệt dung riêng và ẩn nhiệt chuyển pha, công giãn nở khí, nguyên lý thứ nhất nhiệt động lực học, các quá trình đẳng nhiệt – đẳng tích – đẳng áp – đoạn nhiệt, và ba cơ chế truyền nhiệt.</p>
+ </div>
+</header>
+
+<div class="container">
+
+ <nav class="toc">
+ <h2>Mục lục nội dung Chương 12</h2>
+ <ul>
+ <li><a href="#sec1">1. Nhiệt lượng, Nhiệt dung Riêng &amp; Ẩn nhiệt Chuyển pha</a></li>
+ <li><a href="#sec2">2. Công của Khí Giãn nở &amp; Sự Phụ thuộc Đường đi</a></li>
+ <li><a href="#sec3">3. Nguyên lý Thứ nhất Nhiệt động lực học</a></li>
+ <li><a href="#sec4">4. Các Quá trình Đặc biệt của Khí Lý tưởng</a></li>
+ <li><a href="#sec5">5. Nhiệt dung Mol Đẳng áp &amp; Hệ thức Mayer</a></li>
+ <li><a href="#sec6">6. Ba Cơ chế Truyền nhiệt: Dẫn nhiệt, Đối lưu &amp; Bức xạ</a></li>
+ </ul>
+ </nav>
+
+ <!-- MỤC 1 -->
+ <section id="sec1">
+ <h2>1. Nhiệt lượng, Nhiệt dung Riêng &amp; Ẩn nhiệt Chuyển pha</h2>
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: vì sao nồi nước đá vẫn giữ nguyên ở $0^\circ\text{C}$ dù bếp gas đang cháy hết công suất?</span>
+ <p>Năng lượng từ ngọn lửa không làm tăng nhiệt độ mà được dùng để phá vỡ trật tự mạng tinh thể băng thành nước lỏng. Ở cấp độ vi mô, <strong>nhiệt lượng (heat, $Q$)</strong> là năng lượng truyền qua ranh giới hệ do chênh lệch nhiệt độ — không phải "chất nhiệt" nằm sẵn trong vật.</p>
+ </div>
+ <p>Khi không xảy ra chuyển pha, nhiệt lượng làm thay đổi nhiệt độ $\Delta T$ của khối vật chất $m$ (đơn vị $\text{SI}$: $\text{J}$) liên hệ qua <strong>nhiệt dung riêng (specific heat capacity, $c$)</strong>:</p>
+ <div class="formula-block">
+ $$Q = m c \Delta T \quad (\text{hoặc } Q = n C \Delta T)$$
+ </div>
+ <p>Khi vật chuyển pha ở nhiệt độ không đổi (nóng chảy/đông đặc với ẩn nhiệt nóng chảy $L_f$, hoặc hóa hơi/ngưng tụ với ẩn nhiệt hóa hơi $L_v$ — đơn vị $\text{J/kg}$):</p>
+ <div class="formula-block">
+ $$Q = \pm m L$$
+ </div>
+
+ <figure>
+ <svg viewBox="0 0 660 195" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Đường cong gia nhiệt và chuyển pha của nước theo nhiệt lượng cung cấp">
+ <line x1="78" y1="162" x2="615" y2="162" stroke="#1e293b" stroke-width="2"/>
+ <line x1="78" y1="162" x2="78" y2="24" stroke="#1e293b" stroke-width="2"/>
+ <text x="530" y="182" font-size="12.5" font-weight="bold" fill="#1a365d">Nhiệt lượng Q</text>
+ <text x="16" y="34" font-size="12.5" font-weight="bold" fill="#1a365d">T (°C)</text>
+ <line x1="78" y1="126" x2="265" y2="126" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>
+ <line x1="78" y1="62" x2="545" y2="62" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>
+ <text x="42" y="130" font-size="11.5" font-weight="bold" fill="#1e3a8a">0°C</text>
+ <text x="32" y="66" font-size="11.5" font-weight="bold" fill="#9b2c2c">100°C</text>
+ <polyline points="92,150 140,126 265,126 378,62 545,62 595,34" fill="none" stroke="#dd6b20" stroke-width="3"/>
+ <text x="112" y="148" font-size="11" fill="#334155">Băng</text>
+ <text x="204" y="118" text-anchor="middle" font-size="11" font-weight="bold" fill="#2b6cb0">Nóng chảy (mL_f)</text>
+ <text x="322" y="102" font-size="11" fill="#334155">Nước lỏng</text>
+ <text x="462" y="54" text-anchor="middle" font-size="11" font-weight="bold" fill="#c53030">Hóa hơi (mL_v)</text>
+ <text x="562" y="32" font-size="11" fill="#334155">Hơi</text>
+ </svg>
+ <figcaption><strong>Hình 12.1:</strong> Đường cong gia nhiệt và chuyển pha của nước. <em>Đang thấy gì:</em> các đoạn dốc ứng với $Q = mc\Delta T$, còn hai đoạn nằm ngang ứng với chuyển pha ở $T = \text{const}$. <em>Hãy thử:</em> so sánh chiều dài đoạn hóa hơi với đoạn nóng chảy. <em>Rút ra điều gì:</em> ẩn nhiệt hóa hơi lớn hơn nhiều so với ẩn nhiệt nóng chảy.</figcaption>
+ </figure>
+
+ <div class="callout callout-deep">
+ <span class="callout-title">Phân tích sâu: nhiệt lượng kế &amp; cân bằng nhiệt</span>
+ Trong nhiệt lượng kế cách nhiệt lý tưởng, tổng nhiệt lượng trao đổi của các vật bên trong bằng $0$: $\sum Q_i = 0$. Ẩn nhiệt hóa hơi của nước ($\approx 2.26 \times 10^6\text{ J/kg}$ ở $100^\circ\text{C}$) lớn hơn nhiều so với ẩn nhiệt nóng chảy ($\approx 3.34 \times 10^5\text{ J/kg}$), giải thích vì sao bỏng hơi nước nguy hiểm hơn bỏng nước sôi cùng khối lượng.
+ </div>
+ </section>
+
+ <!-- MỤC 2 -->
+ <section id="sec2">
+ <h2>2. Công của Khí Giãn nở &amp; Sự Phụ thuộc Đường đi</h2>
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: nén khí từ $V_1$ sang $V_2$ bằng hai cách khác nhau có tốn cùng một công không?</span>
+ <p>Trong động cơ đốt trong, công cơ học sinh ra không chỉ phụ thuộc trạng thái đầu và cuối mà còn phụ thuộc đường đi $(P, V)$ mà khí trải qua.</p>
+ </div>
+ <p><strong>Chuỗi lập luận:</strong> Khi pít-tông dịch chuyển vi phân $d\vec{s}$ dưới lực $\vec{F} = P A_\perp \hat{n}$, công do khí thực hiện lên môi trường là $dW = P A_\perp ds = P\,dV$. Tích phân dọc theo quá trình chuẩn tĩnh từ $V_1$ đến $V_2$:</p>
+ <div class="formula-block">
+ $$W = \int_{V_1}^{V_2} P\,dV$$
+ </div>
+ <p>Về mặt hình học, $W$ chính là diện tích dưới đường cong $P(V)$ trên giản đồ $P\text{–}V$. Với khí giãn nở ($dV > 0$) thì $W > 0$; khi bị nén ($dV < 0$) thì $W < 0$. Khác với nội năng (hàm trạng thái), <strong>công $W$ và nhiệt $Q$ là hàm quá trình</strong>.</p>
+ </section>
+
+ <!-- MỤC 3 -->
+ <section id="sec3">
+ <h2>3. Nguyên lý Thứ nhất Nhiệt động lực học</h2>
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: bảo toàn năng lượng trông như thế nào khi một hệ vừa nhận nhiệt vừa đẩy pít-tông?</span>
+ <p>Nếu cấp nhiệt $Q$ vào hệ nhưng hệ lại thực hiện công $W$ ra ngoài, phần chênh lệch chính là độ biến thiên nội năng $\Delta U_{\text{int}}$.</p>
+ </div>
+ <div class="formula-block">
+ $$\Delta U_{\text{int}} = Q - W \quad \Longleftrightarrow \quad Q = \Delta U_{\text{int}} + W$$
+ </div>
+ <div class="callout callout-warn">
+ <span class="callout-title">Quy ước dấu chuẩn trong chương này</span>
+ <ul>
+ <li>$Q > 0$: hệ <strong>nhận</strong> nhiệt lượng; $Q < 0$: hệ <strong>tỏa</strong> nhiệt lượng.</li>
+ <li>$W > 0$: hệ <strong>thực hiện công</strong> lên môi trường; $W < 0$: môi trường <strong>thực hiện công</strong> lên hệ.</li>
+ <li>Trong một chu trình kín ($\Delta U_{\text{int}} = 0$), ta có $Q_{\text{chu trình}} = W_{\text{chu trình}}$.</li>
+ </ul>
+ </div>
+ </section>
+
+ <!-- MỤC 4 -->
+ <section id="sec4">
+ <h2>4. Các Quá trình Đặc biệt của Khí Lý tưởng</h2>
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: vì sao bơm xe đạp nóng lên nhanh khi nén mạnh và đột ngột?</span>
+ <p>Khi nén nhanh, nhiệt chưa kịp thoát ra môi trường (quá trình gần đoạn nhiệt), nên toàn bộ công nén làm tăng nội năng và nhiệt độ của khí.</p>
+ </div>
+
+ <figure class="widget" id="w12">
+ <div class="controls">
+ <label>Quá trình:
+ <select id="procSelect">
+ <option value="isobaric">Đẳng áp (P = const)</option>
+ <option value="isothermal" selected>Đẳng nhiệt (T = const)</option>
+ <option value="adiabatic">Đoạn nhiệt (PV^γ = const)</option>
+ </select>
+ </label>
+ <label>Tỉ số giãn nở $V_2/V_1$ = <output id="w12ro">2.0</output> <input type="range" id="w12r" min="0.5" max="3.0" step="0.1" value="2.0"></label>
+ </div>
+ <canvas id="pvCanvas" width="660" height="225" aria-label="Giản đồ P-V tương tác các quá trình của khí lý tưởng"></canvas>
+ <div class="readout" id="w12out"></div>
+ <figcaption><strong>Hình 12.2 (tương tác):</strong> Giản đồ $P\text{–}V$ (với khí đơn nguyên tử $\gamma = 5/3$). <em>Đang thấy gì:</em> vùng tô cam biểu diễn độ lớn công $|W|$ giữa $V_1$ và $V_2$. <em>Hãy thử:</em> so sánh đường đẳng nhiệt và đoạn nhiệt ở cùng $V_2/V_1 > 1$. <em>Rút ra điều gì:</em> đường đoạn nhiệt dốc hơn đẳng nhiệt nên khi giãn nở, khí đoạn nhiệt sinh ít công hơn và hạ nhiệt độ.</figcaption>
+ </figure>
+
+ <table>
+ <thead>
+ <tr>
+ <th>Quá trình</th>
+ <th>Đặc trưng / Phương trình</th>
+ <th>Công $W$</th>
+ <th>Độ biến thiên nội năng $\Delta U_{\text{int}}$</th>
+ <th>Nhiệt lượng $Q = \Delta U_{\text{int}} + W$</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td><strong>Đẳng tích</strong> ($V = \text{const}$)</td>
+ <td>$dV = 0$</td>
+ <td>$0$</td>
+ <td>$n C_V \Delta T$</td>
+ <td>$n C_V \Delta T$</td>
+ </tr>
+ <tr>
+ <td><strong>Đẳng áp</strong> ($P = \text{const}$)</td>
+ <td>$V/T = \text{const}$</td>
+ <td>$P\Delta V = n R \Delta T$</td>
+ <td>$n C_V \Delta T$</td>
+ <td>$n C_P \Delta T$</td>
+ </tr>
+ <tr>
+ <td><strong>Đẳng nhiệt</strong> ($T = \text{const}$)</td>
+ <td>$PV = \text{const}$</td>
+ <td>$n R T \ln(V_2/V_1)$</td>
+ <td>$0$</td>
+ <td>$n R T \ln(V_2/V_1)$</td>
+ </tr>
+ <tr>
+ <td><strong>Đoạn nhiệt</strong> ($Q = 0$)</td>
+ <td>$PV^\gamma = \text{const}$, &nbsp;$TV^{\gamma-1} = \text{const}$</td>
+ <td>$-\Delta U_{\text{int}} = \dfrac{P_1 V_1 - P_2 V_2}{\gamma - 1}$</td>
+ <td>$n C_V \Delta T$</td>
+ <td>$0$</td>
+ </tr>
+ </tbody>
+ </table>
+
+ <div class="callout callout-example">
+ <span class="callout-title">Ví dụ minh họa: giãn nở đẳng nhiệt vs. đoạn nhiệt của $1.0\text{ mol}$ khí đơn nguyên tử</span>
+ <p><strong>Giả thiết:</strong> $n = 1.0\text{ mol}$ khí lý tưởng đơn nguyên tử ($C_V = \frac{3}{2}R$, $\gamma = \frac{5}{3}$) giãn nở từ $V_1$ sang $V_2 = 2.0V_1$ bắt đầu từ $T_1 = 300\text{ K}$.</p>
+ <ol>
+ <li><strong>Đẳng nhiệt:</strong> $\Delta U_{\text{int}} = 0$; $W = Q = nRT_1\ln(2) \approx (1.0)(8.314)(300)(0.6931) \approx 1.73\times 10^3\text{ J}$.</li>
+ <li><strong>Đoạn nhiệt:</strong> $T_2 = T_1(V_1/V_2)^{\gamma - 1} = 300(0.5)^{2/3} \approx 189\text{ K}$; $\Delta U_{\text{int}} = nC_V(T_2 - T_1) \approx -1.38\times 10^3\text{ J}$, $W = -\Delta U_{\text{int}} \approx 1.38\times 10^3\text{ J}$, $Q = 0$.</li>
+ </ol>
+ <p><strong>Nhận xét:</strong> Khi giãn nở đoạn nhiệt, khí sinh ít công hơn và hạ nhiệt độ vì không nhận nhiệt từ ngoài.</p>
+ </div>
+ </section>
+
+ <!-- MỤC 5 -->
+ <section id="sec5">
+ <h2>5. Nhiệt dung Mol Đẳng áp &amp; Hệ thức Mayer</h2>
+ <p>Trong quá trình đẳng áp của $n$ mol khí lý tưởng, $Q = n C_P \Delta T = \Delta U_{\text{int}} + P\Delta V = n C_V \Delta T + n R \Delta T$. Chia cho $n\Delta T$ thu được <strong>hệ thức Mayer (Mayer's relation)</strong> và <strong>chỉ số đoạn nhiệt (adiabatic index, $\gamma$)</strong>:</p>
+ <div class="formula-block">
+ $$C_P - C_V = R, \qquad \gamma = \frac{C_P}{C_V}$$
+ </div>
+ <p>Với khí lý tưởng đơn nguyên tử ($C_V = \frac{3}{2}R$), ta có $C_P = \frac{5}{2}R$ và $\gamma = \frac{5}{3} \approx 1.67$; với khí lưỡng nguyên tử ở nhiệt độ phòng ($C_V = \frac{5}{2}R$), ta có $C_P = \frac{7}{2}R$ và $\gamma = \frac{7}{5} = 1.40$.</p>
+ </section>
+
+ <!-- MỤC 6 -->
+ <section id="sec6">
+ <h2>6. Ba Cơ chế Truyền nhiệt: Dẫn nhiệt, Đối lưu &amp; Bức xạ</h2>
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: vì sao bình giữ nhiệt chân không vẫn giữ được cà phê nóng hàng giờ?</span>
+ <p>Bình chân không triệt tiêu dẫn nhiệt và đối lưu qua lớp khí giữa hai thành, chỉ còn lại bức xạ nhiệt được phản xạ bớt nhờ lớp tráng bạc.</p>
+ </div>
+ <ul>
+ <li><strong>Dẫn nhiệt (conduction — định luật Fourier):</strong> Tốc độ truyền nhiệt qua thanh đồng nhất diện tích $A_\perp$, chiều dài $L$, độ chênh nhiệt độ $\Delta T$:
+ $$H = \frac{dQ}{dt} = k_{\text{th}} A_\perp \frac{\Delta T}{L}$$
+ với $k_{\text{th}}$ là hệ số dẫn nhiệt ($\text{W/(m}\cdot\text{K)}$).</li>
+ <li><strong>Đối lưu (convection):</strong> Truyền nhiệt kèm chuyển động vĩ mô của chất lưu (đối lưu tự nhiên do chênh khối lượng riêng hoặc đối lưu cưỡng bức nhờ quạt/bơm).</li>
+ <li><strong>Bức xạ nhiệt (thermal radiation — định luật Stefan – Boltzmann):</strong> Mọi vật có nhiệt độ tuyệt đối $T_K > 0$ phát sóng điện từ với công suất:
+ $$P_{\text{rad}} = \varepsilon \sigma A T_K^4$$
+ trong đó $\sigma \approx 5.670 \times 10^{-8}\text{ W/(m}^2\cdot\text{K}^4)$ là hằng số Stefan – Boltzmann và $\varepsilon \in [0, 1]$ là độ phát xạ (emissivity). Với môi trường xung quanh ở nhiệt độ $T_{\text{mt}}$, công suất truyền nhiệt ròng là $P_{\text{ròng}} = \varepsilon \sigma A(T_K^4 - T_{\text{mt}}^4)$.</li>
+ </ul>
+
+ <figure class="widget" id="w12-heat">
+ <div class="controls">
+ <label>Chênh lệch $\Delta T$ = <output id="hTo">40</output> K <input type="range" id="hT" min="10" max="100" step="5" value="40"></label>
+ <label>Bề dày $L/L_0$ = <output id="hLo">1.0</output> <input type="range" id="hL" min="0.5" max="2.5" step="0.1" value="1.0"></label>
+ <label>Nhiệt độ bức xạ $T_K$ = <output id="hKo">500</output> K <input type="range" id="hK" min="300" max="1000" step="50" value="500"></label>
+ </div>
+ <canvas id="heatCanvas" width="660" height="195" aria-label="So sánh tương tác tốc độ dẫn nhiệt Fourier và công suất bức xạ Stefan-Boltzmann"></canvas>
+ <div class="readout" id="hOut"></div>
+ <figcaption><strong>Hình 12.3 (tương tác):</strong> So sánh chuẩn hóa dẫn nhiệt Fourier ($H \propto \Delta T / L$) và bức xạ nhiệt Stefan–Boltzmann ($P_{\text{rad}} \propto T_K^4$). <em>Đang thấy gì:</em> cột xanh là $H/H_0$ (mốc $\Delta T=40\text{ K}, L=L_0$), cột cam là $P_{\text{rad}}/P_0$ (mốc $T_K=500\text{ K}$). <em>Hãy thử:</em> tăng $T_K$ gấp đôi từ $500\text{ K}$ lên $1000\text{ K}$ rồi so sánh với việc tăng $\Delta T$ gấp đôi. <em>Rút ra điều gì:</em> bức xạ tăng theo lũy thừa bậc $4$ của $T_K$, mạnh hơn rất nhanh ở nhiệt độ cao.</figcaption>
+ </figure>
+
+ <h3>6.1. Nguyên lý hoạt động của một số ứng dụng</h3>
+ <div class="callout callout-deep">
+ <span class="callout-title">(1) Tường đa lớp &amp; kính hộp cách nhiệt</span>
+ Ghép nhiều lớp vật liệu có $k_{\text{th}}$ nhỏ (hoặc lớp khí khô) tương đương mắc nối tiếp các điện trở nhiệt $R_{\text{th}} = L/(k_{\text{th}} A_\perp)$, giảm mạnh tổn thất nhiệt tòa nhà.
+ </div>
+ <div class="callout callout-deep">
+ <span class="callout-title">(2) Tản nhiệt vi mạch &amp; vệ tinh quỹ đạo</span>
+ Vi mạch dùng cánh tản nhiệt + đối lưu cưỡng bức; vệ tinh trong chân không dùng lớp phủ $\varepsilon$ tối ưu để cân bằng bức xạ Mặt Trời và bức xạ hồng ngoại ra vũ trụ.
+ </div>
+ </section>
+
+</div>
+
+<footer>
+ Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Phần II, Chương 12 • Tài liệu học tập &amp; tra cứu chuẩn hóa
+</footer>
+
+<script>
+(function () {
+ const canvas = document.getElementById('pvCanvas');
+ if (!canvas) return;
+ const ctx = canvas.getContext('2d');
+ const sel = document.getElementById('procSelect');
+ const sr = document.getElementById('w12r'), ro = document.getElementById('w12ro'), out = document.getElementById('w12out');
+
+ function draw() {
+ const proc = sel.value;
+ const ratio = parseFloat(sr.value);
+ ro.textContent = ratio.toFixed(1);
+ const gamma = 5 / 3, P1 = 1.0, V1 = 1.0, V2 = V1 * ratio;
+ const x0 = 62, y0 = 190, w = 565, h = 158, vMax = 3.5, pMax = 2.6;
+
+ function toX(v) { return x0 + (v / vMax) * w; }
+ function toY(p) { return y0 - (p / pMax) * h; }
+
+ function PofV(v) {
+ if (proc === 'isobaric') return P1;
+ if (proc === 'isothermal') return P1 * V1 / v;
+ return P1 * Math.pow(V1 / v, gamma);
+ }
+
+ ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+ const steps = 140;
+ const aV = Math.min(V1, V2), bV = Math.max(V1, V2);
+ ctx.beginPath();
+ ctx.moveTo(toX(aV), y0);
+ for (let i = 0; i <= steps; i++) {
+ const v = aV + (i / steps) * (bV - aV);
+ ctx.lineTo(toX(v), toY(PofV(v)));
+ }
+ ctx.lineTo(toX(bV), y0);
+ ctx.closePath();
+ ctx.fillStyle = 'rgba(221, 107, 32, 0.22)';
+ ctx.fill();
+
+ ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1.8;
+ ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x0 + w, y0); ctx.moveTo(x0, y0); ctx.lineTo(x0, 22); ctx.stroke();
+
+ ctx.save();
+ ctx.strokeStyle = '#94a3b8'; ctx.setLineDash([5, 4]); ctx.lineWidth = 1.5;
+ ctx.beginPath();
+ for (let i = 0; i <= 180; i++) {
+ const v = 0.4 + (i / 180) * (vMax - 0.4);
+ const px = toX(v), py = toY(P1 * V1 / v);
+ if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+ }
+ ctx.stroke(); ctx.restore();
+
+ ctx.strokeStyle = '#2b6cb0'; ctx.lineWidth = 2.6;
+ ctx.beginPath();
+ for (let i = 0; i <= steps; i++) {
+ const v = aV + (i / steps) * (bV - aV);
+ const px = toX(v), py = toY(PofV(v));
+ if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+ }
+ ctx.stroke();
+
+ for (const [v, lbl] of [[V1, '1'], [V2, '2']]) {
+ ctx.fillStyle = '#dd6b20';
+ ctx.beginPath(); ctx.arc(toX(v), toY(PofV(v)), 5, 0, Math.PI * 2); ctx.fill();
+ ctx.fillStyle = '#1a365d'; ctx.font = 'bold 12px sans-serif';
+ ctx.fillText(lbl, toX(v) + 7, toY(PofV(v)) - 6);
+ }
+
+ ctx.fillStyle = '#1a365d'; ctx.font = 'bold 12px sans-serif';
+ ctx.fillText('Thể tích V / V₁', x0 + w - 85, y0 + 22);
+ ctx.fillText('P / P₁', 18, 34);
+
+ let Wrel = 0, dUrel = 0;
+ const CvRel = 1.5;
+ if (proc === 'isobaric') {
+ Wrel = V2 - V1;
+ dUrel = CvRel * (V2 - V1);
+ } else if (proc === 'isothermal') {
+ Wrel = Math.log(V2 / V1);
+ dUrel = 0;
+ } else {
+ const P2 = Math.pow(V1 / V2, gamma);
+ Wrel = (1 - P2 * V2) / (gamma - 1);
+ dUrel = -Wrel;
+ }
+ const Qrel = dUrel + Wrel;
+ out.innerHTML = `W/(P₁V₁) = <b>${Wrel.toFixed(2)}</b> &nbsp;|&nbsp; ΔU<sub>int</sub>/(P₁V₁) = <b>${dUrel.toFixed(2)}</b> &nbsp;|&nbsp; Q/(P₁V₁) = <b>${Qrel.toFixed(2)}</b>`;
+ }
+
+ sel.addEventListener('change', draw);
+ sr.addEventListener('input', draw);
+ draw();
+ })();
+
+(function () {
+ const hc = document.getElementById('heatCanvas');
+ if (!hc) return;
+ const ctx = hc.getContext('2d');
+ const sT = document.getElementById('hT'), sL = document.getElementById('hL'), sK = document.getElementById('hK');
+ const oT = document.getElementById('hTo'), oL = document.getElementById('hLo'), oK = document.getElementById('hKo'), out = document.getElementById('hOut');
+
+ function drawHeat() {
+ const dT = parseFloat(sT.value), L = parseFloat(sL.value), TK = parseFloat(sK.value);
+ oT.textContent = Math.round(dT); oL.textContent = L.toFixed(1); oK.textContent = Math.round(TK);
+
+ const hRel = (dT / 40) / L;
+ const pRel = Math.pow(TK / 500, 4);
+ const cap = Math.max(2.5, hRel, pRel) * 1.15;
+
+ ctx.clearRect(0, 0, hc.width, hc.height);
+ ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1.8;
+ ctx.beginPath(); ctx.moveTo(75, 160); ctx.lineTo(590, 160); ctx.moveTo(75, 160); ctx.lineTo(75, 24); ctx.stroke();
+
+ const bars = [
+ { label: 'Dẫn nhiệt H / H₀', val: hRel, color: '#2b6cb0', x: 175 },
+ { label: 'Bức xạ P_rad / P₀', val: pRel, color: '#dd6b20', x: 395 }
+ ];
+ for (const b of bars) {
+ const bh = Math.min(130, (b.val / cap) * 130);
+ ctx.fillStyle = b.color;
+ ctx.fillRect(b.x, 160 - bh, 110, bh);
+ ctx.fillStyle = '#1a365d'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+ ctx.fillText(b.val.toFixed(2) + '×', b.x + 55, 152 - bh);
+ ctx.fillText(b.label, b.x + 55, 180);
+ }
+ ctx.textAlign = 'left';
+ out.innerHTML = `H / H<sub>0</sub> = <b>${hRel.toFixed(2)}</b> &nbsp;|&nbsp; P<sub>rad</sub> / P<sub>0</sub> = <b>${pRel.toFixed(2)}</b> &nbsp;|&nbsp; Bức xạ biến thiên theo (T_K / 500)⁴`;
+ }
+ sT.addEventListener('input', drawHeat);
+ sL.addEventListener('input', drawHeat);
+ sK.addEventListener('input', drawHeat);
+ drawHeat();
+ })();
+</script>
+
+</body>
+</html>

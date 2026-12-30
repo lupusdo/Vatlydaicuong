@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chương 1 (Phần 1B — Nâng Cấp): Đại Số Vectơ, Tích Vô Hướng &amp; Tích Có Hướng Trong Vật Lý</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlClass: 'tex2jax_ignore',
+        processHtmlClass: 'tex2jax_process'
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --primary: #0f294a;
+      --secondary: #1d4ed8;
+      --accent: #d97706;
+      --teal: #0f766e;
+      --bg: #f1f5f9;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --hook-bg: #eff6ff;
+      --proof-bg: #f0fdf4;
+      --proof-border: #16a34a;
+      --sim-bg: #f8fafc;
+      --app-bg: #fffbeb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.75;
+      color: var(--text);
+      background-color: var(--bg);
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a 60%, #1d4ed8);
+      color: #fff;
+      padding: 2.5rem 1.5rem;
+      border-bottom: 5px solid var(--accent);
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 1.2rem 1.2rem 3.5rem;
+    }
+    header .container { padding: 0; }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.28);
+      padding: 0.28rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.7rem;
+    }
+    h1 {
+      margin: 0.2rem 0 0.7rem;
+      font-size: 1.96rem;
+      line-height: 1.28;
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 1.04rem;
+      opacity: 0.93;
+      max-width: 850px;
+    }
+    nav.toc {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem 1.5rem;
+      margin: 1.5rem 0 2rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+    nav.toc h2 {
+      margin: 0 0 0.65rem;
+      font-size: 1.08rem;
+      color: var(--primary);
+      border: none;
+      padding: 0;
+    }
+    nav.toc ul {
+      margin: 0;
+      padding-left: 1.2rem;
+      columns: 2;
+      column-gap: 2rem;
+    }
+    nav.toc li { margin-bottom: 0.4rem; }
+    nav.toc a {
+      color: var(--secondary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav.toc a:hover { text-decoration: underline; }
+    section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.85rem 2rem;
+      margin-bottom: 1.85rem;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+    }
+    h2 {
+      color: var(--primary);
+      font-size: 1.48rem;
+      margin-top: 0;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    h3 {
+      color: var(--secondary);
+      font-size: 1.18rem;
+      margin-top: 1.5rem;
+      margin-bottom: 0.55rem;
+    }
+    .hook-box {
+      background: var(--hook-bg);
+      border-left: 5px solid var(--secondary);
+      border-radius: 0 10px 10px 0;
+      padding: 1.05rem 1.25rem;
+      margin: 1rem 0 1.3rem;
+    }
+    .hook-title {
+      font-weight: 700;
+      color: #1e3a8a;
+      font-size: 0.96rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.35rem;
+    }
+    .derivation-box {
+      background: var(--proof-bg);
+      border: 1px solid #bbf7d0;
+      border-left: 5px solid var(--proof-border);
+      border-radius: 0 10px 10px 0;
+      padding: 1.1rem 1.3rem;
+      margin: 1.2rem 0;
+    }
+    .derivation-title {
+      font-weight: 700;
+      color: #166534;
+      margin-bottom: 0.5rem;
+      font-size: 1.02rem;
+    }
+    .step-list {
+      margin: 0.4rem 0 0;
+      padding-left: 1.25rem;
+    }
+    .step-list li {
+      margin-bottom: 0.55rem;
+    }
+    .sim-lab {
+      background: var(--sim-bg);
+      border: 1px solid #94a3b8;
+      border-radius: 12px;
+      padding: 1.25rem 1.35rem;
+      margin: 1.4rem 0;
+    }
+    .sim-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.8rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid #cbd5e1;
+    }
+    .sim-title {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 1.05rem;
+    }
+    .sim-badge {
+      background: #0f766e;
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+    }
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 0.9rem;
+    }
+    .control-item {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 0.65rem 0.85rem;
+    }
+    .control-item label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 0.35rem;
+    }
+    .control-item input[type="range"] {
+      width: 100%;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+    .sim-readout {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      margin-top: 0.85rem;
+      font-size: 0.92rem;
+    }
+    .app-anatomy {
+      background: var(--app-bg);
+      border: 1px solid #fde68a;
+      border-left: 5px solid var(--accent);
+      border-radius: 0 10px 10px 0;
+      padding: 1.1rem 1.3rem;
+      margin: 1.25rem 0;
+    }
+    .app-title {
+      font-weight: 700;
+      color: #92400e;
+      margin-bottom: 0.45rem;
+      font-size: 1.02rem;
+    }
+    .chain-flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      margin: 0.65rem 0;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .chain-node {
+      background: #fff;
+      border: 1px solid #f59e0b;
+      color: #78350f;
+      padding: 0.32rem 0.65rem;
+      border-radius: 6px;
+    }
+    .chain-arrow {
+      color: #d97706;
+      font-weight: 800;
+    }
+    canvas {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 1.6rem 1rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+    @media (max-width: 680px) {
+      nav.toc ul { columns: 1; }
+      section { padding: 1.3rem 1.1rem; }
+      h1 { font-size: 1.56rem; }
+    }
+  </style>
+</head>
+<body class="tex2jax_process">
+
+<header>
+  <div class="container">
+    <span class="badge">PHẦN I: CƠ HỌC &amp; DAO ĐỘNG – SÓNG • CHƯƠNG 1 (PHẦN 1B — BẢN NÂNG CẤP)</span>
+    <h1>Chương 1 (Phần 1B): Đại Số Vectơ, Tích Vô Hướng &amp; Tích Có Hướng Trong Vật Lý</h1>
+    <p class="subtitle">Vì sao vectơ cần luật biến đổi chứ không chỉ là "độ lớn + hướng"; nguồn gốc hình học và vật lý của tích vô hướng và tích có hướng; chứng minh tính bất biến quay; phòng thí nghiệm vectơ tương tác 2D và giải phẫu dẫn hướng quán tính – điều khiển vectơ.</p>
+  </div>
+</header>
+
+<div class="container">
+
+  <nav class="toc">
+    <h2>Mục lục Chương 1 — Phần 1B</h2>
+    <ul>
+      <li><a href="#sec1">1. Bản Chất Vật Lý Của Vectơ &amp; Tính Bất Biến Dưới Phép Quay</a></li>
+      <li><a href="#sec2">2. Tích Vô Hướng, Tích Có Hướng &amp; Phòng Thí Nghiệm Vectơ Tương Tác</a></li>
+      <li><a href="#sec3">3. Giải Phẫu Nguyên Lý Điều Khiển Vectơ Đẩy (Thrust Vectoring) &amp; Quán Tính</a></li>
+    </ul>
+  </nav>
+
+  <!-- ==================== MỤC 1 ==================== -->
+  <section id="sec1">
+    <h2>1. Bản Chất Vật Lý Của Vectơ &amp; Tính Bất Biến Dưới Phép Quay</h2>
+
+    <div class="hook-box">
+      <div class="hook-title">Câu hỏi dẫn nhập hiện tượng học</div>
+      <p>Trong hình học phổ thông, người ta thường định nghĩa vectơ là "đoạn thẳng có hướng" hoặc "đại lượng có độ lớn và phương hướng". Nhưng xét <strong>phép quay hữu hạn trong không gian 3D</strong>: quay một quyển sách $90^\circ$ quanh trục $x$ rồi $90^\circ$ quanh trục $y$ cho ra kết quả <em>khác hẳn</em> khi quay ngược thứ tự ($y$ trước, $x$ sau)! <strong>Tại sao góc quay hữu hạn không phải là vectơ, trong khi lực, vận tốc và gia tốc lại là vectơ?</strong></p>
+    </div>
+
+    <p>Trong vật lý, một đại lượng được gọi là <strong>vectơ thực sự (polar vector)</strong> khi các thành phần của nó biến đổi theo đúng quy tắc của tọa độ không gian dưới phép quay hệ trục tọa độ, và tổng hợp của chúng tuân theo <strong>tính giao hoán ($\mathbf{A} + \mathbf{B} = \mathbf{B} + \mathbf{A}$)</strong> — phản ánh tính chất không gian đồng nhất và đẳng hướng.</p>
+
+    <div class="derivation-box">
+      <div class="derivation-title">Chứng minh từng bước: Tích vô hướng $\mathbf{A}\cdot\mathbf{B}$ bất biến dưới phép quay hệ trục 2D</div>
+      <ol class="step-list">
+        <li>Xét hai vectơ $\mathbf{A} = (A_x, A_y)$ và $\mathbf{B} = (B_x, B_y)$ trong hệ trục $(x, y)$. Nếu quay hệ trục đi một góc $\theta$ ngược chiều kim đồng hồ để thu được hệ trục mới $(x', y')$, các tọa độ mới liên hệ với tọa độ cũ qua ma trận quay:
+        $$A'_x = A_x\cos\theta + A_y\sin\theta, \qquad A'_y = -A_x\sin\theta + A_y\cos\theta$$
+        $$B'_x = B_x\cos\theta + B_y\sin\theta, \qquad B'_y = -B_x\sin\theta + B_y\cos\theta$$</li>
+        <li>Tính biểu thức tọa độ của tích vô hướng trong hệ trục mới $(x', y')$:
+        $$A'_x B'_x + A'_y B'_y = (A_x\cos\theta + A_y\sin\theta)(B_x\cos\theta + B_y\sin\theta) + (-A_x\sin\theta + A_y\cos\theta)(-B_x\sin\theta + B_y\cos\theta)$$</li>
+        <li>Khai triển và thu gọn các số hạng chéo $\sin\theta\cos\theta$:
+        $$A'_x B'_x + A'_y B'_y = A_x B_x(\cos^2\theta + \sin^2\theta) + A_y B_y(\sin^2\theta + \cos^2\theta) = A_x B_x + A_y B_y$$</li>
+        <li><strong>Ý nghĩa vật lý:</strong> Vì $\cos^2\theta + \sin^2\theta = 1$ với mọi góc quay $\theta$, giá trị vô hướng $\mathbf{A}\cdot\mathbf{B} = AB\cos\varphi$ không phụ thuộc cách người quan sát chọn hệ trục tọa độ. Nhờ đó, đại lượng vật lý như công cơ học $W = \mathbf{F}\cdot\Delta\mathbf{r}$ mang ý nghĩa khách quan của tự nhiên, không phụ thuộc góc nhìn của người đo.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ==================== MỤC 2 ==================== -->
+  <section id="sec2">
+    <h2>2. Tích Vô Hướng, Tích Có Hướng &amp; Phòng Thí Nghiệm Vectơ Tương Tác</h2>
+
+    <div class="hook-box">
+      <div class="hook-title">Câu hỏi dẫn nhập hiện tượng học</div>
+      <p>Khi kéo một vali bằng dây nghiêng một góc $\varphi$ so với phương ngang, chỉ thành phần lực nằm ngang $F\cos\varphi$ mới làm vali dịch chuyển dọc đường đi. Ngược lại, khi siết bu-lông bằng cờ-lê, lực tác dụng vuông góc với tay đòn mới tạo ra hiệu quả quay lớn nhất. <strong>Tích vô hướng và tích có hướng ra đời chính để trích xuất hai khía cạnh hình học bổ sung cho nhau này của tương tác vật lý.</strong></p>
+    </div>
+
+    <ul>
+      <li><strong>Tích vô hướng ($\mathbf{A}\cdot\mathbf{B} = AB\cos\varphi = A_x B_x + A_y B_y + A_z B_z$):</strong> Đo mức độ "đồng hướng" giữa hai vectơ; bằng độ lớn của $\mathbf{A}$ nhân với hình chiếu của $\mathbf{B}$ lên phương của $\mathbf{A}$. Xuất hiện trong công cơ học ($W = \mathbf{F}\cdot d\mathbf{r}$), công suất tức thời ($P = \mathbf{F}\cdot\mathbf{v}$) và từ thông ($\Phi_B = \mathbf{B}\cdot\mathbf{A}$).</li>
+      <li><strong>Tích có hướng ($\mathbf{C} = \mathbf{A}\times\mathbf{B}$):</strong> Có độ lớn $|\mathbf{A}\times\mathbf{B}| = AB\sin\varphi$ bằng diện tích hình bình hành tạo bởi $\mathbf{A}$ và $\mathbf{B}$, và hướng vuông góc với mặt phẳng chứa $(\mathbf{A}, \mathbf{B})$ theo <em>quy tắc bàn tay phải</em>. Tích có hướng <strong>phản giao hoán ($\mathbf{B}\times\mathbf{A} = -\mathbf{A}\times\mathbf{B}$)</strong> và xuất hiện trong mômen lực ($\boldsymbol{\tau} = \mathbf{r}\times\mathbf{F}$), mômen động lượng ($\mathbf{L} = \mathbf{r}\times\mathbf{p}$) và lực từ Lorentz ($\mathbf{F}_B = q\mathbf{v}\times\mathbf{B}$).</li>
+    </ul>
+
+    <!-- INTERACTIVE VECTOR LAB -->
+    <div class="sim-lab" id="vector-lab">
+      <div class="sim-header">
+        <span class="sim-title">Phòng Thí Nghiệm Tương Tác 1B.1: Hình Chiếu, Tích Vô Hướng &amp; Tích Có Hướng 2D/3D</span>
+        <span class="sim-badge">Tương tác trực tiếp</span>
+      </div>
+      <p style="font-size:0.9rem; margin-top:0;">Điều chỉnh độ lớn và góc của hai vectơ $\mathbf{A}$ (xanh dương) và $\mathbf{B}$ (cam) để quan sát trực quan hình chiếu $B_\parallel = B\cos\varphi$ (nét đứt xanh lá), tích vô hướng $\mathbf{A}\cdot\mathbf{B}$ và thành phần $z$ của tích có hướng $(\mathbf{A}\times\mathbf{B})_z = A_x B_y - A_y B_x$:</p>
+
+      <div class="controls-grid">
+        <div class="control-item">
+          <label><span>Độ lớn $|\mathbf{A}|$:</span> <span id="lbl-magA">6.0</span></label>
+          <input type="range" id="sl-magA" min="1" max="10" step="0.5" value="6" oninput="updateVectorLab()">
+        </div>
+        <div class="control-item">
+          <label><span>Góc $\theta_A$ (độ):</span> <span id="lbl-angA">25°</span></label>
+          <input type="range" id="sl-angA" min="-180" max="180" step="5" value="25" oninput="updateVectorLab()">
+        </div>
+        <div class="control-item">
+          <label><span>Độ lớn $|\mathbf{B}|$:</span> <span id="lbl-magB">5.0</span></label>
+          <input type="range" id="sl-magB" min="1" max="10" step="0.5" value="5" oninput="updateVectorLab()">
+        </div>
+        <div class="control-item">
+          <label><span>Góc $\theta_B$ (độ):</span> <span id="lbl-angB">75°</span></label>
+          <input type="range" id="sl-angB" min="-180" max="180" step="5" value="75" oninput="updateVectorLab()">
+        </div>
+      </div>
+
+      <canvas id="vector-canvas" width="760" height="260" style="background:#ffffff; border:1px solid #cbd5e1; border-radius:8px;"></canvas>
+
+      <div class="sim-readout" id="vector-output">
+        Đang tính toán tích vectơ...
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MỤC 3 ==================== -->
+  <section id="sec3">
+    <h2>3. Giải Phẫu Nguyên Lý Điều Khiển Vectơ Đẩy (Thrust Vectoring) &amp; Quán Tính</h2>
+
+    <div class="app-anatomy">
+      <div class="app-title">Giải phẫu Kỹ thuật: Điều Khiển Vectơ Đẩy (TV — Thrust Vectoring) Trên Tên Lửa &amp; Tiêm Kích</div>
+      <p>Khi tên lửa đẩy hoặc máy bay chiến đấu bay ở vùng khí quyển loãng hoặc tốc độ cao nơi cánh lái khí động kém hiệu quả, làm sao phương tiện vẫn bẻ lái chính xác?</p>
+      <div class="chain-flow">
+        <span class="chain-node">1. Cảm biến gia tốc / con quay IMU</span>
+        <span class="chain-arrow">→</span>
+        <span class="chain-node">2. Xoay vòi phun góc $\delta$</span>
+        <span class="chain-arrow">→</span>
+        <span class="chain-node">3. Lực đẩy lệch hướng $\mathbf{F}_T$</span>
+        <span class="chain-arrow">→</span>
+        <span class="chain-node">4. Mômen quay $\boldsymbol{\tau} = \mathbf{r}\times\mathbf{F}_T$</span>
+      </div>
+      <ul>
+        <li><strong>Cơ chế vectơ lực &amp; mômen quay:</strong> Bằng cơ cấu thủy lực hoặc động cơ servo, vòi phun động cơ nghiêng một góc nhỏ $\delta$ so với trục dọc của thân. Thành phần lực đẩy vuông góc với trục thân $F_{T\perp} = F_T\sin\delta$ cách trọng tâm một cánh tay đòn $\mathbf{r}$ sẽ tạo ra mômen quay $\boldsymbol{\tau} = \mathbf{r}\times\mathbf{F}_T$, làm thay đổi hướng mũi phương tiện và bẻ cong quỹ đạo vectơ vận tốc $\mathbf{v}$.</li>
+      </ul>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Chương 1 (Phần 1B — Phiên bản Nâng cấp Sư phạm &amp; Tương tác)
+</footer>
+
+<script>
+  function drawArrow(ctx, x0, y0, x1, y1, color, width = 2.5, label = '') {
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = width;
+    ctx.beginPath();
+    ctx.moveTo(x0, y0);
+    ctx.lineTo(x1, y1);
+    ctx.stroke();
+
+    const ang = Math.atan2(y1 - y0, x1 - x0);
+    const headLen = 9;
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x1 - headLen * Math.cos(ang - Math.PI / 6), y1 - headLen * Math.sin(ang - Math.PI / 6));
+    ctx.lineTo(x1 - headLen * Math.cos(ang + Math.PI / 6), y1 - headLen * Math.sin(ang + Math.PI / 6));
+    ctx.closePath();
+    ctx.fill();
+
+    if (label) {
+      ctx.font = 'bold 12px sans-serif';
+      ctx.fillText(label, x1 + 8 * Math.cos(ang), y1 + 8 * Math.sin(ang));
+    }
+  }
+
+  function updateVectorLab() {
+    const magA = parseFloat(document.getElementById('sl-magA').value);
+    const angADeg = parseFloat(document.getElementById('sl-angA').value);
+    const magB = parseFloat(document.getElementById('sl-magB').value);
+    const angBDeg = parseFloat(document.getElementById('sl-angB').value);
+
+    document.getElementById('lbl-magA').textContent = magA.toFixed(1);
+    document.getElementById('lbl-angA').textContent = angADeg + '°';
+    document.getElementById('lbl-magB').textContent = magB.toFixed(1);
+    document.getElementById('lbl-angB').textContent = angBDeg + '°';
+
+    const radA = angADeg * Math.PI / 180;
+    const radB = angBDeg * Math.PI / 180;
+
+    const Ax = magA * Math.cos(radA), Ay = magA * Math.sin(radA);
+    const Bx = magB * Math.cos(radB), By = magB * Math.sin(radB);
+
+    const dotAB = Ax * Bx + Ay * By;
+    const crossZ = Ax * By - Ay * Bx;
+    const projBOnA = dotAB / magA; // component of B along unit vector A_hat
+
+    const canvas = document.getElementById('vector-canvas');
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    const ox = 220, oy = 135;
+    const scale = 10.5;
+
+    // Axes
+    ctx.strokeStyle = '#e2e8f0';
+    ctx.lineWidth = 1;
+    for (let gx = -180; gx <= 180; gx += 30) {
+      ctx.beginPath(); ctx.moveTo(ox + gx, 15); ctx.lineTo(ox + gx, canvas.height - 15); ctx.stroke();
+    }
+    for (let gy = -110; gy <= 110; gy += 30) {
+      ctx.beginPath(); ctx.moveTo(20, oy + gy); ctx.lineTo(420, oy + gy); ctx.stroke();
+    }
+    ctx.strokeStyle = '#94a3b8';
+    ctx.beginPath(); ctx.moveTo(20, oy); ctx.lineTo(420, oy); ctx.moveTo(ox, 15); ctx.lineTo(ox, canvas.height - 15); ctx.stroke();
+
+    // Canvas y goes down, so negate y
+    const axPx = ox + Ax * scale, ayPx = oy - Ay * scale;
+    const bxPx = ox + Bx * scale, byPx = oy - By * scale;
+
+    // Projection of B onto A
+    const uaX = Math.cos(radA), uaY = -Math.sin(radA);
+    const projPx = projBOnA * scale;
+    const pX = ox + uaX * projPx, pY = oy + uaY * projPx;
+
+    ctx.strokeStyle = '#16a34a';
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath();
+    ctx.moveTo(bxPx, byPx);
+    ctx.lineTo(pX, pY);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    drawArrow(ctx, ox, oy, pX, pY, '#16a34a', 2.2, '');
+    drawArrow(ctx, ox, oy, axPx, ayPx, '#1d4ed8', 2.8, 'A');
+    drawArrow(ctx, ox, oy, bxPx, byPx, '#d97706', 2.8, 'B');
+
+    // Right panel visual bars for dot & cross products
+    const rx = 465, ry = 55, barMaxW = 240;
+    ctx.fillStyle = '#0f172a';
+    ctx.font = 'bold 12px sans-serif';
+    ctx.fillText('So sánh Tích Vô Hướng & Tích Có Hướng (z)', rx, 30);
+
+    // Dot bar (-100..100)
+    ctx.fillStyle = '#475569';
+    ctx.font = '11px sans-serif';
+    ctx.fillText(`A · B = ${dotAB.toFixed(2)}`, rx, ry - 6);
+    ctx.fillStyle = '#e2e8f0';
+    ctx.fillRect(rx, ry, barMaxW, 18);
+    const dotW = Math.min(barMaxW / 2, Math.abs(dotAB) / 100 * (barMaxW / 2));
+    ctx.fillStyle = dotAB >= 0 ? '#1d4ed8' : '#ef4444';
+    if (dotAB >= 0) ctx.fillRect(rx + barMaxW / 2, ry, dotW, 18);
+    else ctx.fillRect(rx + barMaxW / 2 - dotW, ry, dotW, 18);
+
+    // Cross z bar (-100..100)
+    const cy = ry + 65;
+    ctx.fillStyle = '#475569';
+    ctx.fillText(`(A × B)_z = ${crossZ.toFixed(2)}`, rx, cy - 6);
+    ctx.fillStyle = '#e2e8f0';
+    ctx.fillRect(rx, cy, barMaxW, 18);
+    const crW = Math.min(barMaxW / 2, Math.abs(crossZ) / 100 * (barMaxW / 2));
+    ctx.fillStyle = crossZ >= 0 ? '#0f766e' : '#b45309';
+    if (crossZ >= 0) ctx.fillRect(rx + barMaxW / 2, cy, crW, 18);
+    else ctx.fillRect(rx + barMaxW / 2 - crW, cy, crW, 18);
+
+    document.getElementById('vector-output').innerHTML =
+      `<strong>Kết quả đại số vectơ:</strong> <strong>A</strong> = (${Ax.toFixed(2)}, ${Ay.toFixed(2)}), <strong>B</strong> = (${Bx.toFixed(2)}, ${By.toFixed(2)}) &nbsp;|&nbsp; Tích vô hướng <strong>A · B = ${dotAB.toFixed(2)}</strong> (hình chiếu B<sub>∥</sub> = ${projBOnA.toFixed(2)}) &nbsp;|&nbsp; Thành phần tích có hướng <strong>(A × B)<sub>z</sub> = ${crossZ.toFixed(2)}</strong>.`;
+
+    if (window.MathJax && MathJax.typesetPromise) {
+      MathJax.typesetPromise([document.getElementById('vector-output')]);
+    }
+  }
+
+  window.addEventListener('DOMContentLoaded', updateVectorLab);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Chương 35: Vật Lý Hạt Cơ Bản &amp; Vũ Trụ Học | Giáo trình Vật lý Đại cương 36 Chương</title>
+ <script>
+ window.MathJax = {
+ tex: {
+ inlineMath: [['$', '$'], ['\\(', '\\)']],
+ displayMath: [['$$', '$$'], ['\\[', '\\]']],
+ processEscapes: true
+ },
+ options: {
+ skipHtmlClass: 'tex2jax_ignore',
+ processHtmlClass: 'tex2jax_process'
+ }
+ };
+ </script>
+ <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+ <style>
+ :root {
+ --primary: #1a365d;
+ --secondary: #2b6cb0;
+ --accent: #dd6b20;
+ --bg: #f8fafc;
+ --card-bg: #ffffff;
+ --text: #1e293b;
+ --muted: #475569;
+ --border: #cbd5e1;
+ --box-info: #ebf8ff;
+ --box-warn: #fffaf0;
+ --box-proof: #f0fdf4;
+ --box-deep: #faf5ff;
+ --box-example: #fffbeb;
+ --box-discover: #ecfeff;
+ }
+ * { box-sizing: border-box; }
+ body {
+ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+ line-height: 1.72;
+ color: var(--text);
+ background-color: var(--bg);
+ margin: 0;
+ padding: 0;
+ }
+ header {
+ background: linear-gradient(135deg, #1e3a8a, #2b6cb0);
+ color: #fff;
+ padding: 2.2rem 1.5rem;
+ border-bottom: 4px solid var(--accent);
+ }
+ .container {
+ max-width: 920px;
+ margin: 0 auto;
+ padding: 1.2rem 1.2rem 3rem;
+ }
+ header .container { padding: 0; }
+ .badge {
+ display: inline-block;
+ background: rgba(255,255,255,0.18);
+ padding: 0.25rem 0.75rem;
+ border-radius: 999px;
+ font-size: 0.85rem;
+ font-weight: 600;
+ letter-spacing: 0.03em;
+ margin-bottom: 0.6rem;
+ }
+ h1 {
+ margin: 0.2rem 0 0.6rem;
+ font-size: 1.92rem;
+ line-height: 1.3;
+ }
+ .subtitle {
+ margin: 0;
+ font-size: 1.02rem;
+ opacity: 0.92;
+ }
+ nav.toc {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 10px;
+ padding: 1.1rem 1.4rem;
+ margin: 1.4rem 0 2rem;
+ box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+ }
+ nav.toc h2 {
+ margin: 0 0 0.6rem;
+ font-size: 1.08rem;
+ color: var(--primary);
+ border: none;
+ padding: 0;
+ }
+ nav.toc ul {
+ margin: 0;
+ padding-left: 1.2rem;
+ columns: 2;
+ column-gap: 2rem;
+ }
+ nav.toc li { margin-bottom: 0.35rem; }
+ nav.toc a {
+ color: var(--secondary);
+ text-decoration: none;
+ font-weight: 500;
+ }
+ nav.toc a:hover { text-decoration: underline; }
+ section {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 12px;
+ padding: 1.6rem 1.8rem;
+ margin-bottom: 1.6rem;
+ box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+ }
+ h2 {
+ color: var(--primary);
+ font-size: 1.42rem;
+ margin-top: 0;
+ padding-bottom: 0.45rem;
+ border-bottom: 2px solid #e2e8f0;
+ }
+ h3 {
+ color: var(--secondary);
+ font-size: 1.15rem;
+ margin-top: 1.35rem;
+ margin-bottom: 0.5rem;
+ }
+ .formula-block {
+ background: #f1f5f9;
+ border-left: 4px solid var(--secondary);
+ padding: 0.85rem 1.1rem;
+ margin: 1rem 0;
+ border-radius: 0 8px 8px 0;
+ overflow-x: auto;
+ }
+ .callout {
+ padding: 0.95rem 1.15rem;
+ border-radius: 8px;
+ margin: 1rem 0;
+ border-left: 4px solid;
+ }
+ .callout-info { background: var(--box-info); border-color: #3182ce; }
+ .callout-warn { background: var(--box-warn); border-color: var(--accent); }
+ .callout-proof { background: var(--box-proof); border-color: #2f855a; }
+ .callout-deep { background: var(--box-deep); border-color: #805ad5; }
+ .callout-example { background: var(--box-example); border-color: #d69e0e; }
+ .callout-discover { background: var(--box-discover); border-color: #0891b2; }
+ .callout-title {
+ font-weight: 700;
+ margin-bottom: 0.35rem;
+ display: block;
+ color: var(--primary);
+ }
+ .callout-proof .callout-title { color: #22543d; }
+ .callout-deep .callout-title { color: #553c9a; }
+ .callout-example .callout-title { color: #744210; }
+ .callout-discover .callout-title { color: #0e7490; }
+ .callout ol, .callout ul { margin: 0.4rem 0; padding-left: 1.3rem; }
+ .callout li { margin-bottom: 0.35rem; }
+ .callout p { margin: 0.5rem 0; }
+ .callout .formula-block { background: rgba(255,255,255,0.75); }
+ table {
+ width: 100%;
+ border-collapse: collapse;
+ margin: 1rem 0;
+ font-size: 0.94rem;
+ }
+ th, td {
+ border: 1px solid var(--border);
+ padding: 0.6rem 0.75rem;
+ text-align: left;
+ }
+ th {
+ background: #edf2f7;
+ color: var(--primary);
+ font-weight: 700;
+ }
+ figure {
+ margin: 1.4rem 0;
+ padding: 1rem;
+ background: #f8fafc;
+ border: 1px solid var(--border);
+ border-radius: 10px;
+ text-align: center;
+ }
+ figure.widget {
+ background: #f0f9ff;
+ border-color: #7dd3fc;
+ }
+ figcaption {
+ margin-top: 0.7rem;
+ font-size: 0.92rem;
+ color: var(--muted);
+ text-align: left;
+ }
+ .controls {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 0.6rem 1.3rem;
+ justify-content: center;
+ align-items: center;
+ margin: 0.8rem 0 0.4rem;
+ font-size: 0.92rem;
+ }
+ .controls label {
+ display: flex;
+ align-items: center;
+ gap: 0.4rem;
+ font-weight: 600;
+ color: var(--primary);
+ }
+ .controls input[type=range] { width: 160px; accent-color: #2b6cb0; }
+ .readout {
+ background: #fff;
+ border: 1px solid #bae6fd;
+ border-radius: 8px;
+ padding: 0.55rem 0.85rem;
+ margin: 0.45rem auto 0;
+ font-size: 0.93rem;
+ text-align: left;
+ line-height: 1.6;
+ }
+ canvas, svg {
+ max-width: 100%;
+ height: auto;
+ display: block;
+ margin: 0 auto;
+ }
+ svg text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+ footer {
+ text-align: center;
+ color: var(--muted);
+ font-size: 0.9rem;
+ padding: 1.5rem 1rem;
+ border-top: 1px solid var(--border);
+ margin-top: 2rem;
+ }
+ @media print {
+ body { background: #fff; }
+ section, figure, .callout { break-inside: avoid; box-shadow: none; }
+ .controls { display: none; }
+ }
+ @media (max-width: 680px) {
+ nav.toc ul { columns: 1; }
+ section { padding: 1.2rem 1.1rem; }
+ h1 { font-size: 1.55rem; }
+ }
+ </style>
+</head>
+<body class="tex2jax_process">
+
+<header>
+ <div class="container">
+ <span class="badge">PHẦN IV: QUANG HỌC &amp; VẬT LÝ HIỆN ĐẠI • CHƯƠNG 35</span>
+ <h1>Chương 35: Vật Lý Hạt Cơ Bản &amp; Vũ Trụ Học</h1>
+ <p class="subtitle">Bốn lực cơ bản trong tự nhiên và hạt truyền tương tác; phân loại hạt cơ bản trong Mô hình Chuẩn (lepton, quark, hadron gồm baryon và meson); phản vật chất và định luật bảo toàn; định luật Hubble, sự giãn nở của vũ trụ, bức xạ phông vi ba vũ trụ (CMB) và thành phần vật chất – năng lượng tối.</p>
+ </div>
+</header>
+
+<div class="container">
+
+ <nav class="toc">
+ <h2>Mục lục nội dung Chương 35</h2>
+ <ul>
+ <li><a href="#sec1">1. Bốn Lực Cơ Bản &amp; Hạt Truyền Tương Tác (Gauge Boson)</a></li>
+ <li><a href="#sec2">2. Lepton, Quark &amp; Hadron (Baryon, Meson)</a></li>
+ <li><a href="#sec3">3. Phản Vật Chất &amp; Các Định Luật Bảo Toàn</a></li>
+ <li><a href="#sec4">4. Định Luật Hubble &amp; Sự Giãn Nở Của Vũ Trụ</a></li>
+ <li><a href="#sec5">5. Bức Xạ Phông Vi Ba Vũ Trụ (CMB), Vật Chất Tối &amp; Năng Lượng Tối</a></li>
+ </ul>
+ </nav>
+
+ <!-- MỤC 1 -->
+ <section id="sec1">
+ <h2>1. Bốn Lực Cơ Bản &amp; Hạt Truyền Tương Tác (Gauge Boson)</h2>
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: vì sao lực hạt nhân mạnh giữ chặt proton dù chúng đẩy nhau bằng lực điện?</span>
+ <p>Ở khoảng cách cỡ femtomet ($\sim 1\text{ fm}$), tương tác mạnh qua trao đổi gluon vượt trội nhiều lần lực đẩy Coulomb; nhưng khi tách xa hơn, hiệu ứng giam cầm màu ngăn quark thoát ra tự do.</p>
+ </div>
+ <p>Trong lý thuyết trường lượng tử hiện đại, mọi tương tác giữa các hạt vật chất được mô tả thông qua việc trao đổi các <strong>hạt truyền tương tác (gauge boson)</strong> mang spin nguyên. Tự nhiên có <strong>bốn lực cơ bản</strong> phân cấp rõ rệt về cường độ, tầm tác dụng và hạt truyền tương tác:</p>
+
+ <table>
+ <thead>
+ <tr>
+ <th>Lực cơ bản</th>
+ <th>Hạt truyền tương tác</th>
+ <th>Tầm tác dụng</th>
+ <th>Cường độ tương đối &amp; Vai trò vật lý</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td><strong>Lực hạt nhân mạnh</strong></td>
+ <td><strong>Gluon</strong> ($g$, không khối lượng, spin $1$)</td>
+ <td>Tầm ngắn ($\sim 1\text{–}2\text{ fm}$)</td>
+ <td>Cường độ lớn nhất ($\sim 1$); liên kết các quark tạo thành proton, neutron và giữ chặt các nucleon trong hạt nhân.</td>
+ </tr>
+ <tr>
+ <td><strong>Lực điện từ</strong></td>
+ <td><strong>Photon</strong> ($\gamma$, không khối lượng, spin $1$)</td>
+ <td>Vô hạn ($\propto 1/r^2$)</td>
+ <td>Cường độ $\sim 1/137$; chi phối cấu trúc nguyên tử, phân tử, hóa học, quang học và toàn bộ điện – từ học.</td>
+ </tr>
+ <tr>
+ <td><strong>Lực hạt nhân yếu</strong></td>
+ <td><strong>Boson $W^\pm, Z^0$</strong> (khối lượng lớn $\sim 80\text{–}91\text{ GeV}/c^2$, spin $1$)</td>
+ <td>Rất ngắn ($\sim 10^{-18}\text{ m}$)</td>
+ <td>Cường độ yếu ($\sim 10^{-6}$ ở thang hạt nhân); gây ra phân rã $\beta$ và biến đổi hương quark.</td>
+ </tr>
+ <tr>
+ <td><strong>Lực hấp dẫn</strong></td>
+ <td><strong>Graviton</strong> (giả thuyết, spin $2$)</td>
+ <td>Vô hạn ($\propto 1/r^2$)</td>
+ <td>Cường độ yếu nhất ($\sim 10^{-38}$ giữa hai proton); chi phối chuyển động hành tinh, sao, thiên hà và cấu trúc vĩ mô vũ trụ.</td>
+ </tr>
+ </tbody>
+ </table>
+
+ <p>Bên cạnh các gauge boson trên, <strong>boson Higgs ($H^0$, spin $0$)</strong> tương tác với trường Higgs giúp các hạt cơ bản như quark, lepton và boson $W^\pm, Z^0$ thu được khối lượng nghỉ.</p>
+ </section>
+
+ <!-- MỤC 2 -->
+ <section id="sec2">
+ <h2>2. Lepton, Quark &amp; Hadron (Baryon, Meson)</h2>
+ <p>Theo <strong>Mô hình Chuẩn (Standard Model)</strong> của vật lý hạt cơ bản, các hạt vật chất (fermion, spin bán nguyên) chia thành hai họ lớn gồm <strong>6 lepton</strong> và <strong>6 quark</strong> sắp xếp thành $3$ thế hệ:</p>
+ <ul>
+ <li><strong>Lepton (không chịu tương tác mạnh):</strong> Gồm electron ($e^-$), muon ($\mu^-$), tau ($\tau^-$) mang điện tích $-e$, cùng ba hạt neutrino tương ứng ($\nu_e, \nu_\mu, \nu_\tau$) trung hòa điện và có khối lượng rất nhỏ.</li>
+ <li><strong>Quark (chịu đầy đủ cả 4 tương tác cơ bản, mang điện tích phân số $\pm\frac{1}{3}e$ hoặc $\pm\frac{2}{3}e$):</strong> Gồm quark <em>up</em> ($u$, điện tích $+\frac{2}{3}e$) và <em>down</em> ($d$, điện tích $-\frac{1}{3}e$) ở thế hệ thứ nhất; <em>charm</em> ($c$) và <em>strange</em> ($s$) ở thế hệ thứ hai; <em>top</em> ($t$) và <em>bottom</em> ($b$) ở thế hệ thứ ba. Do <strong>hiện tượng giam cầm màu (color confinement)</strong>, quark không tồn tại tự do riêng lẻ mà kết hợp thành các <strong>hadron</strong> trung hòa "màu" lượng tử:
+ <ul>
+ <li><strong>Baryon:</strong> Gồm $3$ quark (ví dụ proton $p = uud$ có điện tích $+\frac{2}{3} + \frac{2}{3} - \frac{1}{3} = +1e$; neutron $n = udd$ có điện tích $+\frac{2}{3} - \frac{1}{3} - \frac{1}{3} = 0$).</li>
+ <li><strong>Meson:</strong> Gồm $1$ quark và $1$ phản quark ($q\bar{q}$, ví dụ hạt pion $\pi^+ = u\bar{d}$).</li>
+ </ul>
+ </li>
+ </ul>
+ </section>
+
+ <!-- MỤC 3 -->
+ <section id="sec3">
+ <h2>3. Phản Vật Chất &amp; Các Định Luật Bảo Toàn</h2>
+ <p>Mỗi hạt cơ bản đều có một <strong>phản hạt (antiparticle)</strong> tương ứng có cùng khối lượng nghỉ và cùng spin, nhưng trái dấu mọi số lượng tử cộng tính như điện tích, số baryon ($B$) và số lepton ($L$): ví dụ positron ($e^+$) là phản hạt của electron ($e^-$), phản proton ($\bar{p} = \bar{u}\bar{u}\bar{d}$) mang điện tích $-e$. Khi một hạt và phản hạt của nó gặp nhau, chúng có thể <strong>hủy cặp (annihilation)</strong> chuyển toàn bộ khối lượng nghỉ thành năng lượng bức xạ (thường là các photon tia $\gamma$).</p>
+
+ <div class="callout callout-info">
+ <span class="callout-title">Các Định Luật Bảo Toàn Trong Tương Tác Hạt Cơ Bản</span>
+ <p>Mọi quá trình tương tác hạt nhân và hạt cơ bản đều tuân theo bảo toàn năng lượng – động lượng, bảo toàn mômen động lượng, bảo toàn điện tích $Q$, bảo toàn <strong>số baryon</strong> ($B = +1$ cho baryon, $B = -1$ cho phản baryon, $B = 0$ cho lepton/meson/photon) và bảo toàn <strong>số lepton</strong> ($L = +1$ cho lepton, $L = -1$ cho phản lepton). Trong tương tác mạnh và điện từ còn bảo toàn hương quark (<em>strangeness</em>, <em>charm</em>...), nhưng trong <strong>tương tác yếu</strong> hương quark có thể biến đổi (như $d \to u + e^- + \bar{\nu}_e$ trong phân rã $\beta^-$).</p>
+ </div>
+
+ <div class="callout callout-proof">
+ <span class="callout-title">Chứng minh: Kiểm tra bảo toàn điện tích, $B$ và $L$ trong phân rã $\beta^-$</span>
+ Với $n \to p + e^- + \bar{\nu}_e$: điện tích trước là $0$, sau là $(+1) + (-1) + 0 = 0$; số baryon $B$ trước là $+1$, sau là $(+1) + 0 + 0 = +1$; số lepton $L$ trước là $0$, sau là $0 + (+1) + (-1) = 0$.
+ </div>
+ </section>
+
+ <!-- MỤC 4 -->
+ <section id="sec4">
+ <h2>4. Định Luật Hubble &amp; Sự Giãn Nở Của Vũ Trụ</h2>
+ <p>Năm 1929, Edwin Hubble khám phá rằng ánh sáng từ các thiên hà xa xôi bị <strong>dịch chuyển đỏ (redshift, $z = \frac{\lambda_{\text{thu}} - \lambda_{\text{phát}}}{\lambda_{\text{phát}}} > 0$)</strong> theo hiệu ứng Doppler / giãn nở không gian, cho thấy các thiên hà đang lùi xa nhau với tốc độ $v$ tỉ lệ thuận với khoảng cách $d$ theo <strong>định luật Hubble–Lemaître</strong>:</p>
+
+ <div class="formula-block">
+ $$v = H_0\,d$$
+ </div>
+
+ <p>Trong đó $H_0$ là <strong>hằng số Hubble hiện tại</strong> (khoảng $67\text{–}74\text{ (km/s)/Mpc}$, với $1\text{ Mpc} \approx 3.086 \times 10^{22}\text{ m}$). Nghịch đảo của hằng số Hubble cho ước lượng bậc nhất về <strong>tuổi của vũ trụ</strong> theo mô hình giãn nở tuyến tính:</p>
+
+ <div class="formula-block">
+ $$t_H = \frac{1}{H_0}$$
+ </div>
+
+ <figure class="widget" id="w35-hubble">
+ <div class="controls">
+ <label>Khoảng cách $d$ (Mpc) = <output id="dO">200</output> <input type="range" id="dS" min="20" max="1000" step="20" value="200"></label>
+ <label>Hằng số $H_0$ (km/s/Mpc) = <output id="h0O">70</output> <input type="range" id="h0S" min="65" max="75" step="1" value="70"></label>
+ </div>
+ <canvas id="hubbleCanvas" width="660" height="145" aria-label="Mô phỏng tương tác định luật Hubble v = H0 d và thời gian Hubble"></canvas>
+ <div class="readout" id="hubbleOut"></div>
+ <figcaption><strong>Hình 35.1 (tương tác):</strong> Quan hệ tuyến tính Hubble $v = H_0 d$ giữa khoảng cách thiên hà và tốc độ lùi xa. <em>Đang thấy gì:</em> đường thẳng qua gốc tọa độ có hệ số góc $H_0$. <em>Hãy thử:</em> tăng $d$ gấp đôi từ $200\text{ Mpc}$ lên $400\text{ Mpc}$. <em>Rút ra điều gì:</em> thiên hà càng xa càng lùi xa nhanh hơn.</figcaption>
+ </figure>
+
+ <div class="callout callout-example">
+ <span class="callout-title">Ví dụ minh họa: Ước lượng thời gian Hubble $t_H = 1/H_0$</span>
+ <p><strong>Giả thiết:</strong> Với $H_0 = 70\text{ km/(s}\cdot\text{Mpc)}$ và $1\text{ Mpc} = 3.086 \times 10^{19}\text{ km}$, ta có $t_H = \frac{3.086 \times 10^{19}}{70} \approx 4.41 \times 10^{17}\text{ s} \approx 1.40 \times 10^{10}\text{ năm}$ ($\approx 14.0\text{ tỉ năm}$).</p>
+ </div>
+
+ <p>Cần lưu ý rằng sự giãn nở của vũ trụ không phải là sự nổ tung của vật chất vào trong một không gian trống rỗng có sẵn, mà là sự giãn nở của chính <strong>không – thời gian</strong> làm khoảng cách giữa các cụm thiên hà liên kết yếu tăng theo thời gian.</p>
+ </section>
+
+ <!-- MỤC 5 -->
+ <section id="sec5">
+ <h2>5. Bức Xạ Phông Vi Ba Vũ Trụ (CMB), Vật Chất Tối &amp; Năng Lượng Tối</h2>
+ <p>Theo mô hình <strong>Big Bang nóng</strong>, vũ trụ khởi đầu từ trạng thái cực nóng và cực đặc, sau đó giãn nở và nguội dần. Ở thời điểm khoảng $380\,000$ năm sau Big Bang (thời kỳ <strong>tái hợp – recombination</strong>), nhiệt độ giảm xuống khoảng $\sim 3000\text{ K}$ khiến electron kết hợp với proton tạo thành nguyên tử hydro trung hòa; ánh sáng tách rời khỏi vật chất và giãn nở theo không gian đến ngày nay tạo thành <strong>bức xạ phông vi ba vũ trụ (Cosmic Microwave Background — CMB)</strong> — một bức xạ vật đen rất đồng nhất ứng với nhiệt độ $T_{\text{CMB}} \approx 2.725\text{ K}$ (đỉnh phổ nằm ở vùng vi ba, $\lambda_{\text{peak}} \approx 1.06\text{ mm}$).</p>
+
+ <figure>
+ <svg viewBox="0 0 600 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Biểu đồ thành phần mật độ năng lượng hiện tại của vũ trụ gồm năng lượng tối, vật chất tối và vật chất thường">
+ <text x="300" y="28" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1e3a8a">Thành Phần Mật Độ Năng Lượng Hiện Tại Của Vũ Trụ ($\Omega_{\text{tổng}} \approx 1$)</text>
+ <rect x="50" y="52" width="341.5" height="38" rx="4" fill="#1e3a8a"/>
+ <text x="220.7" y="75" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#ffffff">Năng lượng tối (~68.3%)</text>
+ <rect x="393.5" y="52" width="134" height="38" rx="4" fill="#2b6cb0"/>
+ <text x="460.5" y="75" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#ffffff">Vật chất tối (~26.8%)</text>
+ <rect x="529.5" y="52" width="20.5" height="38" rx="3" fill="#dd6b20"/>
+ <rect x="50" y="108" width="14" height="14" rx="2" fill="#1e3a8a"/>
+ <text x="72" y="120" font-size="9.5" fill="#1e293b"><strong>Năng lượng tối (~68.3%):</strong> Thành phần bí ẩn làm tốc độ giãn nở vũ trụ gia tốc.</text>
+ <rect x="50" y="130" width="14" height="14" rx="2" fill="#2b6cb0"/>
+ <text x="72" y="142" font-size="9.5" fill="#1e293b"><strong>Vật chất tối (~26.8%):</strong> Vật chất không phát/hấp thụ ánh sáng, tạo lực hấp dẫn giữ thiên hà.</text>
+ <rect x="50" y="152" width="14" height="14" rx="2" fill="#dd6b20"/>
+ <text x="72" y="164" font-size="9.5" fill="#1e293b"><strong>Vật chất thường – baryon (~4.9%):</strong> Sao, hành tinh, khí, bụi và mọi vật chất quen thuộc.</text>
+ </svg>
+ <figcaption><strong>Hình 35.2:</strong> Ngân sách năng lượng hiện tại của vũ trụ theo các quan sát vũ trụ học chuẩn (CMB, siêu tân tinh Ia, cấu trúc quy mô lớn): vật chất baryon thông thường chỉ chiếm khoảng $4.9\%$, trong khi phần lớn vũ trụ thuộc về vật chất tối ($\sim 26.8\%$) và năng lượng tối ($\sim 68.3\%$). <em>Đang thấy gì:</em> năng lượng tối chiếm phần áp đảo. <em>Hãy thử:</em> so sánh tỉ lệ vật chất tối với vật chất baryon. <em>Rút ra điều gì:</em> thành phần chi phối động lực học vũ trụ chủ yếu chưa rõ bản chất vi mô.</figcaption>
+ </figure>
+
+ <h3>5.1. Nguyên lý hoạt động của một số ứng dụng</h3>
+ <div class="callout callout-deep">
+ <span class="callout-title">(1) Máy gia tốc hạt &amp; đầu dò Mô hình Chuẩn</span>
+ <p>Va chạm proton hoặc electron ở năng lượng cao tái tạo mật độ năng lượng sơ khai để kiểm chứng tương tác điện – yếu, khối lượng Higgs và cấu trúc quark.</p>
+ </div>
+ <div class="callout callout-deep">
+ <span class="callout-title">(2) Kính thiên văn vô tuyến &amp; giao thoa kế vũ trụ học</span>
+ <p>Đo bất đẳng hướng nhiệt độ của CMB và dịch chuyển đỏ thiên hà giúp ràng buộc tham số giãn nở $H_0$, độ cong không gian và ngân sách năng lượng vũ trụ.</p>
+ </div>
+ </section>
+
+</div>
+
+<footer>
+ Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Phần IV, Chương 35 • Tài liệu học tập &amp; tra cứu chuẩn hóa
+</footer>
+
+<script>
+(function () {
+ const c = document.getElementById('hubbleCanvas');
+ if (!c) return;
+ const ctx = c.getContext('2d');
+ const sD = document.getElementById('dS'), sH0 = document.getElementById('h0S');
+ const oD = document.getElementById('dO'), oH0 = document.getElementById('h0O');
+ const out = document.getElementById('hubbleOut');
+ function draw() {
+ const d = parseFloat(sD.value), h0 = parseFloat(sH0.value);
+ oD.textContent = Math.round(d); oH0.textContent = Math.round(h0);
+ ctx.clearRect(0, 0, c.width, c.height);
+ const padL = 62, padR = 25, w = c.width - padL - padR, topY = 18, baseY = c.height - 26;
+ ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1.8;
+ ctx.beginPath(); ctx.moveTo(padL, topY); ctx.lineTo(padL, baseY); ctx.lineTo(padL + w, baseY); ctx.stroke();
+ const dMax = 1000, vMax = 75000;
+ ctx.strokeStyle = '#2b6cb0'; ctx.lineWidth = 2.4;
+ ctx.beginPath(); ctx.moveTo(padL, baseY); ctx.lineTo(padL + w, baseY - (h0 * dMax / vMax) * (baseY - topY - 8)); ctx.stroke();
+ const v = h0 * d;
+ const cx = padL + (d / dMax) * w, cy = baseY - (v / vMax) * (baseY - topY - 8);
+ ctx.fillStyle = '#dd6b20'; ctx.beginPath(); ctx.arc(cx, cy, 5.5, 0, Math.PI * 2); ctx.fill();
+ ctx.fillStyle = '#334155'; ctx.font = 'bold 11px sans-serif'; ctx.fillText('v (km/s)', 10, topY + 10);
+ const secPerMpcKm = 3.08567758e19;
+ const tGyr = (secPerMpcKm / h0) / (3.15576e16);
+ out.innerHTML = `Tốc độ lùi xa: v = <b>${Math.round(v)} km/s</b> &nbsp;|&nbsp; Thời gian Hubble: t<sub>H</sub> ≈ <b>${tGyr.toFixed(2)} tỉ năm</b>`;
+ }
+ sD.addEventListener('input', draw); sH0.addEventListener('input', draw);
+ draw();
+})();
+</script>
+
+</body>
+</html>

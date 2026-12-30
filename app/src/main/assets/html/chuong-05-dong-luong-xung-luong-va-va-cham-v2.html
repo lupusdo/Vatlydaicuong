@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chương 05: Động lượng Tuyến tính, Xung lượng &amp; Va chạm | Giáo trình Vật lý Đại cương 36 Chương</title>
+  <meta name="claude:search" content="Chương 5 của giáo trình Vật lý đại cương bằng tiếng Việt: động lượng, xung lượng, định lý xung – động lượng, bảo toàn động lượng, va chạm mềm, đàn hồi một chiều và hai chiều, khối tâm và chuyển động khối tâm. Có mục lục, nhiều hình minh họa SVG, bảy mô phỏng tương tác, ví dụ có lời giải và nguyên lý hoạt động của túi khí, tên lửa, con lắc Newton, súng giật. Giao diện sáng kiểu sách giáo khoa, công thức bằng MathJax.">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlClass: 'tex2jax_ignore',
+        processHtmlClass: 'tex2jax_process'
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --primary: #1a365d;
+      --secondary: #2b6cb0;
+      --accent: #dd6b20;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --box-info: #ebf8ff;
+      --box-warn: #fffaf0;
+      --box-proof: #f0fdf4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.72;
+      color: var(--text);
+      background-color: var(--bg);
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2b6cb0);
+      color: #fff;
+      padding: 2.2rem 1.5rem;
+      border-bottom: 4px solid var(--accent);
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 1.2rem 1.2rem 3rem;
+    }
+    header .container { padding: 0; }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.6rem;
+    }
+    h1 {
+      margin: 0.2rem 0 0.6rem;
+      font-size: 1.92rem;
+      line-height: 1.3;
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 1.02rem;
+      opacity: 0.92;
+    }
+    nav.toc {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.4rem;
+      margin: 1.4rem 0 2rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    nav.toc h2 {
+      margin: 0 0 0.6rem;
+      font-size: 1.08rem;
+      color: var(--primary);
+      border: none;
+      padding: 0;
+    }
+    nav.toc ul {
+      margin: 0;
+      padding-left: 1.2rem;
+      columns: 2;
+      column-gap: 2rem;
+    }
+    nav.toc li { margin-bottom: 0.35rem; }
+    nav.toc a {
+      color: var(--secondary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav.toc a:hover { text-decoration: underline; }
+    section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.6rem 1.8rem;
+      margin-bottom: 1.6rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    h2 {
+      color: var(--primary);
+      font-size: 1.42rem;
+      margin-top: 0;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    h3 {
+      color: var(--secondary);
+      font-size: 1.16rem;
+      margin-top: 1.4rem;
+      margin-bottom: 0.5rem;
+    }
+    .formula-block {
+      background: #f1f5f9;
+      border-left: 4px solid var(--secondary);
+      padding: 0.85rem 1.1rem;
+      margin: 1rem 0;
+      border-radius: 0 8px 8px 0;
+      overflow-x: auto;
+    }
+    .callout {
+      padding: 1rem 1.2rem;
+      border-radius: 8px;
+      margin: 1.1rem 0;
+      border-left: 4px solid;
+    }
+    .callout-info {
+      background: var(--box-info);
+      border-color: #3182ce;
+    }
+    .callout-warn {
+      background: var(--box-warn);
+      border-color: var(--accent);
+    }
+    .callout-proof {
+      background: var(--box-proof);
+      border-color: #2f855a;
+    }
+    .callout-title {
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      display: block;
+      color: var(--primary);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.1rem 0;
+      font-size: 0.95rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.65rem 0.8rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #edf2f7;
+      color: var(--primary);
+      font-weight: 700;
+    }
+    tr:nth-child(even) td { background: #f8fafc; }
+    figure {
+      margin: 1.4rem 0;
+      padding: 1rem;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-align: center;
+    }
+    figcaption {
+      margin-top: 0.7rem;
+      font-size: 0.92rem;
+      color: var(--muted);
+      text-align: left;
+    }
+    svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 1.5rem 1rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+    @media (max-width: 680px) {
+      nav.toc ul { columns: 1; }
+      section { padding: 1.2rem 1.1rem; }
+      h1 { font-size: 1.55rem; }
+    }
+  '
+    :root { --box-deep: #faf5ff; --box-example: #fffbeb; --box-discover: #ecfeff; }
+    .callout-deep { background: var(--box-deep); border-color: #805ad5; }
+    .callout-example { background: var(--box-example); border-color: #d69e0e; }
+    .callout-discover { background: var(--box-discover); border-color: #0891b2; }
+    .callout-deep .callout-title { color: #553c9a; }
+    .callout-example .callout-title { color: #744210; }
+    .callout-discover .callout-title { color: #0e7490; }
+    .callout ol, .callout ul { margin: 0.4rem 0 0.4rem; padding-left: 1.3rem; }
+    .callout li { margin-bottom: 0.3rem; }
+    .callout p { margin: 0.5rem 0; }
+    .callout .formula-block { background: rgba(255,255,255,0.7); }
+    svg text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+    .sr-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+    figure { margin: 1.4rem 0; padding: 1rem; background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; text-align: center; }
+    figcaption { margin-top: 0.7rem; font-size: 0.92rem; color: var(--muted); text-align: left; }
+    svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+    figure.widget { background: #f0f9ff; border-color: #7dd3fc; }
+    .controls { display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; justify-content: center; align-items: center; margin: 0.8rem 0 0.4rem; font-size: 0.92rem; }
+    .controls label { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; justify-content: center; }
+    .controls input[type=range] { width: 170px; accent-color: #2b6cb0; }
+    .controls select { padding: 0.2rem 0.3rem; border: 1px solid var(--border); border-radius: 6px; }
+    .btn { padding: 0.35rem 0.9rem; border: 1px solid #2b6cb0; background: #2b6cb0; color: #fff; border-radius: 6px; cursor: pointer; font-size: 0.92rem; }
+    .btn:hover { background: #1e4e8c; }
+    .readout { background: #fff; border: 1px solid #bae6fd; border-radius: 8px; padding: 0.55rem 0.8rem; margin: 0.4rem auto; font-size: 0.93rem; text-align: left; line-height: 1.6; }
+    @media print { body { background: #fff; } section, figure, .callout, table { break-inside: avoid; box-shadow: none; } .controls { display: none; } }
+  </style>
+</head>
+<body class="tex2jax_process">
+
+<!-- Mũi tên dùng chung cho các hình SVG mới -->
+<svg class="sr-defs" aria-hidden="true" focusable="false">
+  <defs>
+    <marker id="m-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2b6cb0"/></marker>
+    <marker id="m-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2f855a"/></marker>
+    <marker id="m-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#dd6b20"/></marker>
+    <marker id="m-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/></marker>
+    <marker id="m-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#6b46c1"/></marker>
+    <marker id="m-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/></marker>
+    <marker id="m-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1a365d"/></marker>
+  </defs>
+</svg>
+
+<header>
+  <div class="container">
+    <span class="badge">PHẦN I: CƠ HỌC CỔ ĐIỂN &amp; VẬT RẮN • CHƯƠNG 05</span>
+    <h1>Chương 05: Động lượng Tuyến tính, Xung lượng &amp; Va chạm</h1>
+    <p class="subtitle">Động lượng chất điểm và hệ chất điểm, xung lượng của lực &amp; định lý xung – động lượng, bảo toàn động lượng, va chạm đàn hồi – mềm – 2D và chuyển động khối tâm.</p>
+  </div>
+</header>
+
+<div class="container">
+
+  <nav class="toc">
+    <h2>Mục lục nội dung Chương 05</h2>
+    <ul>
+      <li><a href="#sec1">1. Động lượng Tuyến tính của Chất điểm &amp; Hệ chất điểm</a></li>
+      <li><a href="#sec2">2. Xung lượng của Lực &amp; Định lý Xung – Động lượng</a></li>
+      <li><a href="#sec3">3. Định luật Bảo toàn Động lượng Tuyến tính</a></li>
+      <li><a href="#sec4">4. Va chạm Mềm, Va chạm Đàn hồi &amp; Va chạm 2D</a></li>
+      <li><a href="#sec5">5. Khối tâm (Center of Mass) &amp; Động lực học Khối tâm</a></li>
+      <li><a href="#sec6">6. Bối cảnh Lịch sử &amp; Ứng dụng Kỹ thuật</a></li>
+    </ul>
+  </nav>
+
+  <!-- MỤC 1 -->
+  <section id="sec1">
+    <h2>1. Động lượng Tuyến tính của Chất điểm &amp; Hệ chất điểm</h2>
+    <div class="callout callout-discover">
+      <span class="callout-title">Khám phá: chặn một quả bóng tennis và một quả bóng bowling</span>
+      <p>Quả bóng tennis ($0.057\text{ kg}$) bay $30\text{ m/s}$ và quả bóng bowling ($6\text{ kg}$) lăn rất chậm $0.285\text{ m/s}$. Cả hai đều "khó chặn" theo nghĩa nào đó, nhưng khó theo hai nghĩa khác nhau. Nếu bạn dùng một lực cố định để dừng chúng thì:</p>
+      <ul>
+        <li><strong>Thời gian cần để dừng</strong> hai quả bóng này như nhau (đều bằng $t=\dfrac{mv}{F}\approx\dfrac{1.71}{F}$ giây; ví dụ cùng một lực $100\text{ N}$ thì cùng mất $0.017\text{ s}$), vì đại lượng $mv=1.71\text{ kg}\cdot\text{m/s}$ của chúng bằng nhau.</li>
+        <li><strong>Quãng đường cần để dừng</strong> thì khác hẳn: quả tennis có $K=\tfrac12mv^2\approx25.7\text{ J}$, quả bowling chỉ $\approx0.24\text{ J}$, nên quãng đường dừng của quả tennis dài hơn khoảng $100$ lần.</li>
+      </ul>
+      <p>Vậy có hai thước đo "lượng chuyển động": $K=\tfrac12mv^2$ (Chương 03, 04) trả lời câu hỏi "dừng trong quãng đường bao xa", còn <strong>động lượng $\vec p=m\vec v$</strong> trả lời câu hỏi "dừng trong thời gian bao lâu". Hơn nữa, $K$ là số vô hướng, còn $\vec p$ là vectơ nên nhớ cả hướng. Quan hệ giữa hai đại lượng: $K=\dfrac{p^2}{2m}$. Hãy thử trong mô phỏng ở cuối mục này.</p>
+    </div>
+    <p>Trong cơ học Newton, <strong>động lượng tuyến tính (Linear Momentum, $\vec{p}$)</strong> của một chất điểm khối lượng $m$ chuyển động với vận tốc $\vec{v}$ là một đại lượng <strong>vectơ</strong> cùng hướng với $\vec{v}$, được định nghĩa bởi:</p>
+    <div class="formula-block">
+      $$\vec{p} = m\vec{v}$$
+    </div>
+    <p>Đơn vị động lượng trong hệ SI là $\text{kg}\cdot\text{m/s}$ (tương đương $\text{N}\cdot\text{s}$). Dạng tổng quát của Định luật II Newton cho chất điểm có khối lượng không đổi chính là tốc độ biến thiên động lượng theo thời gian:</p>
+    <div class="formula-block">
+      $$\sum \vec{F}_{\text{ng/cđ}} = \frac{d\vec{p}}{dt} = m\frac{d\vec{v}}{dt} = m\vec{a}$$
+    </div>
+
+    <p>Với một <strong>hệ gồm $N$ chất điểm</strong> có khối lượng $m_i$ và vận tốc $\vec{v}_i$ ($i = 1, 2, \dots, N$), động lượng toàn phần của hệ là tổng vectơ động lượng của từng thành phần:</p>
+    <div class="formula-block">
+      $$\vec{P}_{\text{hệ}} = \sum_{i=1}^{N} \vec{p}_i = \sum_{i=1}^{N} m_i\vec{v}_i$$
+    </div>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">Phân tích sâu: ý nghĩa của $\vec p=m\vec v$ và của "tổng vectơ"</span>
+      <ol>
+        <li><strong>Vì sao $p\propto v$ (không phải $v^2$):</strong> từ $\sum\vec F=m\vec a$, nếu lực không đổi thì $v$ tăng đều theo <em>thời gian</em>: $\Delta p=F\,\Delta t$. Do đó $p$ là thước đo tự nhiên khi ta "đếm theo thời gian". Còn $K\propto v^2$ là thước đo tự nhiên khi ta "đếm theo quãng đường" (vì $v^2-v_0^2=2a\Delta x$).</li>
+        <li><strong>Vectơ nên cộng có hướng:</strong> xe $1000\text{ kg}$ chạy $20\text{ m/s}$ về phía đông và xe $1500\text{ kg}$ chạy $10\text{ m/s}$ về phía tây có tổng động lượng $P=1000\times20-1500\times10=+5000\text{ kg}\cdot\text{m/s}$ (hướng đông), <em>không phải</em> $35000$. Hai động lượng ngược chiều trừ nhau.</li>
+        <li><strong>Hệ chất điểm:</strong> $\vec P=\sum m_i\vec v_i$ là tổng vectơ; ta sẽ thấy ở mục 5 nó bằng $M\vec v_{cm}$, tức hệ nhiều hạt có thể "thay thế" bằng một hạt khối lượng $M$ ở khối tâm.</li>
+        <li><strong>Lưu ý về $\vec F=d\vec p/dt$:</strong> dạng này là dạng gốc của Newton và đúng cả khi khối lượng thay đổi (tên lửa, giọt mưa gom nước), nhưng phải ghi rõ <em>hệ nào</em> được xét và tính cả phần khối lượng ra vào hệ (xem tên lửa ở mục 6).</li>
+      </ol>
+    </div>
+
+    <figure class="widget" id="c1">
+      <svg viewBox="0 0 680 262" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="So sánh động lượng và động năng của hai vật">
+        <text x="14" y="20" font-size="13" font-weight="bold" fill="#1a365d">Hai vật A (xanh) và B (cam)</text>
+        <line x1="20" y1="130" x2="330" y2="130" stroke="#94a3b8" stroke-width="2"/>
+        <circle id="c1ca" cx="90" cy="108" r="10" fill="#93c5fd" stroke="#1e3a8a" stroke-width="2"/>
+        <line id="c1va" x1="90" y1="108" x2="90" y2="108" stroke="#1d4ed8" stroke-width="3.4" marker-end="url(#m-blue)"/>
+        <circle id="c1cb" cx="90" cy="206" r="10" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/>
+        <line id="c1vb" x1="90" y1="206" x2="90" y2="206" stroke="#dd6b20" stroke-width="3.4" marker-end="url(#m-orange)"/>
+        <line x1="20" y1="228" x2="330" y2="228" stroke="#94a3b8" stroke-width="2"/>
+        <text x="20" y="96" font-size="12" font-weight="bold" fill="#1a365d">A</text><text x="20" y="194" font-size="12" font-weight="bold" fill="#c05621">B</text>
+        <text x="370" y="20" font-size="13" font-weight="bold" fill="#1a365d">Động lượng p = mv</text>
+        <text x="520" y="20" font-size="13" font-weight="bold" fill="#1a365d">Động năng K = ½mv²</text>
+        <line x1="360" y1="226" x2="660" y2="226" stroke="#1e293b" stroke-width="1.6"/>
+        <rect id="c1pa" x="390" y="226" width="40" height="0" fill="#2b6cb0"/><rect id="c1pb" x="440" y="226" width="40" height="0" fill="#dd6b20"/>
+        <rect id="c1ka" x="540" y="226" width="40" height="0" fill="#2b6cb0"/><rect id="c1kb" x="590" y="226" width="40" height="0" fill="#dd6b20"/>
+        <g font-size="12" font-weight="bold" text-anchor="middle"><text x="410" y="244" fill="#1a365d">A</text><text x="460" y="244" fill="#c05621">B</text><text x="560" y="244" fill="#1a365d">A</text><text x="610" y="244" fill="#c05621">B</text></g>
+      </svg>
+      <div class="controls">
+        <label>m<sub>A</sub> = <output id="c1mao">0.06</output> kg <input type="range" id="c1ma" min="0.05" max="10" step="0.01" value="0.06"></label>
+        <label>v<sub>A</sub> = <output id="c1vao">30</output> m/s <input type="range" id="c1va_" min="0.1" max="40" step="0.1" value="30"></label>
+        <label>m<sub>B</sub> = <output id="c1mbo">6</output> kg <input type="range" id="c1mb" min="0.05" max="10" step="0.01" value="6"></label>
+        <label>v<sub>B</sub> = <output id="c1vbo">0.3</output> m/s <input type="range" id="c1vb_" min="0.1" max="40" step="0.1" value="0.3"></label>
+        <label><input type="checkbox" id="c1same"> Đặt B có cùng động lượng với A</label>
+      </div>
+      <div class="readout" id="c1out"></div>
+      <figcaption><strong>Hình 5.1 (tương tác):</strong> So sánh $p$ và $K$ của hai vật. Chọn "cùng động lượng" (mặc định gần đúng cặp bóng tennis và bowling) rồi thay đổi khối lượng của B và xem $K$ của B thay đổi thế nào dù $p$ không đổi. Dòng cuối cho biết thời gian và quãng đường cần để dừng mỗi vật bằng một lực hằng $100\text{ N}$.</figcaption>
+    </figure>
+  </section>
+
+  <!-- MỤC 2 -->
+  <section id="sec2">
+    <h2>2. Xung lượng của Lực &amp; Định lý Xung – Động lượng</h2>
+    <div class="callout callout-discover">
+      <span class="callout-title">Khám phá: vì sao ta co gối khi nhảy xuống đất?</span>
+      <p>Người $60\text{ kg}$ nhảy từ độ cao $1\text{ m}$ chạm đất với $v=\sqrt{2gh}\approx4.43\text{ m/s}$, nên động lượng cần "hấp thụ" là $p=mv\approx266\text{ kg}\cdot\text{m/s}$, dù chân cứng hay chân co. Nhưng <em>thời gian</em> dừng khác hẳn nhau. Lực tác dụng trung bình tăng khi thời gian giảm: $F_{\text{tb}}=\dfrac{\Delta p}{\Delta t}$:</p>
+      <ul>
+        <li>Chân co gối: dừng trong $\Delta t\approx0.30\text{ s}$ thì $F_{\text{ròng}}\approx885\text{ N}$, lực của sàn lên người $\approx885+588\approx1470\text{ N}$ (khoảng $2.5$ lần trọng lượng).</li>
+        <li>Chân cứng: dừng trong $\Delta t\approx0.03\text{ s}$ thì $F_{\text{ròng}}\approx8850\text{ N}$, lực của sàn $\approx9440\text{ N}$ (khoảng $16$ lần trọng lượng), đủ gây chấn thương.</li>
+      </ul>
+      <p>Cùng một $\Delta p$ mà kéo dài $\Delta t$ gấp 10 lần thì lực giảm gần 10 lần. Đó là cốt lõi của định lý xung – động lượng, và là nguyên lý của túi khí, mũ bảo hiểm, tấm đệm. Hãy thử với mô phỏng bên dưới.</p>
+    </div>
+    <p>Trong các quá trình tương tác mạnh xảy ra trong khoảng thời gian rất ngắn (như va chạm bóng, búa đập, nổ đẩy), lực tác dụng thường biến thiên phức tạp theo thời gian. Nhân hai vế của $\sum \vec{F} = \frac{d\vec{p}}{dt}$ với $dt$ và lấy tích phân từ thời điểm $t_1$ đến $t_2$, ta thu được <strong>Định lý Xung – Động lượng</strong>:</p>
+    <div class="formula-block">
+      $$\vec{J}_{1\to 2} = \int_{t_1}^{t_2} \sum \vec{F}\,dt = \Delta\vec{p} = \vec{p}_2 - \vec{p}_1$$
+    </div>
+    <p>Trong đó $\vec{J} = \int_{t_1}^{t_2} \vec{F}(t)\,dt$ là <strong>xung lượng (Impulse)</strong> của lực $\vec{F}$ trên khoảng thời gian $\Delta t = t_2 - t_1$, có đơn vị $\text{N}\cdot\text{s}$. Trên đồ thị $F_x(t)$, xung lượng theo trục $Ox$ bằng diện tích dưới đường cong $F_x(t)$ từ $t_1$ đến $t_2$. Với lực trung bình $\vec{F}_{\text{tb}}$ không đổi hướng, $\vec{J} = \vec{F}_{\text{tb}}\,\Delta t$: cùng một độ biến thiên động lượng $\Delta\vec{p}$, kéo dài thời gian tương tác $\Delta t$ sẽ làm giảm lực trung bình $\vec{F}_{\text{tb}}$ (nguyên lý của túi khí ô tô và vùng hấp thụ xung lực).</p>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">Phân tích sâu: định lý xung – động lượng và so sánh với định lý công – động năng</span>
+      <ol>
+        <li><strong>Dẫn xuất:</strong> từ $\vec F=\dfrac{d\vec p}{dt}$, nhân $dt$ và tích phân theo <em>thời gian</em>: $\displaystyle\int_{t_1}^{t_2}\vec F\,dt=\vec p_2-\vec p_1$. Vế trái chính là xung lượng $\vec J$.</li>
+        <li><strong>Hai cách "tích phân" định luật II:</strong>
+          <table>
+            <thead><tr><th>Tích phân theo</th><th>Đại lượng thu được</th><th>Tính chất</th><th>Trả lời câu hỏi</th></tr></thead>
+            <tbody>
+              <tr><td>Thời gian</td><td>$\int\vec F\,dt=\Delta\vec p$</td><td>Vectơ</td><td>Dừng trong <em>bao lâu</em> / lực trung bình bao nhiêu</td></tr>
+              <tr><td>Quãng đường</td><td>$\int\vec F\cdot d\vec r=\Delta K$</td><td>Vô hướng</td><td>Dừng trong <em>bao xa</em></td></tr>
+            </tbody>
+          </table>
+          Cả hai đều chứa nội dung của định luật II, nhưng dùng cái nào tùy dữ kiện: biết thời gian tương tác thì dùng xung lượng, biết quãng đường biến dạng thì dùng công.</li>
+        <li><strong>Lực trung bình:</strong> $\vec F_{\text{tb}}=\dfrac{\vec J}{\Delta t}$ cho thấy lực trung bình bằng chiều cao của hình chữ nhật có cùng diện tích với đường cong $F(t)$. Lực <em>đỉnh</em> lớn hơn lực trung bình (ví dụ với xung hình sin: $F_{\max}=\tfrac{\pi}{2}F_{\text{tb}}\approx1.57F_{\text{tb}}$).</li>
+        <li><strong>Kiểm tra chéo với Chương 03:</strong> xe $1000\text{ kg}$ chạy $20\text{ m/s}$ đâm vào vật cản, thân xe bẹp đều $0.5\text{ m}$. Bằng công: $F=\dfrac{K}{d}=\dfrac{200\,000}{0.5}=400\text{ kN}$. Bằng xung lượng: thời gian dừng (giảm tốc đều) $\Delta t=\dfrac{2d}{v}=0.05\text{ s}$ nên $F=\dfrac{\Delta p}{\Delta t}=\dfrac{20\,000}{0.05}=400\text{ kN}$. Hai cách cho cùng kết quả.</li>
+      </ol>
+    </div>
+
+    <figure class="widget" id="c2">
+      <svg viewBox="0 0 680 262" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Xung lượng bằng diện tích dưới đồ thị lực theo thời gian khi vợt đánh bóng tennis">
+        <line x1="70" y1="226" x2="70" y2="24" stroke="#1e293b" stroke-width="1.6" marker-end="url(#m-dark)"/>
+        <line x1="70" y1="226" x2="640" y2="226" stroke="#1e293b" stroke-width="1.6" marker-end="url(#m-dark)"/>
+        <text x="40" y="30" font-size="12" fill="#1e293b">F (N)</text><text x="600" y="244" font-size="12" fill="#1e293b">t (ms)</text>
+        <g id="c2ticks" font-size="11" fill="#475569" text-anchor="middle"></g>
+        <polygon id="c2area" points="" fill="#bfdbfe" fill-opacity="0.8" stroke="#2b6cb0" stroke-width="1"/>
+        <path id="c2curve" d="" fill="none" stroke="#1d4ed8" stroke-width="3.2"/>
+        <line id="c2avg" x1="70" y1="0" x2="640" y2="0" stroke="#dd6b20" stroke-width="2" stroke-dasharray="6,4"/>
+        <text id="c2avgt" x="440" y="0" font-size="12" font-weight="bold" fill="#c05621"></text>
+      </svg>
+      <div class="controls">
+        <label>Dạng xung: <select id="c2shape"><option value="sin">nửa hình sin</option><option value="tri">hình tam giác</option><option value="rect">hình chữ nhật</option></select></label>
+        <label>Lực đỉnh F<sub>max</sub> = <output id="c2Fo">1000</output> N <input type="range" id="c2F" min="200" max="2000" step="50" value="1000"></label>
+        <label>Thời gian tiếp xúc Δt = <output id="c2To">4.5</output> ms <input type="range" id="c2T" min="1" max="10" step="0.5" value="4.5"></label>
+      </div>
+      <div class="readout" id="c2out"></div>
+      <figcaption><strong>Hình 5.2 (tương tác):</strong> Vợt đánh quả bóng tennis $0.057\text{ kg}$ đang đứng yên. Diện tích dưới đường cong $F(t)$ là xung lượng $J$ (tô xanh), đường cam là lực trung bình. <em>Hãy thử:</em> (a) giữ $F_{\max}$ và tăng $\Delta t$ để thấy tốc độ bóng tăng; (b) đổi dạng xung để thấy cùng $F_{\max}$, $\Delta t$ nhưng $J$ khác nhau; (c) tìm cặp $F_{\max}$, $\Delta t$ cho bóng bay khoảng $50\text{ m/s}$ (giao bóng mạnh).</figcaption>
+    </figure>
+  </section>
+
+  <!-- MỤC 3 -->
+  <section id="sec3">
+    <h2>3. Định luật Bảo toàn Động lượng Tuyến tính</h2>
+    <div class="callout callout-discover">
+      <span class="callout-title">Khám phá: hai người đứng trên băng đẩy nhau</span>
+      <p>Hai người đứng yên trên sàn băng (bỏ qua ma sát), người này đẩy người kia. Trước khi đẩy tổng động lượng bằng $0$. Sau khi đẩy cả hai trượt ra xa nhau; ta đo được $m_1v_1=-m_2v_2$: người nhẹ đi nhanh hơn, và <em>tổng động lượng sau đẩy vẫn bằng $0$</em>. Lực đẩy giữa họ có thể rất phức tạp (mạnh dần, yếu dần), nhưng kết quả cuối lại rất đơn giản.</p>
+      <p><strong>Vì sao?</strong> Theo định luật III, hai lực tương tác luôn bằng nhau và ngược chiều <em>ở mọi thời điểm</em>, trong cùng một khoảng thời gian. Vậy xung lượng của hai lực cũng bằng nhau và ngược chiều: $\vec J_1=-\vec J_2$. Theo định lý xung – động lượng, $\Delta\vec p_1=-\Delta\vec p_2$, tức $\Delta(\vec p_1+\vec p_2)=\vec 0$. Bảo toàn động lượng chính là hệ quả của định luật III Newton.</p>
+    </div>
+    <p>Xét hệ $N$ chất điểm chịu tác dụng của các <strong>nội lực</strong> $\vec{f}_{ij}$ (lực tương tác giữa các hạt bên trong hệ) và các <strong>ngoại lực</strong> $\vec{F}_{i,\text{ext}}$ (từ các vật bên ngoài hệ). Theo Định luật III Newton, nội lực luôn xuất hiện theo cặp trực đối $\vec{f}_{ij} + \vec{f}_{ji} = \vec{0}$, nên tổng mọi nội lực của hệ bằng không. Do đó:</p>
+    <div class="formula-block">
+      $$\frac{d\vec{P}_{\text{hệ}}}{dt} = \sum_{i} \vec{F}_{i,\text{ext}} = \vec{F}_{\text{ngoại, tổng}}$$
+    </div>
+
+    <div class="callout callout-info">
+      <span class="callout-title">Định luật Bảo toàn Động lượng Tuyến tính</span>
+      Khi hợp ngoại lực tác dụng lên hệ bằng không ($\vec{F}_{\text{ngoại, tổng}} = \vec{0}$, tức <strong>hệ cô lập</strong>), động lượng toàn phần của hệ được <strong>bảo toàn</strong> theo thời gian:
+      $$\vec{P}_{\text{hệ}} = \text{const} \iff \vec{P}_{\text{đầu}} = \vec{P}_{\text{cuối}}$$
+    </div>
+
+    <p><em>Lưu ý quan trọng:</em> Động lượng là đại lượng <strong>vectơ</strong>, nên $\vec{P}_{\text{đầu}} = \vec{P}_{\text{cuối}}$ tương đương với hệ các phương trình vô hướng theo từng trục tọa độ ($P_{x,\text{đầu}} = P_{x,\text{cuối}}$, $P_{y,\text{đầu}} = P_{y,\text{cuối}}$, $P_{z,\text{đầu}} = P_{z,\text{cuối}}$). Nếu hợp ngoại lực chỉ triệt tiêu theo một phương nhất định (ví dụ phương ngang $Ox$), thì thành phần động lượng theo phương đó vẫn bảo toàn.</p>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">Phân tích sâu: bảo toàn động lượng đúng khi nào, và vì sao dùng được trong va chạm, nổ</span>
+      <ul>
+        <li><strong>Điều kiện chính xác:</strong> hợp ngoại lực bằng $0$ <em>theo từng phương</em>. Xe trượt trên mặt phẳng ngang không ma sát chịu trọng lực và phản lực triệt tiêu nhau theo phương đứng, nên động lượng ngang bảo toàn dù động lượng đứng không.</li>
+        <li><strong>Xấp xỉ xung:</strong> trong va chạm hay nổ, nội lực rất lớn trong thời gian rất ngắn $\Delta t$ nên xung của chúng áp đảo xung của ngoại lực nhỏ (trọng lực, ma sát). Ví dụ xe $1000\text{ kg}$ chạy $20\text{ m/s}$ va chạm trong $5\text{ ms}$: xung của trọng lực $mg\Delta t=1000\times9.8\times0.005=49\text{ N}\cdot\text{s}$ chỉ bằng $0.25\%$ động lượng $20\,000\text{ kg}\cdot\text{m/s}$, nên có thể bỏ qua trong khoảnh khắc va chạm.</li>
+        <li><strong>Động lượng bảo toàn, động năng thì không:</strong> nội lực có thể làm đổi động năng (như lò xo nổ chuyển thế năng thành động năng). Phân bố động năng giữa hai mảnh khác với phân bố động lượng, như mô phỏng dưới đây cho thấy.</li>
+        <li><strong>Ví dụ súng giật:</strong> viên đạn $10\text{ g}$ bay $400\text{ m/s}$ từ súng $3\text{ kg}$ (đứng yên ban đầu): $v_{\text{súng}}=-\dfrac{0.01\times400}{3}\approx-1.33\text{ m/s}$. Hai động lượng bằng nhau về độ lớn ($4\text{ kg}\cdot\text{m/s}$), nhưng $K_{\text{đạn}}=800\text{ J}$ còn $K_{\text{súng}}\approx2.7\text{ J}$: động năng chia theo tỉ lệ nghịch khối lượng, vật nhẹ nhận phần lớn.</li>
+        <li><strong>Gốc sâu xa:</strong> bảo toàn động lượng phản ánh tính "đồng nhất" của không gian (vật lý không phụ thuộc vị trí). Định lý Noether sẽ làm rõ điều này ở các môn học cao hơn.</li>
+      </ul>
+    </div>
+
+    <figure class="widget" id="c3">
+      <svg viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hai xe đẩy nổ tách nhau từ trạng thái nghỉ, động lượng và động năng">
+        <line x1="20" y1="130" x2="660" y2="130" stroke="#94a3b8" stroke-width="2"/>
+        <rect id="c3b1" x="300" y="94" width="40" height="36" fill="#93c5fd" stroke="#1e3a8a" stroke-width="2"/>
+        <rect id="c3b2" x="342" y="94" width="40" height="36" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/>
+        <text id="c3t1" x="320" y="118" font-size="12" font-weight="bold" fill="#1a365d" text-anchor="middle"></text>
+        <text id="c3t2" x="362" y="118" font-size="12" font-weight="bold" fill="#7c2d12" text-anchor="middle"></text>
+        <line id="c3cm" x1="341" y1="60" x2="341" y2="150" stroke="#b91c1c" stroke-width="1.6" stroke-dasharray="4,3"/>
+        <text x="347" y="56" font-size="12" font-weight="bold" fill="#b91c1c">khối tâm (đứng yên)</text>
+        <line id="c3v1" x1="0" y1="80" x2="0" y2="80" stroke="#1d4ed8" stroke-width="3.4" marker-end="url(#m-blue)"/>
+        <line id="c3v2" x1="0" y1="80" x2="0" y2="80" stroke="#dd6b20" stroke-width="3.4" marker-end="url(#m-orange)"/>
+        <text x="30" y="26" font-size="13" font-weight="bold" fill="#1a365d">Lò xo bị nén giữa hai xe được thả ra: hệ bắt đầu từ nghỉ</text>
+        <text x="60" y="180" font-size="13" font-weight="bold" fill="#1a365d">Động lượng (có dấu)</text>
+        <text x="400" y="180" font-size="13" font-weight="bold" fill="#1a365d">Động năng (chia theo m ngược)</text>
+        <line x1="60" y1="236" x2="300" y2="236" stroke="#1e293b" stroke-width="1.4"/>
+        <rect id="c3p1" x="100" y="236" width="40" height="0" fill="#2b6cb0"/><rect id="c3p2" x="200" y="236" width="40" height="0" fill="#dd6b20"/>
+        <line x1="400" y1="290" x2="640" y2="290" stroke="#1e293b" stroke-width="1.4"/>
+        <rect id="c3k1" x="440" y="290" width="40" height="0" fill="#2b6cb0"/><rect id="c3k2" x="540" y="290" width="40" height="0" fill="#dd6b20"/>
+        <g font-size="12" font-weight="bold" text-anchor="middle"><text x="120" y="252" fill="#1a365d">p₁</text><text x="220" y="252" fill="#c05621">p₂</text><text x="460" y="304" fill="#1a365d">K₁</text><text x="560" y="304" fill="#c05621">K₂</text></g>
+      </svg>
+      <div class="controls">
+        <label>m₁ = <output id="c3m1o">1</output> kg <input type="range" id="c3m1" min="0.5" max="5" step="0.1" value="1"></label>
+        <label>m₂ = <output id="c3m2o">3</output> kg <input type="range" id="c3m2" min="0.5" max="5" step="0.1" value="3"></label>
+        <label>Thế năng lò xo E = <output id="c3Eo">12</output> J <input type="range" id="c3E" min="1" max="50" step="1" value="12"></label>
+        <label>Thời gian t = <output id="c3to">1</output> s <input type="range" id="c3t" min="0" max="2" step="0.05" value="1"></label>
+      </div>
+      <div class="readout" id="c3out"></div>
+      <figcaption><strong>Hình 5.3 (tương tác):</strong> Động lượng hai xe luôn bằng nhau về độ lớn và ngược chiều (cột trên trục và dưới trục), tổng bằng $0$; còn động năng chia không đều: xe nhẹ hơn nhận nhiều hơn. Khối tâm (đường đỏ) vẫn đứng yên. <em>Hãy thử:</em> cho $m_1=m_2$ và đo xem động năng chia thế nào; rồi cho $m_2\gg m_1$.</figcaption>
+    </figure>
+  </section>
+
+  <!-- MỤC 4 -->
+  <section id="sec4">
+    <h2>4. Va chạm Mềm, Va chạm Đàn hồi &amp; Va chạm 2D</h2>
+    <div class="callout callout-discover">
+      <span class="callout-title">Khám phá: hai xe đồ chơi va nhau, dính vào nhau hay nảy ra?</span>
+      <p>Cho một xe đang chạy đâm vào xe thứ hai đứng yên. Trường hợp 1: hai xe có miếng dán, <em>dính chặt</em> rồi cùng chạy chậm hơn. Trường hợp 2: hai xe có lò xo ở đầu, <em>nảy ra</em> nhanh. Quan sát: tổng động lượng $m_1v_1+m_2v_2$ đo trước và sau va chạm <em>luôn bằng nhau</em> (nhớ lại mục 3), bất kể dính hay nảy. Nhưng tổng động năng thì khác: khi nảy ra, hai xe còn chạy nhanh hơn nhiều so với khi dính; khi dính, ta nghe tiếng "bộp" và miếng dán nóng lên: động năng đã biến thành nhiệt, âm thanh, biến dạng.</p>
+      <p>Vậy <strong>động lượng bảo toàn trong mọi va chạm</strong> (khi ngoại lực không đáng kể), còn <strong>động năng bảo toàn hay không</strong> là thứ phân loại va chạm. Từ hai thái cực "dính hoàn toàn" và "nảy hoàn toàn" ta sẽ xây dựng cách mô tả mọi trường hợp ở giữa bằng một số duy nhất: hệ số hồi phục $e$.</p>
+    </div>
+    <p>Trong mọi quá trình va chạm giữa hai vật trong thời gian rất ngắn khi bỏ qua ngoại lực (như ma sát hoặc trọng lực trong khoảnh khắc va chạm), <strong>động lượng toàn phần luôn được bảo toàn</strong>. Điểm khác biệt giữa các loại va chạm nằm ở <strong>động năng toàn phần</strong> của hệ.</p>
+
+    <h3>4.1. Va chạm mềm hoàn toàn (Completely Inelastic Collision)</h3>
+    <p>Hai vật dính chặt vào nhau và chuyển động cùng vận tốc $\vec{V}$ sau va chạm. Động lượng bảo toàn, nhưng một phần động năng bị tiêu hao (chuyển thành nhiệt, biến dạng, âm thanh): $K_{\text{sau}} < K_{\text{đầu}}$.</p>
+    <p>Với hai vật $m_1, m_2$ chuyển động thẳng dọc trục $Ox$ có vận tốc trước va chạm $v_{1i}, v_{2i}$, vận tốc chung sau va chạm là:</p>
+    <div class="formula-block">
+      $$V_f = \frac{m_1 v_{1i} + m_2 v_{2i}}{m_1 + m_2}$$
+    </div>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">Phân tích sâu: động năng mất đi bao nhiêu và đi đâu?</span>
+      <ol>
+        <li><strong>Trường hợp vật 2 đứng yên:</strong> $K_i=\tfrac12m_1v^2$ và $V=\dfrac{m_1v}{m_1+m_2}$, nên $K_f=\tfrac12(m_1+m_2)V^2=\tfrac12\dfrac{m_1^2v^2}{m_1+m_2}$. Suy ra $\dfrac{K_f}{K_i}=\dfrac{m_1}{m_1+m_2}$ và phần mất đi là $\dfrac{m_2}{m_1+m_2}$.</li>
+        <li><strong>Đọc kết quả:</strong> nếu vật đâm vào nhẹ hơn nhiều so với vật bị đâm ($m_1\ll m_2$) thì gần như mất hết động năng; nếu $m_1\gg m_2$ (xe tải húc con muỗi) thì chỉ mất rất ít.</li>
+        <li><strong>Trường hợp tổng quát:</strong> độ mất mát cực đại là $\Delta K=\tfrac12\mu\,v_{\text{rel}}^2$ với khối lượng rút gọn $\mu=\dfrac{m_1m_2}{m_1+m_2}$ và $v_{\text{rel}}=v_{1i}-v_{2i}$. Nói cách khác, chỉ phần động năng của chuyển động <em>tương đối</em> mới có thể mất; phần động năng gắn với chuyển động của khối tâm thì giữ nguyên (chứng minh ở mục 5).</li>
+        <li><strong>Năng lượng không biến mất</strong> mà thành nhiệt, âm thanh và năng lượng biến dạng của các vật (nội năng). Đó là lý do ta không dùng được bảo toàn <em>cơ năng</em> xuyên qua một va chạm mềm, nhưng vẫn dùng được bảo toàn động lượng.</li>
+      </ol>
+    </div>
+
+    <figure>
+      <svg viewBox="0 0 680 252" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Con lắc đạn đạo: đạn găm vào khối gỗ treo rồi cả hệ đưa lên độ cao h">
+        <text x="14" y="20" font-size="13" font-weight="bold" fill="#1a365d">A. Ngay trước và sau va chạm</text>
+        <text x="372" y="20" font-size="13" font-weight="bold" fill="#1a365d">B. Cả hệ đu lên đến độ cao cực đại</text>
+        <line x1="352" y1="30" x2="352" y2="246" stroke="#cbd5e1" stroke-dasharray="4,4"/>
+        <line x1="150" y1="30" x2="250" y2="30" stroke="#64748b" stroke-width="5"/>
+        <line x1="200" y1="32" x2="200" y2="178" stroke="#6b46c1" stroke-width="2.2"/>
+        <rect x="178" y="178" width="44" height="34" fill="#fde68a" stroke="#92400e" stroke-width="2.2"/>
+        <text x="190" y="200" font-size="12" font-weight="bold" fill="#78350f">M</text>
+        <circle cx="60" cy="195" r="5" fill="#475569"/>
+        <line x1="70" y1="195" x2="150" y2="195" stroke="#1d4ed8" stroke-width="3.2" marker-end="url(#m-blue)"/>
+        <text x="62" y="180" font-size="12" font-weight="bold" fill="#1d4ed8">m, v</text>
+        <text x="14" y="236" font-size="11" fill="#475569">Va chạm mềm: đạn găm vào khối: mv = (m + M)V</text>
+        <line x1="530" y1="30" x2="630" y2="30" stroke="#64748b" stroke-width="5"/>
+        <line x1="580" y1="32" x2="580" y2="182" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,4"/>
+        <rect x="558" y="178" width="44" height="34" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <line x1="580" y1="32" x2="670" y2="152" stroke="#6b46c1" stroke-width="2.2" transform="translate(-100,0)"/>
+        <g transform="translate(-100,0)"><rect x="648" y="138" width="44" height="34" fill="#fde68a" stroke="#92400e" stroke-width="2.2" transform="rotate(-37 670 152)"/></g>
+        <line x1="716" y1="170" x2="716" y2="212" stroke="#1e293b" stroke-width="1.6" marker-start="url(#m-dark)" marker-end="url(#m-dark)" display="none"/>
+        <line x1="522" y1="148" x2="522" y2="178" stroke="#1e293b" stroke-width="1.6" marker-start="url(#m-dark)" marker-end="url(#m-dark)"/>
+        <text x="500" y="168" font-size="13" font-weight="bold" fill="#1a365d">h</text>
+        <text x="372" y="236" font-size="11" fill="#475569">Sau đó cơ năng bảo toàn: ½(m + M)V² = (m + M)gh</text>
+      </svg>
+      <figcaption><strong>Hình 5.4:</strong> Con lắc đạn đạo kết hợp hai nguyên lý theo thứ tự: (A) bảo toàn <em>động lượng</em> qua va chạm mềm (động năng không bảo toàn), rồi (B) bảo toàn <em>cơ năng</em> trong lúc đu lên (Chương 04). Đo được độ cao $h$ là suy ra được tốc độ viên đạn.</figcaption>
+    </figure>
+
+    <div class="callout callout-example">
+      <span class="callout-title">Ví dụ 5.1: Con lắc đạn đạo — đo tốc độ viên đạn</span>
+      Đạn $m=10\text{ g}$ bắn vào khối gỗ $M=2.0\text{ kg}$ treo trên dây và găm lại. Sau va chạm hệ đạt $V=\dfrac{mv}{m+M}=\dfrac{0.01\times400}{2.01}\approx1.99\text{ m/s}$; động năng đầu $800\text{ J}$, sau chỉ $\tfrac12\times2.01\times1.99^2\approx3.98\text{ J}$ ($0.5\%$): gần như mất hết. Rồi hệ đu lên cao $h=\dfrac{V^2}{2g}=\dfrac{3.96}{19.6}\approx0.20\text{ m}$ (cơ năng bảo toàn). Ngược lại, đo $h=0.20\text{ m}$ cho $V=\sqrt{2gh}\approx1.98\text{ m/s}$ và $v=\dfrac{m+M}{m}V\approx398\text{ m/s}$.
+    </div>
+
+    <h3>4.2. Va chạm đàn hồi 1D (Elastic Collision)</h3>
+    <p>Cả <strong>động lượng toàn phần</strong> và <strong>động năng toàn phần</strong> đều được bảo toàn ($K_{\text{sau}} = K_{\text{đầu}}$). Từ hai phương trình bảo toàn động lượng và bảo toàn động năng cho va chạm 1D, ta rút ra hệ thức vận tốc tương đối đảo chiều ($v_{2f} - v_{1f} = -(v_{2i} - v_{1i})$) và các công thức vận tốc sau va chạm:</p>
+    <div class="formula-block">
+      $$v_{1f} = \frac{m_1 - m_2}{m_1 + m_2}\,v_{1i} + \frac{2m_2}{m_1 + m_2}\,v_{2i}$$
+      $$v_{2f} = \frac{2m_1}{m_1 + m_2}\,v_{1i} + \frac{m_2 - m_1}{m_1 + m_2}\,v_{2i}$$
+    </div>
+    <p>Trường hợp đặc biệt: nếu $m_1 = m_2$ và vật $2$ đứng yên ban đầu ($v_{2i} = 0$), ta được $v_{1f} = 0$ và $v_{2f} = v_{1i}$ (trao đổi hoàn toàn vận tốc, dễ thấy ở bi-a).</p>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">Phân tích sâu: dẫn xuất công thức va chạm đàn hồi và hệ số hồi phục</span>
+      <p>Viết hai phương trình bảo toàn, chuyển các số hạng của mỗi vật về cùng một vế:</p>
+      <div class="formula-block">$$m_1(v_{1i}-v_{1f})=m_2(v_{2f}-v_{2i})\quad(\text{động lượng}),\qquad m_1(v_{1i}^2-v_{1f}^2)=m_2(v_{2f}^2-v_{2i}^2)\quad(\text{động năng})$$</div>
+      <p>Chia vế theo vế (giả sử $v_{1i}\ne v_{1f}$), dùng $a^2-b^2=(a-b)(a+b)$ ta được $v_{1i}+v_{1f}=v_{2i}+v_{2f}$, tức $v_{2f}-v_{1f}=-(v_{2i}-v_{1i})$: <em>tốc độ tương đối đảo chiều và giữ nguyên độ lớn</em>. Đây là phương trình bậc nhất, kết hợp với bảo toàn động lượng cho nghiệm duy nhất như trong sách (không cần giải phương trình bậc hai).</p>
+      <p><strong>Tổng quát hóa:</strong> đặt <em>hệ số hồi phục</em> $e=-\dfrac{v_{2f}-v_{1f}}{v_{2i}-v_{1i}}$, với $e=1$ là đàn hồi hoàn toàn và $e=0$ là va chạm mềm hoàn toàn ($v_{2f}=v_{1f}$). Khi đó:</p>
+      <div class="formula-block">$$v_{1f}=\frac{m_1v_{1i}+m_2v_{2i}-m_2e\,(v_{1i}-v_{2i})}{m_1+m_2},\qquad v_{2f}=\frac{m_1v_{1i}+m_2v_{2i}+m_1e\,(v_{1i}-v_{2i})}{m_1+m_2},\qquad \Delta K=-\tfrac12\mu\,(1-e^2)(v_{1i}-v_{2i})^2$$</div>
+      <p>Mọi va chạm thực tế có $0\lt e\lt 1$ (bóng tennis xấp xỉ $0.7$ khi đập xuống sàn cứng).</p>
+      <p><strong>Ba trường hợp giới hạn cần nhớ (đàn hồi):</strong> (i) $m_1=m_2$: hai vật <em>đổi vận tốc</em> cho nhau (bi-a); (ii) $m_1\ll m_2$ (bóng đập tường): $v_{1f}\approx-v_{1i}$, bóng bật lại gần như nguyên tốc độ; (iii) $m_1\gg m_2$ (xe tải húc quả bóng): $v_{2f}\approx2v_{1i}$, vật nhẹ bị bắn đi với tốc độ gấp đôi. <em>Ví dụ:</em> $m_1=2\text{ kg}$, $v_{1i}=3\text{ m/s}$, $m_2=1\text{ kg}$ đứng yên: $v_{1f}=\tfrac13\times3=1\text{ m/s}$, $v_{2f}=\tfrac43\times3=4\text{ m/s}$; kiểm tra $p$: $6=2\times1+1\times4$; $K$: $9=1+8$.</p>
+    </div>
+
+    <figure class="widget" id="c4">
+      <svg viewBox="0 0 680 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Va chạm một chiều với hệ số hồi phục e có thể thay đổi">
+        <text x="14" y="20" font-size="13" font-weight="bold" fill="#1a365d">Trước va chạm</text>
+        <line x1="20" y1="90" x2="340" y2="90" stroke="#94a3b8" stroke-width="2"/>
+        <rect id="c4a0" x="60" y="56" width="40" height="34" fill="#93c5fd" stroke="#1e3a8a" stroke-width="2"/>
+        <rect id="c4b0" x="200" y="56" width="40" height="34" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/>
+        <line id="c4va0" x1="0" y1="40" x2="0" y2="40" stroke="#1d4ed8" stroke-width="3.2" marker-end="url(#m-blue)"/>
+        <line id="c4vb0" x1="0" y1="40" x2="0" y2="40" stroke="#dd6b20" stroke-width="3.2" marker-end="url(#m-orange)"/>
+        <text x="14" y="150" font-size="13" font-weight="bold" fill="#1a365d">Sau va chạm</text>
+        <line x1="20" y1="220" x2="340" y2="220" stroke="#94a3b8" stroke-width="2"/>
+        <rect id="c4a1" x="130" y="186" width="40" height="34" fill="#93c5fd" stroke="#1e3a8a" stroke-width="2"/>
+        <rect id="c4b1" x="170" y="186" width="40" height="34" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/>
+        <line id="c4va1" x1="0" y1="170" x2="0" y2="170" stroke="#1d4ed8" stroke-width="3.2" marker-end="url(#m-blue)"/>
+        <line id="c4vb1" x1="0" y1="170" x2="0" y2="170" stroke="#dd6b20" stroke-width="3.2" marker-end="url(#m-orange)"/>
+        <text id="c4st" x="14" y="262" font-size="12" font-weight="bold" fill="#1e293b"></text>
+        <text x="410" y="20" font-size="13" font-weight="bold" fill="#1a365d">Tổng động lượng P</text>
+        <text x="540" y="20" font-size="13" font-weight="bold" fill="#1a365d">Tổng động năng K</text>
+        <line x1="380" y1="150" x2="520" y2="150" stroke="#1e293b" stroke-width="1.4"/>
+        <rect id="c4pi" x="400" y="150" width="34" height="0" fill="#2b6cb0"/><rect id="c4pf" x="450" y="150" width="34" height="0" fill="#dd6b20"/>
+        <line x1="530" y1="270" x2="665" y2="270" stroke="#1e293b" stroke-width="1.4"/>
+        <rect id="c4ki" x="548" y="270" width="34" height="0" fill="#2b6cb0"/><rect id="c4kf" x="598" y="270" width="34" height="0" fill="#dd6b20"/>
+        <g font-size="11" font-weight="bold" text-anchor="middle"><text x="417" y="290" fill="#1a365d">trước</text><text x="467" y="290" fill="#c05621">sau</text><text x="565" y="290" fill="#1a365d">trước</text><text x="615" y="290" fill="#c05621">sau</text></g>
+      </svg>
+      <div class="controls">
+        <label>m₁ = <output id="c4m1o">2</output> kg <input type="range" id="c4m1" min="0.5" max="5" step="0.1" value="2"></label>
+        <label>m₂ = <output id="c4m2o">1</output> kg <input type="range" id="c4m2" min="0.5" max="5" step="0.1" value="1"></label>
+        <label>v₁ = <output id="c4v1o">3</output> m/s <input type="range" id="c4v1" min="-8" max="8" step="0.5" value="3"></label>
+        <label>v₂ = <output id="c4v2o">0</output> m/s <input type="range" id="c4v2" min="-8" max="8" step="0.5" value="0"></label>
+        <label>Hệ số hồi phục e = <output id="c4eo">1</output> <input type="range" id="c4e" min="0" max="1" step="0.05" value="1"></label>
+      </div>
+      <div class="readout" id="c4out"></div>
+      <figcaption><strong>Hình 5.5 (tương tác):</strong> Va chạm thẳng giữa hai xe. Cột động lượng (xanh trước, cam sau) luôn bằng nhau; cột động năng giảm khi $e<1$. <em>Hãy thử:</em> (a) $e=1$ và $m_1=m_2$: hai xe đổi vận tốc; (b) $e=0$: hai xe cùng vận tốc sau va chạm và mất nhiều động năng nhất; (c) $v_1\le v_2$: không có va chạm vì xe 1 không đuổi kịp xe 2.</figcaption>
+    </figure>
+
+    <h3>4.3. Va chạm trong hai chiều (2D)</h3>
+    <p>Khi hai vật không va chạm trực diện xuyên tâm, quỹ đạo sau va chạm nằm trong mặt phẳng (thường là mặt phẳng $Oxy$). Ta áp dụng bảo toàn động lượng theo <strong>cả hai trục</strong> $Ox$ và $Oy$:</p>
+    <div class="formula-block">
+      $$m_1 v_{1ix} + m_2 v_{2ix} = m_1 v_{1fx} + m_2 v_{2fx}$$
+      $$m_1 v_{1iy} + m_2 v_{2iy} = m_1 v_{1fy} + m_2 v_{2fy}$$
+    </div>
+    <p>Nếu là va chạm đàn hồi 2D, ta có thêm phương trình bảo toàn động năng vô hướng: $\frac{1}{2}m_1 v_{1i}^2 + \frac{1}{2}m_2 v_{2i}^2 = \frac{1}{2}m_1 v_{1f}^2 + \frac{1}{2}m_2 v_{2f}^2$.</p>
+
+    <figure>
+      <svg viewBox="0 0 680 235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Va chạm 2D của hai vật m1 và m2 với các vectơ vận tốc trước và sau va chạm">
+        <defs>
+          <marker id="v-pre" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+          </marker>
+          <marker id="v-post" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#dd6b20"/>
+          </marker>
+        </defs>
+
+        <!-- Reference horizontal axis through collision point (290, 125) -->
+        <line x1="65" y1="125" x2="615" y2="125" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="5,4"/>
+
+        <!-- Incoming m1 along +x -->
+        <line x1="95" y1="125" x2="215" y2="125" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#v-pre)"/>
+        <text x="135" y="113" font-size="13" font-weight="bold" fill="#1d4ed8">v₁ᵢ</text>
+        <circle cx="228" cy="125" r="14" fill="#bfdbfe" stroke="#1e3a8a" stroke-width="2"/>
+        <text x="220" y="130" font-size="12" font-weight="bold" fill="#1a365d">m₁</text>
+
+        <!-- Target m2 initially at rest at (315, 125) -->
+        <circle cx="315" cy="125" r="16" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+        <text x="307" y="130" font-size="12" font-weight="bold" fill="#1e293b">m₂</text>
+        <text x="292" y="158" font-size="11.5" fill="#475569">v₂ᵢ = 0</text>
+
+        <!-- Outgoing m1 up-right at angle theta1 (~ -32 deg) -->
+        <line x1="315" y1="125" x2="495" y2="52" stroke="#dd6b20" stroke-width="2.5" marker-end="url(#v-post)"/>
+        <circle cx="508" cy="47" r="13" fill="#bfdbfe" stroke="#1e3a8a" stroke-width="2"/>
+        <text x="500" y="52" font-size="12" font-weight="bold" fill="#1a365d">m₁</text>
+        <text x="435" y="64" font-size="13" font-weight="bold" fill="#c05621">v₁f</text>
+        <path d="M 365 125 A 50 50 0 0 0 358 108" fill="none" stroke="#c05621" stroke-width="1.5"/>
+        <text x="370" y="112" font-size="12" font-weight="bold" fill="#c05621">θ₁</text>
+
+        <!-- Outgoing m2 down-right at angle theta2 (~ +38 deg) -->
+        <line x1="315" y1="125" x2="490" y2="202" stroke="#dd6b20" stroke-width="2.5" marker-end="url(#v-post)"/>
+        <circle cx="504" cy="208" r="15" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/>
+        <text x="496" y="213" font-size="12" font-weight="bold" fill="#7c2d12">m₂</text>
+        <text x="425" y="192" font-size="13" font-weight="bold" fill="#c05621">v₂f</text>
+        <path d="M 365 125 A 50 50 0 0 1 356 143" fill="none" stroke="#c05621" stroke-width="1.5"/>
+        <text x="372" y="142" font-size="12" font-weight="bold" fill="#c05621">θ₂</text>
+      </svg>
+      <figcaption><strong>Hình 5.6:</strong> Sơ đồ va chạm 2D khi vật $m_1$ tới với vận tốc $\vec{v}_{1i}$ va chạm vào vật $m_2$ ban đầu đứng yên, lệch ra hai hướng hợp các góc $\theta_1$ và $\theta_2$ so với phương ban đầu.</figcaption>
+    </figure>
+
+
+    <div class="callout callout-deep">
+      <span class="callout-title">Phân tích sâu: vì sao va chạm 2D cần thêm một thông tin, và quy tắc góc vuông của bi-a</span>
+      <ul>
+        <li><strong>Đếm phương trình:</strong> va chạm 2D có bốn ẩn ($v_{1fx},v_{1fy},v_{2fx},v_{2fy}$) nhưng chỉ có ba phương trình (bảo toàn $p_x$, $p_y$ và $K$ nếu đàn hồi). Cần thêm một dữ kiện hình học, thường là <em>tham số va chạm</em> $b$ (khoảng cách giữa phương tiến của vật 1 và tâm vật 2) hoặc góc lệch của một vật.</li>
+        <li><strong>Hai vật bằng nhau, vật 2 đứng yên, đàn hồi:</strong> viết $\vec v_{1i}=\vec v_{1f}+\vec v_{2f}$ (động lượng) và bình phương lên: $v_{1i}^2=v_{1f}^2+v_{2f}^2+2\vec v_{1f}\cdot\vec v_{2f}$. So với bảo toàn động năng $v_{1i}^2=v_{1f}^2+v_{2f}^2$ suy ra $\vec v_{1f}\cdot\vec v_{2f}=0$: hai quả bóng bay ra <strong>vuông góc nhau</strong> ($\theta_1+\theta_2=90^\circ$).</li>
+        <li><strong>Hình học của va chạm trơn:</strong> lực tiếp xúc chỉ dọc đường nối hai tâm, nên vật 2 chỉ chạy theo đường nối tâm (góc $\alpha$ với $\sin\alpha=\dfrac{b}{2R}$); vật 1 mất đúng thành phần theo đường này và giữ thành phần vuông góc. Kết quả: $v_{2f}=v\cos\alpha$, $v_{1f}=v\sin\alpha$, đủ để kiểm tra mọi quy luật trên.</li>
+        <li><strong>Hai trường hợp biên:</strong> $b=0$ (va chạm trực diện) cho $\alpha=0$: vật 1 dừng, vật 2 đi tiếp với $v$ (đổi vận tốc); $b=2R$ (sượt) cho $\alpha=90^\circ$: vật 2 gần như không nhúc nhích, vật 1 gần như đi thẳng.</li>
+      </ul>
+    </div>
+
+    <figure class="widget" id="c5">
+      <svg viewBox="0 0 680 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Va chạm bi-a hai chiều với tham số va chạm điều chỉnh được">
+        <rect x="20" y="20" width="640" height="230" rx="10" fill="#bbf7d0" stroke="#166534" stroke-width="3" opacity="0.55"/>
+        <line id="c5inc" x1="30" y1="140" x2="300" y2="140" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="6,4"/>
+        <circle id="c5c1" r="22" fill="#fff" stroke="#1e3a8a" stroke-width="2.4" fill-opacity="0.55"/>
+        <circle id="c5c2" cx="380" cy="140" r="22" fill="#fed7aa" stroke="#9a3412" stroke-width="2.4"/>
+        <line id="c5v0" x1="40" y1="140" x2="100" y2="140" stroke="#1d4ed8" stroke-width="3.4" marker-end="url(#m-blue)"/>
+        <line id="c5v1" x1="0" y1="0" x2="0" y2="0" stroke="#1d4ed8" stroke-width="3.6" marker-end="url(#m-blue)"/>
+        <line id="c5v2" x1="0" y1="0" x2="0" y2="0" stroke="#dd6b20" stroke-width="3.6" marker-end="url(#m-orange)"/>
+        <text x="40" y="128" font-size="12" font-weight="bold" fill="#1d4ed8">v (tới)</text>
+        <text id="c5t" x="34" y="44" font-size="13" font-weight="bold" fill="#14532d"></text>
+        <text id="c5t2" x="34" y="64" font-size="12" fill="#14532d"></text>
+        <text id="c5t3" x="34" y="84" font-size="12" fill="#14532d"></text>
+      </svg>
+      <div class="controls">
+        <label>Tham số va chạm b/(2R) = <output id="c5bo">0.4</output> <input type="range" id="c5b" min="0" max="1" step="0.01" value="0.4"></label>
+        <label>Tốc độ tới v = <output id="c5vo">6</output> m/s <input type="range" id="c5v" min="1" max="10" step="0.5" value="6"></label>
+      </div>
+      <div class="readout" id="c5out"></div>
+      <figcaption><strong>Hình 5.7 (tương tác):</strong> Hai bi-a cùng khối lượng, bi cam đứng yên, va chạm đàn hồi và không ma sát (ảnh bi trắng ở thời điểm chạm). Hai mũi tên bay ra luôn vuông góc nhau. <em>Hãy thử:</em> $b=0$ (trực diện), $b$ trung bình và $b\to2R$ (sượt); quan sát tốc độ hai bi và kiểm tra $v_{1f}^2+v_{2f}^2=v^2$.</figcaption>
+    </figure>
+    <table>
+      <thead>
+        <tr>
+          <th>Loại va chạm</th>
+          <th>Động lượng toàn phần</th>
+          <th>Động năng toàn phần</th>
+          <th>Đặc điểm sau va chạm</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Va chạm mềm hoàn toàn</strong></td>
+          <td>Bảo toàn ($\vec{P}_f = \vec{P}_i$)</td>
+          <td>Không bảo toàn ($K_f < K_i$)</td>
+          <td>Hai vật dính nhau, cùng vận tốc $\vec{V}_f$.</td>
+        </tr>
+        <tr>
+          <td><strong>Va chạm đàn hồi</strong></td>
+          <td>Bảo toàn ($\vec{P}_f = \vec{P}_i$)</td>
+          <td>Bảo toàn ($K_f = K_i$)</td>
+          <td>Hai vật tách rời, không mất động năng cơ học.</td>
+        </tr>
+        <tr>
+          <td><strong>Va chạm không đàn hồi tổng quát</strong></td>
+          <td>Bảo toàn ($\vec{P}_f = \vec{P}_i$)</td>
+          <td>Không bảo toàn ($K_f < K_i$)</td>
+          <td>Hai vật tách rời nhưng mất một phần động năng.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- MỤC 5 -->
+  <section id="sec5">
+    <h2>5. Khối tâm (Center of Mass) &amp; Động lực học Khối tâm</h2>
+    <div class="callout callout-discover">
+      <span class="callout-title">Khám phá: quả pháo hoa nổ giữa trời, điểm nào đi theo parabol?</span>
+      <p>Quả pháo bay lên theo một parabol đẹp rồi nổ thành nhiều mảnh bay tứ tung, mỗi mảnh theo một đường riêng. Có một "điểm tưởng tượng" của cả bầy mảnh vẫn tiếp tục đi theo đúng parabol cũ như chưa có vụ nổ nào. Vì nội lực của vụ nổ chỉ có thể truyền động lượng <em>qua lại</em> giữa các mảnh, tổng động lượng, và do đó chuyển động của "điểm trung bình theo khối lượng", chỉ bị ngoại lực (trọng lực) chi phối. Điểm đó là <strong>khối tâm</strong>. Mục này định nghĩa nó và chứng minh điều trên.</p>
+    </div>
+    <p><strong>Khối tâm (Center of Mass, $\vec{r}_{\text{cm}}$)</strong> của một hệ chất điểm có khối lượng tổng cộng $M = \sum_{i} m_i$ là điểm đại diện cho sự phân bố khối lượng của hệ:</p>
+    <div class="formula-block">
+      $$\vec{r}_{\text{cm}} = \frac{1}{M}\sum_{i=1}^{N} m_i\vec{r}_i \iff x_{\text{cm}} = \frac{\sum m_i x_i}{M}, \quad y_{\text{cm}} = \frac{\sum m_i y_i}{M}, \quad z_{\text{cm}} = \frac{\sum m_i z_i}{M}$$
+    </div>
+    <p>Lấy đạo hàm theo thời gian, ta thấy động lượng toàn phần của hệ bằng tích tổng khối lượng $M$ với vận tốc khối tâm $\vec{v}_{\text{cm}} = \frac{d\vec{r}_{\text{cm}}}{dt}$, và gia tốc khối tâm tuân theo phương trình của một chất điểm có khối lượng $M$ chịu tác dụng của <strong>tổng ngoại lực</strong> $\sum \vec{F}_{\text{ext}}$:</p>
+    <div class="formula-block">
+      $$\vec{P}_{\text{hệ}} = M\vec{v}_{\text{cm}}, \qquad \sum \vec{F}_{\text{ext}} = M\vec{a}_{\text{cm}}$$
+    </div>
+    <p>Do đó, trong hệ cô lập ($\sum \vec{F}_{\text{ext}} = \vec{0}$), khối tâm chuyển động thẳng đều ($\vec{v}_{\text{cm}} = \text{const}$) hoặc đứng yên, bất kể nội lực bên trong (như nổ tách mảnh, đẩy nhau trên mặt băng nhẵn) làm các thành phần chuyển động phức tạp đến mức nào.</p>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">Phân tích sâu: khối tâm là gì và vì sao nó đặc biệt?</span>
+      <ol>
+        <li><strong>Trung bình có trọng số:</strong> $\vec r_{cm}=\dfrac{\sum m_i\vec r_i}{M}$ là vị trí trung bình của hệ <em>có trọng số khối lượng</em>. Với hai vật, $x_{cm}=\dfrac{m_1x_1+m_2x_2}{m_1+m_2}$ nằm trên đoạn nối chúng và gần vật nặng hơn. Với vật liền khối, thay tổng bằng tích phân $\vec r_{cm}=\dfrac1M\displaystyle\int\vec r\,dm$; vật đồng chất đối xứng có khối tâm tại tâm đối xứng. Khối tâm có thể nằm <em>ngoài</em> vật (vành tròn, bumerang).</li>
+        <li><strong>Chứng minh $\sum\vec F_{ext}=M\vec a_{cm}$:</strong> đạo hàm hai lần định nghĩa cho $M\vec a_{cm}=\sum m_i\vec a_i=\sum(\vec F_{i,ext}+\sum_j\vec f_{ij})$. Các nội lực triệt tiêu từng cặp (định luật III), chỉ còn $\sum\vec F_{ext}$.</li>
+        <li><strong>Hệ quả:</strong> nội lực (nổ, đẩy nhau, người đi trên thuyền) <em>không thể</em> làm khối tâm chuyển động khác đi. Khối tâm của hệ cô lập đứng yên hoặc chuyển động thẳng đều; khối tâm của pháo hoa vẫn đi theo parabol vì ngoại lực duy nhất là trọng lực, tác dụng lên mọi mảnh theo cùng một cách.</li>
+        <li><strong>Hệ quy chiếu khối tâm:</strong> ở hệ này tổng động lượng bằng $0$, và động năng toàn phần bằng $K_{cm}=\tfrac12Mv_{cm}^2$ cộng với động năng chuyển động quanh khối tâm. Chỉ phần sau mới có thể bị mất trong va chạm (đã dùng ở mục 4.1).</li>
+        <li><strong>Ví dụ Trái Đất – Mặt Trăng:</strong> $m_{\text{Trăng}}/m_{\text{Đất}}\approx1/81.3$, khoảng cách tâm $384\,400\text{ km}$, nên khối tâm chung cách tâm Trái Đất $\dfrac{384\,400}{1+81.3}\approx4670\text{ km}$ (nhỏ hơn bán kính Trái Đất $6371\text{ km}$, tức nằm trong lòng Trái Đất). Cả hai cùng quay quanh điểm đó, nên Trái Đất "lắc" nhẹ chứ không đứng yên.</li>
+      </ol>
+    </div>
+
+    <figure>
+      <svg viewBox="0 0 680 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vật không đồng chất ném xoay: khối tâm đi theo parabol">
+      <line x1="20" y1="232" x2="660" y2="232" stroke="#94a3b8" stroke-width="2"/>
+      <path d="M60.0 200.0 L69.3 190.2 L78.7 180.7 L88.0 171.5 L97.3 162.7 L106.7 154.2 L116.0 146.0 L125.3 138.2 L134.7 130.7 L144.0 123.5 L153.3 116.7 L162.7 110.2 L172.0 104.0 L181.3 98.2 L190.7 92.7 L200.0 87.5 L209.3 82.7 L218.7 78.2 L228.0 74.0 L237.3 70.2 L246.7 66.7 L256.0 63.5 L265.3 60.7 L274.7 58.2 L284.0 56.0 L293.3 54.2 L302.7 52.7 L312.0 51.5 L321.3 50.7 L330.7 50.2 L340.0 50.0 L349.3 50.2 L358.7 50.7 L368.0 51.5 L377.3 52.7 L386.7 54.2 L396.0 56.0 L405.3 58.2 L414.7 60.7 L424.0 63.5 L433.3 66.7 L442.7 70.2 L452.0 74.0 L461.3 78.2 L470.7 82.7 L480.0 87.5 L489.3 92.7 L498.7 98.2 L508.0 104.0 L517.3 110.2 L526.7 116.7 L536.0 123.5 L545.3 130.7 L554.7 138.2 L564.0 146.0 L573.3 154.2 L582.7 162.7 L592.0 171.5 L601.3 180.7 L610.7 190.2 L620.0 200.0" fill="none" stroke="#b91c1c" stroke-width="2.4" stroke-dasharray="7,4"/>
+      <line x1="82.1" y1="188.0" x2="105.6" y2="122.0" stroke="#64748b" stroke-width="2.4"/>
+      <circle cx="82.1" cy="188.0" r="9" fill="#2b6cb0" stroke="#1e3a8a" stroke-width="1.5"/><circle cx="105.6" cy="122.0" r="5" fill="#fb923c" stroke="#9a3412" stroke-width="1.5"/>
+      <circle cx="88.0" cy="171.5" r="3.6" fill="#b91c1c"/>
+      <line x1="157.9" y1="134.2" x2="102.4" y2="91.5" stroke="#64748b" stroke-width="2.4"/>
+      <circle cx="157.9" cy="134.2" r="9" fill="#2b6cb0" stroke="#1e3a8a" stroke-width="1.5"/><circle cx="102.4" cy="91.5" r="5" fill="#fb923c" stroke="#9a3412" stroke-width="1.5"/>
+      <circle cx="144.0" cy="123.5" r="3.6" fill="#b91c1c"/>
+      <line x1="214.4" y1="77.6" x2="156.7" y2="117.1" stroke="#64748b" stroke-width="2.4"/>
+      <circle cx="214.4" cy="77.6" r="9" fill="#2b6cb0" stroke="#1e3a8a" stroke-width="1.5"/><circle cx="156.7" cy="117.1" r="5" fill="#fb923c" stroke="#9a3412" stroke-width="1.5"/>
+      <circle cx="200.0" cy="87.5" r="3.6" fill="#b91c1c"/>
+      <line x1="251.1" y1="46.7" x2="270.8" y2="113.9" stroke="#64748b" stroke-width="2.4"/>
+      <circle cx="251.1" cy="46.7" r="9" fill="#2b6cb0" stroke="#1e3a8a" stroke-width="1.5"/><circle cx="270.8" cy="113.9" r="5" fill="#fb923c" stroke="#9a3412" stroke-width="1.5"/>
+      <circle cx="256.0" cy="63.5" r="3.6" fill="#b91c1c"/>
+      <line x1="294.5" y1="51.0" x2="364.5" y2="53.0" stroke="#64748b" stroke-width="2.4"/>
+      <circle cx="294.5" cy="51.0" r="9" fill="#2b6cb0" stroke="#1e3a8a" stroke-width="1.5"/><circle cx="364.5" cy="53.0" r="5" fill="#fb923c" stroke="#9a3412" stroke-width="1.5"/>
+      <circle cx="312.0" cy="51.5" r="3.6" fill="#b91c1c"/>
+      <line x1="362.1" y1="68.0" x2="385.6" y2="2.0" stroke="#64748b" stroke-width="2.4"/>
+      <circle cx="362.1" cy="68.0" r="9" fill="#2b6cb0" stroke="#1e3a8a" stroke-width="1.5"/><circle cx="385.6" cy="2.0" r="5" fill="#fb923c" stroke="#9a3412" stroke-width="1.5"/>
+      <circle cx="368.0" cy="51.5" r="3.6" fill="#b91c1c"/>
+      <line x1="437.9" y1="74.2" x2="382.4" y2="31.5" stroke="#64748b" stroke-width="2.4"/>
+      <circle cx="437.9" cy="74.2" r="9" fill="#2b6cb0" stroke="#1e3a8a" stroke-width="1.5"/><circle cx="382.4" cy="31.5" r="5" fill="#fb923c" stroke="#9a3412" stroke-width="1.5"/>
+      <circle cx="424.0" cy="63.5" r="3.6" fill="#b91c1c"/>
+      <line x1="494.4" y1="77.6" x2="436.7" y2="117.1" stroke="#64748b" stroke-width="2.4"/>
+      <circle cx="494.4" cy="77.6" r="9" fill="#2b6cb0" stroke="#1e3a8a" stroke-width="1.5"/><circle cx="436.7" cy="117.1" r="5" fill="#fb923c" stroke="#9a3412" stroke-width="1.5"/>
+      <circle cx="480.0" cy="87.5" r="3.6" fill="#b91c1c"/>
+      <line x1="531.1" y1="106.7" x2="550.8" y2="173.9" stroke="#64748b" stroke-width="2.4"/>
+      <circle cx="531.1" cy="106.7" r="9" fill="#2b6cb0" stroke="#1e3a8a" stroke-width="1.5"/><circle cx="550.8" cy="173.9" r="5" fill="#fb923c" stroke="#9a3412" stroke-width="1.5"/>
+      <circle cx="536.0" cy="123.5" r="3.6" fill="#b91c1c"/>
+      <line x1="574.5" y1="171.0" x2="644.5" y2="173.0" stroke="#64748b" stroke-width="2.4"/>
+      <circle cx="574.5" cy="171.0" r="9" fill="#2b6cb0" stroke="#1e3a8a" stroke-width="1.5"/><circle cx="644.5" cy="173.0" r="5" fill="#fb923c" stroke="#9a3412" stroke-width="1.5"/>
+      <circle cx="592.0" cy="171.5" r="3.6" fill="#b91c1c"/>
+      <text x="260" y="30" font-size="13" font-weight="bold" fill="#b91c1c">Khối tâm (chấm đỏ) luôn nằm trên một parabol</text>
+      <text x="260" y="52" font-size="12" fill="#1e293b">Đầu nặng (3m, xanh) và đầu nhẹ (m, cam) quay quanh khối tâm,</text><text x="260" y="70" font-size="12" fill="#1e293b">cách đầu nặng L/4 = 17.5 px (tỉ lệ khối lượng 1:3 nghịch với khoảng cách)</text>
+      </svg>
+      <figcaption><strong>Hình 5.8:</strong> Khối tâm của quả pháo hoa (đường nét đứt) tiếp tục đi theo parabol đúng như chưa nổ. Hai mảnh bằng nhau bay ra theo hai hướng trái ngược; ở bất kỳ thời điểm nào, khối tâm (dấu ×) luôn nằm đúng trung điểm đoạn nối hai mảnh.</figcaption>
+    </figure>
+
+    <figure class="widget" id="c6">
+      <svg viewBox="0 0 680 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Người đi trên thuyền trên mặt nước, khối tâm đứng yên và thuyền dịch chuyển ngược lại">
+        <path d="M 0 170 Q 170 160 340 170 T 680 170 L 680 250 L 0 250 Z" fill="#dbeafe" stroke="#93c5fd"/>
+        <rect id="c6ghost" x="220" y="140" width="160" height="26" rx="4" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6,4"/>
+        <rect id="c6boat" x="220" y="140" width="160" height="26" rx="4" fill="#fde68a" stroke="#92400e" stroke-width="2.4"/>
+        <circle id="c6head" r="9" cy="108" fill="#fb923c" stroke="#9a3412" stroke-width="2"/>
+        <line id="c6body" x1="0" y1="116" x2="0" y2="140" stroke="#9a3412" stroke-width="5"/>
+        <line id="c6cm" x1="0" y1="60" x2="0" y2="180" stroke="#b91c1c" stroke-width="1.8" stroke-dasharray="5,4"/>
+        <text id="c6cmt" x="0" y="52" font-size="12" font-weight="bold" fill="#b91c1c"></text>
+        <text x="14" y="236" font-size="12" fill="#475569">Nét đứt xám: vị trí ban đầu của thuyền. Nước nhẵn, không ma sát.</text>
+      </svg>
+      <div class="controls">
+        <label>Khối lượng người = <output id="c6mpo">60</output> kg <input type="range" id="c6mp" min="40" max="100" step="5" value="60"></label>
+        <label>Khối lượng thuyền = <output id="c6mbo">120</output> kg <input type="range" id="c6mb" min="50" max="300" step="10" value="120"></label>
+        <label>Người đã đi s = <output id="c6so">0</output> m so với thuyền <input type="range" id="c6s" min="0" max="4" step="0.1" value="0"></label>
+      </div>
+      <div class="readout" id="c6out"></div>
+      <figcaption><strong>Hình 5.9 (tương tác):</strong> Người đi từ đầu trái sang đầu phải của chiếc thuyền dài $4\text{ m}$. Không có ngoại lực nằm ngang nên khối tâm (đường đỏ) đứng yên: khi người đi sang phải, thuyền trôi sang trái. <em>Hãy thử:</em> thuyền nhẹ hơn thì dịch chuyển nhiều hơn; thuyền rất nặng thì gần như không động đậy.</figcaption>
+    </figure>
+  </section>
+
+  <!-- MỤC 6 -->
+  <section id="sec6">
+    <h2>6. Bối cảnh Lịch sử &amp; Ứng dụng Kỹ thuật</h2>
+    <p>René Descartes từng xem đại lượng $m|\vec{v}|$ như thước đo "lượng chuyển động", trước khi John Wallis, Christopher Wren và Christiaan Huygens thiết lập các quy luật va chạm chính xác vào cuối thế kỷ XVII. Ngày nay, bảo toàn động lượng và động lực học khối tâm là nền tảng trong tính toán giật lùi vũ khí/pháo, phân tích an toàn giao thông, động lực học tên lửa và vật lý hạt nhân/va chạm hạt năng lượng cao.</p>
+
+    <h3>6.1. Nguyên lý hoạt động của một số ứng dụng</h3>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">(1) Túi khí, dây an toàn và nệm hấp thụ</span>
+      Theo $F_{\text{tb}}=\dfrac{\Delta p}{\Delta t}$, cùng một độ biến thiên động lượng của người ($\Delta p=mv$) mà kéo dài thời gian dừng thì lực giảm tương ứng. Khi va chạm cảm biến gia tốc kích nổ túi khí trong vài mili-giây, túi phồng lên và xẹp có kiểm soát, kéo dài quãng đường và thời gian dừng của đầu người từ vài mili-giây (đập vào vô lăng) lên vài chục mili-giây. Dây an toàn dãn nhẹ cũng làm điều tương tự cho ngực. Kết quả: cùng $\Delta p$ nhưng lực đỉnh nhỏ hơn nhiều, như ở Hình 5.2.
+    </div>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">(2) Tên lửa: tự "đẩy" mình bằng bảo toàn động lượng</span>
+      <p>Trong không gian không có gì để đẩy, nhưng tên lửa vẫn tăng tốc nhờ bảo toàn động lượng: nó phụt khí về phía sau thì chính nó nhận động lượng về phía trước. Xét khoảng nhỏ trong đó tên lửa khối lượng $m$ phụt lượng khí $\delta$ với tốc độ $v_e$ <em>so với tên lửa</em>; động lượng toàn hệ (tên lửa + khí) bảo toàn:</p>
+      <div class="formula-block">$$mv=(m-\delta)(v+dv)+\delta\,(v-v_e)\;\Longrightarrow\;m\,dv=\delta\,v_e=-v_e\,dm$$</div>
+      <p>(bỏ qua $\delta\,dv$ vì là vi phân bậc hai, và $dm=-\delta<0$ là độ giảm khối lượng tên lửa). Tích phân từ $m_0$ xuống $m_f$ cho <strong>phương trình Tsiolkovsky</strong>:</p>
+      <div class="formula-block">$$\Delta v=v_e\ln\frac{m_0}{m_f}$$</div>
+      <p><strong>Ý nghĩa:</strong> $\Delta v$ chỉ tăng theo <em>logarit</em> của tỉ số khối lượng, nên muốn $\Delta v$ lớn phải chấp nhận phần nhiên liệu chiếm gần hết khối lượng. Với $v_e=3000\text{ m/s}$ và $m_0/m_f=10$ thì $\Delta v=3000\ln10\approx6.9\text{ km/s}$. Đạt quỹ đạo thấp cần khoảng $9.4\text{ km/s}$ (kể cả tổn hao do lực cản và trọng lực), nên một tầng không đủ và phải dùng tên lửa nhiều tầng: bỏ vỏ rỗng của tầng đã dùng hết để giảm $m_f$.</p>
+    </div>
+
+    <figure class="widget" id="c7">
+      <svg viewBox="0 0 680 262" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Phương trình tên lửa Tsiolkovsky: độ tăng tốc theo tỉ số khối lượng">
+        <line x1="70" y1="226" x2="70" y2="24" stroke="#1e293b" stroke-width="1.6" marker-end="url(#m-dark)"/>
+        <line x1="70" y1="226" x2="640" y2="226" stroke="#1e293b" stroke-width="1.6" marker-end="url(#m-dark)"/>
+        <text x="30" y="30" font-size="12" fill="#1e293b">Δv (km/s)</text><text x="560" y="246" font-size="12" fill="#1e293b">m₀ / m_f</text>
+        <g id="c7ticks" font-size="11" fill="#475569" text-anchor="end"></g>
+        <line id="c7leo" x1="70" y1="0" x2="640" y2="0" stroke="#b91c1c" stroke-width="1.6" stroke-dasharray="7,4"/>
+        <text id="c7leot" x="400" y="0" font-size="12" font-weight="bold" fill="#b91c1c">≈ 9.4 km/s: cần để lên quỹ đạo thấp</text>
+        <path id="c7curve" d="" fill="none" stroke="#2b6cb0" stroke-width="3.2"/>
+        <circle id="c7pt" r="6" fill="#dd6b20" stroke="#9a3412" stroke-width="2"/>
+      </svg>
+      <div class="controls">
+        <label>Vận tốc khí phụt v<sub>e</sub> = <output id="c7veo">3000</output> m/s <input type="range" id="c7ve" min="1500" max="4500" step="100" value="3000"></label>
+        <label>Tỉ số khối lượng m₀/m<sub>f</sub> = <output id="c7ro">10</output> <input type="range" id="c7r" min="1" max="30" step="0.5" value="10"></label>
+      </div>
+      <div class="readout" id="c7out"></div>
+      <figcaption><strong>Hình 5.10 (tương tác):</strong> Độ tăng tốc tối đa của tên lửa một tầng. Đường cong chậm dần cho thấy việc thêm nhiên liệu ngày càng kém hiệu quả. <em>Hãy thử:</em> tìm tỉ số $m_0/m_f$ cần thiết để đạt $9.4\text{ km/s}$ với $v_e=3000\text{ m/s}$ và so với phần khối lượng là nhiên liệu.</figcaption>
+    </figure>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">(3) Con lắc Newton: vì sao thả hai bi thì bật ra hai bi?</span>
+      Thả $2$ bi tới va chạm hàng bi đứng yên, ta luôn thấy đúng $2$ bi ở đầu kia bật ra với cùng tốc độ, chứ không phải $1$ bi bay nhanh gấp đôi. Giải thích: nếu một bi (khối lượng $m$) bay ra với $v'$ thì bảo toàn động lượng đòi $mv'=2mv$, tức $v'=2v$; nhưng khi đó động năng $\tfrac12m(2v)^2=2mv^2$ gấp đôi động năng ban đầu $\tfrac12(2m)v^2=mv^2$: vô lý vì $2mv^2\ne mv^2$. Chỉ có đúng một cách thỏa mãn đồng thời cả bảo toàn động lượng lẫn bảo toàn động năng: hai bi ra với tốc độ $v$. Đây là bằng chứng sống động rằng va chạm của các quả bi thép gần như đàn hồi.
+    </div>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">(4) Súng giật, phanh nòng và dấu vết của hạt vô hình</span>
+      <p>Súng giật vì bảo toàn động lượng: động lượng của đạn và khí phụt về trước bằng động lượng giật về sau (xem ví dụ ở mục 3). Phanh đầu nòng làm khí thoát ngang và ngược để lấy bớt động lượng về phía trước của khí, giảm lực giật vào vai người bắn.</p>
+      <p>Chính bảo toàn động lượng và năng lượng đã dẫn nhà vật lý tới những phát hiện lớn: khi đo phân rã beta, tổng động lượng (và năng lượng) các sản phẩm quan sát được "thiếu" so với trước phân rã. Thay vì bỏ định luật, năm 1930 Pauli đề xuất có một hạt chưa thấy mang đi phần thiếu: neutrino, mãi sau mới được phát hiện bằng thực nghiệm.</p>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Phần I, Chương 05 • Tài liệu học tập &amp; tra cứu chuẩn hóa
+</footer>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  function setL(id,x1,y1,x2,y2){var e=$(id);e.setAttribute('x1',x1);e.setAttribute('y1',y1);e.setAttribute('x2',x2);e.setAttribute('y2',y2);}
+  function on(ids,fn){ids.forEach(function(i){$(i).addEventListener('input',fn);$(i).addEventListener('change',fn);});fn();}
+  function d1(x){return (Math.round(x*10)/10).toFixed(1);}
+  function d2(x){return (Math.round(x*100)/100).toFixed(2);}
+  function d3(x){return (Math.round(x*1000)/1000).toFixed(3);}
+  var PI=Math.PI;
+
+  /* C1: p và K */
+  function c1(){
+    var ma=+$('c1ma').value,va=+$('c1va_').value,mb=+$('c1mb').value,vb=+$('c1vb_').value,same=$('c1same').checked;
+    if(same){vb=Math.max(0.1,Math.min(40,ma*va/mb));$('c1vb_').value=vb;}
+    $('c1mao').textContent=ma;$('c1vao').textContent=va;$('c1mbo').textContent=mb;$('c1vbo').textContent=d2(vb);
+    var pa=ma*va,pb=mb*vb,Ka=0.5*ma*va*va,Kb=0.5*mb*vb*vb;
+    $('c1ca').setAttribute('r',6+5*Math.cbrt(ma));$('c1cb').setAttribute('r',6+5*Math.cbrt(mb));
+    setL('c1va',90,108,90+Math.min(220,va*6),108);setL('c1vb',90,206,90+Math.min(220,vb*6),206);
+    var pm=Math.max(pa,pb),Km=Math.max(Ka,Kb);
+    function bar(id,v,m){var h=m>0?v/m*150:0;$(id).setAttribute('y',226-h);$(id).setAttribute('height',h);}
+    bar('c1pa',pa,pm);bar('c1pb',pb,pm);bar('c1ka',Ka,Km);bar('c1kb',Kb,Km);
+    var F=100;
+    $('c1out').innerHTML='A: p = '+d2(pa)+' kg·m/s, K = '+d2(Ka)+' J &nbsp;|&nbsp; B: p = '+d2(pb)+' kg·m/s, K = '+d2(Kb)+' J &nbsp;|&nbsp; K<sub>A</sub>/K<sub>B</sub> = '+d2(Ka/Kb)+'<br>Dừng bằng lực 100 N: thời gian t = p/F: A mất '+d3(pa/F)+' s, B mất '+d3(pb/F)+' s; quãng đường d = K/F: A đi '+d3(Ka/F)+' m, B đi '+d3(Kb/F)+' m'+(same?'<br>(p của hai vật bằng nhau nên thời gian dừng như nhau, nhưng quãng đường dừng khác nhau theo K)':'');
+  }
+  on(['c1ma','c1va_','c1mb','c1vb_','c1same'],c1);
+
+  /* C2: xung lượng = diện tích */
+  (function(){var t='';for(var i=0;i<=12;i+=2){t+='<text x="'+(70+i*45)+'" y="242">'+i+'</text>';}$('c2ticks').innerHTML=t;})();
+  function c2(){
+    var shape=$('c2shape').value,Fm=+$('c2F').value,T=+$('c2T').value,m=0.057;
+    $('c2Fo').textContent=Fm;$('c2To').textContent=T;
+    var f=shape==='sin'?function(u){return Math.sin(PI*u);}:shape==='tri'?function(u){return 1-Math.abs(2*u-1);}:function(){return 1;};
+    var fac=shape==='sin'?2/PI:shape==='tri'?0.5:1;
+    var sc=190/2000,pts='',d='';
+    for(var i=0;i<=80;i++){var u=i/80,x=70+45*T*u,y=226-sc*Fm*f(u);pts+=x.toFixed(1)+','+y.toFixed(1)+' ';d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)+' ';}
+    $('c2area').setAttribute('points','70,226 '+pts+(70+45*T).toFixed(1)+',226');
+    if(shape==='rect'){d='M70 226 L70 '+(226-sc*Fm)+' L'+(70+45*T)+' '+(226-sc*Fm)+' L'+(70+45*T)+' 226';}
+    $('c2curve').setAttribute('d',d);
+    var J=fac*Fm*T/1000,Ft=J/(T/1000),v=J/m;
+    setL('c2avg',70,226-sc*Ft,70+45*T,226-sc*Ft);$('c2avgt').setAttribute('x',70+45*T+6);$('c2avgt').setAttribute('y',226-sc*Ft-4);$('c2avgt').textContent='F_tb = '+Math.round(Ft)+' N';
+    $('c2out').innerHTML='Xung lượng J = diện tích = '+d2(fac)+' × F<sub>max</sub> × Δt = <b>'+d2(J)+' N·s</b> &nbsp;|&nbsp; Lực trung bình F<sub>tb</sub> = J/Δt = <b>'+Math.round(Ft)+' N</b> ('+d2(fac)+' F<sub>max</sub>)<br>Bóng (0.057 kg, ban đầu nghỉ): v = J/m = <b>'+d1(v)+' m/s</b> ≈ '+Math.round(v*3.6)+' km/h';
+  }
+  $('c2shape').addEventListener('change',c2);on(['c2F','c2T'],c2);
+
+  /* C3: nổ tách hai xe */
+  function c3(){
+    var m1=+$('c3m1').value,m2=+$('c3m2').value,E=+$('c3E').value,t=+$('c3t').value;
+    $('c3m1o').textContent=m1;$('c3m2o').textContent=m2;$('c3Eo').textContent=E;$('c3to').textContent=t;
+    var v1=Math.sqrt(2*E*m2/(m1*(m1+m2))),v2=Math.sqrt(2*E*m1/(m2*(m1+m2))),p=m1*v1;
+    var w1=24+14*Math.sqrt(m1),w2=24+14*Math.sqrt(m2),x0=341;
+    var c10=x0-w1/2,c20=x0+w2/2,cm0=(m1*c10+m2*c20)/(m1+m2),sc=150/(2*Math.max(v1,v2));
+    var c1x=c10-sc*v1*t,c2x=c20+sc*v2*t;
+    $('c3b1').setAttribute('width',w1);$('c3b1').setAttribute('x',c1x-w1/2);$('c3b2').setAttribute('width',w2);$('c3b2').setAttribute('x',c2x-w2/2);
+    $('c3t1').setAttribute('x',c1x);$('c3t1').textContent=m1+'kg';$('c3t2').setAttribute('x',c2x);$('c3t2').textContent=m2+'kg';
+    setL('c3cm',cm0,60,cm0,150);
+    var kv=Math.min(5,60/Math.max(v1,v2));
+    setL('c3v1',c1x,80,c1x-kv*v1,80);setL('c3v2',c2x,80,c2x+kv*v2,80);
+    var hp=40;
+    $('c3p1').setAttribute('y',225);$('c3p1').setAttribute('height',hp);
+    $('c3p2').setAttribute('y',225-hp);$('c3p2').setAttribute('height',hp);
+    var K1=E*m2/(m1+m2),K2=E*m1/(m1+m2);
+    function kb(id,K){var h=K/E*70;$(id).setAttribute('y',265-h);$(id).setAttribute('height',h);}
+    kb('c3k1',K1);kb('c3k2',K2);
+    var xcm=(m1*(c1x-cm0)+m2*(c2x-cm0))/(m1+m2);
+    $('c3out').innerHTML='v₁ = '+d2(v1)+' m/s (sang trái), v₂ = '+d2(v2)+' m/s (sang phải) &nbsp;|&nbsp; p₁ = −'+d2(p)+', p₂ = +'+d2(p)+' kg·m/s ⇒ tổng = <b>0</b><br>K₁ = '+d2(K1)+' J, K₂ = '+d2(K2)+' J (K₁/K₂ = m₂/m₁ = '+d2(m2/m1)+'), tổng = '+d2(K1+K2)+' J = E &nbsp;|&nbsp; Khối tâm không dịch chuyển (độ lệch = '+d3(Math.abs(xcm)/sc)+' m)';
+  }
+  on(['c3m1','c3m2','c3E','c3t'],c3);
+
+  /* C4: va chạm 1D với e */
+  function c4(){
+    var m1=+$('c4m1').value,m2=+$('c4m2').value,v1=+$('c4v1').value,v2=+$('c4v2').value,e=+$('c4e').value;
+    $('c4m1o').textContent=m1;$('c4m2o').textContent=m2;$('c4v1o').textContent=v1;$('c4v2o').textContent=v2;$('c4eo').textContent=e;
+    var hit=v1>v2,f1=v1,f2=v2;
+    if(hit){f1=(m1*v1+m2*v2-m2*e*(v1-v2))/(m1+m2);f2=(m1*v1+m2*v2+m1*e*(v1-v2))/(m1+m2);}
+    var Pi=m1*v1+m2*v2,Pf=m1*f1+m2*f2,Ki=0.5*m1*v1*v1+0.5*m2*v2*v2,Kf=0.5*m1*f1*f1+0.5*m2*f2*f2;
+    var w1=24+10*Math.sqrt(m1),w2=24+10*Math.sqrt(m2);
+    function place(a,b,xa,xb,wa,wb){$(a).setAttribute('x',xa-wa/2);$(a).setAttribute('width',wa);$(b).setAttribute('x',xb-wb/2);$(b).setAttribute('width',wb);}
+    place('c4a0','c4b0',90,220,w1,w2);place('c4a1','c4b1',150-w1/2+w1/2-(w2/2)*0+0,150+ (w1+w2)/2 ,w1,w2);
+    /* sau va chạm: hai xe vừa chạm nhau, vẽ tại vị trí tiếp xúc */
+    $('c4a1').setAttribute('x',170-w1);$('c4b1').setAttribute('x',170);$('c4b1').setAttribute('width',w2);$('c4a1').setAttribute('width',w1);
+    var k=8;
+    setL('c4va0',90,40,90+k*v1,40);setL('c4vb0',220,40,220+k*v2,40);
+    setL('c4va1',170-w1/2,170,170-w1/2+k*f1,170);setL('c4vb1',170+w2/2,170,170+w2/2+k*f2,170);
+    var pm=Math.max(Math.abs(Pi),Math.abs(Pf),0.01),sp=80/pm;
+    function pbar(id,P,x){var h=Math.abs(P)*sp,y=P>=0?150-h:150;$(id).setAttribute('y',y);$(id).setAttribute('height',h);}
+    pbar('c4pi',Pi);pbar('c4pf',Pf);
+    var Km=Math.max(Ki,0.01);function kbar(id,K){var h=K/Km*110;$(id).setAttribute('y',270-h);$(id).setAttribute('height',h);}
+    kbar('c4ki',Ki);kbar('c4kf',Kf);
+    $('c4st').textContent=hit?(e>=0.999?'Va chạm đàn hồi (e = 1)':e<=0.001?'Va chạm mềm hoàn toàn (e = 0): hai xe cùng vận tốc':'Va chạm không đàn hồi (0 < e < 1)'):'v₁ ≤ v₂: xe 1 không đuổi kịp xe 2, không có va chạm';
+    var mu=m1*m2/(m1+m2);
+    $('c4out').innerHTML=(hit?'Sau va chạm: v₁′ = <b>'+d2(f1)+'</b> m/s, v₂′ = <b>'+d2(f2)+'</b> m/s':'Không va chạm: vận tốc không đổi')+' &nbsp;|&nbsp; P trước = '+d2(Pi)+', P sau = '+d2(Pf)+' kg·m/s (bảo toàn)<br>K trước = '+d2(Ki)+' J, K sau = '+d2(Kf)+' J, ΔK = <b>'+d2(Kf-Ki)+' J</b>'+(hit?' &nbsp;|&nbsp; Kiểm tra: −½μ(1−e²)(v₁−v₂)² = '+d2(-0.5*mu*(1-e*e)*(v1-v2)*(v1-v2))+' J':'');
+  }
+  on(['c4m1','c4m2','c4v1','c4v2','c4e'],c4);
+
+  /* C5: bi-a 2D */
+  function c5(){
+    var fb=+$('c5b').value,v=+$('c5v').value;$('c5bo').textContent=fb;$('c5vo').textContent=v;
+    var R=22,cx2=380,cy2=140,b=fb*2*R,al=Math.asin(fb),ca=Math.cos(al),sa=Math.sin(al);
+    var x1=cx2-Math.sqrt(4*R*R-b*b),y1=cy2-b;
+    $('c5c1').setAttribute('cx',x1);$('c5c1').setAttribute('cy',y1);
+    setL('c5inc',30,y1,x1,y1);setL('c5v0',40,y1,40+v*9,y1);
+    var v2=v*ca,v1=v*sa,k=9;
+    setL('c5v2',cx2,cy2,cx2+ca*Math.max(v2*k,0.1),cy2+sa*Math.max(v2*k,0.1));
+    setL('c5v1',x1,y1,x1+sa*Math.max(v1*k,0.1),y1-ca*Math.max(v1*k,0.1));
+    var a2=al*180/PI,a1=90-a2;
+    $('c5t').textContent='Bi cam đi lệch '+d1(a2)+'° (xuống), bi trắng đi lệch '+d1(a1)+'° (lên): tổng = 90°';
+    $('c5t2').textContent='Tốc độ sau: bi trắng '+d2(v1)+' m/s, bi cam '+d2(v2)+' m/s';
+    $('c5t3').textContent='';
+    var px=v1*sa+v2*ca-0,py=0;
+    $('c5out').innerHTML='sinα = b/(2R) = '+d2(fb)+' ⇒ α = '+d1(a2)+'° &nbsp;|&nbsp; v₂′ = v cosα = <b>'+d2(v2)+' m/s</b>, v₁′ = v sinα = <b>'+d2(v1)+' m/s</b><br>Động năng: v₁′² + v₂′² = '+d2(v1*v1+v2*v2)+' = v² = '+d2(v*v)+' (bảo toàn) &nbsp;|&nbsp; Động lượng ngang: v₁′sinα + v₂′cosα = '+d2(v1*sa+v2*ca)+' = v ('+d2(v)+') ✓';
+  }
+  on(['c5b','c5v'],c5);
+
+  /* C6: người trên thuyền */
+  function c6(){
+    var mp=+$('c6mp').value,mb=+$('c6mb').value,s=+$('c6s').value;
+    $('c6mpo').textContent=mp;$('c6mbo').textContent=mb;$('c6so').textContent=s;
+    var dxb=-mp*s/(mp+mb),dxp=s+dxb,k=40,bx0=220,px0=bx0+0.3*k;
+    var bx=bx0+dxb*k,px=px0+(s+dxb)*k;
+    $('c6boat').setAttribute('x',bx);
+    $('c6head').setAttribute('cx',px);setL('c6body',px,116,px,140);
+    var cm=(mp*px0+mb*(bx0+80))/(mp+mb);setL('c6cm',cm,60,cm,180);
+    $('c6cmt').setAttribute('x',cm+6);$('c6cmt').textContent='khối tâm (cố định)';
+    var cmNow=(mp*px+mb*(bx+80))/(mp+mb);
+    $('c6out').innerHTML='Thuyền dịch chuyển Δx<sub>thuyền</sub> = −m<sub>người</sub>·s/(m<sub>người</sub> + m<sub>thuyền</sub>) = <b>'+d2(dxb)+' m</b> &nbsp;|&nbsp; Người dịch chuyển so với đất = s + Δx<sub>thuyền</sub> = '+d2(dxp)+' m<br>Kiểm tra: m<sub>người</sub>·'+d2(dxp)+' + m<sub>thuyền</sub>·('+d2(dxb)+') = '+d2(mp*dxp+mb*dxb)+' ≈ 0 ⇒ khối tâm không đổi (độ lệch '+d3(Math.abs(cmNow-cm)/k)+' m)';
+  }
+  on(['c6mp','c6mb','c6s'],c6);
+
+  /* C7: phương trình tên lửa */
+  (function(){var t='';for(var i=0;i<=14;i+=2){t+='<text x="64" y="'+(230-i/14*190)+'">'+i+'</text>';}$('c7ticks').innerHTML=t;})();
+  function c7(){
+    var ve=+$('c7ve').value,R=+$('c7r').value;$('c7veo').textContent=ve;$('c7ro').textContent=R;
+    function X(r){return 70+(r-1)*570/29;}function Y(dv){return 226-Math.min(dv,14)/14*190;}
+    var d='';for(var i=0;i<=100;i++){var r=1+29*i/100;d+=(i?'L':'M')+X(r).toFixed(1)+' '+Y(ve*Math.log(r)/1000).toFixed(1)+' ';}
+    $('c7curve').setAttribute('d',d);
+    var dv=ve*Math.log(R)/1000;$('c7pt').setAttribute('cx',X(R));$('c7pt').setAttribute('cy',Y(dv));
+    setL('c7leo',70,Y(9.4),640,Y(9.4));$('c7leot').setAttribute('y',Y(9.4)-6);
+    var Rn=Math.exp(9400/ve);
+    $('c7out').innerHTML='Δv = v<sub>e</sub>ln(m₀/m<sub>f</sub>) = '+ve+' × ln '+R+' = <b>'+d2(dv)+' km/s</b> &nbsp;|&nbsp; Nhiên liệu chiếm '+d1((1-1/R)*100)+'% khối lượng đầu<br>Để đạt 9.4 km/s với v<sub>e</sub> này cần m₀/m<sub>f</sub> ≈ <b>'+d1(Rn)+'</b>, tức '+d1((1-1/Rn)*100)+'% khối lượng là nhiên liệu'+(dv>=9.4?' (đủ lên quỹ đạo)':' (chưa đủ)');
+  }
+  on(['c7ve','c7r'],c7);
+})();
+</script>
+</body>
+</html>

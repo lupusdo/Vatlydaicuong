@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Chuyên Đề M1: Phương Pháp Số Trong Vật Lý — RK4, Tích Phân Số &amp; Sai Số Rời Rạc</title>
+ <script>
+ window.MathJax = {
+ tex: {
+ inlineMath: [['$', '$'], ['\\(', '\\)']],
+ displayMath: [['$$', '$$'], ['\\[', '\\]']],
+ processEscapes: true
+ },
+ options: {
+ skipHtmlClass: 'tex2jax_ignore',
+ processHtmlClass: 'tex2jax_process'
+ }
+ };
+ </script>
+ <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+ <style>
+ :root {
+ --primary: #0f294a;
+ --secondary: #1d4ed8;
+ --accent: #d97706;
+ --teal: #0f766e;
+ --bg: #f1f5f9;
+ --card-bg: #ffffff;
+ --text: #1e293b;
+ --muted: #475569;
+ --border: #cbd5e1;
+ --hook-bg: #eff6ff;
+ --proof-bg: #f0fdf4;
+ --proof-border: #16a34a;
+ --sim-bg: #f8fafc;
+ --app-bg: #fffbeb;
+ --code-bg: #0f172a;
+ --code-text: #e2e8f0;
+ --box-deep: #faf5ff;
+ --box-example: #fffbeb;
+ --box-discover: #ecfeff;
+ }
+ * { box-sizing: border-box; }
+ body {
+ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+ line-height: 1.75;
+ color: var(--text);
+ background-color: var(--bg);
+ margin: 0;
+ padding: 0;
+ }
+ header {
+ background: linear-gradient(135deg, #0f172a, #0f766e 60%, #1d4ed8);
+ color: #fff;
+ padding: 2.5rem 1.5rem;
+ border-bottom: 5px solid var(--accent);
+ }
+ .container {
+ max-width: 960px;
+ margin: 0 auto;
+ padding: 1.2rem 1.2rem 3.5rem;
+ }
+ header .container { padding: 0; }
+ .badge {
+ display: inline-block;
+ background: rgba(255,255,255,0.16);
+ border: 1px solid rgba(255,255,255,0.28);
+ padding: 0.28rem 0.85rem;
+ border-radius: 999px;
+ font-size: 0.84rem;
+ font-weight: 600;
+ letter-spacing: 0.03em;
+ margin-bottom: 0.7rem;
+ }
+ h1 {
+ margin: 0.2rem 0 0.7rem;
+ font-size: 1.96rem;
+ line-height: 1.28;
+ }
+ .subtitle {
+ margin: 0;
+ font-size: 1.04rem;
+ opacity: 0.93;
+ max-width: 850px;
+ }
+ nav.toc {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 12px;
+ padding: 1.2rem 1.5rem;
+ margin: 1.5rem 0 2rem;
+ box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+ }
+ nav.toc h2 {
+ margin: 0 0 0.65rem;
+ font-size: 1.08rem;
+ color: var(--primary);
+ border: none;
+ padding: 0;
+ }
+ nav.toc ul {
+ margin: 0;
+ padding-left: 1.2rem;
+ columns: 2;
+ column-gap: 2rem;
+ }
+ nav.toc li { margin-bottom: 0.4rem; }
+ nav.toc a {
+ color: var(--secondary);
+ text-decoration: none;
+ font-weight: 500;
+ }
+ nav.toc a:hover { text-decoration: underline; }
+ section {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 14px;
+ padding: 1.85rem 2rem;
+ margin-bottom: 1.85rem;
+ box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+ }
+ h2 {
+ color: var(--primary);
+ font-size: 1.48rem;
+ margin-top: 0;
+ padding-bottom: 0.5rem;
+ border-bottom: 2px solid #e2e8f0;
+ }
+ h3 {
+ color: var(--secondary);
+ font-size: 1.18rem;
+ margin-top: 1.5rem;
+ margin-bottom: 0.55rem;
+ }
+ .hook-box {
+ background: var(--hook-bg);
+ border-left: 5px solid var(--secondary);
+ border-radius: 0 10px 10px 0;
+ padding: 1.05rem 1.25rem;
+ margin: 1rem 0 1.3rem;
+ }
+ .hook-title {
+ font-weight: 700;
+ color: #1e3a8a;
+ font-size: 0.96rem;
+ text-transform: uppercase;
+ letter-spacing: 0.03em;
+ margin-bottom: 0.35rem;
+ }
+ .derivation-box {
+ background: var(--proof-bg);
+ border: 1px solid #bbf7d0;
+ border-left: 5px solid var(--proof-border);
+ border-radius: 0 10px 10px 0;
+ padding: 1.1rem 1.3rem;
+ margin: 1.2rem 0;
+ }
+ .derivation-title {
+ font-weight: 700;
+ color: #166534;
+ margin-bottom: 0.5rem;
+ font-size: 1.02rem;
+ }
+ .callout {
+ padding: 0.95rem 1.15rem;
+ border-radius: 8px;
+ margin: 1rem 0;
+ border-left: 4px solid;
+ }
+ .callout-deep { background: var(--box-deep); border-color: #805ad5; }
+ .callout-example { background: var(--box-example); border-color: #d69e0e; }
+ .callout-discover { background: var(--box-discover); border-color: #0891b2; }
+ .callout-title {
+ font-weight: 700;
+ margin-bottom: 0.35rem;
+ display: block;
+ color: var(--primary);
+ }
+ .callout-deep .callout-title { color: #553c9a; }
+ .callout-example .callout-title { color: #744210; }
+ .callout-discover .callout-title { color: #0e7490; }
+ .step-list {
+ margin: 0.4rem 0 0;
+ padding-left: 1.25rem;
+ }
+ .step-list li { margin-bottom: 0.55rem; }
+ .sim-lab {
+ background: var(--sim-bg);
+ border: 1px solid #94a3b8;
+ border-radius: 12px;
+ padding: 1.25rem 1.35rem;
+ margin: 1.4rem 0;
+ }
+ .sim-header {
+ display: flex;
+ flex-wrap: wrap;
+ justify-content: space-between;
+ align-items: center;
+ gap: 0.5rem;
+ margin-bottom: 0.8rem;
+ padding-bottom: 0.5rem;
+ border-bottom: 1px solid #cbd5e1;
+ }
+ .sim-title {
+ font-weight: 700;
+ color: var(--primary);
+ font-size: 1.05rem;
+ }
+ .sim-badge {
+ background: #0f766e;
+ color: #fff;
+ font-size: 0.78rem;
+ font-weight: 700;
+ padding: 0.2rem 0.65rem;
+ border-radius: 999px;
+ }
+ .controls-grid {
+ display: grid;
+ grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+ gap: 0.9rem;
+ margin-bottom: 0.9rem;
+ }
+ .control-item {
+ background: #fff;
+ border: 1px solid #cbd5e1;
+ border-radius: 8px;
+ padding: 0.65rem 0.85rem;
+ }
+ .control-item label {
+ display: flex;
+ justify-content: space-between;
+ font-size: 0.88rem;
+ font-weight: 600;
+ color: var(--primary);
+ margin-bottom: 0.35rem;
+ }
+ .control-item input[type="range"] {
+ width: 100%;
+ accent-color: var(--secondary);
+ cursor: pointer;
+ }
+ .sim-readout {
+ background: #fff;
+ border: 1px solid #cbd5e1;
+ border-radius: 8px;
+ padding: 0.75rem 1rem;
+ margin-top: 0.85rem;
+ font-size: 0.92rem;
+ }
+ .app-anatomy {
+ background: var(--app-bg);
+ border: 1px solid #fde68a;
+ border-left: 5px solid var(--accent);
+ border-radius: 0 10px 10px 0;
+ padding: 1.1rem 1.3rem;
+ margin: 1.25rem 0;
+ }
+ .app-title {
+ font-weight: 700;
+ color: #92400e;
+ margin-bottom: 0.45rem;
+ font-size: 1.02rem;
+ }
+ pre {
+ background: var(--code-bg);
+ color: var(--code-text);
+ padding: 1rem 1.2rem;
+ border-radius: 10px;
+ overflow-x: auto;
+ font-size: 0.88rem;
+ line-height: 1.55;
+ }
+ code { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; }
+ table {
+ width: 100%;
+ border-collapse: collapse;
+ margin: 1rem 0;
+ font-size: 0.93rem;
+ }
+ th, td {
+ border: 1px solid var(--border);
+ padding: 0.62rem 0.78rem;
+ text-align: left;
+ vertical-align: top;
+ }
+ th {
+ background: #e2e8f0;
+ color: var(--primary);
+ font-weight: 700;
+ }
+ canvas {
+ max-width: 100%;
+ height: auto;
+ display: block;
+ margin: 0 auto;
+ }
+ .legend-row {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 1rem;
+ font-size: 0.86rem;
+ margin: 0.4rem 0 0.7rem;
+ justify-content: center;
+ }
+ .legend-item { display: inline-flex; align-items: center; gap: 0.35rem; }
+ .dot { width: 12px; height: 4px; display: inline-block; border-radius: 2px; }
+ figcaption {
+ margin-top: 0.65rem;
+ font-size: 0.9rem;
+ color: var(--muted);
+ text-align: left;
+ }
+ footer {
+ text-align: center;
+ color: var(--muted);
+ font-size: 0.9rem;
+ padding: 1.6rem 1rem;
+ border-top: 1px solid var(--border);
+ margin-top: 2rem;
+ }
+ @media print {
+ body { background: #fff; }
+ section, .sim-lab, .callout, .derivation-box { break-inside: avoid; box-shadow: none; }
+ .controls-grid { display: none; }
+ }
+ @media (max-width: 680px) {
+ nav.toc ul { columns: 1; }
+ section { padding: 1.3rem 1.1rem; }
+ h1 { font-size: 1.56rem; }
+ }
+ </style>
+</head>
+<body class="tex2jax_process">
+
+<header>
+ <div class="container">
+ <span class="badge">CHUYÊN ĐỀ MỞ RỘNG • M1: PHƯƠNG PHÁP TÍNH TOÁN &amp; MÔ HÌNH HÓA</span>
+ <h1>Chuyên Đề M1: Phương Pháp Số Trong Vật Lý — RK4, Tích Phân Số &amp; Sai Số Rời Rạc</h1>
+ <p class="subtitle">Cầu nối từ phương trình vi phân và tích phân giải tích sang thuật toán máy tính: nguồn gốc sai số cắt cụt và sai số làm tròn, so sánh Euler với Runge–Kutta bậc 4 (RK4), tích phân số Simpson và phòng thí nghiệm kiểm chứng bảo toàn năng lượng trực tiếp.</p>
+ </div>
+</header>
+
+<div class="container">
+
+ <nav class="toc">
+ <h2>Mục lục Chuyên đề M1</h2>
+ <ul>
+ <li><a href="#sec1">1. Vì Sao Vật Lý Cần Phương Pháp Số?</a></li>
+ <li><a href="#sec2">2. Giải Phương Trình Vi Phân: Từ Euler Đến Runge–Kutta Bậc 4 (RK4)</a></li>
+ <li><a href="#sec3">3. Phòng Thí Nghiệm Tương Tác M1.1: Euler vs. RK4 Trên Dao Động Điều Hòa</a></li>
+ <li><a href="#sec4">4. Tích Phân Số: Quy Tắc Hình Thang &amp; Quy Tắc Simpson</a></li>
+ <li><a href="#sec5">5. Sai Số Cắt Cụt, Sai Số Làm Tròn &amp; Mã Nguồn Python Chuẩn</a></li>
+ </ul>
+ </nav>
+
+ <!-- ==================== MỤC 1 ==================== -->
+ <section id="sec1">
+ <h2>1. Vì Sao Vật Lý Cần Phương Pháp Số?</h2>
+
+ <div class="hook-box">
+ <div class="hook-title">Câu hỏi dẫn nhập</div>
+ <p>Trên giấy, ta giải gọn con lắc đơn biên độ nhỏ $\ddot{\theta} + \frac{g}{\ell}\theta = 0$ bằng hàm sin/cos. Nhưng chỉ cần bỏ giả thiết góc nhỏ để xét đúng phương trình thực tế $\ddot{\theta} + \frac{g}{\ell}\sin\theta = 0$, hay thêm lực cản không khí tỉ lệ với $v^2$, hoặc xét bài toán 3 thiên thể tương tác hấp dẫn, <strong>nghiệm sơ cấp hoàn toàn biến mất</strong>. Phương pháp số là cách máy tính xấp xỉ chính xác trạng thái tự nhiên qua từng bước thời gian rời rạc $\Delta t$.</p>
+ </div>
+
+ <p>Mọi thuật toán mô phỏng vật lý đều dựa trên việc thay thế đạo hàm liên tục $\frac{dy}{dt}$ và tích phân $\int_a^b f(x)\,dx$ bằng các phép cộng, trừ, nhân, chia hữu hạn trên lưới rời rạc. Trong quá trình này, hai loại sai số luôn đối đầu nhau:</p>
+ <ul>
+ <li><strong>Sai số cắt cụt (Truncation error):</strong> Xuất hiện do ta cắt bỏ các số hạng bậc cao trong khai triển Taylor khi xấp xỉ đạo hàm/tích phân. Giảm bước lưới $h$ làm sai số cắt cụt giảm nhanh.</li>
+ <li><strong>Sai số làm tròn (Round-off error):</strong> Xuất hiện do máy tính biểu diễn số thực bằng hữu hạn bit (chuẩn dấu phẩy động IEEE 754 độ chính xác kép ~15–17 chữ số có nghĩa). Nếu giảm bước lưới $h$ quá nhỏ, số phép tính tăng vọt làm sai số làm tròn tích lũy ngược trở lại.</li>
+ </ul>
+ </section>
+
+ <!-- ==================== MỤC 2 ==================== -->
+ <section id="sec2">
+ <h2>2. Giải Phương Trình Vi Phân: Từ Euler Đến Runge–Kutta Bậc 4 (RK4)</h2>
+
+ <p>Mọi phương trình vi phân cấp hai của cơ học như $m\ddot{x} = F(x, \dot{x}, t)$ đều có thể chuyển về hệ phương trình vi phân bậc nhất theo vectơ trạng thái $\mathbf{y} = (x, v)^T$:</p>
+ $$\frac{d\mathbf{y}}{dt} = \mathbf{f}(t, \mathbf{y}), \qquad \mathbf{y}(t_0) = \mathbf{y}_0$$
+
+ <div class="derivation-box">
+ <div class="derivation-title">So sánh khai triển Taylor giữa Euler (bậc 1) và RK4 (bậc 4)</div>
+ <ol class="step-list">
+ <li><strong>Phương pháp Euler hiển:</strong> Chỉ giữ số hạng bậc nhất của Taylor quanh $t_n$ với bước $h = \Delta t$:
+ $$\mathbf{y}_{n+1} = \mathbf{y}_n + h\,\mathbf{f}(t_n, \mathbf{y}_n)$$
+ Sai số cục bộ mỗi bước là $\mathcal{O}(h^2)$, và sau $N = T/h$ bước thì sai số toàn cục là $\mathcal{O}(h)$. Với dao động điều hòa, Euler luôn <em>bơm thêm năng lượng giả tạo</em> làm biên độ phình dần ra vô hạn!</li>
+ <li><strong>Phương pháp Runge–Kutta bậc 4 (RK4):</strong> Thay vì chỉ đo độ dốc ở đầu khoảng $[t_n, t_n + h]$, RK4 lấy trung bình có trọng số của <strong>bốn độ dốc trung gian</strong> ($k_1$ ở đầu, $k_2$ và $k_3$ ở giữa, $k_4$ ở cuối):
+ $$\begin{aligned}
+ k_1 &= \mathbf{f}(t_n,\, \mathbf{y}_n) \\
+ k_2 &= \mathbf{f}\!\left(t_n + \tfrac{h}{2},\, \mathbf{y}_n + \tfrac{h}{2}k_1\right) \\
+ k_3 &= \mathbf{f}\!\left(t_n + \tfrac{h}{2},\, \mathbf{y}_n + \tfrac{h}{2}k_2\right) \\
+ k_4 &= \mathbf{f}(t_n + h,\, \mathbf{y}_n + h\,k_3)
+ \end{aligned}$$
+ $$\mathbf{y}_{n+1} = \mathbf{y}_n + \frac{h}{6}\left(k_1 + 2k_2 + 2k_3 + k_4\right)$$
+ Khi khai triển Taylor, biểu thức này khớp chính xác tới tận số hạng $h^4$, cho sai số toàn cục $\mathcal{O}(h^4)$: nếu giảm bước thời gian $h$ xuống 10 lần, sai số RK4 giảm tới <strong>10.000 lần</strong>.</li>
+ </ol>
+ </div>
+
+ <div class="callout callout-example">
+ <span class="callout-title">Ví dụ minh họa: So sánh bậc sai số khi giảm bước thời gian $h$ xuống 10 lần</span>
+ <p><strong>Giả thiết:</strong> Giảm $h$ từ $0.20\text{ s}$ xuống $0.02\text{ s}$ (tức $10$ lần). Với Euler ($\mathcal{O}(h)$), sai số giảm khoảng $10$ lần; với RK4 ($\mathcal{O}(h^4)$), sai số giảm khoảng $10^4 = 10\,000$ lần.</p>
+ </div>
+ </section>
+
+ <!-- ==================== MỤC 3 ==================== -->
+ <section id="sec3">
+ <h2>3. Phòng Thí Nghiệm Tương Tác M1.1: Euler vs. RK4 Trên Dao Động Điều Hòa</h2>
+
+ <div class="sim-lab">
+ <div class="sim-header">
+ <span class="sim-title">Mô phỏng trực tiếp: Bảo toàn năng lượng &amp; độ trôi pha ($\ddot{x} = -\omega^2 x$, $x_0 = 1$, $v_0 = 0$)</span>
+ <span class="sim-badge">Tương tác trực tiếp</span>
+ </div>
+ <p style="font-size:0.9rem; margin-top:0;">Kéo thanh trượt <strong>Bước thời gian $h$</strong> và <strong>Số chu kỳ quan sát</strong> để xem phương pháp Euler (màu đỏ) bơm năng lượng giả tạo nhanh đến mức nào trong khi RK4 (màu xanh dương) bám sát nghiệm giải tích $\cos(\omega t)$ (nét đứt xanh lá).</p>
+
+ <div class="controls-grid">
+ <div class="control-item">
+ <label><span>Bước thời gian $h$ (s):</span> <span id="lbl-h">0.20</span></label>
+ <input type="range" id="sl-h" min="0.02" max="0.40" step="0.02" value="0.20" oninput="runOdeLab()">
+ </div>
+ <div class="control-item">
+ <label><span>Thời gian mô phỏng $T_{\max}$ (s):</span> <span id="lbl-T">20</span></label>
+ <input type="range" id="sl-T" min="10" max="40" step="2" value="20" oninput="runOdeLab()">
+ </div>
+ </div>
+
+ <div class="legend-row">
+ <span class="legend-item"><span class="dot" style="background:#16a34a;"></span> Nghiệm giải tích $\cos(t)$</span>
+ <span class="legend-item"><span class="dot" style="background:#1d4ed8;"></span> RK4 (bậc 4)</span>
+ <span class="legend-item"><span class="dot" style="background:#dc2626;"></span> Euler (bậc 1)</span>
+ </div>
+
+ <canvas id="ode-canvas" width="760" height="250" style="background:#ffffff; border:1px solid #cbd5e1; border-radius:8px;"></canvas>
+ <div class="sim-readout" id="ode-output">Đang tính toán mô phỏng...</div>
+ <figcaption><strong>Hình M1.1 (tương tác):</strong> So sánh nghiệm giải tích, RK4 và Euler cho dao động điều hòa $\ddot{x} = -x$. <em>Đang thấy gì:</em> biên độ của Euler tăng dần theo thời gian trong khi RK4 bám sát đường cong giải tích. <em>Hãy thử:</em> giảm $h$ từ $0.20\text{ s}$ xuống $0.04\text{ s}$. <em>Rút ra điều gì:</em> RK4 bảo toàn năng lượng vượt trội hơn Euler ở cùng bước lưới.</figcaption>
+ </div>
+ </section>
+
+ <!-- ==================== MỤC 4 ==================== -->
+ <section id="sec4">
+ <h2>4. Tích Phân Số: Quy Tắc Hình Thang &amp; Quy Tắc Simpson</h2>
+
+ <p>Khi cần tính công của lực biến thiên $W = \int_a^b F(x)\,dx$, xác suất tìm thấy hạt lượng tử $\int_{x_1}^{x_2} |\psi(x)|^2\,dx$ hay phân bố Maxwell–Boltzmann trong một khoảng vận tốc, ta chia $[a, b]$ thành $N$ khoảng con bằng nhau độ rộng $h = (b-a)/N$ tại các mốc $x_i = a + i h$:</p>
+
+ <table>
+ <thead>
+ <tr>
+ <th>Phương pháp</th>
+ <th>Ý tưởng xấp xỉ</th>
+ <th>Công thức</th>
+ <th>Bậc sai số toàn cục</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td><strong>Hình thang (Trapezoidal)</strong></td>
+ <td>Nối từng cặp điểm liên tiếp bằng đoạn thẳng.</td>
+ <td>$\displaystyle \frac{h}{2}\left[f_0 + 2\sum_{i=1}^{N-1} f_i + f_N\right]$</td>
+ <td>$\mathcal{O}(h^2)$</td>
+ </tr>
+ <tr>
+ <td><strong>Simpson 1/3</strong> ($N$ chẵn)</td>
+ <td>Khớp mỗi bộ 3 điểm liên tiếp bằng đường parabol bậc 2.</td>
+ <td>$\displaystyle \frac{h}{3}\left[f_0 + 4\sum_{i\text{ lẻ}} f_i + 2\sum_{i\text{ chẵn}} f_i + f_N\right]$</td>
+ <td>$\mathcal{O}(h^4)$</td>
+ </tr>
+ </tbody>
+ </table>
+
+ <div class="app-anatomy">
+ <div class="app-title">Liên kết ngược tới 36 chương Vật lý Đại cương</div>
+ <ul>
+ <li><strong>Cơ học &amp; Dao động:</strong> Giải quỹ đạo có lực cản không khí, con lắc biên độ lớn và tính công lực biến thiên.</li>
+ <li><strong>Nhiệt học &amp; Thống kê:</strong> Tích phân số mật độ xác suất phân bố tốc độ Maxwell–Boltzmann để tính tỉ lệ phân tử có năng lượng vượt ngưỡng.</li>
+ <li><strong>Điện từ &amp; Lượng tử:</strong> Giải mạch cộng hưởng RLC với nguồn kích thích bất kỳ, tìm năng lượng riêng và hệ số truyền qua đường hầm lượng tử.</li>
+ </ul>
+ </div>
+ </section>
+
+ <!-- ==================== MỤC 5 ==================== -->
+ <section id="sec5">
+ <h2>5. Sai Số Cắt Cụt, Sai Số Làm Tròn &amp; Mã Nguồn Python Chuẩn</h2>
+
+ <p>Bạn có thể sao chép đoạn mã dưới đây sang Google Colab hoặc Python cục bộ để áp dụng ngay RK4 cho mọi bài toán cơ học 1 chiều:</p>
+
+ <pre><code>import numpy as np
+
+def rk4_step(f, t, y, h):
+ k1 = f(t, y)
+ k2 = f(t + 0.5*h, y + 0.5*h*k1)
+ k3 = f(t + 0.5*h, y + 0.5*h*k2)
+ k4 = f(t + h, y + h*k3)
+ return y + (h / 6.0) * (k1 + 2*k2 + 2*k3 + k4)
+
+# Ví dụ: Dao động điều hòa omega = 1.0, y = [x, v]
+def sho(t, y):
+ x, v = y
+ return np.array([v, -x])
+
+h, t_max = 0.1, 20.0
+steps = int(t_max / h)
+t = 0.0
+y = np.array([1.0, 0.0])
+
+for _ in range(steps):
+ y = rk4_step(sho, t, y, h)
+ t += h
+
+energy = 0.5 * (y[0]**2 + y[1]**2)
+print(f"Tại t = {t:.2f}s: x = {y[0]:.6f}, cos(t) = {np.cos(t):.6f}, E = {energy:.8f}")</code></pre>
+ </section>
+
+</div>
+
+<footer>
+ Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Chuyên đề mở rộng M1 (Phương pháp số trong Vật lý)
+</footer>
+
+<script>
+ function runOdeLab() {
+ const h = parseFloat(document.getElementById('sl-h').value);
+ const Tmax = parseFloat(document.getElementById('sl-T').value);
+ document.getElementById('lbl-h').textContent = h.toFixed(2);
+ document.getElementById('lbl-T').textContent = Tmax.toFixed(0);
+
+ const steps = Math.floor(Tmax / h);
+ const ts = [0];
+ const xExact = [1];
+ const xEuler = [1], vEuler = [0];
+ const xRk4 = [1], vRk4 = [0];
+
+ let xe = 1, ve = 0;
+ let xr = 1, vr = 0;
+ for (let i = 1; i <= steps; i++) {
+ const t = i * h;
+ const xe_next = xe + h * ve;
+ const ve_next = ve - h * xe;
+ xe = xe_next; ve = ve_next;
+
+ const k1x = vr, k1v = -xr;
+ const k2x = vr + 0.5 * h * k1v, k2v = -(xr + 0.5 * h * k1x);
+ const k3x = vr + 0.5 * h * k2v, k3v = -(xr + 0.5 * h * k2x);
+ const k4x = vr + h * k3v, k4v = -(xr + h * k3x);
+ xr = xr + (h / 6) * (k1x + 2 * k2x + 2 * k3x + k4x);
+ vr = vr + (h / 6) * (k1v + 2 * k2v + 2 * k3v + k4v);
+
+ ts.push(t);
+ xExact.push(Math.cos(t));
+ xEuler.push(xe);
+ xRk4.push(xr);
+ }
+
+ const eEuler = 0.5 * (xe * xe + ve * ve);
+ const eRk4 = 0.5 * (xr * xr + vr * vr);
+
+ const canvas = document.getElementById('ode-canvas');
+ const ctx = canvas.getContext('2d');
+ ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+ const padL = 48, padR = 20, padT = 20, padB = 30;
+ const w = canvas.width - padL - padR;
+ const ch = canvas.height - padT - padB;
+ const yMid = padT + ch / 2;
+
+ const maxAbs = Math.min(8, Math.max(1.8, ...xEuler.map(Math.abs)));
+ const scaleY = (ch / 2 - 8) / maxAbs;
+ const toX = t => padL + (t / Tmax) * w;
+ const toY = x => Math.max(padT, Math.min(padT + ch, yMid - x * scaleY));
+
+ ctx.strokeStyle = '#cbd5e1';
+ ctx.lineWidth = 1;
+ ctx.strokeRect(padL, padT, w, ch);
+ ctx.beginPath();
+ ctx.moveTo(padL, yMid);
+ ctx.lineTo(padL + w, yMid);
+ ctx.stroke();
+
+ ctx.strokeStyle = '#dc2626';
+ ctx.lineWidth = 1.8;
+ ctx.beginPath();
+ ts.forEach((t, i) => {
+ if (i === 0) ctx.moveTo(toX(t), toY(xEuler[i]));
+ else ctx.lineTo(toX(t), toY(xEuler[i]));
+ });
+ ctx.stroke();
+
+ ctx.strokeStyle = '#16a34a';
+ ctx.lineWidth = 2.0;
+ ctx.setLineDash([6, 4]);
+ ctx.beginPath();
+ for (let k = 0; k <= 300; k++) {
+ const t = (k / 300) * Tmax;
+ if (k === 0) ctx.moveTo(toX(t), toY(Math.cos(t)));
+ else ctx.lineTo(toX(t), toY(Math.cos(t)));
+ }
+ ctx.stroke();
+ ctx.setLineDash([]);
+
+ ctx.strokeStyle = '#1d4ed8';
+ ctx.lineWidth = 2.0;
+ ctx.beginPath();
+ ts.forEach((t, i) => {
+ if (i === 0) ctx.moveTo(toX(t), toY(xRk4[i]));
+ else ctx.lineTo(toX(t), toY(xRk4[i]));
+ });
+ ctx.stroke();
+
+ ctx.fillStyle = '#0f172a';
+ ctx.font = '11px sans-serif';
+ ctx.fillText('0', padL - 12, yMid + 4);
+ ctx.fillText('+' + maxAbs.toFixed(1), 6, padT + 10);
+ ctx.fillText('-' + maxAbs.toFixed(1), 6, padT + ch - 2);
+ ctx.fillText('t (s): 0 → ' + Tmax.toFixed(0) + 's', padL + w / 2 - 40, canvas.height - 8);
+
+ const errRk4 = Math.abs(xr - Math.cos(steps * h));
+ const errEuler = Math.abs(xe - Math.cos(steps * h));
+
+ document.getElementById('ode-output').innerHTML =
+ `<strong>Tại t = ${(steps * h).toFixed(2)} s (năng lượng lý thuyết E = 0.500000):</strong> ` +
+ `Euler cho E = <strong style="color:#dc2626">${eEuler.toFixed(4)}</strong> (|sai số x| = ${errEuler.toFixed(4)}) &nbsp;|&nbsp; ` +
+ `RK4 cho E = <strong style="color:#1d4ed8">${eRk4.toFixed(6)}</strong> (|sai số x| = ${errRk4.toExponential(2)}).`;
+ }
+
+ window.addEventListener('DOMContentLoaded', runOdeLab);
+</script>
+
+</body>
+</html>

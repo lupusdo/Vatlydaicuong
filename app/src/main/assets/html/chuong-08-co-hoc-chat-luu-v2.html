@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chương 08: Cơ học Chất lưu (Thủy tĩnh học &amp; Thủy động lực học) | Giáo trình Vật lý Đại cương 36 Chương</title>
+  <meta name="claude:search" content="Chương 8 của giáo trình Vật lý đại cương bằng tiếng Việt: cơ học chất lưu gồm khối lượng riêng và áp suất, áp suất thủy tĩnh và nguyên lý Pascal, lực đẩy Archimedes, phương trình liên tục, phương trình Bernoulli, sức căng bề mặt, độ nhớt và định luật Poiseuille. Có mục lục, nhiều hình minh họa SVG, bảy mô phỏng tương tác như áp suất theo độ sâu, máy ép thủy lực, nổi chìm, ống Venturi, tia nước Torricelli, mạch máu hẹp, ví dụ có lời giải và nguyên lý hoạt động của phanh thủy lực, tàu ngầm, bình xịt, đập nước, đo huyết áp. Giao diện sáng kiểu sách giáo khoa, công thức bằng MathJax.">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlClass: 'tex2jax_ignore',
+        processHtmlClass: 'tex2jax_process'
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --primary: #1a365d;
+      --secondary: #2b6cb0;
+      --accent: #dd6b20;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --box-info: #ebf8ff;
+      --box-warn: #fffaf0;
+      --box-proof: #f0fdf4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.72;
+      color: var(--text);
+      background-color: var(--bg);
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2b6cb0);
+      color: #fff;
+      padding: 2.2rem 1.5rem;
+      border-bottom: 4px solid var(--accent);
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 1.2rem 1.2rem 3rem;
+    }
+    header .container { padding: 0; }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.6rem;
+    }
+    h1 {
+      margin: 0.2rem 0 0.6rem;
+      font-size: 1.92rem;
+      line-height: 1.3;
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 1.02rem;
+      opacity: 0.92;
+    }
+    nav.toc {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.4rem;
+      margin: 1.4rem 0 2rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    nav.toc h2 {
+      margin: 0 0 0.6rem;
+      font-size: 1.08rem;
+      color: var(--primary);
+      border: none;
+      padding: 0;
+    }
+    nav.toc ul {
+      margin: 0;
+      padding-left: 1.2rem;
+      columns: 2;
+      column-gap: 2rem;
+    }
+    nav.toc li { margin-bottom: 0.35rem; }
+    nav.toc a {
+      color: var(--secondary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav.toc a:hover { text-decoration: underline; }
+    section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.6rem 1.8rem;
+      margin-bottom: 1.6rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    h2 {
+      color: var(--primary);
+      font-size: 1.42rem;
+      margin-top: 0;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    h3 {
+      color: var(--secondary);
+      font-size: 1.16rem;
+      margin-top: 1.4rem;
+      margin-bottom: 0.5rem;
+    }
+    .formula-block {
+      background: #f1f5f9;
+      border-left: 4px solid var(--secondary);
+      padding: 0.85rem 1.1rem;
+      margin: 1rem 0;
+      border-radius: 0 8px 8px 0;
+      overflow-x: auto;
+    }
+    .callout {
+      padding: 1rem 1.2rem;
+      border-radius: 8px;
+      margin: 1.1rem 0;
+      border-left: 4px solid;
+    }
+    .callout-info {
+      background: var(--box-info);
+      border-color: #3182ce;
+    }
+    .callout-warn {
+      background: var(--box-warn);
+      border-color: var(--accent);
+    }
+    .callout-proof {
+      background: var(--box-proof);
+      border-color: #2f855a;
+    }
+    .callout-title {
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      display: block;
+      color: var(--primary);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.1rem 0;
+      font-size: 0.95rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.65rem 0.8rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #edf2f7;
+      color: var(--primary);
+      font-weight: 700;
+    }
+    tr:nth-child(even) td { background: #f8fafc; }
+    figure {
+      margin: 1.4rem 0;
+      padding: 1rem;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-align: center;
+    }
+    figcaption {
+      margin-top: 0.7rem;
+      font-size: 0.92rem;
+      color: var(--muted);
+      text-align: left;
+    }
+    svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 1.5rem 1rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+    @media (max-width: 680px) {
+      nav.toc ul { columns: 1; }
+      section { padding: 1.2rem 1.1rem; }
+      h1 { font-size: 1.55rem; }
+    }
+  '
+    :root { --box-deep: #faf5ff; --box-example: #fffbeb; --box-discover: #ecfeff; }
+    .callout-deep { background: var(--box-deep); border-color: #805ad5; }
+    .callout-example { background: var(--box-example); border-color: #d69e0e; }
+    .callout-discover { background: var(--box-discover); border-color: #0891b2; }
+    .callout-deep .callout-title { color: #553c9a; }
+    .callout-example .callout-title { color: #744210; }
+    .callout-discover .callout-title { color: #0e7490; }
+    .callout ol, .callout ul { margin: 0.4rem 0 0.4rem; padding-left: 1.3rem; }
+    .callout li { margin-bottom: 0.3rem; }
+    .callout p { margin: 0.5rem 0; }
+    .callout .formula-block { background: rgba(255,255,255,0.7); }
+    svg text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+    .sr-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+    figure { margin: 1.4rem 0; padding: 1rem; background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; text-align: center; }
+    figcaption { margin-top: 0.7rem; font-size: 0.92rem; color: var(--muted); text-align: left; }
+    svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+    figure.widget { background: #f0f9ff; border-color: #7dd3fc; }
+    .controls { display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; justify-content: center; align-items: center; margin: 0.8rem 0 0.4rem; font-size: 0.92rem; }
+    .controls label { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; justify-content: center; }
+    .controls input[type=range] { width: 170px; accent-color: #2b6cb0; }
+    .controls select { padding: 0.2rem 0.3rem; border: 1px solid var(--border); border-radius: 6px; }
+    .btn { padding: 0.35rem 0.9rem; border: 1px solid #2b6cb0; background: #2b6cb0; color: #fff; border-radius: 6px; cursor: pointer; font-size: 0.92rem; }
+    .btn:hover { background: #1e4e8c; }
+    .readout { background: #fff; border: 1px solid #bae6fd; border-radius: 8px; padding: 0.55rem 0.8rem; margin: 0.4rem auto; font-size: 0.93rem; text-align: left; line-height: 1.6; }
+    @media print { body { background: #fff; } section, figure, .callout, table { break-inside: avoid; box-shadow: none; } .controls { display: none; } }
+  </style>
+</head>
+<body class="tex2jax_process">
+
+<!-- Mũi tên dùng chung cho các hình SVG mới -->
+<svg class="sr-defs" aria-hidden="true" focusable="false">
+  <defs>
+    <marker id="m-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2b6cb0"/></marker>
+    <marker id="m-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2f855a"/></marker>
+    <marker id="m-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#dd6b20"/></marker>
+    <marker id="m-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/></marker>
+    <marker id="m-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#6b46c1"/></marker>
+    <marker id="m-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/></marker>
+    <marker id="m-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1a365d"/></marker>
+  </defs>
+</svg>
+
+<header>
+  <div class="container">
+    <span class="badge">PHẦN I: CƠ HỌC CỔ ĐIỂN &amp; VẬT RẮN • CHƯƠNG 08</span>
+    <h1>Chương 08: Cơ học Chất lưu (Thủy tĩnh học &amp; Thủy động lực học)</h1>
+    <p class="subtitle">Khối lượng riêng và áp suất chất lưu, biến thiên áp suất theo độ sâu, nguyên lý Pascal, lực đẩy Archimedes, phương trình liên tục, phương trình Bernoulli và khái niệm độ nhớt.</p>
+  </div>
+</header>
+
+<div class="container">
+
+  <nav class="toc">
+    <h2>Mục lục nội dung Chương 08</h2>
+    <ul>
+      <li><a href="#sec1">1. Khối lượng riêng &amp; Áp suất trong Chất lưu</a></li>
+      <li><a href="#sec2">2. Áp suất Thủy tĩnh theo Độ sâu &amp; Nguyên lý Pascal</a></li>
+      <li><a href="#sec3">3. Lực đẩy Archimedes &amp; Sự Nổi của Vật thể</a></li>
+      <li><a href="#sec4">4. Mô hình Chất lưu Lý tưởng &amp; Phương trình Liên tục</a></li>
+      <li><a href="#sec5">5. Phương trình Bernoulli &amp; Các Ứng dụng Điển hình</a></li>
+      <li><a href="#sec6">6. Sức căng Bề mặt, Độ nhớt &amp; Định luật Poiseuille</a></li>
+    </ul>
+  </nav>
+
+  <!-- MỤC 1 -->
+  <section id="sec1">
+    <h2>1. Khối lượng riêng &amp; Áp suất trong Chất lưu</h2>
+    <div class="callout callout-discover">
+      <span class="callout-title">Khám phá: vì sao gót giày cao gót làm hỏng sàn gỗ còn chân voi thì không?</span>
+      <p>Một con voi $4000\text{ kg}$ nặng hơn người $60\text{ kg}$ chừng $67$ lần, vậy mà chân voi thường không để lại vết trên sàn, còn một gót giày cao gót đã có thể làm lõm gỗ. Điều quyết định không phải chỉ là lực, mà là <em>lực dồn trên bao nhiêu diện tích</em>. Chân voi có tổng diện tích tiếp xúc khoảng $4\times0.1=0.4\text{ m}^2$ nên áp lực mỗi mét vuông là $\dfrac{39\,200\text{ N}}{0.4\text{ m}^2}\approx9.8\times10^{4}\text{ Pa}$. Người nặng $588\text{ N}$ đứng một gót $1\text{ cm}^2$ ($10^{-4}\text{ m}^2$) tạo ra $\dfrac{588}{10^{-4}}\approx5.9\times10^{6}\text{ Pa}$: <strong>lớn gấp khoảng $60$ lần</strong> chân voi.</p>
+      <p>Đại lượng "lực trên một đơn vị diện tích" này gọi là <strong>áp suất</strong>. Với chất lưu, nó đặc biệt quan trọng vì chất lưu không thể giữ hình dạng: nó tác dụng lực lên mọi bề mặt tiếp xúc bằng áp suất, và lực luôn <em>vuông góc</em> với bề mặt (lực song song sẽ làm chất lưu chảy trượt).</p>
+    </div>
+    <p><strong>Chất lưu (Fluid)</strong> là chất có khả năng chảy và biến dạng liên tục dưới tác dụng của ứng suất tiếp tuyến (lực cắt), bao gồm cả <strong>chất lỏng (liquids)</strong> và <strong>chất khí (gases)</strong>. Khác với chất rắn, chất lưu ở trạng thái đứng yên không thể chịu được lực cắt song song với bề mặt của nó; mọi lực do chất lưu tĩnh tác dụng lên bề mặt tiếp xúc đều luôn <strong>vuông góc</strong> với bề mặt đó.</p>
+
+    <div class="formula-block">
+      $$\rho = \frac{dm}{dV} \quad (\text{đồng chất: } \rho = \frac{m}{V}), \qquad P = \frac{dF_\perp}{dA} \quad (\text{áp suất đều: } P = \frac{F_\perp}{A})$$
+    </div>
+
+    <ul>
+      <li><strong>Khối lượng riêng ($\rho$):</strong> Đơn vị SI là $\text{kg/m}^3$ (nước tinh khiết ở $4^\circ\text{C}$ có $\rho_{\text{nước}} = 1000\text{ kg/m}^3 = 1.00\text{ g/cm}^3$; không khí ở điều kiện chuẩn có $\rho_{\text{kk}} \approx 1.29\text{ kg/m}^3$). <em>Tỷ trọng (Specific Gravity, SG)</em> là tỉ số không thứ nguyên $\text{SG} = \rho / \rho_{\text{nước}(4^\circ\text{C})}$.</li>
+      <li><strong>Áp suất ($P$):</strong> Là đại lượng <strong>vô hướng</strong> (tại một điểm trong chất lưu đứng yên, áp suất có giá trị như nhau theo mọi hướng). Đơn vị SI là <strong>pascal</strong> ($1\text{ Pa} = 1\text{ N/m}^2$). Các đơn vị thông dụng khác: $1\text{ atm} = 1.01325 \times 10^5\text{ Pa} = 760\text{ mmHg (torr)} = 1.01325\text{ bar}$.</li>
+    </ul>
+
+    <figure>
+      <svg viewBox="0 0 680 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Phần tử chất lưu hình lăng trụ tam giác chứng minh áp suất như nhau mọi hướng">
+        <polygon points="120,180 260,180 260,80" fill="#bfdbfe" fill-opacity="0.65" stroke="#1e3a8a" stroke-width="2.4"/>
+        <line x1="310" y1="130" x2="264" y2="130" stroke="#dd6b20" stroke-width="3.4" marker-end="url(#m-orange)"/>
+        <text x="270" y="118" font-size="12" font-weight="bold" fill="#c05621">Pₓ·dy</text>
+        <line x1="190" y1="228" x2="190" y2="184" stroke="#2f855a" stroke-width="3.4" marker-end="url(#m-green)"/>
+        <text x="198" y="214" font-size="12" font-weight="bold" fill="#22543d">P_y·dx</text>
+        <line x1="160" y1="86" x2="188" y2="127" stroke="#b91c1c" stroke-width="3.4" marker-end="url(#m-red)"/>
+        <text x="86" y="82" font-size="12" font-weight="bold" fill="#991b1b">Pₙ·ds</text>
+        <path d="M 160 180 A 40 40 0 0 0 150 163" fill="none" stroke="#1a365d" stroke-width="1.5"/><text x="166" y="172" font-size="12" font-weight="bold" fill="#1a365d">θ</text>
+        <text x="180" y="196" font-size="11" fill="#475569" text-anchor="middle"></text>
+        <text x="168" y="198" font-size="12" fill="#475569">dx</text><text x="272" y="140" font-size="12" fill="#475569">dy</text><text x="172" y="120" font-size="12" fill="#475569" transform="rotate(-35 172 120)">ds</text>
+        <text x="380" y="40" font-size="13" font-weight="bold" fill="#1a365d">Phần tử chất lưu nhỏ, đứng yên (độ dày w vuông góc trang giấy):</text>
+        <text x="380" y="70" font-size="13" fill="#1e293b">Phương ngang: Pₓ·dy·w = Pₙ·ds·w·sinθ, mà dy = ds·sinθ</text>
+        <text x="380" y="92" font-size="13" font-weight="bold" fill="#22543d">⇒ Pₓ = Pₙ</text>
+        <text x="380" y="124" font-size="13" fill="#1e293b">Phương đứng: P_y·dx·w = Pₙ·ds·w·cosθ + (trọng lượng)</text>
+        <text x="380" y="146" font-size="13" fill="#1e293b">trọng lượng ∝ dx·dy nhỏ bậc 2, bỏ qua; dx = ds·cosθ</text>
+        <text x="380" y="168" font-size="13" font-weight="bold" fill="#22543d">⇒ P_y = Pₙ, vậy Pₓ = P_y = Pₙ với mọi góc θ</text>
+        <text x="380" y="204" font-size="12" fill="#475569">Áp suất tại một điểm không phụ thuộc hướng mặt phẳng (vô hướng)</text>
+      </svg>
+      <figcaption><strong>Hình 8.1:</strong> Vì sao áp suất là đại lượng vô hướng: viết điều kiện cân bằng cho một lăng trụ tam giác chất lưu nhỏ. Lực do áp suất tác dụng lên ba mặt đều vuông góc với mặt đó; cân bằng hai phương cho $P_x=P_y=P_n$ với góc $\theta$ bất kỳ.</figcaption>
+    </figure>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">Phân tích sâu: áp suất khí quyển, các đơn vị và con số cần nhớ</span>
+      <ul>
+        <li><strong>Vì sao lực luôn vuông góc?</strong> Chất lưu tĩnh không chịu được ứng suất tiếp: nếu có thành phần lực song song với bề mặt, lớp chất lưu sát bề mặt sẽ bị trượt, tức không còn tĩnh. Do đó áp suất xác định hoàn toàn lực lên một mặt: $d\vec F=-P\,dA\,\hat n$.</li>
+        <li><strong>Cột không khí đè lên ta:</strong> $P_{\text{atm}}\approx1.013\times10^5\text{ Pa}$ nghĩa là mỗi $1\text{ m}^2$ chịu sức nặng của cột khí gần $10.3$ tấn, nhưng ta không bị ép bẹp vì áp suất trong cơ thể và hai phía của mọi bề mặt đều cân bằng.</li>
+        <li><strong>Bán cầu Magdeburg (1654):</strong> Otto von Guericke hút hết khí giữa hai bán cầu rỗng bán kính $\approx25\text{ cm}$ ghép khít với nhau. Lực ép hai bán cầu lại bằng áp suất khí quyển nhân với diện tích hình chiếu $\pi r^2\approx0.196\text{ m}^2$: $F\approx1.013\times10^5\times0.196\approx2\times10^4\text{ N}$ (khoảng hai tấn), nên hai đội ngựa cũng không kéo ra được.</li>
+        <li><strong>Áp suất tuyệt đối và áp suất dư:</strong> lốp xe ghi "$2.2\text{ bar}$" là áp suất dư (so với khí quyển); áp suất tuyệt đối bên trong là $\approx3.2\text{ bar}$. Huyết áp $120/80\text{ mmHg}$ cũng là áp suất dư ($16.0/10.7\text{ kPa}$).</li>
+        <li><strong>Thang giá trị:</strong> $1\text{ atm}=101\,325\text{ Pa}=760\text{ mmHg}=1.013\text{ bar}\approx14.7\text{ psi}$. Đáy rãnh Mariana (sâu $\approx10.9\text{ km}$) có $P\approx\rho gh\approx1025\times9.8\times10\,900\approx1.1\times10^8\text{ Pa}$, tức khoảng $1080$ atm.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- MỤC 2 -->
+  <section id="sec2">
+    <h2>2. Áp suất Thủy tĩnh theo Độ sâu &amp; Nguyên lý Pascal</h2>
+    <div class="callout callout-discover">
+      <span class="callout-title">Khám phá: vì sao ống hút không hút nước lên cao quá khoảng 10 mét?</span>
+      <p>Thợ giếng thời xưa nhận ra bơm hút không thể kéo nước lên cao hơn khoảng $10$ mét, dù bơm mạnh thế nào. Torricelli (1643) hiểu nguyên nhân: không phải bơm "kéo" nước lên, mà <em>không khí ngoài giếng đẩy</em> nước lên vào chỗ chân không trong ống. Cột chất lỏng cân bằng với áp suất khí quyển khi $\rho gh=P_{\text{atm}}$, tức $h=\dfrac{1.013\times10^5}{1000\times9.8}\approx10.3\text{ m}$ với nước. Thủy ngân nặng hơn $13.6$ lần nên chỉ cần $h=0.76\text{ m}$: đó là khí áp kế thủy ngân, và là lý do "mmHg" trở thành đơn vị áp suất.</p>
+      <p>Nghĩ ngược lại: thợ lặn xuống sâu thêm mỗi $10.3\text{ m}$ nước thì áp suất tăng thêm $1$ atm, vì cột nước phía trên có trọng lượng bằng cột khí quyển. Từ hai quan sát này ta đi đến công thức tổng quát cho $P$ theo độ sâu.</p>
+    </div>
+    <p>Xét một phân tố chất lưu nằm ngang có diện tích đáy $A$, bề dày $dy$ ở độ cao $y$ (trục $Oy$ hướng thẳng đứng lên trên) trong trường trọng lực đều $\vec{g}$. Cân bằng lực theo phương thẳng đứng cho ta: $P A - (P + dP)A - (\rho A\,dy)g = 0 \implies \frac{dP}{dy} = -\rho g$.</p>
+    <p>Đối với <strong>chất lỏng không nén được</strong> ($\rho = \text{const}$), tích phân từ mặt thoáng ($y_2$, áp suất $P_0$) xuống độ sâu $h = y_2 - y_1$ (áp suất $P$) cho ta công thức áp suất thủy tĩnh:</p>
+
+    <div class="formula-block">
+      $$P = P_0 + \rho g h$$
+    </div>
+
+    <p>Trong kỹ thuật, ta phân biệt <strong>áp suất tuyệt đối ($P$)</strong> và <strong>áp suất dư / áp suất đồng hồ ($P_{\text{gauge}} = P - P_{\text{atm}} = \rho g h$)</strong>. Áp suất tại một độ sâu $h$ chỉ phụ thuộc vào $\rho, g, h$ mà không phụ thuộc vào hình dạng bình chứa (<em>nghịch lý thủy tĩnh</em>).</p>
+
+    <div class="callout callout-info">
+      <span class="callout-title">Nguyên lý Pascal (Pascal's Principle)</span>
+      Độ biến thiên áp suất tác dụng lên một chất lưu kín, không nén được sẽ được truyền nguyên vẹn tới mọi điểm trong chất lưu và tới thành bình chứa:
+      $$\Delta P = \frac{F_1}{A_1} = \frac{F_2}{A_2} \implies F_2 = \left(\frac{A_2}{A_1}\right)F_1$$
+      Đây là nguyên lý hoạt động của máy ép thủy lực, kích nâng ô tô và hệ thống phanh thủy lực (lực được khuếch đại tỉ lệ thuận với diện tích pít-tông $A_2/A_1$, trong khi công cơ học $F_1 \Delta x_1 = F_2 \Delta x_2$ vẫn bảo toàn).
+    </div>
+
+    <figure>
+      <svg viewBox="0 0 680 262" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Phần tử chất lưu nằm ngang cân bằng lực và đồ thị áp suất tăng tuyến tính theo độ sâu">
+        <text x="14" y="20" font-size="13" font-weight="bold" fill="#1a365d">A. Phân tố chất lưu bề dày dy, diện tích đáy A</text>
+        <text x="392" y="20" font-size="13" font-weight="bold" fill="#1a365d">B. Áp suất tăng theo độ sâu</text>
+        <line x1="368" y1="28" x2="368" y2="254" stroke="#cbd5e1" stroke-dasharray="4,4"/>
+        <rect x="60" y="36" width="250" height="210" fill="#dbeafe" fill-opacity="0.55" stroke="#1e3a8a" stroke-width="2"/>
+        <rect x="120" y="114" width="130" height="30" fill="#93c5fd" stroke="#1e3a8a" stroke-width="2.4"/>
+        <line x1="185" y1="78" x2="185" y2="112" stroke="#dd6b20" stroke-width="3.4" marker-end="url(#m-orange)"/><text x="196" y="96" font-size="12" font-weight="bold" fill="#c05621">(P + dP)A (xuống)</text>
+        <line x1="150" y1="188" x2="150" y2="146" stroke="#2f855a" stroke-width="3.4" marker-end="url(#m-green)"/><text x="160" y="180" font-size="12" font-weight="bold" fill="#22543d">PA (lên)</text>
+        <line x1="225" y1="130" x2="225" y2="182" stroke="#2b6cb0" stroke-width="3.4" marker-end="url(#m-blue)"/><text x="232" y="174" font-size="12" font-weight="bold" fill="#2b6cb0">ρ g A dy</text>
+        <text x="64" y="236" font-size="12" fill="#1e293b">Cân bằng: PA − (P + dP)A − ρgA·dy = 0</text>
+        <text x="64" y="56" font-size="12" font-weight="bold" fill="#22543d">⇒ dP/dy = −ρg</text>
+        <line x1="410" y1="40" x2="410" y2="236" stroke="#1e293b" stroke-width="1.6" marker-end="url(#m-dark)"/><line x1="410" y1="40" x2="650" y2="40" stroke="#1e293b" stroke-width="1.6" marker-end="url(#m-dark)"/>
+        <text x="618" y="58" font-size="12" fill="#1e293b">P</text><text x="378" y="236" font-size="12" fill="#1e293b">độ sâu h</text>
+        <line x1="430" y1="40" x2="620" y2="226" stroke="#1d4ed8" stroke-width="3.4"/>
+        <text x="436" y="58" font-size="12" font-weight="bold" fill="#475569">P₀ (mặt thoáng)</text>
+        <text x="470" y="170" font-size="12" font-weight="bold" fill="#1d4ed8">P = P₀ + ρgh</text>
+        <text x="470" y="190" font-size="12" fill="#475569">độ dốc = ρg, không phụ thuộc hình bình</text>
+      </svg>
+      <figcaption><strong>Hình 8.2:</strong> (A) Điều kiện cân bằng của một phân tố chất lưu cho $\dfrac{dP}{dy}=-\rho g$: áp suất giảm khi đi lên đúng bằng trọng lượng phân tố trên mỗi đơn vị diện tích. (B) Với $\rho$ không đổi, $P$ tăng tuyến tính theo độ sâu.</figcaption>
+    </figure>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">Phân tích sâu: nghịch lý thủy tĩnh, khí quyển và máy ép thủy lực</span>
+      <ul>
+        <li><strong>Nghịch lý thủy tĩnh:</strong> áp suất ở đáy chỉ phụ thuộc độ sâu, không phụ thuộc hình bình. Nếu hai điểm cùng độ cao trong cùng một chất lưu liên thông có áp suất khác nhau thì chất lưu sẽ chảy từ nơi áp suất cao sang thấp, mâu thuẫn với trạng thái tĩnh. Vì vậy các bình thông nhau có mặt thoáng cùng độ cao dù hình dạng khác nhau.</li>
+        <li><strong>Khi $\rho$ không phải hằng số (khí quyển):</strong> với khí lý tưởng $\rho=\dfrac{PM}{RT}$ nên $\dfrac{dP}{dy}=-\dfrac{Mg}{RT}P$, nghiệm $P=P_0e^{-y/H}$ với $H=\dfrac{RT}{Mg}\approx\dfrac{8.31\times288}{0.029\times9.8}\approx8.4\text{ km}$ (độ cao tiêu chuẩn). Cứ lên $8.4\text{ km}$ áp suất giảm $e$ lần: ở đỉnh Everest ($8.85\text{ km}$) $P\approx0.35$ atm, nên người leo núi thiếu khí.</li>
+        <li><strong>Nguyên lý Pascal:</strong> thêm áp suất $\Delta P$ tại một điểm của chất lưu kín thì <em>mọi</em> điểm tăng đúng $\Delta P$ (vì $P=P_0+\rho gh$ với $P_0$ tăng lên). Máy ép thủy lực dùng điều đó để khuếch đại lực nhưng không khuếch đại công: pít-tông nhỏ phải đi quãng đường dài hơn tương ứng.</li>
+        <li><strong>Khí là chất lưu nén được:</strong> hệ thủy lực dùng chất lỏng (không nén được) chứ không dùng khí, vì bọt khí lọt vào làm pít-tông phải nén bọt trước khi truyền áp suất; đó là lý do phanh thủy lực "mềm" cần xả khí.</li>
+      </ul>
+    </div>
+
+    <figure class="widget" id="k1">
+      <svg viewBox="0 0 680 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Áp suất tăng theo độ sâu trong các chất lỏng khác nhau">
+        <rect id="k1tank" x="30" y="30" width="170" height="200" fill="#bfdbfe" fill-opacity="0.65" stroke="#1e3a8a" stroke-width="2.4"/>
+        <line x1="30" y1="30" x2="200" y2="30" stroke="#1e3a8a" stroke-width="2"/>
+        <text x="38" y="22" font-size="11" fill="#475569">mặt thoáng, P = P_atm</text>
+        <line id="k1mk" x1="30" y1="30" x2="200" y2="30" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6,3"/>
+        <circle id="k1pt" cx="115" cy="30" r="7" fill="#fb923c" stroke="#9a3412" stroke-width="2"/>
+        <text id="k1dep" x="210" y="34" font-size="12" font-weight="bold" fill="#b91c1c"></text>
+        <line x1="280" y1="236" x2="280" y2="30" stroke="#1e293b" stroke-width="1.6" marker-end="url(#m-dark)"/><line x1="280" y1="236" x2="650" y2="236" stroke="#1e293b" stroke-width="1.6" marker-end="url(#m-dark)"/>
+        <text x="236" y="40" font-size="11" fill="#475569">P tuyệt đối</text><text x="590" y="254" font-size="11" fill="#475569">độ sâu h (m)</text>
+        <g font-size="11" fill="#475569" text-anchor="middle"><text x="280" y="250">0</text><text x="650" y="250">40</text></g>
+        <text id="k1ymax" x="274" y="52" font-size="11" fill="#475569" text-anchor="end"></text>
+        <path id="k1curve" d="" fill="none" stroke="#1d4ed8" stroke-width="3.2"/>
+        <circle id="k1c" r="6" fill="#b91c1c"/>
+      </svg>
+      <div class="controls">
+        <label>Chất lỏng: <select id="k1l"><option value="1000">nước (1000 kg/m³)</option><option value="1025">nước biển (1025)</option><option value="920">dầu ô liu (920)</option><option value="13600">thủy ngân (13600)</option></select></label>
+        <label>Độ sâu h = <output id="k1ho">10</output> m <input type="range" id="k1h" min="0" max="40" step="0.5" value="10"></label>
+      </div>
+      <div class="readout" id="k1out"></div>
+      <figcaption><strong>Hình 8.3 (tương tác):</strong> Áp suất tuyệt đối $P=P_{\text{atm}}+\rho gh$ (đường xanh). <em>Hãy thử:</em> (a) với nước, tìm độ sâu mà áp suất dư bằng $1$ atm ($\approx10.3\text{ m}$); (b) đổi sang thủy ngân và để ý cùng một độ sâu cho áp suất lớn hơn $13.6$ lần; (c) kiểm tra rằng ở $40\text{ m}$ nước áp suất tuyệt đối $\approx5$ atm.</figcaption>
+    </figure>
+
+    <figure>
+      <svg viewBox="0 0 680 262" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Khí áp kế thủy ngân Torricelli">
+        <rect x="40" y="200" width="250" height="40" fill="#cbd5e1" fill-opacity="0.9" stroke="#475569" stroke-width="2.4"/>
+        <rect x="46" y="204" width="238" height="32" fill="#94a3b8"/>
+        <text x="86" y="224" font-size="12" font-weight="bold" fill="#1e293b">thủy ngân</text>
+        <rect x="140" y="40" width="22" height="196" fill="#f8fafc" stroke="#475569" stroke-width="2.4"/>
+        <rect x="142" y="80" width="18" height="156" fill="#94a3b8"/>
+        <text x="94" y="62" font-size="12" font-weight="bold" fill="#1a365d">chân không</text>
+        <line x1="108" y1="80" x2="108" y2="236" stroke="#1e293b" stroke-width="1.6" marker-start="url(#m-dark)" marker-end="url(#m-dark)"/>
+        <text x="40" y="168" font-size="13" font-weight="bold" fill="#1a365d">h = 760 mm</text>
+        <line x1="70" y1="170" x2="70" y2="198" stroke="#b91c1c" stroke-width="3.4" marker-end="url(#m-red)"/><line x1="240" y1="170" x2="240" y2="198" stroke="#b91c1c" stroke-width="3.4" marker-end="url(#m-red)"/>
+        <text x="190" y="160" font-size="12" font-weight="bold" fill="#991b1b">P_atm đè lên mặt thoáng</text>
+        <text x="340" y="52" font-size="13" font-weight="bold" fill="#1a365d">Cân bằng áp suất tại đáy cột thủy ngân:</text>
+        <text x="340" y="80" font-size="13" fill="#1e293b">P_atm = ρ_Hg · g · h</text>
+        <text x="340" y="104" font-size="13" fill="#1e293b">= 13 600 × 9.8 × 0.760 = 1.013 × 10⁵ Pa</text>
+        <text x="340" y="140" font-size="13" font-weight="bold" fill="#22543d">Nếu dùng nước (ρ = 1000):</text>
+        <text x="340" y="164" font-size="13" fill="#1e293b">h = P_atm/(ρg) = 10.3 m, cao bằng tòa nhà 3 tầng</text>
+        <text x="340" y="198" font-size="12" fill="#475569">Khi áp suất khí quyển đổi theo thời tiết, chiều cao cột thủy</text>
+        <text x="340" y="216" font-size="12" fill="#475569">ngân đổi vài chục mm: nguyên lý dự báo thời tiết bằng khí áp kế.</text>
+      </svg>
+      <figcaption><strong>Hình 8.4:</strong> Khí áp kế thủy ngân của Torricelli: phía trên cột thủy ngân là chân không, nên áp suất khí quyển ở mặt thoáng bình được cân bằng hoàn toàn bởi áp suất thủy tĩnh $\rho gh$ của cột thủy ngân.</figcaption>
+    </figure>
+
+    <figure class="widget" id="k2">
+      <svg viewBox="0 0 680 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Máy ép thủy lực: lực được khuếch đại theo tỉ số diện tích nhưng công được bảo toàn">
+        <rect x="150" y="150" width="380" height="80" fill="#fde68a" fill-opacity="0.55" stroke="#92400e" stroke-width="2"/>
+        <rect id="k2c1" x="150" y="60" width="40" height="90" fill="#fde68a" fill-opacity="0.55" stroke="#92400e" stroke-width="2"/>
+        <rect id="k2c2" x="400" y="60" width="130" height="90" fill="#fde68a" fill-opacity="0.55" stroke="#92400e" stroke-width="2"/>
+        <rect id="k2p1" x="152" y="60" width="36" height="12" fill="#475569"/><rect id="k2p2" x="402" y="60" width="126" height="12" fill="#475569"/>
+        <line id="k2F1" x1="170" y1="20" x2="170" y2="56" stroke="#dd6b20" stroke-width="4" marker-end="url(#m-orange)"/>
+        <line id="k2F2" x1="465" y1="20" x2="465" y2="56" stroke="#2f855a" stroke-width="4" marker-end="url(#m-green)"/>
+        <text id="k2t1" x="24" y="40" font-size="12" font-weight="bold" fill="#c05621"></text>
+        <text id="k2t2" x="480" y="40" font-size="12" font-weight="bold" fill="#22543d"></text>
+        <text x="24" y="256" font-size="12" fill="#475569">Pít-tông nhỏ A₁ (trái) bị ấn xuống, pít-tông lớn A₂ (phải) nâng tải lên</text>
+      </svg>
+      <div class="controls">
+        <label>Đường kính D₁ = <output id="k2d1o">2</output> cm <input type="range" id="k2d1" min="1" max="5" step="0.5" value="2"></label>
+        <label>Đường kính D₂ = <output id="k2d2o">20</output> cm <input type="range" id="k2d2" min="5" max="30" step="1" value="20"></label>
+        <label>Lực ấn F₁ = <output id="k2fo">100</output> N <input type="range" id="k2f" min="10" max="500" step="10" value="100"></label>
+        <label>Quãng ấn x₁ = <output id="k2xo">10</output> cm <input type="range" id="k2x" min="1" max="20" step="1" value="10"></label>
+      </div>
+      <div class="readout" id="k2out"></div>
+      <figcaption><strong>Hình 8.5 (tương tác):</strong> Áp suất $P=F_1/A_1$ truyền nguyên vẹn sang pít-tông lớn. <em>Hãy thử:</em> tăng $D_2$ để lực $F_2$ tăng bình phương, và đồng thời quãng nâng $x_2$ giảm theo $A_1/A_2$; kiểm tra công vào $F_1x_1$ bằng công ra $F_2x_2$.</figcaption>
+    </figure>
+  </section>
+
+  <!-- MỤC 3 -->
+  <section id="sec3">
+    <h2>3. Lực đẩy Archimedes &amp; Sự Nổi của Vật thể</h2>
+    <div class="callout callout-discover">
+      <span class="callout-title">Khám phá: vì sao con tàu thép nặng hàng nghìn tấn nổi còn chiếc đinh thép nhỏ thì chìm?</span>
+      <p>Thép đặc nặng gấp gần $8$ lần nước, vậy mà tàu thép lại nổi. Câu chuyện kể rằng Archimedes tìm ra lời giải khi bước vào bồn tắm thấy nước tràn ra: <em>thể tích nước bị chiếm chỗ bằng thể tích phần cơ thể chìm</em>. Còn nhận xét sâu hơn là: chất lỏng đẩy vật lên bằng một lực bằng trọng lượng của phần chất lỏng bị vật chiếm chỗ. Tàu thép <em>rỗng</em> chiếm chỗ một thể tích nước lớn hơn nhiều so với thể tích thép; khi trọng lượng nước bị chiếm chỗ đủ bằng trọng lượng cả con tàu thì tàu nổi. Đinh thép đặc chỉ chiếm chỗ lượng nước nặng $1/8$ nó, nên chìm.</p>
+      <p>Nói cách khác, cái quyết định là <strong>khối lượng riêng trung bình</strong> của cả vật (kể cả phần rỗng chứa không khí) so với khối lượng riêng của chất lỏng. Mô phỏng ở dưới cho bạn tự "xây" một con tàu từ thép đặc rồi khoét rỗng.</p>
+    </div>
+    <p>Khi một vật rắn nhúng chìm hoàn toàn hoặc một phần trong chất lưu, áp suất chất lưu ở mặt dưới lớn hơn ở mặt trên, tạo ra hợp lực hướng thẳng đứng lên trên gọi là <strong>lực đẩy nổi / lực đẩy Archimedes ($\vec{B}$)</strong>. Nếu thay thế phần thể tích vật chìm $V_{\text{chìm}}$ bằng chính chất lưu xung quanh, phần chất lưu tưởng tượng này nằm cân bằng tĩnh nên lực đẩy nổi phải cân bằng đúng trọng lượng của nó:</p>
+
+    <div class="formula-block">
+      $$B = m_{\text{cl}} g = \rho_{\text{cl}} V_{\text{chìm}} g$$
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Điều kiện mật độ ($\rho_{\text{vật}}$ so với $\rho_{\text{cl}}$)</th>
+          <th>Trạng thái cân bằng của vật</th>
+          <th>Hệ thức lực &amp; Thể tích phần chìm</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>$\rho_{\text{vật}} < \rho_{\text{cl}}$</td>
+          <td><strong>Vật nổi</strong> trên mặt thoáng chất lỏng</td>
+          <td>$B = mg \implies \frac{V_{\text{chìm}}}{V_{\text{vật}}} = \frac{\rho_{\text{vật}}}{\rho_{\text{cl}}}$</td>
+        </tr>
+        <tr>
+          <td>$\rho_{\text{vật}} = \rho_{\text{cl}}$</td>
+          <td><strong>Vật lơ lửng</strong> cân bằng tại mọi vị trí trong lòng chất lưu</td>
+          <td>$V_{\text{chìm}} = V_{\text{vật}}, \quad B = mg$</td>
+        </tr>
+        <tr>
+          <td>$\rho_{\text{vật}} > \rho_{\text{cl}}$</td>
+          <td><strong>Vật chìm</strong> xuống đáy bình</td>
+          <td>$V_{\text{chìm}} = V_{\text{vật}}, \quad N_{\text{đáy}} = mg - B = (\rho_{\text{vật}} - \rho_{\text{cl}})V_{\text{vật}} g$</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <figure>
+      <svg viewBox="0 0 680 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lực đẩy Archimedes là hợp lực của áp suất lên các mặt của vật chìm">
+        <rect x="30" y="40" width="300" height="190" fill="#bfdbfe" fill-opacity="0.55" stroke="#1e3a8a" stroke-width="2.4"/>
+        <line x1="30" y1="40" x2="330" y2="40" stroke="#1e3a8a" stroke-width="2"/>
+        <rect x="130" y="90" width="100" height="80" fill="#fde68a" stroke="#92400e" stroke-width="2.4"/>
+        <text x="156" y="136" font-size="13" font-weight="bold" fill="#78350f">vật (khối hộp)</text>
+        <g stroke="#dd6b20" stroke-width="2.8"><line x1="150" y1="62" x2="150" y2="88" marker-end="url(#m-orange)"/><line x1="180" y1="62" x2="180" y2="88" marker-end="url(#m-orange)"/><line x1="210" y1="62" x2="210" y2="88" marker-end="url(#m-orange)"/></g>
+        <g stroke="#2f855a" stroke-width="3.2"><line x1="150" y1="226" x2="150" y2="172" marker-end="url(#m-green)"/><line x1="180" y1="226" x2="180" y2="172" marker-end="url(#m-green)"/><line x1="210" y1="226" x2="210" y2="172" marker-end="url(#m-green)"/></g>
+        <g stroke="#64748b" stroke-width="2"><line x1="90" y1="110" x2="127" y2="110" marker-end="url(#m-gray)"/><line x1="90" y1="140" x2="127" y2="140" marker-end="url(#m-gray)"/><line x1="270" y1="110" x2="233" y2="110" marker-end="url(#m-gray)"/><line x1="270" y1="140" x2="233" y2="140" marker-end="url(#m-gray)"/></g>
+        <text x="242" y="76" font-size="12" font-weight="bold" fill="#c05621">F_trên = ρgh₁A</text>
+        <text x="240" y="212" font-size="12" font-weight="bold" fill="#22543d">F_dưới = ρgh₂A</text>
+        <text x="40" y="124" font-size="11" fill="#475569">ngang: triệt tiêu</text>
+        <text x="370" y="62" font-size="13" font-weight="bold" fill="#1a365d">Hợp lực của áp suất (khối hộp, diện tích đáy A):</text>
+        <text x="370" y="92" font-size="13" fill="#1e293b">Lực ngang ở hai bên bằng nhau, ngược chiều ⇒ triệt tiêu</text>
+        <text x="370" y="120" font-size="13" fill="#1e293b">B = F_dưới − F_trên = ρg(h₂ − h₁)A</text>
+        <text x="370" y="144" font-size="13" fill="#1e293b">h₂ − h₁ = chiều cao hộp, nên (h₂ − h₁)A = V</text>
+        <text x="370" y="176" font-size="14" font-weight="bold" fill="#22543d">B = ρ_cl · V · g = trọng lượng chất lưu bị chiếm chỗ</text>
+        <text x="370" y="206" font-size="12" fill="#475569">Kết quả đúng với mọi hình dạng (chia vật thành các cột nhỏ)</text>
+      </svg>
+      <figcaption><strong>Hình 8.6:</strong> Lực đẩy Archimedes xuất hiện vì áp suất ở mặt dưới lớn hơn ở mặt trên (mũi tên dưới dài hơn). Với khối hộp, các lực ngang triệt tiêu và hợp lực thẳng đứng là $B=\rho gV$; với vật hình dạng bất kỳ ta chia thành các cột đứng nhỏ để có kết quả tương tự.</figcaption>
+    </figure>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">Phân tích sâu: tại sao đúng bằng trọng lượng chất lưu bị chiếm chỗ, và độ ổn định của vật nổi</span>
+      <ul>
+        <li><strong>Lập luận "thay thế":</strong> áp suất do chất lưu xung quanh tác dụng lên một mặt kín <em>không phụ thuộc vào thứ nằm bên trong mặt kín đó</em>. Nếu ta thay vật bằng cùng thể tích chất lưu, khối chất lưu này đứng yên nên lực đẩy lên của phần chất lưu xung quanh cân bằng trọng lượng của nó: $B=\rho_{cl}Vg$. Vì lực đẩy giống hệt nên đúng cho vật thật.</li>
+        <li><strong>Điểm đặt:</strong> lực đẩy đặt tại <em>tâm đẩy</em> (tâm của phần chất lưu bị chiếm chỗ), trong khi trọng lực đặt tại khối tâm của vật. Hai điểm này không trùng nhau nên có thể có mômen (xem mục 3 Chương 06).</li>
+        <li><strong>Ổn định:</strong> tàu thủy ổn định khi bị nghiêng nhẹ nếu lực đẩy và trọng lực tạo mômen làm tàu trở về thẳng (tâm "metacenter" cao hơn khối tâm). Dằn nặng ở đáy tàu hạ khối tâm để tăng ổn định.</li>
+        <li><strong>Trọng lượng biểu kiến khi nhúng vật vào nước:</strong> $W'=mg-B=(\rho_{vật}-\rho_{cl})Vg$; cân lò xo đo $W'$ nên có thể tìm khối lượng riêng của vật qua hai lần cân (trên không khí và trong nước): $\rho_{vật}=\rho_{cl}\dfrac{W}{W-W'}$. Đó là cách Archimedes kiểm tra chiếc vương miện.</li>
+        <li><strong>Hệ quả cho khí:</strong> không khí cũng là chất lưu nên mọi vật trong không khí chịu lực đẩy $\rho_{kk}Vg$ (rất nhỏ, đáng kể với khinh khí cầu và bóng bay).</li>
+      </ul>
+    </div>
+
+    <figure class="widget" id="k3">
+      <svg viewBox="0 0 680 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vật nổi hay chìm phụ thuộc khối lượng riêng trung bình">
+        <rect x="20" y="130" width="400" height="124" fill="#bfdbfe" fill-opacity="0.6" stroke="#1e3a8a" stroke-width="2.4"/>
+        <line x1="20" y1="130" x2="420" y2="130" stroke="#1e3a8a" stroke-width="2.4"/>
+        <rect id="k3blk" x="150" y="100" width="140" height="80" fill="#cbd5e1" stroke="#475569" stroke-width="2.4"/>
+        <rect id="k3void" x="165" y="115" width="110" height="50" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4,3"/>
+        <line id="k3W" x1="220" y1="140" x2="220" y2="140" stroke="#2b6cb0" stroke-width="4" marker-end="url(#m-blue)"/>
+        <line id="k3B" x1="220" y1="140" x2="220" y2="140" stroke="#2f855a" stroke-width="4" marker-end="url(#m-green)"/>
+        <text id="k3st" x="440" y="46" font-size="15" font-weight="bold" fill="#1e293b"></text>
+        <text id="k3t1" x="440" y="76" font-size="13" fill="#1e293b"></text>
+        <text id="k3t2" x="440" y="98" font-size="13" fill="#1e293b"></text>
+        <text id="k3t3" x="440" y="120" font-size="13" fill="#1e293b"></text>
+        <text x="440" y="170" font-size="12" font-weight="bold" fill="#2b6cb0">■ trọng lượng mg (xuống)</text>
+        <text x="440" y="190" font-size="12" font-weight="bold" fill="#22543d">■ lực đẩy B (lên)</text>
+      </svg>
+      <div class="controls">
+        <label>Vật liệu: <select id="k3m"><option value="7850">thép (7850 kg/m³)</option><option value="2700">nhôm (2700)</option><option value="917">nước đá (917)</option><option value="600">gỗ sồi (600)</option><option value="19300">vàng (19300)</option></select></label>
+        <label>Chất lỏng: <select id="k3l"><option value="1000">nước (1000)</option><option value="1025">nước biển (1025)</option><option value="13600">thủy ngân (13600)</option><option value="800">dầu hỏa (800)</option></select></label>
+        <label>Phần rỗng trong thể tích vật = <output id="k3fo">0</output>% <input type="range" id="k3f" min="0" max="99" step="1" value="0"></label>
+      </div>
+      <div class="readout" id="k3out"></div>
+      <figcaption><strong>Hình 8.7 (tương tác):</strong> Khối lập phương làm từ vật liệu đã chọn, có thể khoét rỗng (phần trắng). Khối lượng riêng trung bình là $\bar\rho=\rho_{\text{vl}}(1-f)$. <em>Hãy thử:</em> (a) với thép và nước, tăng độ rỗng cho đến khi vật bắt đầu nổi: tìm giá trị tới hạn $f_c=1-\rho_{cl}/\rho_{vl}\approx87\%$; (b) thả thép vào thủy ngân để thấy ngay nổi; (c) đổi chất lỏng sang nước biển và so sánh phần chìm.</figcaption>
+    </figure>
+  </section>
+
+  <!-- MỤC 4 -->
+  <section id="sec4">
+    <h2>4. Mô hình Chất lưu Lý tưởng &amp; Phương trình Liên tục</h2>
+    <div class="callout callout-discover">
+      <span class="callout-title">Khám phá: vì sao dòng nước từ vòi nhỏ dần khi rơi xuống?</span>
+      <p>Mở vòi nước chảy nhẹ: dòng nước ở miệng vòi to, nhưng càng rơi xuống càng nhỏ lại. Nước không "biến mất", cũng không bị nén. Cùng một lượng nước phải đi qua mỗi tiết diện trong mỗi giây; vì rơi nên nước chảy nhanh dần ($v=\sqrt{v_0^2+2gh}$), nên tiết diện phải nhỏ đi để lưu lượng giữ nguyên. Ví dụ miệng vòi đường kính $1.0\text{ cm}$, nước ra với $v_0=0.5\text{ m/s}$: sau khi rơi $20\text{ cm}$, $v=\sqrt{0.25+2\times9.8\times0.2}\approx2.0\text{ m/s}$ (gấp $4$ lần) nên diện tích giảm còn $1/4$ và đường kính chỉ còn $\approx0.5\text{ cm}$.</p>
+      <p>Cũng vì thế, bịt một phần đầu ống tưới bằng ngón tay làm nước phun xa hơn: lưu lượng giữ nguyên nhưng lỗ nhỏ lại thì tốc độ ra phải tăng. Quy luật "diện tích × tốc độ = hằng số" chính là bảo toàn khối lượng cho chất lưu không nén được.</p>
+    </div>
+    <p>Để xây dựng lý thuyết dòng chảy cơ bản, ta xét <strong>chất lưu lý tưởng (Ideal Fluid)</strong> thỏa mãn bốn giả thiết: (1) <em>chảy ổn định (steady/laminar flow)</em> — vận tốc tại mỗi điểm cố định không đổi theo thời gian; (2) <em>không nén được (incompressible)</em> — $\rho = \text{const}$; (3) <em>không nhớt (nonviscous)</em> — bỏ qua nội ma sát; và (4) <em>không xoáy (irrotational)</em>.</p>
+    <p>Xét một ống dòng có tiết diện thay đổi từ $A_1$ đến $A_2$. Vì chất lưu không nén được và không có nguồn hay giếng bên trong ống, khối lượng chất lưu đi qua tiết diện $A_1$ trong thời gian $\Delta t$ ($\Delta m_1 = \rho A_1 v_1 \Delta t$) phải bằng khối lượng đi qua tiết diện $A_2$ ($\Delta m_2 = \rho A_2 v_2 \Delta t$), dẫn đến <strong>Phương trình Liên tục (Equation of Continuity)</strong>:</p>
+
+    <div class="formula-block">
+      $$A_1 v_1 = A_2 v_2 \quad \Longleftrightarrow \quad Q_V = A v = \text{const}$$
+    </div>
+    <p>trong đó $Q_V = \frac{dV}{dt} = Av$ là <strong>lưu lượng thể tích (Volume Flow Rate)</strong>, đo bằng $\text{m}^3/\text{s}$. Nơi nào ống dòng thắt hẹp ($A$ nhỏ), chất lưu chảy nhanh hơn ($v$ lớn) và các đường dòng xít lại gần nhau hơn.</p>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">Phân tích sâu: phương trình liên tục, ống dòng và các ví dụ</span>
+      <ul>
+        <li><strong>Ống dòng:</strong> đường dòng là đường mà vận tốc luôn tiếp tuyến. Trong dòng ổn định các đường dòng không cắt nhau và không có chất lưu đi xuyên qua thành ống dòng; vì thế khối lượng đi vào đầu này đúng bằng khối lượng ra ở đầu kia: $\rho_1A_1v_1=\rho_2A_2v_2$ (tổng quát, kể cả khí nén được). Khi $\rho$ không đổi thì $A_1v_1=A_2v_2$.</li>
+        <li><strong>Các giả thiết của "chất lưu lý tưởng":</strong> bốn giả thiết ở trên là gần đúng. Nước chảy chậm trong ống và không khí tốc độ dưới khoảng $0.3$ lần tốc độ âm thanh (khoảng $100\text{ m/s}$) có thể coi gần như không nén; hiệu ứng nhớt chỉ quan trọng sát thành ống và ở dòng rất chậm hoặc chất lỏng đặc.</li>
+        <li><strong>Hệ tuần hoàn:</strong> động mạch chủ có tiết diện $\approx4.5\text{ cm}^2$ nhận lưu lượng $\approx5\text{ L/phút}\approx83\text{ cm}^3\text{/s}$, nên máu chảy với $v\approx18\text{ cm/s}$. Các mao mạch có tổng tiết diện khoảng $3000\text{ cm}^2$ nên $v\approx83/3000\approx0.03\text{ cm/s}$: chậm hơn hàng trăm lần, cho phép máu có đủ thời gian trao đổi khí và chất dinh dưỡng với mô.</li>
+        <li><strong>Dạng vi phân (tham khảo):</strong> $\vec\nabla\cdot\vec v=0$ cho chất lưu không nén được: tại mọi điểm, lượng chất lưu chảy vào bằng lượng chảy ra.</li>
+        <li><strong>Hệ quả hình ảnh:</strong> các đường dòng xít lại gần nhau là nơi chất lưu chảy nhanh (tiết diện hẹp), thưa ra là nơi chảy chậm; nên chỉ nhìn mật độ đường dòng là đọc được tốc độ.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- MỤC 5 -->
+  <section id="sec5">
+    <h2>5. Phương trình Bernoulli &amp; Các Ứng dụng Điển hình</h2>
+    <div class="callout callout-discover">
+      <span class="callout-title">Khám phá: thổi ngang qua hai tờ giấy treo song song</span>
+      <p>Cầm hai tờ giấy mỏng thả thõng song song, cách nhau vài centimet rồi thổi mạnh vào khoảng giữa chúng. Trực giác nói hai tờ sẽ tách xa nhau, nhưng thực tế chúng <em>bị hút lại gần nhau</em>. Tương tự, tấm rèm phòng tắm bị hút vào trong khi mở vòi sen, và một tờ giấy đặt ở mép môi bay lên khi thổi ngang trên mặt nó.</p>
+      <p>Hiện tượng chung: ở nơi chất lưu chuyển động nhanh, <em>áp suất tĩnh thấp hơn</em>. Điều này không mâu thuẫn với định luật Newton, mà chính là bảo toàn năng lượng cho dòng chảy: khi một phần tử chất lưu được tăng tốc, nó cần một "lực đẩy tổng hợp" về phía trước, mà lực đó chỉ có thể do áp suất phía sau lớn hơn áp suất phía trước. Hãy theo dõi bằng công thức bên dưới.</p>
+    </div>
+    <p>Áp dụng Định lý Công – Động năng ($W_{\text{nc}} = \Delta K + \Delta U$) cho một phần tử chất lưu lý tưởng thể tích $\Delta V$ (khối lượng $\Delta m = \rho \Delta V$) dịch chuyển dọc theo một đường dòng từ vị trí 1 (áp suất $P_1$, tốc độ $v_1$, độ cao $y_1$) đến vị trí 2 (áp suất $P_2$, tốc độ $v_2$, độ cao $y_2$):</p>
+
+    <figure>
+      <svg viewBox="0 0 660 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ống dòng Venturi thay đổi độ cao và tiết diện minh họa phương trình liên tục và phương trình Bernoulli">
+        <defs>
+          <marker id="fl-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#dd6b20"/>
+          </marker>
+        </defs>
+        <!-- Reference height y = 0 line -->
+        <line x1="50" y1="195" x2="610" y2="195" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5,4"/>
+        <text x="535" y="212" font-size="12" font-weight="bold" fill="#475569">Mốc thế năng y = 0</text>
+
+        <!-- Pipe walls -->
+        <path d="M 80 110 L 210 110 C 290 110, 320 48, 410 48 L 570 48" fill="none" stroke="#1e3a8a" stroke-width="2.5"/>
+        <path d="M 80 166 L 210 166 C 290 166, 320 82, 410 82 L 570 82" fill="none" stroke="#1e3a8a" stroke-width="2.5"/>
+        <!-- Light fluid fill -->
+        <path d="M 80 110 L 210 110 C 290 110, 320 48, 410 48 L 570 48 L 570 82 L 410 82 C 320 82, 290 166, 210 166 L 80 166 Z" fill="rgba(147, 197, 253, 0.35)"/>
+
+        <!-- Cross section A1 at x=145 -->
+        <ellipse cx="145" cy="138" rx="8" ry="28" fill="rgba(43, 108, 176, 0.25)" stroke="#1e3a8a" stroke-width="1.8"/>
+        <text x="132" y="102" font-size="13" font-weight="bold" fill="#1a365d">A₁, P₁</text>
+        <line x1="145" y1="138" x2="195" y2="138" stroke="#dd6b20" stroke-width="2.4" marker-end="url(#fl-arr)"/>
+        <text x="165" y="130" font-size="13" font-weight="bold" fill="#c05621">v₁</text>
+        <!-- Height y1 -->
+        <line x1="110" y1="138" x2="110" y2="195" stroke="#2f855a" stroke-width="1.5"/>
+        <text x="90" y="172" font-size="12.5" font-weight="bold" fill="#22543d">y₁</text>
+
+        <!-- Cross section A2 at x=470 -->
+        <ellipse cx="470" cy="65" rx="6" ry="17" fill="rgba(43, 108, 176, 0.25)" stroke="#1e3a8a" stroke-width="1.8"/>
+        <text x="455" y="38" font-size="13" font-weight="bold" fill="#1a365d">A₂, P₂</text>
+        <line x1="470" y1="65" x2="545" y2="65" stroke="#dd6b20" stroke-width="2.4" marker-end="url(#fl-arr)"/>
+        <text x="502" y="58" font-size="13" font-weight="bold" fill="#c05621">v₂</text>
+        <!-- Height y2 -->
+        <line x1="435" y1="65" x2="435" y2="195" stroke="#2f855a" stroke-width="1.5"/>
+        <text x="415" y="140" font-size="12.5" font-weight="bold" fill="#22543d">y₂</text>
+      </svg>
+      <figcaption><strong>Hình 8.8:</strong> Dòng chất lưu lý tưởng chảy ổn định trong ống có tiết diện và độ cao thay đổi: tại vùng tiết diện thu hẹp $A_2 < A_1$, tốc độ dòng chảy tăng lên ($v_2 > v_1$) kéo theo sự giảm áp suất tĩnh theo phương trình Bernoulli.</figcaption>
+    </figure>
+
+    <p>Công của lực áp suất hai đầu ống là $W_P = (P_1 - P_2)\Delta V$, cân bằng với độ biến thiên cơ năng $\Delta K + \Delta U = \frac{1}{2}\rho \Delta V (v_2^2 - v_1^2) + \rho \Delta V g (y_2 - y_1)$. Chia hai vế cho $\Delta V$, ta thu được <strong>Phương trình Bernoulli (Bernoulli's Equation)</strong>:</p>
+
+    <div class="formula-block">
+      $$P_1 + \frac{1}{2}\rho v_1^2 + \rho g y_1 = P_2 + \frac{1}{2}\rho v_2^2 + \rho g y_2 \quad \Longleftrightarrow \quad P + \frac{1}{2}\rho v^2 + \rho g y = \text{const}$$
+    </div>
+
+    <div class="callout callout-proof">
+      <span class="callout-title">Các Hệ quả &amp; Ứng dụng Kỹ thuật của Phương trình Bernoulli</span>
+      <ul>
+        <li><strong>Hiệu ứng Venturi (ống nằm ngang $y_1 = y_2$):</strong> $P_1 + \frac{1}{2}\rho v_1^2 = P_2 + \frac{1}{2}\rho v_2^2$. Nơi chất lưu chảy nhanh hơn ($v_2 > v_1$), áp suất tĩnh $P_2$ giảm xuống ($P_2 < P_1$). Đây là nguyên lý của lưu lượng kế Venturi, ống Pitot đo tốc độ máy bay, bình phun sơn/nước hoa và lực nâng khí động học trên cánh máy bay.</li>
+        <li><strong>Định lý Torricelli:</strong> Vận tốc tia chất lỏng thoát ra từ một lỗ nhỏ ở độ sâu $h$ dưới mặt thoáng bình lớn ($v_1 \approx 0, P_1 = P_2 = P_{\text{atm}}$) bằng đúng vận tốc rơi tự do từ độ cao $h$: $v_2 = \sqrt{2gh}$.</li>
+      </ul>
+    </div>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">Phân tích sâu: đọc phương trình Bernoulli và các điều kiện áp dụng</span>
+      <ol>
+        <li><strong>Ý nghĩa từng số hạng:</strong> chia cho $\Delta V$ nên mỗi số hạng là <em>năng lượng trên một đơn vị thể tích</em> ($\text{J/m}^3=\text{Pa}$): $P$ là năng lượng áp suất (áp suất tĩnh), $\tfrac12\rho v^2$ là động năng riêng (áp suất động), $\rho gy$ là thế năng riêng. Tổng của chúng không đổi dọc đường dòng; chỗ nào "áp suất động" tăng thì "áp suất tĩnh" (hoặc thế năng) phải giảm.</li>
+        <li><strong>Điều kiện áp dụng:</strong> chất lưu lý tưởng (không nhớt, không nén), dòng ổn định, và <em>dọc theo cùng một đường dòng</em>. Nếu có bơm, tuabin hay nhớt đáng kể thì phải thêm số hạng công/mất mát.</li>
+        <li><strong>Torricelli:</strong> áp dụng cho mặt thoáng ($v_1\approx0$, $P_1=P_{\text{atm}}$, độ cao $y_1$) và tia thoát ($P_2=P_{\text{atm}}$, độ cao $y_2$): $\tfrac12\rho v_2^2=\rho g(y_1-y_2)\Rightarrow v_2=\sqrt{2gh}$. Giống hệt vật rơi tự do (Chương 01) vì đều là bảo toàn năng lượng. Tia phun ra xa nhất khi lỗ ở nửa độ cao bình (xem mô phỏng).</li>
+        <li><strong>Lưu lượng kế Venturi:</strong> từ liên tục $v_2=v_1A_1/A_2$ và Bernoulli: $\Delta P=P_1-P_2=\tfrac12\rho(v_2^2-v_1^2)$, suy ra $Q=A_1A_2\sqrt{\dfrac{2\Delta P}{\rho(A_1^2-A_2^2)}}$. Đo $\Delta P$ (qua chiều cao hai ống áp kế) là tính được lưu lượng.</li>
+        <li><strong>Ống Pitot:</strong> tại điểm chặn dòng (vận tốc $0$) áp suất tăng lên $P+\tfrac12\rho v^2$ (áp suất toàn phần). So với áp suất tĩnh $P$ đo bên cạnh, $\Delta P=\tfrac12\rho v^2$ nên $v=\sqrt{2\Delta P/\rho}$. Với không khí $\rho=1.2\text{ kg/m}^3$ và $\Delta P=1.0\text{ kPa}$: $v\approx41\text{ m/s}\approx147\text{ km/h}$; máy bay đo tốc độ gió thổi qua nó như thế.</li>
+        <li><strong>Khi áp suất xuống quá thấp:</strong> nếu $P$ giảm dưới áp suất hơi bão hòa của chất lỏng thì xuất hiện bọt hơi (<em>xâm thực</em>, cavitation), vừa làm sai lệch dòng chảy vừa ăn mòn chân vịt, cánh bơm.</li>
+      </ol>
+    </div>
+
+    <figure class="widget" id="k4">
+      <svg viewBox="0 0 680 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dòng chảy qua ống Venturi: tốc độ tăng ở chỗ thắt và áp suất giảm, thể hiện qua hai ống áp kế">
+        <polygon id="k4fl" points="" fill="#93c5fd" fill-opacity="0.45" stroke="none"/>
+        <polyline id="k4wt" points="" fill="none" stroke="#1e3a8a" stroke-width="3"/>
+        <polyline id="k4wb" points="" fill="none" stroke="#1e3a8a" stroke-width="3"/>
+        <rect id="k4m1" x="113" y="150" width="14" height="0" fill="#60a5fa" stroke="#1e3a8a" stroke-width="1.4"/>
+        <rect id="k4m2" x="343" y="150" width="14" height="0" fill="#60a5fa" stroke="#1e3a8a" stroke-width="1.4"/>
+        <g id="k4dots" fill="#dd6b20">
+          <circle id="k4p0" r="3.2"/><circle id="k4p1" r="3.2"/><circle id="k4p2" r="3.2"/><circle id="k4p3" r="3.2"/><circle id="k4p4" r="3.2"/>
+          <circle id="k4p5" r="3.2"/><circle id="k4p6" r="3.2"/><circle id="k4p7" r="3.2"/><circle id="k4p8" r="3.2"/><circle id="k4p9" r="3.2"/>
+          <circle id="k4p10" r="3.2"/><circle id="k4p11" r="3.2"/><circle id="k4p12" r="3.2"/><circle id="k4p13" r="3.2"/><circle id="k4p14" r="3.2"/>
+          <circle id="k4p15" r="3.2"/><circle id="k4p16" r="3.2"/><circle id="k4p17" r="3.2"/><circle id="k4p18" r="3.2"/><circle id="k4p19" r="3.2"/>
+        </g>
+        <text x="96" y="22" font-size="12" font-weight="bold" fill="#1a365d">tiết diện 1: P₁, v₁</text>
+        <text x="320" y="22" font-size="12" font-weight="bold" fill="#1a365d">chỗ thắt 2: P₂, v₂</text>
+        <text id="k4n2" x="470" y="130" font-size="12" font-weight="bold" fill="#b91c1c"></text>
+        <text x="14" y="282" font-size="11" fill="#475569">Cột nước trong hai ống áp kế (xanh) cao tỉ lệ với áp suất dư tại đó; chấm cam là phần tử chất lưu (tốc độ vẽ tỉ lệ với v)</text>
+      </svg>
+      <div class="controls">
+        <button type="button" id="k4run" class="btn">Chạy</button>
+        <label>Đường kính ống D₁ = <output id="k4d1o">8</output> cm <input type="range" id="k4d1" min="6" max="10" step="0.5" value="8"></label>
+        <label>Đường kính chỗ thắt D₂ = <output id="k4d2o">4</output> cm <input type="range" id="k4d2" min="3" max="6" step="0.5" value="4"></label>
+        <label>Lưu lượng Q = <output id="k4qo">2</output> L/s <input type="range" id="k4q" min="0.5" max="5" step="0.5" value="2"></label>
+        <label>Áp suất dư đầu vào P₁ = <output id="k4po">5</output> kPa <input type="range" id="k4p" min="0" max="20" step="1" value="5"></label>
+      </div>
+      <div class="readout" id="k4out"></div>
+      <figcaption><strong>Hình 8.9 (tương tác):</strong> Ống Venturi nằm ngang. Chấm cam di chuyển nhanh hơn ở chỗ thắt (liên tục), và cột áp kế ở chỗ thắt thấp hơn (Bernoulli). <em>Hãy thử:</em> (a) tăng $Q$ hoặc thu hẹp $D_2$ để hiệu cột áp kế tăng; (b) hạ $P_1$ xuống thấp và tăng $Q$ cho tới khi áp suất ở chỗ thắt âm (dưới khí quyển, ống hút khí vào: nguyên lý bình xịt); (c) so $\Delta P$ với $\tfrac12\rho(v_2^2-v_1^2)$.</figcaption>
+    </figure>
+
+    <figure class="widget" id="k5">
+      <svg viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tia nước phun ra từ lỗ ở thành bình: tốc độ theo định lý Torricelli">
+        <line x1="20" y1="280" x2="660" y2="280" stroke="#64748b" stroke-width="3"/>
+        <rect id="k5tank" x="40" y="40" width="100" height="240" fill="#bfdbfe" fill-opacity="0.6" stroke="#1e3a8a" stroke-width="2.4"/>
+        <path id="k5ref" d="" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6,4"/>
+        <path id="k5jet" d="" fill="none" stroke="#1d4ed8" stroke-width="3.6"/>
+        <circle id="k5hole" cx="140" cy="200" r="5" fill="#b91c1c"/>
+        <line id="k5hline" x1="40" y1="40" x2="140" y2="40" stroke="#94a3b8" stroke-dasharray="3,3"/>
+        <text id="k5t1" x="200" y="24" font-size="13" font-weight="bold" fill="#1e293b"></text>
+        <text x="420" y="270" font-size="11" fill="#94a3b8">nét xám: tia khi lỗ ở nửa độ cao (tầm xa lớn nhất)</text>
+      </svg>
+      <div class="controls">
+        <label>Mực nước trong bình H = <output id="k5Ho">1.5</output> m <input type="range" id="k5H" min="0.5" max="2" step="0.1" value="1.5"></label>
+        <label>Độ cao lỗ y = <output id="k5yo">40</output>% của H <input type="range" id="k5y" min="5" max="95" step="5" value="40"></label>
+      </div>
+      <div class="readout" id="k5out"></div>
+      <figcaption><strong>Hình 8.10 (tương tác):</strong> Bình rộng có lỗ nhỏ ở độ cao $y$ (độ sâu $h=H-y$). Tốc độ tia $v=\sqrt{2gh}$ và tầm xa $x=v\sqrt{2y/g}=2\sqrt{y(H-y)}$. <em>Hãy thử:</em> kéo $y$ từ cao xuống thấp và thấy tầm xa tăng rồi giảm, lớn nhất tại $y=H/2$ (bằng $H$); các lỗ cách đối xứng quanh nửa độ cao ($y$ và $H-y$) cho cùng tầm xa.</figcaption>
+    </figure>
+
+    <figure>
+      <svg viewBox="0 0 680 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dòng không khí quanh cánh máy bay tạo lực nâng">
+        <g fill="none" stroke="#64748b" stroke-width="1.8">
+          <path d="M 20 78 C 160 78, 240 38, 360 46 S 560 66, 660 72"/>
+          <path d="M 20 108 C 150 108, 230 70, 350 78 S 560 94, 660 100"/>
+          <path d="M 20 138 C 130 138, 200 112, 310 118 S 530 126, 660 128"/>
+          <path d="M 20 176 C 140 176, 230 184, 330 180 S 540 164, 660 160"/>
+          <path d="M 20 206 C 150 206, 240 214, 340 208 S 540 196, 660 192"/>
+          <path d="M 20 236 C 160 236, 260 240, 350 236 S 540 228, 660 224"/>
+        </g>
+        <g transform="rotate(-8 340 150)"><path d="M 220 150 C 250 120, 380 116, 470 148 C 390 162, 300 164, 220 150 Z" fill="#cbd5e1" stroke="#1e293b" stroke-width="2.6"/></g>
+        <g stroke="#2f855a" stroke-width="2.6"><line x1="300" y1="100" x2="300" y2="64" marker-end="url(#m-green)"/><line x1="340" y1="98" x2="340" y2="60" marker-end="url(#m-green)"/><line x1="380" y1="104" x2="380" y2="68" marker-end="url(#m-green)"/></g>
+        <g stroke="#dd6b20" stroke-width="3"><line x1="300" y1="206" x2="300" y2="166" marker-end="url(#m-orange)"/><line x1="340" y1="206" x2="340" y2="172" marker-end="url(#m-orange)"/><line x1="380" y1="204" x2="380" y2="174" marker-end="url(#m-orange)"/></g>
+        <line x1="470" y1="150" x2="560" y2="200" stroke="#6b46c1" stroke-width="3" marker-end="url(#m-purple)"/><text x="470" y="196" font-size="12" font-weight="bold" fill="#553c9a">dòng bị đẩy xuống</text>
+        <line x1="340" y1="152" x2="340" y2="20" stroke="#2b6cb0" stroke-width="4" marker-end="url(#m-blue)"/><text x="348" y="28" font-size="13" font-weight="bold" fill="#2b6cb0">Lực nâng L</text>
+        <text x="30" y="20" font-size="12" font-weight="bold" fill="#22543d">phía trên: đường dòng xít lại, v lớn, P thấp (mũi tên hút lên)</text>
+        <text x="380" y="248" font-size="12" font-weight="bold" fill="#c05621">phía dưới: v nhỏ hơn, P cao (mũi tên đẩy lên)</text>
+      </svg>
+      <figcaption><strong>Hình 8.11:</strong> Dòng không khí quanh cánh nghiêng góc tới nhỏ so với dòng đến. Đường dòng bị uốn xuống phía sau, áp suất phía trên cánh thấp hơn phía dưới; theo định luật III Newton, cánh đẩy không khí xuống thì không khí đẩy cánh lên. Hai cách giải thích (chênh lệch áp suất và đổi động lượng dòng khí) mô tả cùng một lực nâng.</figcaption>
+    </figure>
+
+    <div class="callout callout-warn">
+      <span class="callout-title">Hiểu lầm phổ biến về lực nâng của cánh máy bay</span>
+      Không đúng rằng "hai phần không khí gặp nhau ở mép sau nên phía trên phải đi nhanh hơn vì đường dài hơn": thực tế phần khí phía trên đến mép sau <em>sớm hơn</em>. Bernoulli đúng khi mô tả mối liên hệ giữa tốc độ và áp suất dọc theo đường dòng, nhưng nguyên nhân khiến dòng phía trên nhanh hơn là cánh làm lệch đường dòng (góc tới và độ cong). Công thức thực dụng là $L=\tfrac12\rho v^2SC_L$ với $C_L$ phụ thuộc hình dạng cánh và góc tới. Ví dụ máy bay nhỏ bay với $v=60\text{ m/s}$, diện tích cánh $S=16\text{ m}^2$, $C_L=0.4$ ở $\rho=1.2\text{ kg/m}^3$ cho $L\approx13.8\text{ kN}$, đủ nâng khoảng $1.4$ tấn.
+    </div>
+  </section>
+
+  <!-- MỤC 6 -->
+  <section id="sec6">
+    <h2>6. Sức căng Bề mặt, Độ nhớt &amp; Định luật Poiseuille</h2>
+    <div class="callout callout-discover">
+      <span class="callout-title">Khám phá: giọt nước tròn, con nhện nước đứng trên mặt ao và mật ong chảy chậm</span>
+      <p>Ba quan sát quen thuộc chưa giải thích được bằng áp suất thủy tĩnh: (1) giọt nước, bong bóng xà phòng luôn tròn; (2) con nhện nước đứng trên mặt ao dù nặng hơn nước; (3) mật ong chảy chậm hơn nước nhiều lần dưới cùng một độ nghiêng. Nguyên nhân là hai hiệu ứng ở thang phân tử: <strong>sức căng bề mặt</strong> (phân tử ở bề mặt bị hút vào trong nên bề mặt co lại giống một màng căng, diện tích bề mặt có xu hướng nhỏ nhất, và hình cầu có diện tích nhỏ nhất với thể tích cho trước) và <strong>độ nhớt</strong> (các lớp chất lưu trượt lên nhau gây ma sát nội).</p>
+      <p>Đặc biệt, độ nhớt cho thấy dòng chảy trong ống không đều: lớp sát thành bị "dính" nên đứng yên, còn lớp giữa chảy nhanh nhất. Hãy xem hình vẽ tiếp theo và lần lượt khám phá cả hai hiệu ứng.</p>
+    </div>
+    <p>Trong các chất lưu thực tế, cần xét thêm hai hiệu ứng vi mô quan trọng:</p>
+    <ul>
+      <li><strong>Sức căng bề mặt ($\gamma$):</strong> Do lực hút liên phân tử không cân bằng tại lớp bề mặt chất lỏng, mặt thoáng hoạt động như một màng đàn hồi căng với năng lượng bề mặt trên mỗi đơn vị diện tích $\gamma = F/L$ ($\text{N/m}$). Độ chênh áp suất bên trong một giọt chất lỏng hình cầu bán kính $R$ là $\Delta P = \frac{2\gamma}{R}$ (và với bong bóng xà phòng có hai mặt thoáng là $\Delta P = \frac{4\gamma}{R}$).</li>
+      <li><strong>Độ nhớt ($\eta$) &amp; Định luật Poiseuille:</strong> Nội ma sát giữa các lớp chất lưu trượt lên nhau được đặc trưng bởi <em>hệ số nhớt động lực học $\eta$</em> ($\text{Pa}\cdot\text{s}$). Khi chất lưu nhớt chảy thành lớp (laminar) ổn định qua ống trụ ngang bán kính $R$, chiều dài $L$ dưới độ chênh áp suất $\Delta P = P_1 - P_2$, lưu lượng thể tích tuân theo <strong>Định luật Hagen – Poiseuille</strong>:
+      $$Q_V = \frac{\pi R^4 (P_1 - P_2)}{8\eta L}$$
+      Sự phụ thuộc lũy thừa bậc bốn vào bán kính ($R^4$) giải thích tại sao chỉ cần giảm nhẹ bán kính mạch máu do xơ vữa động mạch cũng làm tăng vọt độ chênh áp huyết cần thiết để duy trì lưu lượng máu.</li>
+    </ul>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">Phân tích sâu: dẫn xuất công thức sức căng bề mặt, mao dẫn và Poiseuille</span>
+      <ol>
+        <li><strong>Chênh lệch áp suất trong giọt (Laplace):</strong> tăng bán kính giọt thêm $dR$ cần công chống lại sức căng $dW=\gamma\,dA=\gamma\,8\pi R\,dR$ (diện tích mặt cầu $4\pi R^2$) và bằng công của chênh lệch áp suất $\Delta P\,dV=\Delta P\,4\pi R^2dR$; suy ra $\Delta P=\dfrac{2\gamma}{R}$. Bong bóng xà phòng có hai mặt thoáng nên $\Delta P=\dfrac{4\gamma}{R}$. Ví dụ giọt nước bán kính $1\text{ mm}$: $\Delta P=\dfrac{2\times0.072}{10^{-3}}\approx144\text{ Pa}$.</li>
+        <li><strong>Mao dẫn:</strong> trong ống nhỏ bán kính $r$, lực căng bề mặt kéo cột chất lỏng lên với lực $2\pi r\gamma\cos\theta$ cân bằng trọng lượng $\rho g\pi r^2h$: $h=\dfrac{2\gamma\cos\theta}{\rho gr}$. Nước trong ống thủy tinh $r=0.5\text{ mm}$ dâng lên $\approx2.9\text{ cm}$; thủy ngân ($\theta\approx140^\circ$, $\cos\theta<0$) bị <em>tụt xuống</em>. Đó là cách nước đi lên trong rễ cây, khăn giấy và bấc đèn.</li>
+        <li><strong>Dẫn xuất Poiseuille:</strong> trong ống bán kính $R$, dòng ổn định: lực áp suất lên lõi hình trụ bán kính $r$ là $\Delta P\,\pi r^2$ cân bằng lực nhớt trên mặt bên $\eta\left(-\dfrac{dv}{dr}\right)2\pi rL$. Suy ra $\dfrac{dv}{dr}=-\dfrac{\Delta P}{2\eta L}r$, tích phân với điều kiện $v(R)=0$ (chất lưu dính thành): $v(r)=\dfrac{\Delta P}{4\eta L}(R^2-r^2)$, <strong>vận tốc có dạng parabol</strong>. Lưu lượng $Q=\int_0^Rv\,2\pi r\,dr=\dfrac{\pi R^4\Delta P}{8\eta L}$.</li>
+        <li><strong>Ý nghĩa của $R^4$:</strong> giảm bán kính hai lần làm lưu lượng giảm $16$ lần (nếu $\Delta P$ không đổi), vì vừa có diện tích ($R^2$) nhỏ hơn, vừa có tốc độ ở lõi ($\propto R^2$) chậm hơn. Mạch máu hẹp $50\%$ cần $\Delta P$ tăng $16$ lần để giữ nguyên lưu lượng.</li>
+        <li><strong>Chảy tầng hay chảy rối:</strong> số Reynolds $\text{Re}=\dfrac{\rho vd}{\eta}$ so sánh quán tính với nhớt; dưới khoảng $2000$ dòng chảy tầng, trên khoảng $4000$ dòng rối và công thức Poiseuille không còn đúng. Nước chảy $1\text{ m/s}$ trong ống $2\text{ cm}$: $\text{Re}\approx2\times10^4$ (rối); máu trong mao mạch: $\text{Re}\ll1$ (tầng).</li>
+        <li><strong>Định luật Stokes:</strong> hòn bi hình cầu bán kính $r$ chuyển động chậm trong chất lỏng nhớt chịu lực cản $F=6\pi\eta rv$ (Chương 02); tốc độ rơi giới hạn $v_t=\dfrac{2r^2(\rho_s-\rho)g}{9\eta}$. Đo $v_t$ cho phép tìm độ nhớt (nhớt kế bi rơi): bi thép $r=1\text{ mm}$ ($\rho_s=7800$) trong glycerin ($\rho=1260$, $\eta=1.4\text{ Pa·s}$) rơi với $v_t\approx1.0\text{ cm/s}$.</li>
+      </ol>
+      <table>
+        <thead><tr><th>Chất lưu (≈20°C)</th><th>$\eta$ (mPa·s)</th><th>$\gamma$ trong không khí (mN/m)</th></tr></thead>
+        <tbody>
+          <tr><td>Không khí</td><td>0.018</td><td>–</td></tr>
+          <tr><td>Nước</td><td>1.0</td><td>72.8</td></tr>
+          <tr><td>Máu (toàn phần)</td><td>3 đến 4</td><td>≈ 55</td></tr>
+          <tr><td>Dầu ô liu</td><td>≈ 80</td><td>≈ 33</td></tr>
+          <tr><td>Mật ong</td><td>2000 đến 10000</td><td>–</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <figure>
+      <svg viewBox="0 0 680 232" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Phân bố vận tốc dạng parabol trong ống tròn khi chảy tầng">
+      <rect x="40" y="40.0" width="400" height="150.0" fill="#bfdbfe" fill-opacity="0.35"/>
+      <line x1="40" y1="40.0" x2="440" y2="40.0" stroke="#1e3a8a" stroke-width="4"/><line x1="40" y1="190.0" x2="440" y2="190.0" stroke="#1e3a8a" stroke-width="4"/>
+      <line x1="40" y1="115" x2="440" y2="115" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5,4"/><text x="446" y="119" font-size="11" fill="#475569">trục</text>
+      <line x1="120" y1="48.3" x2="151.5" y2="48.3" stroke="#2f855a" stroke-width="3" marker-end="url(#m-green)"/>
+      <line x1="120" y1="65.0" x2="203.3" y2="65.0" stroke="#2f855a" stroke-width="3" marker-end="url(#m-green)"/>
+      <line x1="120" y1="81.7" x2="240.4" y2="81.7" stroke="#2f855a" stroke-width="3" marker-end="url(#m-green)"/>
+      <line x1="120" y1="98.3" x2="262.6" y2="98.3" stroke="#2f855a" stroke-width="3" marker-end="url(#m-green)"/>
+      <line x1="120" y1="115.0" x2="270.0" y2="115.0" stroke="#2f855a" stroke-width="3" marker-end="url(#m-green)"/>
+      <line x1="120" y1="131.7" x2="262.6" y2="131.7" stroke="#2f855a" stroke-width="3" marker-end="url(#m-green)"/>
+      <line x1="120" y1="148.3" x2="240.4" y2="148.3" stroke="#2f855a" stroke-width="3" marker-end="url(#m-green)"/>
+      <line x1="120" y1="165.0" x2="203.3" y2="165.0" stroke="#2f855a" stroke-width="3" marker-end="url(#m-green)"/>
+      <line x1="120" y1="181.7" x2="151.5" y2="181.7" stroke="#2f855a" stroke-width="3" marker-end="url(#m-green)"/>
+      <path d="M120.0 40.0 L129.8 42.5 L139.3 45.0 L148.5 47.5 L157.3 50.0 L165.8 52.5 L174.0 55.0 L181.8 57.5 L189.3 60.0 L196.5 62.5 L203.3 65.0 L209.8 67.5 L216.0 70.0 L221.8 72.5 L227.3 75.0 L232.5 77.5 L237.3 80.0 L241.8 82.5 L246.0 85.0 L249.8 87.5 L253.3 90.0 L256.5 92.5 L259.3 95.0 L261.8 97.5 L264.0 100.0 L265.8 102.5 L267.3 105.0 L268.5 107.5 L269.3 110.0 L269.8 112.5 L270.0 115.0 L269.8 117.5 L269.3 120.0 L268.5 122.5 L267.3 125.0 L265.8 127.5 L264.0 130.0 L261.8 132.5 L259.3 135.0 L256.5 137.5 L253.3 140.0 L249.8 142.5 L246.0 145.0 L241.8 147.5 L237.3 150.0 L232.5 152.5 L227.3 155.0 L221.8 157.5 L216.0 160.0 L209.8 162.5 L203.3 165.0 L196.5 167.5 L189.3 170.0 L181.8 172.5 L174.0 175.0 L165.8 177.5 L157.3 180.0 L148.5 182.5 L139.3 185.0 L129.8 187.5 L120.0 190.0" fill="none" stroke="#b91c1c" stroke-width="2.4" stroke-dasharray="6,4"/>
+      <line x1="120" y1="34.0" x2="120" y2="196.0" stroke="#475569" stroke-width="1.6"/>
+      <text x="240.0" y="28.0" font-size="12" font-weight="bold" fill="#b91c1c">đường bao parabol</text>
+      <text x="50" y="216.0" font-size="12" fill="#1e3a8a">thành ống: v = 0 (chất lưu dính thành)</text>
+      <text x="138" y="121" font-size="12" font-weight="bold" fill="#22543d">v_max ở trục</text>
+      <text x="480" y="48" font-size="13" font-weight="bold" fill="#1a365d">Dòng chảy tầng, ổn định:</text><text x="480" y="76" font-size="13" fill="#1e293b">v(r) = (ΔP / 4ηL)(R² − r²)</text><text x="480" y="102" font-size="13" fill="#1e293b">v_max = ΔP R² / (4ηL)</text><text x="480" y="128" font-size="13" fill="#1e293b">v_tb = ½ v_max</text><text x="480" y="162" font-size="13" font-weight="bold" fill="#22543d">Q = π R⁴ ΔP / (8ηL)</text><text x="480" y="186" font-size="12" fill="#475569">Q ∝ R⁴: bán kính giảm một nửa</text><text x="480" y="204" font-size="12" fill="#475569">thì lưu lượng giảm 16 lần</text>
+      </svg>
+      <figcaption><strong>Hình 8.12:</strong> Dòng chảy tầng trong ống tròn: vận tốc có dạng parabol, bằng $0$ ở thành ống (chất lưu dính thành) và lớn nhất $v_{\max}=\dfrac{\Delta PR^2}{4\eta L}$ ở trục; vận tốc trung bình bằng một nửa $v_{\max}$. Đây là lý do độ nhớt chủ yếu "tiêu hao" ở lớp sát thành.</figcaption>
+    </figure>
+
+    <figure class="widget" id="k6">
+      <svg viewBox="0 0 680 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lưu lượng máu giảm theo lũy thừa bốn của bán kính khi động mạch bị hẹp">
+        <text x="14" y="20" font-size="13" font-weight="bold" fill="#1a365d">A. Đoạn mạch máu (mặt cắt dọc)</text>
+        <text x="392" y="20" font-size="13" font-weight="bold" fill="#1a365d">B. Lưu lượng theo bán kính</text>
+        <line x1="368" y1="28" x2="368" y2="262" stroke="#cbd5e1" stroke-dasharray="4,4"/>
+        <rect id="k6wall1" x="30" y="40" width="300" height="0" fill="#fecaca" stroke="#b91c1c" stroke-width="2"/>
+        <rect id="k6lum" x="30" y="100" width="300" height="70" fill="#fca5a5" fill-opacity="0.75" stroke="#7f1d1d" stroke-width="2"/>
+        <rect id="k6plq1" x="30" y="60" width="300" height="0" fill="#fde68a" stroke="#92400e" stroke-width="1.6"/>
+        <rect id="k6plq2" x="30" y="200" width="300" height="0" fill="#fde68a" stroke="#92400e" stroke-width="1.6"/>
+        <line id="k6arr" x1="60" y1="135" x2="300" y2="135" stroke="#b91c1c" stroke-width="3" marker-end="url(#m-red)"/>
+        <text x="30" y="246" font-size="12" fill="#475569">Màu vàng: mảng xơ vữa làm thu hẹp lòng mạch (bán kính còn (1 − s)R₀)</text>
+        <line x1="410" y1="236" x2="410" y2="34" stroke="#1e293b" stroke-width="1.6" marker-end="url(#m-dark)"/><line x1="410" y1="236" x2="650" y2="236" stroke="#1e293b" stroke-width="1.6" marker-end="url(#m-dark)"/>
+        <text x="380" y="40" font-size="11" fill="#475569">Q/Q₀</text><text x="560" y="254" font-size="11" fill="#475569">bán kính còn lại r/R₀</text>
+        <g font-size="11" fill="#475569" text-anchor="middle"><text x="410" y="250">0.3</text><text x="640" y="250">1.0</text></g>
+        <path id="k6cv" d="" fill="none" stroke="#2b6cb0" stroke-width="3.2"/><circle id="k6pt" r="6.5" fill="#b91c1c"/>
+        <text x="430" y="52" font-size="12" font-weight="bold" fill="#1d4ed8">Q ∝ r⁴</text>
+      </svg>
+      <div class="controls">
+        <label>Bán kính mạch khỏe R₀ = <output id="k6ro">1.0</output> mm <input type="range" id="k6r" min="0.5" max="2" step="0.1" value="1"></label>
+        <label>Mức hẹp s = <output id="k6so">20</output>% <input type="range" id="k6s" min="0" max="70" step="1" value="20"></label>
+        <label>Chênh áp ΔP = <output id="k6po">1000</output> Pa <input type="range" id="k6p" min="200" max="3000" step="100" value="1000"></label>
+      </div>
+      <div class="readout" id="k6out"></div>
+      <figcaption><strong>Hình 8.13 (tương tác):</strong> Đoạn mạch dài $5\text{ cm}$, máu có $\eta=3.5\text{ mPa·s}$. Khi bán kính giảm $20\%$ lưu lượng chỉ còn $0.8^4\approx41\%$; để duy trì lưu lượng cũ tim phải tạo $\Delta P$ lớn hơn $2.4$ lần. <em>Hãy thử:</em> kéo $s$ lên $50\%$ (lưu lượng còn $6\%$) và đối chiếu với con số $\Delta P$ cần thiết; ở $s=70\%$ lưu lượng gần như tắc.</figcaption>
+    </figure>
+
+    <figure class="widget" id="k7">
+      <svg viewBox="0 0 680 262" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Chênh lệch áp suất trong giọt và độ dâng mao dẫn">
+        <text x="14" y="20" font-size="13" font-weight="bold" fill="#1a365d">A. Mao dẫn trong ống nhỏ</text>
+        <text x="392" y="20" font-size="13" font-weight="bold" fill="#1a365d">B. Áp suất dư trong giọt</text>
+        <line x1="368" y1="28" x2="368" y2="254" stroke="#cbd5e1" stroke-dasharray="4,4"/>
+        <rect x="30" y="200" width="300" height="50" fill="#bfdbfe" fill-opacity="0.7" stroke="#1e3a8a" stroke-width="2"/>
+        <line x1="30" y1="200" x2="330" y2="200" stroke="#1e3a8a" stroke-width="2.4"/>
+        <rect id="k7tube" x="170" y="40" width="20" height="210" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+        <rect id="k7col" x="171" y="200" width="18" height="0" fill="#93c5fd" stroke="none"/>
+        <line id="k7lvl" x1="150" y1="200" x2="210" y2="200" stroke="#b91c1c" stroke-width="1.8" stroke-dasharray="4,3"/>
+        <circle id="k7drop" cx="520" cy="135" r="30" fill="#bfdbfe" stroke="#1e3a8a" stroke-width="2.4"/>
+        <text id="k7t1" x="30" y="40" font-size="13" font-weight="bold" fill="#1e293b"></text>
+        <text id="k7t2" x="392" y="236" font-size="12" fill="#1e293b"></text>
+        <text id="k7t3" x="392" y="254" font-size="12" fill="#1e293b"></text>
+        <text id="k7t4" x="30" y="62" font-size="12" fill="#1e293b"></text>
+      </svg>
+      <div class="controls">
+        <label>Chất lỏng: <select id="k7l"><option value="water">nước (γ = 72.8 mN/m)</option><option value="eth">rượu etylic (22.3)</option><option value="soap">dung dịch xà phòng (25)</option><option value="hg">thủy ngân (485, θ = 140°)</option></select></label>
+        <label>Bán kính giọt R = <output id="k7Ro">1.0</output> mm <input type="range" id="k7R" min="0.1" max="5" step="0.1" value="1"></label>
+        <label>Bán kính ống r = <output id="k7ro">0.5</output> mm <input type="range" id="k7r" min="0.1" max="2" step="0.1" value="0.5"></label>
+      </div>
+      <div class="readout" id="k7out"></div>
+      <figcaption><strong>Hình 8.14 (tương tác):</strong> $\Delta P_{\text{giọt}}=2\gamma/R$, $\Delta P_{\text{bóng}}=4\gamma/R$ (hai mặt), độ dâng mao dẫn $h=\dfrac{2\gamma\cos\theta}{\rho gr}$. <em>Hãy thử:</em> giảm $R$ và $r$ xuống nhỏ và để ý cả hai hiệu ứng tăng; chọn thủy ngân để thấy cột chất lỏng <em>tụt xuống</em> dưới mặt thoáng ($h<0$). Cột vẽ giới hạn trong khung.</figcaption>
+    </figure>
+
+    <h3>6.1. Nguyên lý hoạt động của một số ứng dụng</h3>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">(1) Phanh thủy lực và kích thủy lực</span>
+      Khi đạp phanh, pít-tông nhỏ ở xi-lanh chính tạo áp suất $P=F_1/A_1$ truyền (nguyên lý Pascal) qua dầu phanh tới các pít-tông ở má phanh, nơi lực ép $F_2=P\,A_2$ khuếch đại. Mọi pít-tông nhận cùng áp suất nên bốn bánh được ép đều nhau. Vì dầu gần như không nén được nên lực truyền ngay, còn bọt khí (nén được) làm bàn đạp "mềm" và giảm lực phanh, đó là lý do phải xả khí và dùng dầu đúng chuẩn.
+    </div>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">(2) Tàu ngầm và khinh khí cầu: điều chỉnh khối lượng riêng trung bình</span>
+      <p>Tàu ngầm có các két dằn: nạp nước biển làm tăng khối lượng nên $\bar\rho>\rho_{\text{nước}}$ và tàu lặn; xả nước bằng khí nén thì $\bar\rho<\rho_{\text{nước}}$ và tàu nổi; cân bằng khi $\bar\rho=\rho_{\text{nước}}$ (lơ lửng). Tàu thường chỉ cần thay đổi khối lượng chứ không thay đổi thể tích.</p>
+      <p><strong>Khinh khí cầu</strong> làm ngược lại: đốt nóng khí trong bóng làm $\rho_{\text{trong}}$ nhỏ đi nên lực nâng trên mỗi $\text{m}^3$ là $(\rho_{\text{ngoài}}-\rho_{\text{trong}})g$. Ở $20^\circ\text{C}$ ngoài ($\rho=1.20\text{ kg/m}^3$) và $100^\circ\text{C}$ trong ($\rho\approx0.95\text{ kg/m}^3$), mỗi $\text{m}^3$ nâng được $\approx0.26\text{ kg}$; quả cầu $2800\text{ m}^3$ nâng được khoảng $720\text{ kg}$ (vỏ, giỏ và người).</p>
+    </div>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">(3) Bình xịt, bộ chế hòa khí và ống Pitot: ứng dụng của hiệu ứng Venturi</span>
+      Trong bình xịt nước hoa, luồng khí thổi nhanh ngang qua miệng một ống nhỏ làm áp suất ở đó <em>thấp hơn</em> áp suất khí quyển ở mặt thoáng chất lỏng; áp suất khí quyển đẩy chất lỏng lên ống rồi cuốn theo dòng khí thành sương. Bộ chế hòa khí trong động cơ xăng đời cũ cũng hoạt động như vậy: không khí qua họng thắt hút xăng vào. Ống Pitot gắn ngoài máy bay đo $\Delta P=\tfrac12\rho v^2$ giữa lỗ đón dòng và lỗ bên để suy ra tốc độ gió.
+    </div>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">(4) Vì sao đập nước dày ở chân và mỏng ở đỉnh</span>
+      <p>Áp suất tăng tuyến tính theo độ sâu nên lực đẩy ngang lên một dải của đập rộng $w$ ở độ sâu $h$ là $dF=\rho g h\,w\,dh$. Tổng lực lên đập cao $H$ chứa đầy nước: $F=\int_0^H\rho g h\,w\,dh=\tfrac12\rho gwH^2$ (tỉ lệ <em>bình phương</em> chiều cao). Đập cao $50\text{ m}$, rộng $100\text{ m}$: $F=\tfrac12\times1000\times9.8\times100\times50^2\approx1.2\times10^9\text{ N}$ (khoảng $120$ nghìn tấn lực), điểm đặt ở độ sâu $2H/3$. Vì áp suất lớn nhất ở đáy, đập phải dày nhất ở chân; đó cũng là lý do thợ lặn xuống sâu cần bộ đồ và thời gian giải nén.</p>
+    </div>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">(5) Đo huyết áp và nguy cơ xơ vữa động mạch</span>
+      <p>Khi bơm vòng bít quanh cánh tay tới áp suất cao hơn huyết áp tâm thu, động mạch bị ép kín và máu ngừng chảy. Xả dần áp suất: khi áp suất vòng bít vừa xuống dưới đỉnh huyết áp, máu bắt đầu "len" qua chỗ hẹp; dòng qua chỗ hẹp chảy nhanh và rối gây tiếng đập mà ta nghe được bằng ống nghe: số đọc lúc nghe tiếng đầu tiên là huyết áp tâm thu, lúc tiếng biến mất là huyết áp tâm trương (hai con số $120/80\text{ mmHg}$ tương ứng $16.0/10.7\text{ kPa}$).</p>
+      <p>Còn xơ vữa làm lòng mạch hẹp: do $Q\propto R^4$ (Poiseuille), giảm bán kính $20\%$ khiến tim phải tăng $\Delta P$ hơn $2$ lần để giữ lưu lượng; mức hẹp $50\%$ đòi hỏi $16$ lần, nên chỉ một sự thu hẹp vừa phải đã có thể gây thiếu máu cục bộ và tăng huyết áp, đúng như mô phỏng ở Hình 8.13.</p>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Phần I, Chương 08 • Tài liệu học tập &amp; tra cứu chuẩn hóa
+</footer>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  function setL(id,x1,y1,x2,y2){var e=$(id);e.setAttribute('x1',x1);e.setAttribute('y1',y1);e.setAttribute('x2',x2);e.setAttribute('y2',y2);}
+  function on(ids,fn){ids.forEach(function(i){$(i).addEventListener('input',fn);});fn();}
+  function d1(x){return (Math.round(x*10)/10).toFixed(1);}
+  function d2(x){return (Math.round(x*100)/100).toFixed(2);}
+  function d3(x){return (Math.round(x*1000)/1000).toFixed(3);}
+  var g=9.8,PI=Math.PI,raf=(typeof requestAnimationFrame==='function')?requestAnimationFrame:function(){};
+
+  /* K1: áp suất theo độ sâu */
+  function k1(){
+    var rho=+$('k1l').value,h=+$('k1h').value,P0=101325;
+    $('k1ho').textContent=h;
+    var y=30+h*4.25;setL('k1mk',30,y,200,y);$('k1pt').setAttribute('cy',y);$('k1dep').setAttribute('y',y+4);$('k1dep').textContent='h = '+d1(h)+' m';
+    var Pmax=P0+rho*g*40,p='';
+    for(var i=0;i<=40;i++){var hh=i,P=P0+rho*g*hh;p+=(i?'L':'M')+(280+370*hh/40).toFixed(1)+' '+(236-P/Pmax*190).toFixed(1)+' ';}
+    $('k1curve').setAttribute('d',p);
+    var P1=P0+rho*g*h;$('k1c').setAttribute('cx',280+370*h/40);$('k1c').setAttribute('cy',236-P1/Pmax*190);
+    $('k1ymax').textContent=Math.round(Pmax/1000)+' kPa';
+    $('k1out').innerHTML='P = P<sub>atm</sub> + ρgh = '+Math.round(P1/1000)+' kPa = <b>'+d2(P1/P0)+' atm</b> &nbsp;|&nbsp; Áp suất dư ρgh = '+d1(rho*g*h/1000)+' kPa<br>Độ sâu để áp suất dư bằng 1 atm: h = P<sub>atm</sub>/(ρg) = <b>'+d1(P0/(rho*g))+' m</b>';
+  }
+  $('k1l').addEventListener('input',k1);$('k1l').addEventListener('change',k1);
+  on(['k1h'],k1);
+
+  /* K2: máy ép thủy lực */
+  function k2(){
+    var D1=+$('k2d1').value,D2=+$('k2d2').value,F1=+$('k2f').value,x1=+$('k2x').value;
+    $('k2d1o').textContent=D1;$('k2d2o').textContent=D2;$('k2fo').textContent=F1;$('k2xo').textContent=x1;
+    var A1=PI*Math.pow(D1/200,2),A2=PI*Math.pow(D2/200,2),P=F1/A1,F2=P*A2,x2=x1*A1/A2;
+    var w1=D1*8,w2=D2*4.3;
+    function box(id,pid,x,w,dy){$(id).setAttribute('x',x);$(id).setAttribute('width',w);$(pid).setAttribute('x',x+2);$(pid).setAttribute('width',w-4);$(pid).setAttribute('y',60+dy);}
+    box('k2c1','k2p1',150,w1,Math.min(60,x1*3));box('k2c2','k2p2',530-w2,w2,-Math.min(40,x2*3));
+    var c1=150+w1/2,c2=530-w2/2;
+    setL('k2F1',c1,20,c1,56+Math.min(60,x1*3));setL('k2F2',c2,20,c2,56-Math.min(40,x2*3));
+    $('k2t1').textContent='F₁ = '+F1+' N';$('k2t2').textContent='tải F₂ = '+Math.round(F2)+' N';
+    $('k2out').innerHTML='Áp suất P = F₁/A₁ = '+d1(P/1000)+' kPa &nbsp;|&nbsp; Lực nâng F₂ = P·A₂ = <b>'+Math.round(F2)+' N</b> (≈ '+Math.round(F2/g)+' kg), khuếch đại A₂/A₁ = '+d1(A2/A1)+' lần<br>Quãng nâng x₂ = x₁A₁/A₂ = <b>'+d2(x2)+' cm</b> &nbsp;|&nbsp; Công vào F₁x₁ = '+d2(F1*x1/100)+' J, công ra F₂x₂ = '+d2(F2*x2/100)+' J (bằng nhau)';
+  }
+  on(['k2d1','k2d2','k2f','k2x'],k2);
+
+  /* K3: nổi hay chìm */
+  function k3(){
+    var rm=+$('k3m').value,rl=+$('k3l').value,f=+$('k3f').value/100;
+    $('k3fo').textContent=Math.round(f*100);
+    var rb=rm*(1-f),floats=rb<=rl,frac=floats?rb/rl:1,top=floats?130-(1-frac)*80:174;
+    var blk=$('k3blk');blk.setAttribute('y',top);
+    var s=Math.sqrt(f),vw=124*s,vh=64*s,v=$('k3void');v.setAttribute('width',vw);v.setAttribute('height',vh);v.setAttribute('x',220-vw/2);v.setAttribute('y',top+40-vh/2);
+    var sc=0.0118,Wp=Math.min(110,rb*sc*10),Bp=Math.min(110,rl*frac*sc*10);
+    setL('k3W',220,top+40,220,top+40+Wp);setL('k3B',220,top+40,220,top+40-Bp);
+    var fc=1-rl/rm;
+    $('k3st').textContent=floats?(frac>=0.999?'LƠ LỬNG (vừa chìm hoàn toàn)':'NỔI'):'CHÌM';$('k3st').setAttribute('fill',floats?'#22543d':'#991b1b');
+    $('k3t1').textContent='ρ trung bình = ρ_vl(1 − f) = '+Math.round(rb)+' kg/m³';
+    $('k3t2').textContent='ρ chất lỏng = '+rl+' kg/m³';
+    $('k3t3').textContent=floats?'Phần chìm V_chìm/V = ρ̄/ρ_cl = '+d1(frac*100)+'%':'Phần chìm = 100%, lực nén xuống đáy ≠ 0';
+    $('k3out').innerHTML=(fc>0?'Độ rỗng tới hạn để vật nổi: f<sub>c</sub> = 1 − ρ<sub>cl</sub>/ρ<sub>vl</sub> = <b>'+d1(fc*100)+'%</b>':'Vật liệu nhẹ hơn chất lỏng: luôn nổi, ngay cả khi đặc')+' &nbsp;|&nbsp; '+(floats?'B = mg khi nổi: mũi tên hai màu dài bằng nhau':'B < mg: trọng lượng thắng, vật chìm');
+  }
+  $('k3m').addEventListener('input',k3);$('k3l').addEventListener('input',k3);$('k3m').addEventListener('change',k3);$('k3l').addEventListener('change',k3);
+  on(['k3f'],k3);
+
+  /* K4: ống Venturi hoạt họa */
+  var CY=190,run4=false,last4=null,dots=[],kv1=0,kv2=0,D1=8,D2=4;
+  for(var di=0;di<20;di++){dots.push({x:40+di*30,e:((di*37)%17)/17*1.6-0.8});}
+  function sm(t){t=Math.max(0,Math.min(1,t));return t*t*(3-2*t);}
+  function rpx(x){var s=0;if(x>=200&&x<300)s=sm((x-200)/100);else if(x>=300&&x<400)s=1;else if(x>=400&&x<500)s=1-sm((x-400)/100);return (D1/2+(D2/2-D1/2)*s)*10;}
+  function vAt(x){var a=rpx(x),a1=D1*5;return kv1*Math.pow(a1/a,2);}
+  function k4draw(){
+    var P1=+$('k4p').value*1000,rho=1000;
+    var up='',dn='',fl='';
+    for(var x=40;x<=640;x+=10){var r=rpx(x);up+=x+','+(CY-r)+' ';dn+=x+','+(CY+r)+' ';}
+    var up2=[],dn2=[];for(var x2=40;x2<=640;x2+=10){var rr=rpx(x2);up2.push(x2+','+(CY-rr));dn2.unshift(x2+','+(CY+rr));}
+    $('k4wt').setAttribute('points',up);$('k4wb').setAttribute('points',dn);$('k4fl').setAttribute('points',up2.concat(dn2).join(' '));
+    for(var i=0;i<20;i++){var d=dots[i],r=rpx(d.x);$('k4p'+i).setAttribute('cx',d.x);$('k4p'+i).setAttribute('cy',CY+d.e*r);}
+    function head(x){var v=vAt(x),P=P1+0.5*rho*(kv1*kv1-v*v);return P/(rho*g);}
+    var xs=[120,350],ids=['k4m1','k4m2'],labs=0;
+    for(var j=0;j<2;j++){var h=head(xs[j]),hp=Math.max(0,Math.min(150,h*100)),top=CY-rpx(xs[j]);var m=$(ids[j]);m.setAttribute('y',top-hp);m.setAttribute('height',hp+1);}
+    var P2=P1+0.5*rho*(kv1*kv1-kv2*kv2);
+    $('k4n2').textContent=P2<0?'P₂ < P_khí quyển: chỗ thắt HÚT khí vào':'';
+  }
+  function k4(){
+    D1=+$('k4d1').value;D2=Math.min(+$('k4d2').value,D1-1);var Q=+$('k4q').value/1000,P1=+$('k4p').value*1000,rho=1000;
+    $('k4d1o').textContent=D1;$('k4d2o').textContent=D2;$('k4qo').textContent=$('k4q').value;$('k4po').textContent=$('k4p').value;
+    var A1=PI*Math.pow(D1/200,2),A2=PI*Math.pow(D2/200,2);kv1=Q/A1;kv2=Q/A2;
+    var dP=0.5*rho*(kv2*kv2-kv1*kv1),P2=P1-dP;
+    k4draw();
+    $('k4out').innerHTML='v₁ = Q/A₁ = '+d2(kv1)+' m/s, v₂ = Q/A₂ = <b>'+d2(kv2)+' m/s</b> (gấp '+d1(kv2/kv1)+' lần) &nbsp;|&nbsp; ΔP = P₁ − P₂ = ½ρ(v₂² − v₁²) = <b>'+d2(dP/1000)+' kPa</b> ('+d1(dP/(rho*g)*100)+' cm cột nước)<br>P₂ (dư) = '+d2(P2/1000)+' kPa'+(P2<0?' &lt; 0: áp suất tuyệt đối dưới khí quyển':'')+' &nbsp;|&nbsp; Kiểm tra bằng công thức lưu lượng kế: Q = A₁A₂√(2ΔP/(ρ(A₁² − A₂²))) = '+d2(A1*A2*Math.sqrt(2*dP/(rho*(A1*A1-A2*A2)))*1000)+' L/s';
+  }
+  function loop4(ts){if(!run4)return;if(last4===null)last4=ts;var el=Math.min(0.05,(ts-last4)/1000);last4=ts;
+    for(var i=0;i<20;i++){dots[i].x+=vAt(dots[i].x)*60*el;if(dots[i].x>640)dots[i].x=40;}
+    k4draw();raf(loop4);}
+  $('k4run').addEventListener('click',function(){run4=!run4;$('k4run').textContent=run4?'Tạm dừng':'Chạy';if(run4){last4=null;raf(loop4);}});
+  on(['k4d1','k4d2','k4q','k4p'],k4);
+
+  /* K5: Torricelli */
+  function k5(){
+    var H=+$('k5H').value,yf=+$('k5y').value/100;$('k5Ho').textContent=H;$('k5yo').textContent=Math.round(yf*100);
+    var sc=120,gnd=280,y=yf*H,hdep=H-y,v=Math.sqrt(2*g*hdep),tf=Math.sqrt(2*y/g),R=v*tf;
+    var tank=$('k5tank');tank.setAttribute('y',gnd-H*sc);tank.setAttribute('height',H*sc);
+    var yh=gnd-y*sc;$('k5hole').setAttribute('cy',yh);setL('k5hline',40,gnd-H*sc,140,gnd-H*sc);
+    var p='';for(var i=0;i<=60;i++){var t=tf*i/60;p+=(i?'L':'M')+(140+v*t*sc).toFixed(1)+' '+(yh+0.5*g*t*t*sc).toFixed(1)+' ';}
+    $('k5jet').setAttribute('d',p);
+    var ym=H/2,vm=Math.sqrt(2*g*(H-ym)),tm=Math.sqrt(2*ym/g),pr='';
+    for(var j=0;j<=60;j++){var t2=tm*j/60;pr+=(j?'L':'M')+(140+vm*t2*sc).toFixed(1)+' '+(gnd-ym*sc+0.5*g*t2*t2*sc).toFixed(1)+' ';}
+    $('k5ref').setAttribute('d',pr);
+    $('k5t1').textContent='v = √(2gh) = '+d2(v)+' m/s, h = '+d2(hdep)+' m';
+    $('k5out').innerHTML='Độ sâu lỗ h = H − y = '+d2(hdep)+' m ⇒ v = √(2gh) = <b>'+d2(v)+' m/s</b> (bằng vận tốc vật rơi tự do từ độ cao h) &nbsp;|&nbsp; Thời gian rơi t = √(2y/g) = '+d2(tf)+' s &nbsp;|&nbsp; Tầm xa x = vt = 2√(y(H − y)) = <b>'+d2(R)+' m</b><br>Tầm xa lớn nhất khi y = H/2: x<sub>max</sub> = H = '+d2(H)+' m (nét xám)';
+  }
+  on(['k5H','k5y'],k5);
+
+  /* K6: mạch máu hẹp */
+  function k6(){
+    var R0=+$('k6r').value*1e-3,s=+$('k6s').value/100,dP=+$('k6p').value,eta=3.5e-3,L=0.05;
+    $('k6ro').textContent=(+$('k6r').value).toFixed(1);$('k6so').textContent=Math.round(s*100);$('k6po').textContent=dP;
+    var Q0=PI*Math.pow(R0,4)*dP/(8*eta*L),Q=PI*Math.pow(R0*(1-s),4)*dP/(8*eta*L),ratio=Math.pow(1-s,4);
+    var Rp=22*(+$('k6r').value)/1.0+8,rl=Rp*(1-s);
+    function rect(id,y,h){var e=$(id);e.setAttribute('y',y);e.setAttribute('height',Math.max(0,h));}
+    $('k6lum').setAttribute('y',135-rl);$('k6lum').setAttribute('height',2*rl);
+    rect('k6plq1',135-Rp,Rp-rl);rect('k6plq2',135+rl,Rp-rl);
+    var p='';for(var i=0;i<=40;i++){var rr=0.3+0.7*i/40;p+=(i?'L':'M')+(410+(rr-0.3)/0.7*230).toFixed(1)+' '+(236-Math.pow(rr,4)*190).toFixed(1)+' ';}
+    $('k6cv').setAttribute('d',p);var rs=1-s;$('k6pt').setAttribute('cx',410+Math.max(0,(rs-0.3))/0.7*230);$('k6pt').setAttribute('cy',236-Math.pow(Math.max(rs,0.3),4)*190);
+    $('k6out').innerHTML='Q₀ (không hẹp) = πR₀⁴ΔP/(8ηL) = '+d2(Q0*1e6)+' mL/s &nbsp;|&nbsp; Với mức hẹp '+Math.round(s*100)+'%: Q = <b>'+d2(Q*1e6)+' mL/s</b> = '+d1(ratio*100)+'% Q₀<br>Để giữ Q₀ cần ΔP lớn hơn <b>'+d1(1/ratio)+' lần</b> (= 1/(1 − s)⁴), tức '+Math.round(dP/ratio)+' Pa';
+  }
+  on(['k6r','k6s','k6p'],k6);
+
+  /* K7: sức căng bề mặt */
+  var LQ={water:[0.0728,1000,0,'nước'],eth:[0.0223,789,0,'rượu etylic'],soap:[0.025,1000,0,'dung dịch xà phòng'],hg:[0.485,13534,140,'thủy ngân']};
+  function k7(){
+    var q=LQ[$('k7l').value],R=+$('k7R').value*1e-3,r=+$('k7r').value*1e-3;
+    $('k7Ro').textContent=(+$('k7R').value).toFixed(1);$('k7ro').textContent=(+$('k7r').value).toFixed(1);
+    var gm=q[0],rho=q[1],th=q[2]*PI/180,dPd=2*gm/R,dPb=4*gm/R,h=2*gm*Math.cos(th)/(rho*g*r);
+    var hmm=h*1000,hp=Math.max(-40,Math.min(150,hmm*1.1));
+    var col=$('k7col');
+    if(hp>=0){col.setAttribute('y',200-hp);col.setAttribute('height',hp);}else{col.setAttribute('y',200);col.setAttribute('height',-hp);}
+    $('k7lvl').setAttribute('y1',200);$('k7lvl').setAttribute('y2',200);
+    $('k7drop').setAttribute('r',12+(+$('k7R').value)*9);
+    $('k7t1').textContent=q[3]+': h = '+(Math.abs(hmm)<10?d2(hmm):d1(hmm))+' mm'+(hmm<0?' (tụt xuống)':'');
+    $('k7t4').textContent=hmm>150?'Cột dâng vượt khung vẽ: chỉ hiển thị 150 mm':'';
+    $('k7t2').textContent='Giọt: ΔP = 2γ/R = '+Math.round(dPd)+' Pa';
+    $('k7t3').textContent='Bong bóng 2 mặt: ΔP = 4γ/R = '+Math.round(dPb)+' Pa';
+    $('k7out').innerHTML='γ = '+(gm*1000).toFixed(1)+' mN/m, ρ = '+rho+' kg/m³, góc tiếp xúc θ = '+q[2]+'° &nbsp;|&nbsp; Độ dâng mao dẫn h = 2γcosθ/(ρgr) = <b>'+(Math.abs(hmm)<10?d2(hmm):d1(hmm))+' mm</b>';
+  }
+  $('k7l').addEventListener('input',k7);$('k7l').addEventListener('change',k7);
+  on(['k7R','k7r'],k7);
+})();
+</script>
+</body>
+</html>

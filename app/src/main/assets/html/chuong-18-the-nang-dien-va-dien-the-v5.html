@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Chương 18: Thế năng Điện &amp; Điện thế | Giáo trình Vật lý Đại cương 36 Chương</title>
+ <script>
+ window.MathJax = {
+ tex: {
+ inlineMath: [['$', '$'], ['\\(', '\\)']],
+ displayMath: [['$$', '$$'], ['\\[', '\\]']],
+ processEscapes: true
+ },
+ options: {
+ skipHtmlClass: 'tex2jax_ignore',
+ processHtmlClass: 'tex2jax_process'
+ }
+ };
+ </script>
+ <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+ <style>
+ :root {
+ --primary: #1a365d;
+ --secondary: #2b6cb0;
+ --accent: #dd6b20;
+ --bg: #f8fafc;
+ --card-bg: #ffffff;
+ --text: #1e293b;
+ --muted: #475569;
+ --border: #cbd5e1;
+ --box-info: #ebf8ff;
+ --box-warn: #fffaf0;
+ --box-proof: #f0fdf4;
+ --box-deep: #faf5ff;
+ --box-example: #fffbeb;
+ --box-discover: #ecfeff;
+ }
+ * { box-sizing: border-box; }
+ body {
+ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+ line-height: 1.72;
+ color: var(--text);
+ background-color: var(--bg);
+ margin: 0;
+ padding: 0;
+ }
+ header {
+ background: linear-gradient(135deg, #1e3a8a, #2b6cb0);
+ color: #fff;
+ padding: 2.2rem 1.5rem;
+ border-bottom: 4px solid var(--accent);
+ }
+ .container {
+ max-width: 920px;
+ margin: 0 auto;
+ padding: 1.2rem 1.2rem 3rem;
+ }
+ header .container { padding: 0; }
+ .badge {
+ display: inline-block;
+ background: rgba(255,255,255,0.18);
+ padding: 0.25rem 0.75rem;
+ border-radius: 999px;
+ font-size: 0.85rem;
+ font-weight: 600;
+ letter-spacing: 0.03em;
+ margin-bottom: 0.6rem;
+ }
+ h1 {
+ margin: 0.2rem 0 0.6rem;
+ font-size: 1.92rem;
+ line-height: 1.3;
+ }
+ .subtitle {
+ margin: 0;
+ font-size: 1.02rem;
+ opacity: 0.92;
+ }
+ nav.toc {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 10px;
+ padding: 1.1rem 1.4rem;
+ margin: 1.4rem 0 2rem;
+ box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+ }
+ nav.toc h2 {
+ margin: 0 0 0.6rem;
+ font-size: 1.08rem;
+ color: var(--primary);
+ border: none;
+ padding: 0;
+ }
+ nav.toc ul {
+ margin: 0;
+ padding-left: 1.2rem;
+ columns: 2;
+ column-gap: 2rem;
+ }
+ nav.toc li { margin-bottom: 0.35rem; }
+ nav.toc a {
+ color: var(--secondary);
+ text-decoration: none;
+ font-weight: 500;
+ }
+ nav.toc a:hover { text-decoration: underline; }
+ section {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 12px;
+ padding: 1.6rem 1.8rem;
+ margin-bottom: 1.6rem;
+ box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+ }
+ h2 {
+ color: var(--primary);
+ font-size: 1.42rem;
+ margin-top: 0;
+ padding-bottom: 0.45rem;
+ border-bottom: 2px solid #e2e8f0;
+ }
+ h3 {
+ color: var(--secondary);
+ font-size: 1.16rem;
+ margin-top: 1.4rem;
+ margin-bottom: 0.5rem;
+ }
+ .formula-block {
+ background: #f1f5f9;
+ border-left: 4px solid var(--secondary);
+ padding: 0.85rem 1.1rem;
+ margin: 1rem 0;
+ border-radius: 0 8px 8px 0;
+ overflow-x: auto;
+ }
+ .callout {
+ padding: 1rem 1.2rem;
+ border-radius: 8px;
+ margin: 1.1rem 0;
+ border-left: 4px solid;
+ }
+ .callout-info { background: var(--box-info); border-color: #3182ce; }
+ .callout-warn { background: var(--box-warn); border-color: var(--accent); }
+ .callout-proof { background: var(--box-proof); border-color: #2f855a; }
+ .callout-deep { background: var(--box-deep); border-color: #805ad5; }
+ .callout-example { background: var(--box-example); border-color: #d69e0e; }
+ .callout-discover { background: var(--box-discover); border-color: #0891b2; }
+ .callout-title {
+ font-weight: 700;
+ margin-bottom: 0.35rem;
+ display: block;
+ color: var(--primary);
+ }
+ .callout-proof .callout-title { color: #22543d; }
+ .callout-deep .callout-title { color: #553c9a; }
+ .callout-example .callout-title { color: #744210; }
+ .callout-discover .callout-title { color: #0e7490; }
+ .callout ol, .callout ul { margin: 0.4rem 0; padding-left: 1.3rem; }
+ .callout li { margin-bottom: 0.3rem; }
+ .callout p { margin: 0.5rem 0; }
+ .callout .formula-block { background: rgba(255,255,255,0.75); }
+ table {
+ width: 100%;
+ border-collapse: collapse;
+ margin: 1.1rem 0;
+ font-size: 0.95rem;
+ }
+ th, td {
+ border: 1px solid var(--border);
+ padding: 0.65rem 0.8rem;
+ text-align: left;
+ vertical-align: top;
+ }
+ th {
+ background: #edf2f7;
+ color: var(--primary);
+ font-weight: 700;
+ }
+ tr:nth-child(even) td { background: #f8fafc; }
+ figure {
+ margin: 1.4rem 0;
+ padding: 1rem;
+ background: #f8fafc;
+ border: 1px solid var(--border);
+ border-radius: 10px;
+ text-align: center;
+ }
+ figure.widget {
+ background: #f0f9ff;
+ border-color: #7dd3fc;
+ }
+ figcaption {
+ margin-top: 0.7rem;
+ font-size: 0.92rem;
+ color: var(--muted);
+ text-align: left;
+ }
+ .controls {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 0.6rem 1.3rem;
+ justify-content: center;
+ align-items: center;
+ margin: 0.8rem 0 0.4rem;
+ font-size: 0.92rem;
+ }
+ .controls label {
+ display: flex;
+ align-items: center;
+ gap: 0.4rem;
+ font-weight: 600;
+ color: var(--primary);
+ }
+ .controls input[type=range] { width: 150px; accent-color: #2b6cb0; }
+ .readout {
+ background: #fff;
+ border: 1px solid #bae6fd;
+ border-radius: 8px;
+ padding: 0.55rem 0.85rem;
+ margin: 0.45rem auto 0;
+ font-size: 0.93rem;
+ text-align: left;
+ line-height: 1.6;
+ }
+ canvas, svg {
+ max-width: 100%;
+ height: auto;
+ display: block;
+ margin: 0 auto;
+ }
+ svg text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+ .sr-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+ footer {
+ text-align: center;
+ color: var(--muted);
+ font-size: 0.9rem;
+ padding: 1.5rem 1rem;
+ border-top: 1px solid var(--border);
+ margin-top: 2rem;
+ }
+ @media print {
+ body { background: #fff; }
+ section, figure, .callout, table { break-inside: avoid; box-shadow: none; }
+ .controls { display: none; }
+ }
+ @media (max-width: 680px) {
+ nav.toc ul { columns: 1; }
+ section { padding: 1.2rem 1.1rem; }
+ h1 { font-size: 1.55rem; }
+ }
+ </style>
+</head>
+<body class="tex2jax_process">
+
+<svg class="sr-defs" aria-hidden="true" focusable="false">
+ <defs>
+ <marker id="m-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2b6cb0"/></marker>
+ <marker id="m-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#dd6b20"/></marker>
+ <marker id="m-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2f855a"/></marker>
+ <marker id="m-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#c53030"/></marker>
+ </defs>
+</svg>
+
+<header>
+ <div class="container">
+ <span class="badge">PHẦN III: ĐIỆN HỌC &amp; TỪ HỌC • CHƯƠNG 18</span>
+ <h1>Chương 18: Thế năng Điện &amp; Điện thế</h1>
+ <p class="subtitle">Tính bảo toàn của lực tĩnh điện và thế năng điện ($U$); hiệu điện thế và điện thế ($V$) — đại lượng vô hướng đặc trưng cho điện trường; điện thế của điện tích điểm, hệ điện tích và phân bố liên tục (kèm chứng minh); mặt đẳng thế và mối liên hệ vi phân – tích phân giữa $\vec{E}$ và $V$; năng lượng tĩnh điện của hệ điện tích; vật dẫn cân bằng đẳng thế và đơn vị electron-volt ($\text{eV}$).</p>
+ </div>
+</header>
+
+<div class="container">
+
+ <nav class="toc">
+ <h2>Mục lục nội dung Chương 18</h2>
+ <ul>
+ <li><a href="#sec1">1. Lực Tĩnh điện Bảo toàn &amp; Thế năng Điện ($U$)</a></li>
+ <li><a href="#sec2">2. Điện thế ($V$) &amp; Hiệu điện thế ($\Delta V$)</a></li>
+ <li><a href="#sec3">3. Điện thế của Hệ Điện tích &amp; Phân bố Liên tục</a></li>
+ <li><a href="#sec4">4. Mặt Đẳng thế &amp; Liên hệ Giữa Điện trường và Điện thế</a></li>
+ <li><a href="#sec5">5. Năng lượng Tĩnh điện của Hệ &amp; Vật dẫn Cân bằng</a></li>
+ <li><a href="#sec6">6. Đơn vị Năng lượng Electron-Volt ($\text{eV}$)</a></li>
+ </ul>
+ </nav>
+
+ <!-- MỤC 1 -->
+ <section id="sec1">
+ <h2>1. Lực Tĩnh điện Bảo toàn &amp; Thế năng Điện ($U$)</h2>
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: vì sao đưa hai proton lại gần nhau luôn cần tốn công cơ học?</span>
+ <p>Lực đẩy tĩnh điện chống lại chuyển động lại gần nhau; công này được tích lũy dưới dạng thế năng điện tăng lên, giống như nén lò xo.</p>
+ </div>
+ <p>Lực tĩnh điện $\vec{F}_e = q\vec{E}$ là một <strong>lực bảo toàn (conservative force)</strong>: công của lực tĩnh điện làm dịch chuyển một điện tích $q$ từ điểm $A$ đến điểm $B$ <em>không phụ thuộc vào quỹ đạo dịch chuyển</em>, chỉ phụ thuộc vị trí đầu $A$ và vị trí cuối $B$ (công đi theo mọi quỹ đạo kín đều bằng $0$). Do đó, ta có thể gắn cho hệ một hàm <strong>thế năng điện (electric potential energy — $U$)</strong> thỏa mãn:</p>
+
+ <div class="formula-block">
+ $$W_{A \to B}^{(e)} = \int_A^B \vec{F}_e \cdot d\vec{r} = -\Delta U = -(U_B - U_A) = U_A - U_B$$
+ </div>
+ <p>Nếu chỉ có lực tĩnh điện tác dụng lên hạt khối lượng $m$, cơ năng toàn phần được bảo toàn: $K_A + U_A = K_B + U_B$. Chọn mốc thế năng $U(\infty) = 0$ ở vô cực, thế năng tương tác của hai điện tích điểm $q_1$ và $q_2$ đặt cách nhau khoảng $r$ là:</p>
+
+ <div class="formula-block">
+ $$U(r) = k_e \frac{q_1 q_2}{r} = \frac{1}{4\pi\varepsilon_0}\frac{q_1 q_2}{r}$$
+ </div>
+ <p>Lưu ý dấu của $U$: nếu $q_1$ và $q_2$ cùng dấu, $U > 0$ (lực đẩy, đưa chúng lại gần nhau tốn công nên thế năng tăng); nếu trái dấu, $U < 0$ (lực hút, đưa ra xa nhau tốn công nên thế năng tăng từ giá trị âm lên $0$).</p>
+
+ <div class="callout callout-proof">
+ <span class="callout-title">Chứng minh: Thế năng tương tác của hai điện tích điểm</span>
+ Xét điện tích $q_1$ cố định, đưa điện tích $q_2$ từ $r_A$ đến $r_B$ dọc theo phương bán kính. Công của lực Coulomb là:
+ $$W_{A\to B}^{(e)} = \int_{r_A}^{r_B} k_e \frac{q_1 q_2}{r^2}\,dr = k_e q_1 q_2 \left(-\frac{1}{r_B} + \frac{1}{r_A}\right) = U(r_A) - U(r_B)$$
+ Với mốc $U(\infty) = 0$ (lấy $r_B \to \infty$), ta được $U(r) = k_e \frac{q_1 q_2}{r}$.
+ </div>
+ </section>
+
+ <!-- MỤC 2 -->
+ <section id="sec2">
+ <h2>2. Điện thế ($V$) &amp; Hiệu điện thế ($\Delta V$)</h2>
+ <p><strong>Điện thế (electric potential — $V$)</strong> tại một điểm trong điện trường là thế năng điện trên một đơn vị điện tích thử dương đặt tại điểm đó (với quy ước chọn mốc $V = 0$ ở vô cực). <strong>Hiệu điện thế (potential difference — $\Delta V = V_B - V_A$)</strong> giữa hai điểm $A$ và $B$ là độ biến thiên thế năng trên một đơn vị điện tích dương, liên hệ với công của lực điện qua:</p>
+
+ <div class="formula-block">
+ $$V = \frac{U}{q_0}, \qquad \Delta V = V_B - V_A = -\int_A^B \vec{E} \cdot d\vec{r} = -\frac{W_{A \to B}^{(e)}}{q}$$
+ </div>
+ <p>Đơn vị của điện thế và hiệu điện thế trong hệ $\text{SI}$ là <strong>volt ($\text{V}$)</strong>, với $1\text{ V} = 1\text{ J/C}$ (và $1\text{ N/C} = 1\text{ V/m}$). Khác với cường độ điện trường $\vec{E}$ là vectơ, <strong>điện thế $V$ là đại lượng vô hướng</strong> (nhưng có thể mang dấu dương, âm hoặc bằng $0$), giúp tính toán nhanh hơn nhiều khi tổng hợp nhiều nguồn.</p>
+
+ <div class="callout callout-example">
+ <span class="callout-title">Ví dụ minh họa: công của lực điện qua hiệu điện thế</span>
+ <p><strong>Giả thiết:</strong> Một proton ($q = +1.602\times 10^{-19}\text{ C}$) dịch chuyển từ điểm có $V_A = 120\text{ V}$ sang điểm có $V_B = 45\text{ V}$. Khi đó $\Delta V = -75\text{ V}$ và công của lực điện là $W_{A\to B}^{(e)} = -q\Delta V = +1.20\times 10^{-17}\text{ J}$ (động năng tăng tương ứng).</p>
+ </div>
+ </section>
+
+ <!-- MỤC 3 -->
+ <section id="sec3">
+ <h2>3. Điện thế của Hệ Điện tích &amp; Phân bố Liên tục</h2>
+ <p>Với mốc $V(\infty) = 0$, điện thế do một <strong>điện tích điểm $q$</strong> tại khoảng cách $r$ và tổng điện thế do một <strong>hệ $N$ điện tích điểm</strong> tại điểm $P$ lần lượt là (cộng đại số, giữ đúng dấu của từng $q_i$):</p>
+
+ <div class="formula-block">
+ $$V = k_e \frac{q}{r}, \qquad V_P = \sum_{i=1}^{N} k_e \frac{q_i}{r_i}$$
+ </div>
+ <p>Với điện tích phân bố liên tục trên một vật thể, ta lấy tích phân vô hướng trên toàn phân bố (thay vì tích phân vectơ như đối với $\vec{E}$):</p>
+
+ <div class="formula-block">
+ $$V = \int dV = k_e \int \frac{dq}{r}$$
+ </div>
+
+ <figure>
+ <svg viewBox="0 0 600 175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Điện thế trên trục vành tròn bán kính R mang điện tích Q">
+ <line x1="120" y1="92" x2="555" y2="92" stroke="#1e293b" stroke-width="1.5" stroke-dasharray="5,3"/>
+ <text x="562" y="96" font-size="12" font-weight="bold" fill="#1e293b">x</text>
+ <ellipse cx="175" cy="92" rx="20" ry="58" fill="none" stroke="#c53030" stroke-width="3"/>
+ <circle cx="175" cy="92" r="3" fill="#1e293b"/>
+ <text x="163" y="109" font-size="11.5" font-weight="bold" fill="#1e293b">O</text>
+ <line x1="175" y1="92" x2="175" y2="34" stroke="#9b2c2c" stroke-width="1.5"/>
+ <text x="161" y="65" font-size="11.5" font-weight="bold" fill="#9b2c2c">R</text>
+ <circle cx="175" cy="34" r="5" fill="#dd6b20"/>
+ <text x="175" y="22" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#c05621">dq</text>
+ <circle cx="410" cy="92" r="4" fill="#1e293b"/>
+ <text x="410" y="112" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1e293b">P</text>
+ <text x="292" y="109" text-anchor="middle" font-size="11.5" fill="#1e293b">x</text>
+ <line x1="175" y1="34" x2="410" y2="92" stroke="#2b6cb0" stroke-width="2"/>
+ <text x="305" y="55" font-size="11.5" font-weight="bold" fill="#1e3a8a">r = √(x² + R²) (mọi dq)</text>
+ </svg>
+ <figcaption><strong>Hình 18.1:</strong> Tính điện thế tại điểm $P$ trên trục vành tròn tích điện đều. <em>Đang thấy gì:</em> mọi phần tử $dq$ đều cách $P$ cùng một khoảng $r = \sqrt{x^2 + R^2}$. <em>Hãy thử:</em> so sánh với bài toán tìm $\vec{E}$ ở Chương 16. <em>Rút ra điều gì:</em> tích phân vô hướng $V = \int k_e\,dq/r$ đơn giản hơn nhiều vì không cần phân tích thành phần.</figcaption>
+ </figure>
+
+ <p>Trên trục đối xứng (cách tâm đoạn $x$) của một <strong>vành tròn bán kính $R$</strong> mang tổng điện tích $Q$, mọi phần tử $dq$ đều cách điểm xét khoảng cách không đổi $r = \sqrt{x^2 + R^2}$, nên điện thế tại đó là $V(x) = \frac{k_e Q}{\sqrt{x^2 + R^2}}$.</p>
+ </section>
+
+ <!-- MỤC 4 -->
+ <section id="sec4">
+ <h2>4. Mặt Đẳng thế &amp; Liên hệ Giữa Điện trường và Điện thế</h2>
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: vì sao đường bản đồ địa hình càng dày thì dốc càng đứng?</span>
+ <p>Độ lớn điện trường tương tự độ dốc của mặt điện thế $V$: nơi $V$ biến thiên nhanh theo không gian thì $E$ càng lớn.</p>
+ </div>
+ <p><strong>Mặt đẳng thế (equipotential surface)</strong> là tập hợp các điểm trong không gian có cùng giá trị điện thế $V$. Khi một điện tích dịch chuyển dọc theo một mặt đẳng thế, $\Delta V = 0$ nên công của lực điện bằng $0$; do đó <strong>đường sức điện trường luôn vuông góc với mọi mặt đẳng thế</strong> tại giao điểm của chúng, và hướng theo chiều <em>giảm dần của điện thế $V$</em>.</p>
+
+ <figure class="widget" id="w18-equip">
+ <div class="controls">
+ <label>Điện tích nguồn $q$ = <output id="vqO">+4</output> <input type="range" id="vqS" min="-6" max="6" step="1" value="4"></label>
+ </div>
+ <canvas id="equipCanvas" width="660" height="205" aria-label="Mô phỏng tương tác các mặt đẳng thế và đường sức quanh điện tích điểm"></canvas>
+ <div class="readout" id="equipOut"></div>
+ <figcaption><strong>Hình 18.2 (tương tác):</strong> Mặt đẳng thế đồng tâm (nét đứt) và đường sức điện trường (mũi tên). <em>Đang thấy gì:</em> đường sức luôn vuông góc với mặt đẳng thế; khi $q &gt; 0$ điện thế giảm ra xa, khi $q &lt; 0$ điện thế âm và tăng dần về $0$ ra xa. <em>Hãy thử:</em> kéo $q$ từ $+4$ sang $-4$. <em>Rút ra điều gì:</em> $\vec{E}$ luôn hướng theo chiều giảm của $V$.</figcaption>
+ </figure>
+
+ <figure>
+ <svg viewBox="0 0 600 205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Các mặt đẳng thế đồng tâm xung quanh điện tích dương +q và đường sức hướng ra">
+ <circle cx="215" cy="102" r="32" fill="none" stroke="#2b6cb0" stroke-width="1.8" stroke-dasharray="5,3"/>
+ <circle cx="215" cy="102" r="56" fill="none" stroke="#2b6cb0" stroke-width="1.8" stroke-dasharray="5,3"/>
+ <circle cx="215" cy="102" r="80" fill="none" stroke="#2b6cb0" stroke-width="1.8" stroke-dasharray="5,3"/>
+
+ <circle cx="215" cy="102" r="14" fill="#fed7d7" stroke="#c53030" stroke-width="2"/>
+ <text x="215" y="107" text-anchor="middle" font-size="13" font-weight="bold" fill="#9b2c2c">+q</text>
+
+ <line x1="229" y1="102" x2="335" y2="102" stroke="#dd6b20" stroke-width="2" marker-end="url(#m-orange)"/>
+ <line x1="225" y1="92" x2="300" y2="17" stroke="#dd6b20" stroke-width="1.8" marker-end="url(#m-orange)"/>
+ <line x1="225" y1="112" x2="300" y2="187" stroke="#dd6b20" stroke-width="1.8" marker-end="url(#m-orange)"/>
+ <line x1="205" y1="92" x2="130" y2="17" stroke="#dd6b20" stroke-width="1.8" marker-end="url(#m-orange)"/>
+ <line x1="205" y1="112" x2="130" y2="187" stroke="#dd6b20" stroke-width="1.8" marker-end="url(#m-orange)"/>
+
+ <text x="355" y="55" font-size="12" font-weight="bold" fill="#1e3a8a">Mặt đẳng thế (V₃ &lt; V₂ &lt; V₁)</text>
+ <text x="355" y="76" font-size="11.5" fill="#334155">• Vuông góc với đường sức E</text>
+ <text x="355" y="96" font-size="11.5" fill="#334155">• E hướng từ vùng V cao sang V thấp</text>
+ <text x="355" y="118" font-size="11.5" font-weight="bold" fill="#c05621">• Trong điện trường đều: E = -ΔV / d</text>
+ </svg>
+ <figcaption><strong>Hình 18.3:</strong> Các mặt đẳng thế hình cầu đồng tâm quanh điện tích điểm $+q$ và các đường sức hướng tâm vuông góc với chúng theo chiều điện thế giảm dần. <em>Đang thấy gì:</em> khoảng cách giữa các mặt đẳng thế có cùng bước $\Delta V$ giãn rộng ra khi ra xa. <em>Hãy thử:</em> đối chiếu với quy luật $V \propto 1/r$. <em>Rút ra điều gì:</em> điện trường yếu dần khi ra xa nguồn.</figcaption>
+ </figure>
+
+ <p>Trong không gian ba chiều, $\vec{E}$ là âm gradient của điện thế ($\vec{E} = -\nabla V$). Dọc theo một trục tọa độ $x$, thành phần $E_x$ bằng âm đạo hàm riêng của $V$ theo $x$; còn trong <strong>điện trường đều</strong> giữa hai bản phẳng cách nhau khoảng cách $d$ có hiệu điện thế $\Delta V$, độ lớn cường độ điện trường liên hệ đơn giản qua:</p>
+
+ <div class="formula-block">
+ $$E_x = -\frac{\partial V}{\partial x}, \qquad E = \frac{|\Delta V|}{d}$$
+ </div>
+
+ <div class="callout callout-proof">
+ <span class="callout-title">Chứng minh: Liên hệ vi phân $\vec{E} = -\nabla V$ và trường hợp điện trường đều</span>
+ Từ định nghĩa $dV = -\vec{E}\cdot d\vec{r} = -E_x\,dx - E_y\,dy - E_z\,dz$, so sánh với vi phân toàn phần $dV = \frac{\partial V}{\partial x}dx + \frac{\partial V}{\partial y}dy + \frac{\partial V}{\partial z}dz$ ta suy ra $E_x = -\frac{\partial V}{\partial x}$ (tổng quát $\vec{E} = -\nabla V$). Trong điện trường đều dọc theo trục $x$, $\Delta V = -E d \implies E = \frac{|\Delta V|}{d}$.
+ </div>
+ </section>
+
+ <!-- MỤC 5 -->
+ <section id="sec5">
+ <h2>5. Năng lượng Tĩnh điện của Hệ &amp; Vật dẫn Cân bằng</h2>
+ <p><strong>Thế năng tĩnh điện</strong> của một hệ gồm nhiều điện tích điểm bằng tổng thế năng tương tác của <em>từng cặp điện tích phân biệt</em> (mỗi cặp chỉ tính một lần, không đếm lặp): với hệ ba điện tích $q_1, q_2, q_3$ có khoảng cách cặp tương ứng $r_{12}, r_{13}, r_{23}$:</p>
+
+ <div class="formula-block">
+ $$U_{\text{hệ}} = k_e\left(\frac{q_1 q_2}{r_{12}} + \frac{q_1 q_3}{r_{13}} + \frac{q_2 q_3}{r_{23}}\right)$$
+ </div>
+
+ <div class="callout callout-proof">
+ <span class="callout-title">Chứng minh: Công lắp ráp hệ điện tích</span>
+ Mang lần lượt từng điện tích từ vô cực (nơi $V = 0$) về vị trí của nó: đưa $q_1$ tốn $U_1 = 0$; đưa $q_2$ vào trường của $q_1$ tốn $U_2 = q_2 V_1 = k_e\frac{q_1 q_2}{r_{12}}$; đưa $q_3$ vào trường của $q_1, q_2$ tốn $U_3 = k_e\left(\frac{q_1 q_3}{r_{13}} + \frac{q_2 q_3}{r_{23}}\right)$. Cộng lại được $U_{\text{hệ}}$.
+ </div>
+
+ <p>Đối với một <strong>vật dẫn ở trạng thái cân bằng tĩnh điện</strong>, vì $\vec{E} = \vec{0}$ bên trong khối vật dẫn và đường sức điện trường vuông góc với bề mặt vật dẫn, toàn bộ vật dẫn (kể cả bề mặt ngoài và khoang rỗng bên trong không chứa điện tích tự do) là một <strong>khối và mặt đẳng thế</strong>: mọi điểm trên vật dẫn đều có cùng một giá trị điện thế $V$.</p>
+ </section>
+
+ <!-- MỤC 6 -->
+ <section id="sec6">
+ <h2>6. Đơn vị Năng lượng Electron-Volt ($\text{eV}$)</h2>
+ <p>Trong vật lý nguyên tử, hạt nhân và chất rắn, người ta thường dùng đơn vị năng lượng <strong>electron-volt ($\text{eV}$)</strong>, định nghĩa là động năng mà một hạt có độ lớn điện tích bằng điện tích nguyên tố $e$ thu được khi được gia tốc qua hiệu điện thế đúng $1.00\text{ V}$ (bắt đầu từ trạng thái nghỉ):</p>
+
+ <div class="formula-block">
+ $$1\text{ eV} = e \times (1\text{ V}) \approx 1.602 \times 10^{-19}\text{ J}$$
+ $$1\text{ keV} = 10^3\text{ eV}, \qquad 1\text{ MeV} = 10^6\text{ eV}, \qquad 1\text{ GeV} = 10^9\text{ eV}$$
+ </div>
+ <p>Nếu một hạt mang điện tích $q = z e$ (với $z$ là số điện tích nguyên tố, ví dụ $z = 1$ cho proton/electron, $z = 2$ cho hạt alpha) chuyển động tự do qua hiệu điện thế $|\Delta V|$, độ biến thiên động năng của hạt là $\Delta K = |q||\Delta V|$, nên nếu tính theo đơn vị $\text{eV}$ ta có hệ thức gọn nhẹ $\Delta K\text{ (tính bằng eV)} = |z|\,|\Delta V|\text{ (tính bằng V)}$.</p>
+
+ <figure>
+ <svg viewBox="0 0 600 145" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gia tốc hạt mang điện qua hiệu điện thế ΔV giữa hai bản cực">
+ <rect x="120" y="24" width="16" height="96" fill="#fed7d7" stroke="#c53030" stroke-width="1.8"/>
+ <text x="128" y="136" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#9b2c2c">V_A (+)</text>
+ <rect x="464" y="24" width="16" height="96" fill="#bee3f8" stroke="#2b6cb0" stroke-width="1.8"/>
+ <text x="472" y="136" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1e3a8a">V_B (-)</text>
+ <line x1="136" y1="72" x2="464" y2="72" stroke="#93c5fd" stroke-width="2" marker-end="url(#m-blue)"/>
+ <text x="300" y="56" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">E = |ΔV| / d</text>
+ <circle cx="170" cy="72" r="7" fill="#dd6b20"/>
+ <text x="170" y="95" text-anchor="middle" font-size="11" font-weight="bold" fill="#c05621">+ze</text>
+ <line x1="182" y1="72" x2="420" y2="72" stroke="#2f855a" stroke-width="2.2" stroke-dasharray="5,3" marker-end="url(#m-green)"/>
+ <text x="300" y="106" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#22543d">ΔK = |z|·|ΔV| (eV)</text>
+ </svg>
+ <figcaption><strong>Hình 18.4:</strong> Hạt mang điện $+ze$ được gia tốc qua hiệu điện thế $|\Delta V|$ giữa hai bản cực cách nhau $d$. <em>Đang thấy gì:</em> động năng tăng đúng bằng công của lực điện. <em>Hãy thử:</em> tăng $|\Delta V|$ gấp $3$ lần. <em>Rút ra điều gì:</em> năng lượng tính theo $\text{eV}$ bằng tích $|z|\cdot|\Delta V|$.</figcaption>
+ </figure>
+
+ <h3>6.1. Nguyên lý hoạt động của một số ứng dụng</h3>
+ <div class="callout callout-deep">
+ <span class="callout-title">(1) Súng electron &amp; kính hiển vi điện tử</span>
+ Gia tốc electron qua hiệu điện thế hàng chục đến hàng trăm $\text{kV}$ để đạt năng lượng $\text{keV}$–$\text{MeV}$ và bước sóng de Broglie ngắn.
+ </div>
+ <div class="callout callout-deep">
+ <span class="callout-title">(2) Đo điện thế bề mặt &amp; vôn kế tĩnh điện</span>
+ So sánh điện thế vật dẫn đẳng thế với mốc đất ($V = 0$) nhờ tính chất $\vec{E} = -\nabla V$ và bảo toàn năng lượng.
+ </div>
+ </section>
+
+</div>
+
+<footer>
+ Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Phần III, Chương 18 • Tài liệu học tập &amp; tra cứu chuẩn hóa
+</footer>
+
+<script>
+(function () {
+ const c = document.getElementById('equipCanvas');
+ if (!c) return;
+ const ctx = c.getContext('2d');
+ const s = document.getElementById('vqS'), o = document.getElementById('vqO');
+ const out = document.getElementById('equipOut');
+ function fmt(v) { return (v >= 0 ? '+' : '') + v; }
+ function draw() {
+ const q = parseInt(s.value, 10);
+ o.textContent = fmt(q);
+ ctx.clearRect(0, 0, c.width, c.height);
+ const cx = 330, cy = 102;
+ const radii = [30, 54, 78];
+ radii.forEach((r, idx) => {
+ ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
+ ctx.strokeStyle = q >= 0 ? '#2b6cb0' : '#0891b2';
+ ctx.lineWidth = 1.6;
+ ctx.setLineDash([5, 3]);
+ ctx.stroke();
+ ctx.setLineDash([]);
+ ctx.fillStyle = '#1e3a8a'; ctx.font = '11px sans-serif';
+ ctx.fillText(`V${idx + 1}`, cx + r + 4, cy - 4);
+ });
+ const nRays = 12;
+ for (let i = 0; i < nRays; i++) {
+ const a = (i * 2 * Math.PI) / nRays;
+ const r0 = 18, r1 = 96;
+ const x0 = cx + Math.cos(a) * r0, y0 = cy + Math.sin(a) * r0;
+ const x1 = cx + Math.cos(a) * r1, y1 = cy + Math.sin(a) * r1;
+ ctx.strokeStyle = q === 0 ? '#94a3b8' : '#dd6b20';
+ ctx.lineWidth = 1.5;
+ ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+ if (q !== 0) {
+ const ax = q > 0 ? x1 : x0, ay = q > 0 ? y1 : y0;
+ const dir = q > 0 ? a : a + Math.PI;
+ ctx.fillStyle = '#dd6b20';
+ ctx.beginPath();
+ ctx.moveTo(ax, ay);
+ ctx.lineTo(ax - Math.cos(dir - 0.35) * 8, ay - Math.sin(dir - 0.35) * 8);
+ ctx.lineTo(ax - Math.cos(dir + 0.35) * 8, ay - Math.sin(dir + 0.35) * 8);
+ ctx.closePath(); ctx.fill();
+ }
+ }
+ ctx.beginPath(); ctx.arc(cx, cy, 15, 0, Math.PI * 2);
+ ctx.fillStyle = q > 0 ? '#fed7d7' : (q < 0 ? '#bee3f8' : '#e2e8f0');
+ ctx.fill(); ctx.lineWidth = 2;
+ ctx.strokeStyle = q > 0 ? '#c53030' : (q < 0 ? '#2b6cb0' : '#64748b');
+ ctx.stroke();
+ ctx.fillStyle = '#1e293b'; ctx.font = 'bold 12.5px sans-serif';
+ ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+ ctx.fillText(q === 0 ? '0' : fmt(q) + 'q', cx, cy);
+ const desc = q > 0 ? 'V giảm ra xa (E hướng ra)' : (q < 0 ? 'V âm, tăng dần về 0 ra xa (E hướng vào)' : 'Không có điện trường');
+ out.innerHTML = `Nguồn: <b>${fmt(q)}q</b> &nbsp;|&nbsp; Chiều biến thiên: <b>${desc}</b>`;
+ }
+ s.addEventListener('input', draw);
+ draw();
+})();
+</script>
+
+</body>
+</html>

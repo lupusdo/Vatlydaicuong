@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Chương 31: Cơ Học Lượng Tử Một Chiều &amp; Phương Trình Schrödinger | Giáo trình Vật lý Đại cương 36 Chương</title>
+ <script>
+ window.MathJax = {
+ tex: {
+ inlineMath: [['$', '$'], ['\\(', '\\)']],
+ displayMath: [['$$', '$$'], ['\\[', '\\]']],
+ processEscapes: true
+ },
+ options: {
+ skipHtmlClass: 'tex2jax_ignore',
+ processHtmlClass: 'tex2jax_process'
+ }
+ };
+ </script>
+ <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+ <style>
+ :root {
+ --primary: #1a365d;
+ --secondary: #2b6cb0;
+ --accent: #dd6b20;
+ --bg: #f8fafc;
+ --card-bg: #ffffff;
+ --text: #1e293b;
+ --muted: #475569;
+ --border: #cbd5e1;
+ --box-info: #ebf8ff;
+ --box-warn: #fffaf0;
+ --box-proof: #f0fdf4;
+ --box-deep: #faf5ff;
+ --box-example: #fffbeb;
+ --box-discover: #ecfeff;
+ }
+ * { box-sizing: border-box; }
+ body {
+ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+ line-height: 1.72;
+ color: var(--text);
+ background-color: var(--bg);
+ margin: 0;
+ padding: 0;
+ }
+ header {
+ background: linear-gradient(135deg, #1e3a8a, #2b6cb0);
+ color: #fff;
+ padding: 2.2rem 1.5rem;
+ border-bottom: 4px solid var(--accent);
+ }
+ .container {
+ max-width: 920px;
+ margin: 0 auto;
+ padding: 1.2rem 1.2rem 3rem;
+ }
+ header .container { padding: 0; }
+ .badge {
+ display: inline-block;
+ background: rgba(255,255,255,0.18);
+ padding: 0.25rem 0.75rem;
+ border-radius: 999px;
+ font-size: 0.85rem;
+ font-weight: 600;
+ letter-spacing: 0.03em;
+ margin-bottom: 0.6rem;
+ }
+ h1 {
+ margin: 0.2rem 0 0.6rem;
+ font-size: 1.92rem;
+ line-height: 1.3;
+ }
+ .subtitle {
+ margin: 0;
+ font-size: 1.02rem;
+ opacity: 0.92;
+ }
+ nav.toc {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 10px;
+ padding: 1.1rem 1.4rem;
+ margin: 1.4rem 0 2rem;
+ box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+ }
+ nav.toc h2 {
+ margin: 0 0 0.6rem;
+ font-size: 1.08rem;
+ color: var(--primary);
+ border: none;
+ padding: 0;
+ }
+ nav.toc ul {
+ margin: 0;
+ padding-left: 1.2rem;
+ columns: 2;
+ column-gap: 2rem;
+ }
+ nav.toc li { margin-bottom: 0.35rem; }
+ nav.toc a {
+ color: var(--secondary);
+ text-decoration: none;
+ font-weight: 500;
+ }
+ nav.toc a:hover { text-decoration: underline; }
+ section {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 12px;
+ padding: 1.6rem 1.8rem;
+ margin-bottom: 1.6rem;
+ box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+ }
+ h2 {
+ color: var(--primary);
+ font-size: 1.42rem;
+ margin-top: 0;
+ padding-bottom: 0.45rem;
+ border-bottom: 2px solid #e2e8f0;
+ }
+ h3 {
+ color: var(--secondary);
+ font-size: 1.15rem;
+ margin-top: 1.35rem;
+ margin-bottom: 0.5rem;
+ }
+ .formula-block {
+ background: #f1f5f9;
+ border-left: 4px solid var(--secondary);
+ padding: 0.85rem 1.1rem;
+ margin: 1rem 0;
+ border-radius: 0 8px 8px 0;
+ overflow-x: auto;
+ }
+ .callout {
+ padding: 0.95rem 1.15rem;
+ border-radius: 8px;
+ margin: 1rem 0;
+ border-left: 4px solid;
+ }
+ .callout-info { background: var(--box-info); border-color: #3182ce; }
+ .callout-warn { background: var(--box-warn); border-color: var(--accent); }
+ .callout-proof { background: var(--box-proof); border-color: #2f855a; }
+ .callout-deep { background: var(--box-deep); border-color: #805ad5; }
+ .callout-example { background: var(--box-example); border-color: #d69e0e; }
+ .callout-discover { background: var(--box-discover); border-color: #0891b2; }
+ .callout-title {
+ font-weight: 700;
+ margin-bottom: 0.35rem;
+ display: block;
+ color: var(--primary);
+ }
+ .callout-proof .callout-title { color: #22543d; }
+ .callout-deep .callout-title { color: #553c9a; }
+ .callout-example .callout-title { color: #744210; }
+ .callout-discover .callout-title { color: #0e7490; }
+ .callout ol, .callout ul { margin: 0.4rem 0; padding-left: 1.3rem; }
+ .callout li { margin-bottom: 0.35rem; }
+ .callout p { margin: 0.5rem 0; }
+ .callout .formula-block { background: rgba(255,255,255,0.75); }
+ table {
+ width: 100%;
+ border-collapse: collapse;
+ margin: 1rem 0;
+ font-size: 0.94rem;
+ }
+ th, td {
+ border: 1px solid var(--border);
+ padding: 0.6rem 0.75rem;
+ text-align: left;
+ }
+ th {
+ background: #edf2f7;
+ color: var(--primary);
+ font-weight: 700;
+ }
+ figure {
+ margin: 1.4rem 0;
+ padding: 1rem;
+ background: #f8fafc;
+ border: 1px solid var(--border);
+ border-radius: 10px;
+ text-align: center;
+ }
+ figure.widget {
+ background: #f0f9ff;
+ border-color: #7dd3fc;
+ }
+ figcaption {
+ margin-top: 0.7rem;
+ font-size: 0.92rem;
+ color: var(--muted);
+ text-align: left;
+ }
+ .controls {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 0.6rem 1.3rem;
+ justify-content: center;
+ align-items: center;
+ margin: 0.8rem 0 0.4rem;
+ font-size: 0.92rem;
+ }
+ .controls label {
+ display: flex;
+ align-items: center;
+ gap: 0.4rem;
+ font-weight: 600;
+ color: var(--primary);
+ }
+ .controls input[type=range] { width: 160px; accent-color: #2b6cb0; }
+ .readout {
+ background: #fff;
+ border: 1px solid #bae6fd;
+ border-radius: 8px;
+ padding: 0.55rem 0.85rem;
+ margin: 0.45rem auto 0;
+ font-size: 0.93rem;
+ text-align: left;
+ line-height: 1.6;
+ }
+ canvas, svg {
+ max-width: 100%;
+ height: auto;
+ display: block;
+ margin: 0 auto;
+ }
+ svg text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+ footer {
+ text-align: center;
+ color: var(--muted);
+ font-size: 0.9rem;
+ padding: 1.5rem 1rem;
+ border-top: 1px solid var(--border);
+ margin-top: 2rem;
+ }
+ @media print {
+ body { background: #fff; }
+ section, figure, .callout { break-inside: avoid; box-shadow: none; }
+ .controls { display: none; }
+ }
+ @media (max-width: 680px) {
+ nav.toc ul { columns: 1; }
+ section { padding: 1.2rem 1.1rem; }
+ h1 { font-size: 1.55rem; }
+ }
+ </style>
+</head>
+<body class="tex2jax_process">
+
+<header>
+ <div class="container">
+ <span class="badge">PHẦN IV: QUANG HỌC &amp; VẬT LÝ HIỆN ĐẠI • CHƯƠNG 31</span>
+ <h1>Chương 31: Cơ Học Lượng Tử Một Chiều &amp; Phương Trình Schrödinger</h1>
+ <p class="subtitle">Hàm sóng $\Psi(x, t)$ và diễn giải xác suất Born; phương trình Schrödinger phụ thuộc thời gian và dừng; giếng thế vô hạn một chiều và sự lượng tử hóa năng lượng; dao động tử điều hòa lượng tử; hiệu ứng xuyên hầm lượng tử qua rào thế hữu hạn và ứng dụng.</p>
+ </div>
+</header>
+
+<div class="container">
+
+ <nav class="toc">
+ <h2>Mục lục nội dung Chương 31</h2>
+ <ul>
+ <li><a href="#sec1">1. Hàm Sóng &amp; Diễn Giải Xác Suất Born</a></li>
+ <li><a href="#sec2">2. Phương Trình Schrödinger &amp; Trạng Thái Dừng</a></li>
+ <li><a href="#sec3">3. Hạt Trong Giếng Thế Vô Hạn Một Chiều</a></li>
+ <li><a href="#sec4">4. Dao Động Tử Điều Hòa Lượng Tử</a></li>
+ <li><a href="#sec5">5. Xuyên Hầm Lượng Tử Qua Rào Thế Hữu Hạn</a></li>
+ </ul>
+ </nav>
+
+ <!-- MỤC 1 -->
+ <section id="sec1">
+ <h2>1. Hàm Sóng &amp; Diễn Giải Xác Suất Born</h2>
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: vì sao trong cơ học lượng tử ta nói đến xác suất thay vì quỹ đạo xác định?</span>
+ <p>Do nguyên lý bất định và bản chất sóng vật chất, trạng thái hạt được mô tả bằng hàm sóng $\Psi(x, t)$; mật độ xác suất $|\Psi(x, t)|^2$ cho biết khả năng tìm thấy hạt tại từng vùng không gian.</p>
+ </div>
+ <p>Trong cơ học lượng tử, trạng thái động lực học của một hạt chuyển động dọc theo trục $x$ được đặc trưng đầy đủ bởi <strong>hàm sóng (wave function)</strong> phức $\Psi(x, t)$. Theo <strong>diễn giải xác suất của Max Born (1926)</strong>, bình phương môđun $|\Psi(x, t)|^2 = \Psi^*(x, t)\Psi(x, t)$ là <strong>mật độ xác suất tìm thấy hạt</strong> tại vị trí $x$ vào thời điểm $t$.</p>
+
+ <div class="formula-block">
+ $$dP(x, t) = |\Psi(x, t)|^2\,dx, \qquad P(a \le x \le b, t) = \int_a^b |\Psi(x, t)|^2\,dx$$
+ </div>
+
+ <p>Vì hạt chắc chắn phải nằm đâu đó trên toàn trục $x \in (-\infty, +\infty)$ vào mọi thời điểm, hàm sóng phải thỏa mãn <strong>điều kiện chuẩn hóa (normalization condition)</strong> và tính liên tục, đơn trị, khả vi (trừ tại các điểm thế năng nhảy vọt vô hạn):</p>
+
+ <div class="formula-block">
+ $$\int_{-\infty}^{+\infty} |\Psi(x, t)|^2\,dx = 1$$
+ </div>
+
+ <p><strong>Giá trị kỳ vọng (expectation value):</strong> Với một hàm sóng đã chuẩn hóa $\Psi(x, t)$, giá trị trung bình (kỳ vọng) của vị trí $x$ và động lượng $p_x = -i\hbar\frac{\partial}{\partial x}$ được tính bằng tích phân:</p>
+
+ <div class="formula-block">
+ $$\langle x \rangle = \int_{-\infty}^{+\infty} \Psi^*(x, t)\,x\,\Psi(x, t)\,dx = \int_{-\infty}^{+\infty} x\,|\Psi(x, t)|^2\,dx, \qquad \langle p_x \rangle = \int_{-\infty}^{+\infty} \Psi^*(x, t)\left(-i\hbar\frac{\partial}{\partial x}\right)\Psi(x, t)\,dx$$
+ </div>
+ </section>
+
+ <!-- MỤC 2 -->
+ <section id="sec2">
+ <h2>2. Phương Trình Schrödinger &amp; Trạng Thái Dừng</h2>
+ <p>Năm 1926, Erwin Schrödinger thiết lập phương trình vi phân sóng chi phối sự tiến hóa theo thời gian của hàm sóng cho hạt khối lượng $m$ chuyển động trong trường thế năng $U(x, t)$. Trong trường hợp <strong>thế năng độc lập với thời gian $U(x)$</strong>, ta tách biến $\Psi(x, t) = \psi(x)\,e^{-iEt/\hbar}$, thu được <strong>phương trình Schrödinger phụ thuộc thời gian</strong> và <strong>phương trình Schrödinger dừng (không phụ thuộc thời gian)</strong>:</p>
+
+ <div class="callout callout-info">
+ <span class="callout-title">Phương Trình Schrödinger Một Chiều</span>
+ <p><strong>Phụ thuộc thời gian:</strong>
+ $$i\hbar\frac{\partial \Psi(x, t)}{\partial t} = -\frac{\hbar^2}{2m}\frac{\partial^2 \Psi(x, t)}{\partial x^2} + U(x, t)\Psi(x, t)$$</p>
+ <p><strong>Dừng (cho trạng thái riêng có năng lượng xác định $E$):</strong>
+ $$-\frac{\hbar^2}{2m}\frac{d^2 \psi(x)}{dx^2} + U(x)\psi(x) = E\psi(x) \iff \hat{H}\psi(x) = E\psi(x)$$</p>
+ </div>
+
+ <div class="callout callout-proof">
+ <span class="callout-title">Chứng minh: Tóm tắt tách biến cho trạng thái dừng</span>
+ Thay $\Psi(x, t) = \psi(x)e^{-iEt/\hbar}$ vào phương trình phụ thuộc thời gian với $U(x)$ độc lập thời gian: vế trái cho $E\psi(x)e^{-iEt/\hbar}$, còn vế phải chia hết cho $e^{-iEt/\hbar}$ để lại $-\frac{\hbar^2}{2m}\frac{d^2\psi}{dx^2} + U(x)\psi = E\psi$. Khi đó $|\Psi(x, t)|^2 = |\psi(x)|^2$ không phụ thuộc thời gian.
+ </div>
+
+ <p>Trong một <strong>trạng thái dừng (stationary state)</strong> $\Psi_n(x, t) = \psi_n(x)\,e^{-iE_n t/\hbar}$, mật độ xác suất $|\Psi_n(x, t)|^2 = |\psi_n(x)|^2$ <strong>không đổi theo thời gian</strong> (dù hàm sóng vẫn dao động pha điều hòa với tần số góc $\omega_n = E_n/\hbar$).</p>
+ </section>
+
+ <!-- MỤC 3 -->
+ <section id="sec3">
+ <h2>3. Hạt Trong Giếng Thế Vô Hạn Một Chiều</h2>
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: vì sao hạt bị giam trong giếng thế không thể có năng lượng bằng $0$?</span>
+ <p>Điều kiện biên $\psi(0) = \psi(L) = 0$ buộc bước sóng dài nhất là $\lambda_1 = 2L$, nên động lượng không thể triệt tiêu và năng lượng cơ bản $E_1 = \frac{h^2}{8mL^2} > 0$.</p>
+ </div>
+ <p>Xét một hạt khối lượng $m$ bị giam trong <strong>giếng thế vô hạn (infinite square well)</strong> có bề rộng $L$ dọc theo trục $x$, với thế năng $U(x) = 0$ trong khoảng $0 < x < L$ và $U(x) = +\infty$ ở ngoài ($x \le 0$ hoặc $x \ge L$). Bên trong giếng, hàm sóng dừng thỏa mãn $-\frac{\hbar^2}{2m}\frac{d^2\psi}{dx^2} = E\psi$ với điều kiện biên $\psi(0) = \psi(L) = 0$.</p>
+
+ <div class="formula-block">
+ $$\psi_n(x) = \sqrt{\frac{2}{L}}\sin\!\left(\frac{n\pi x}{L}\right), \qquad E_n = \frac{n^2 \pi^2 \hbar^2}{2mL^2} = \frac{n^2 h^2}{8mL^2} \qquad (n = 1, 2, 3, \dots)$$
+ </div>
+
+ <figure>
+ <svg viewBox="0 0 620 205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hàm sóng dừng psi_n(x) và mật độ xác suất |psi_n(x)|^2 trong giếng thế vô hạn một chiều cho n = 1, 2, 3">
+ <line x1="80" y1="22" x2="80" y2="178" stroke="#1e293b" stroke-width="3.5"/>
+ <line x1="540" y1="22" x2="540" y2="178" stroke="#1e293b" stroke-width="3.5"/>
+ <line x1="80" y1="178" x2="540" y2="178" stroke="#1e293b" stroke-width="2.5"/>
+ <text x="80" y="195" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#334155">x = 0</text>
+ <text x="540" y="195" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#334155">x = L</text>
+ <text x="46" y="34" text-anchor="end" font-size="10.5" font-weight="bold" fill="#9b2c2c">U = ∞</text>
+ <text x="574" y="34" text-anchor="start" font-size="10.5" font-weight="bold" fill="#9b2c2c">U = ∞</text>
+ <line x1="80" y1="150" x2="540" y2="150" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4,3"/>
+ <path d="M 80,150 Q 310,104 540,150" fill="none" stroke="#2b6cb0" stroke-width="2.2"/>
+ <text x="310" y="114" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e3a8a">n = 1 (E₁, 0 nút)</text>
+ <line x1="80" y1="96" x2="540" y2="96" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4,3"/>
+ <path d="M 80,96 Q 195,62 310,96 T 540,96" fill="none" stroke="#dd6b20" stroke-width="2.2"/>
+ <circle cx="310" cy="96" r="3.5" fill="#c05621"/>
+ <text x="195" y="66" text-anchor="middle" font-size="10" font-weight="bold" fill="#c05621">n = 2 (E₂ = 4E₁, 1 nút)</text>
+ <line x1="80" y1="45" x2="540" y2="45" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4,3"/>
+ <path d="M 80,45 Q 156.7,21 233.3,45 T 386.7,45 T 540,45" fill="none" stroke="#2f855a" stroke-width="2.2"/>
+ <circle cx="233.3" cy="45" r="3" fill="#22543d"/>
+ <circle cx="386.7" cy="45" r="3" fill="#22543d"/>
+ <text x="463" y="28" text-anchor="middle" font-size="10" font-weight="bold" fill="#22543d">n = 3 (E₃ = 9E₁, 2 nút)</text>
+ </svg>
+ <figcaption><strong>Hình 31.1:</strong> Các hàm sóng dừng $\psi_n(x)$ trong giếng thế vô hạn bề rộng $L$: trạng thái lượng tử thứ $n$ có $n - 1$ nút bên trong giếng và mức năng lượng $E_n = n^2 E_1$ với $E_1 > 0$ (năng lượng điểm không). <em>Đang thấy gì:</em> số nút tăng theo $n - 1$. <em>Hãy thử:</em> so sánh biên độ dao động giữa $n = 1, 2, 3$. <em>Rút ra điều gì:</em> năng lượng tăng theo $n^2$.</figcaption>
+ </figure>
+
+ <figure class="widget" id="w31-well">
+ <div class="controls">
+ <label>Số lượng tử $n$ = <output id="nO">2</output> <input type="range" id="nS" min="1" max="5" step="1" value="2"></label>
+ <label>Bề rộng $L$ (nm) = <output id="lO">0.50</output> <input type="range" id="lS" min="0.20" max="1.00" step="0.05" value="0.50"></label>
+ </div>
+ <canvas id="wellCanvas" width="660" height="150" aria-label="Mô phỏng tương tác mật độ xác suất trong giếng thế vô hạn một chiều"></canvas>
+ <div class="readout" id="wellOut"></div>
+ <figcaption><strong>Hình 31.2 (tương tác):</strong> Mật độ xác suất $|\psi_n(x)|^2$ của electron trong giếng thế vô hạn bề rộng $L$. <em>Đang thấy gì:</em> các đỉnh cực đại xác suất xen kẽ với $n - 1$ điểm nút. <em>Hãy thử:</em> tăng $n$ hoặc thu hẹp $L$. <em>Rút ra điều gì:</em> mức năng lượng $E_n \propto n^2/L^2$ tăng mạnh khi giam hạt chặt hơn.</figcaption>
+ </figure>
+
+ <div class="callout callout-example">
+ <span class="callout-title">Ví dụ minh họa: Mức năng lượng cơ bản của electron trong giếng thế $0.50\text{ nm}$</span>
+ <p><strong>Giả thiết:</strong> Với electron ($m_e c^2 \approx 511\text{ keV}$, $hc \approx 1240\text{ eV}\cdot\text{nm}$), ta có $E_1 = \frac{(hc)^2}{8(m_e c^2) L^2} \approx \frac{150.4}{L^2}\text{ eV}$ (với $L$ tính bằng $\text{nm}$). Ở $L = 0.50\text{ nm}$: $E_1 \approx 0.60\text{ eV}$, $E_2 = 4E_1 \approx 2.41\text{ eV}$.</p>
+ </div>
+
+ <p><strong>Năng lượng điểm không (Zero-point energy):</strong> Trạng thái cơ bản ứng với $n = 1$ có năng lượng $E_1 = \frac{h^2}{8mL^2} > 0$, phản ánh trực tiếp nguyên lý bất định Heisenberg: hạt bị giam trong $\Delta x \lesssim L$ không thể đứng yên tuyệt đối ($p \ne 0$).</p>
+ </section>
+
+ <!-- MỤC 4 -->
+ <section id="sec4">
+ <h2>4. Dao Động Tử Điều Hòa Lượng Tử</h2>
+ <p>Với một hạt khối lượng $m$ chuyển động trong thế năng parabol $U(x) = \frac{1}{2}kx^2 = \frac{1}{2}m\omega^2 x^2$ (với $\omega = \sqrt{k/m}$), nghiệm phương trình Schrödinger dừng cho các mức năng lượng cách đều nhau:</p>
+
+ <div class="formula-block">
+ $$E_n = \left(n + \frac{1}{2}\right)\hbar\omega = \left(n + \frac{1}{2}\right)hf \qquad (n = 0, 1, 2, \dots)$$
+ </div>
+
+ <p>Khác với dao động tử cổ điển có năng lượng liên tục và xác suất cực đại ở hai biên dừng ($x = \pm A$), trạng thái cơ bản lượng tử ($n = 0$) có <strong>năng lượng điểm không $E_0 = \frac{1}{2}\hbar\omega > 0$</strong> và mật độ xác suất $|\psi_0(x)|^2$ dạng Gauss đạt cực đại tại tâm cân bằng $x = 0$, đồng thời có phần "đuôi" xuyên vào vùng cấm cổ điển ($|x| > \sqrt{2E_0/k}$).</p>
+ </section>
+
+ <!-- MỤC 5 -->
+ <section id="sec5">
+ <h2>5. Xuyên Hầm Lượng Tử Qua Rào Thế Hữu Hạn</h2>
+ <p>Khi một hạt có năng lượng $E < U_0$ gặp một <strong>rào thế vuông góc hữu hạn (finite potential barrier)</strong> có chiều cao $U_0$ và bề rộng $a$, bên trong rào thế phương trình Schrödinger có dạng $\frac{d^2\psi}{dx^2} = \alpha^2\psi$ với $\alpha = \frac{\sqrt{2m(U_0 - E)}}{\hbar}$. Hàm sóng suy giảm theo hàm mũ bên trong rào thế nhưng không triệt tiêu hoàn toàn nếu bề rộng $a$ hữu hạn, cho phép hạt có xác suất $T$ (hệ số xuyên hầm / truyền qua) đi xuyên sang phía bên kia rào thế ($x > a$):</p>
+
+ <div class="formula-block">
+ $$T \approx e^{-2\alpha a} = \exp\!\left(-\frac{2a}{\hbar}\sqrt{2m(U_0 - E)}\right) \quad (\text{khi } \alpha a \gg 1)$$
+ </div>
+
+ <table>
+ <thead>
+ <tr>
+ <th>Ứng dụng thực tiễn của Xuyên hầm Lượng tử</th>
+ <th>Cơ chế vật lý</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td><strong>Kính hiển vi quét chui hầm (STM)</strong></td>
+ <td>Dòng electron xuyên hầm giữa đầu mũi nhọn kim loại và bề mặt mẫu phụ thuộc hàm mũ vào khoảng cách khe hở $a$, cho phép lập bản đồ bề mặt nguyên tử với độ phân giải dưới $0.01\text{ nm}$.</td>
+ </tr>
+ <tr>
+ <td><strong>Phân rã alpha ($\alpha$) của hạt nhân nặng</strong></td>
+ <td>Hạt $\alpha$ (nhân $^4\text{He}$) bị giữ bởi thế hạt nhân bên trong nhưng xuyên hầm qua rào thế đẩy Coulomb để thoát ra ngoài giải thích quy luật bán rã trải rộng hàng chục bậc độ lớn.</td>
+ </tr>
+ <tr>
+ <td><strong>Nhiệt hạch sao &amp; Điốt đường hầm (Esaki diode)</strong></td>
+ <td>Các hạt nhân nhẹ xuyên hầm qua rào đẩy Coulomb ở nhiệt độ sao và electron xuyên qua vùng nghèo siêu mỏng trong bán dẫn suy biến.</td>
+ </tr>
+ </tbody>
+ </table>
+
+ <h3>5.1. Nguyên lý hoạt động của một số ứng dụng</h3>
+ <div class="callout callout-deep">
+ <span class="callout-title">(1) Kính hiển vi quét chui hầm (STM)</span>
+ <p>Giữ hiệu điện thế nhỏ giữa đầu mũi nhọn và bề mặt mẫu; hệ phản hồi điều chỉnh chiều cao $a$ để dòng xuyên hầm $I \propto e^{-2\alpha a}$ không đổi, tái tạo địa hình nguyên tử.</p>
+ </div>
+ <div class="callout callout-deep">
+ <span class="callout-title">(2) Bộ nhớ flash NAND (Fowler–Nordheim tunneling)</span>
+ <p>Khi đặt điện trường mạnh qua lớp oxit mỏng, electron xuyên hầm qua rào thế để nạp hoặc xả điện tích trên cổng nổi, lưu giữ trạng thái logic không cần nguồn duy trì.</p>
+ </div>
+ </section>
+
+</div>
+
+<footer>
+ Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Phần IV, Chương 31 • Tài liệu học tập &amp; tra cứu chuẩn hóa
+</footer>
+
+<script>
+(function () {
+ const c = document.getElementById('wellCanvas');
+ if (!c) return;
+ const ctx = c.getContext('2d');
+ const sN = document.getElementById('nS'), sL = document.getElementById('lS');
+ const oN = document.getElementById('nO'), oL = document.getElementById('lO');
+ const out = document.getElementById('wellOut');
+ function draw() {
+ const n = parseInt(sN.value, 10);
+ const L = parseFloat(sL.value);
+ oN.textContent = n;
+ oL.textContent = L.toFixed(2);
+ ctx.clearRect(0, 0, c.width, c.height);
+ const padX = 65, w = c.width - 2 * padX, baseY = c.height - 24, topY = 18;
+ ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 3;
+ ctx.beginPath(); ctx.moveTo(padX, topY); ctx.lineTo(padX, baseY); ctx.lineTo(padX + w, baseY); ctx.lineTo(padX + w, topY); ctx.stroke();
+ ctx.strokeStyle = '#2b6cb0'; ctx.lineWidth = 2.4;
+ ctx.beginPath();
+ const steps = 240;
+ for (let i = 0; i <= steps; i++) {
+ const u = i / steps;
+ const p = Math.pow(Math.sin(n * Math.PI * u), 2);
+ const x = padX + u * w;
+ const y = baseY - p * (baseY - topY - 12);
+ if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+ }
+ ctx.stroke();
+ const e1 = 150.4 / (L * L);
+ const en = n * n * e1;
+ out.innerHTML = `Mức cơ bản: E<sub>1</sub> ≈ <b>${e1.toFixed(2)} eV</b> &nbsp;|&nbsp; Mức thứ ${n}: E<sub>${n}</sub> ≈ <b>${en.toFixed(2)} eV</b> &nbsp;|&nbsp; Số nút trong giếng: <b>${n - 1}</b>`;
+ }
+ sN.addEventListener('input', draw); sL.addEventListener('input', draw);
+ draw();
+})();
+</script>
+
+</body>
+</html>

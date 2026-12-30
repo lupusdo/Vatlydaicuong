@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Chương 29: Thuyết Tương Đối Hẹp | Giáo trình Vật lý Đại cương 36 Chương</title>
+ <script>
+ window.MathJax = {
+ tex: {
+ inlineMath: [['$', '$'], ['\\(', '\\)']],
+ displayMath: [['$$', '$$'], ['\\[', '\\]']],
+ processEscapes: true
+ },
+ options: {
+ skipHtmlClass: 'tex2jax_ignore',
+ processHtmlClass: 'tex2jax_process'
+ }
+ };
+ </script>
+ <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+ <style>
+ :root {
+ --primary: #1a365d;
+ --secondary: #2b6cb0;
+ --accent: #dd6b20;
+ --bg: #f8fafc;
+ --card-bg: #ffffff;
+ --text: #1e293b;
+ --muted: #475569;
+ --border: #cbd5e1;
+ --box-info: #ebf8ff;
+ --box-warn: #fffaf0;
+ --box-proof: #f0fdf4;
+ --box-deep: #faf5ff;
+ --box-example: #fffbeb;
+ --box-discover: #ecfeff;
+ }
+ * { box-sizing: border-box; }
+ body {
+ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+ line-height: 1.72;
+ color: var(--text);
+ background-color: var(--bg);
+ margin: 0;
+ padding: 0;
+ }
+ header {
+ background: linear-gradient(135deg, #1e3a8a, #2b6cb0);
+ color: #fff;
+ padding: 2.2rem 1.5rem;
+ border-bottom: 4px solid var(--accent);
+ }
+ .container {
+ max-width: 920px;
+ margin: 0 auto;
+ padding: 1.2rem 1.2rem 3rem;
+ }
+ header .container { padding: 0; }
+ .badge {
+ display: inline-block;
+ background: rgba(255,255,255,0.18);
+ padding: 0.25rem 0.75rem;
+ border-radius: 999px;
+ font-size: 0.85rem;
+ font-weight: 600;
+ letter-spacing: 0.03em;
+ margin-bottom: 0.6rem;
+ }
+ h1 {
+ margin: 0.2rem 0 0.6rem;
+ font-size: 1.92rem;
+ line-height: 1.3;
+ }
+ .subtitle {
+ margin: 0;
+ font-size: 1.02rem;
+ opacity: 0.92;
+ }
+ nav.toc {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 10px;
+ padding: 1.1rem 1.4rem;
+ margin: 1.4rem 0 2rem;
+ box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+ }
+ nav.toc h2 {
+ margin: 0 0 0.6rem;
+ font-size: 1.08rem;
+ color: var(--primary);
+ border: none;
+ padding: 0;
+ }
+ nav.toc ul {
+ margin: 0;
+ padding-left: 1.2rem;
+ columns: 2;
+ column-gap: 2rem;
+ }
+ nav.toc li { margin-bottom: 0.35rem; }
+ nav.toc a {
+ color: var(--secondary);
+ text-decoration: none;
+ font-weight: 500;
+ }
+ nav.toc a:hover { text-decoration: underline; }
+ section {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 12px;
+ padding: 1.6rem 1.8rem;
+ margin-bottom: 1.6rem;
+ box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+ }
+ h2 {
+ color: var(--primary);
+ font-size: 1.42rem;
+ margin-top: 0;
+ padding-bottom: 0.45rem;
+ border-bottom: 2px solid #e2e8f0;
+ }
+ h3 {
+ color: var(--secondary);
+ font-size: 1.15rem;
+ margin-top: 1.35rem;
+ margin-bottom: 0.5rem;
+ }
+ .formula-block {
+ background: #f1f5f9;
+ border-left: 4px solid var(--secondary);
+ padding: 0.85rem 1.1rem;
+ margin: 1rem 0;
+ border-radius: 0 8px 8px 0;
+ overflow-x: auto;
+ }
+ .callout {
+ padding: 0.95rem 1.15rem;
+ border-radius: 8px;
+ margin: 1rem 0;
+ border-left: 4px solid;
+ }
+ .callout-info { background: var(--box-info); border-color: #3182ce; }
+ .callout-warn { background: var(--box-warn); border-color: var(--accent); }
+ .callout-proof { background: var(--box-proof); border-color: #2f855a; }
+ .callout-deep { background: var(--box-deep); border-color: #805ad5; }
+ .callout-example { background: var(--box-example); border-color: #d69e0e; }
+ .callout-discover { background: var(--box-discover); border-color: #0891b2; }
+ .callout-title {
+ font-weight: 700;
+ margin-bottom: 0.35rem;
+ display: block;
+ color: var(--primary);
+ }
+ .callout-proof .callout-title { color: #22543d; }
+ .callout-deep .callout-title { color: #553c9a; }
+ .callout-example .callout-title { color: #744210; }
+ .callout-discover .callout-title { color: #0e7490; }
+ .callout ol, .callout ul { margin: 0.4rem 0; padding-left: 1.3rem; }
+ .callout li { margin-bottom: 0.35rem; }
+ .callout p { margin: 0.5rem 0; }
+ .callout .formula-block { background: rgba(255,255,255,0.75); }
+ table {
+ width: 100%;
+ border-collapse: collapse;
+ margin: 1rem 0;
+ font-size: 0.94rem;
+ }
+ th, td {
+ border: 1px solid var(--border);
+ padding: 0.6rem 0.75rem;
+ text-align: left;
+ }
+ th {
+ background: #edf2f7;
+ color: var(--primary);
+ font-weight: 700;
+ }
+ figure {
+ margin: 1.4rem 0;
+ padding: 1rem;
+ background: #f8fafc;
+ border: 1px solid var(--border);
+ border-radius: 10px;
+ text-align: center;
+ }
+ figure.widget {
+ background: #f0f9ff;
+ border-color: #7dd3fc;
+ }
+ figcaption {
+ margin-top: 0.7rem;
+ font-size: 0.92rem;
+ color: var(--muted);
+ text-align: left;
+ }
+ .controls {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 0.6rem 1.3rem;
+ justify-content: center;
+ align-items: center;
+ margin: 0.8rem 0 0.4rem;
+ font-size: 0.92rem;
+ }
+ .controls label {
+ display: flex;
+ align-items: center;
+ gap: 0.4rem;
+ font-weight: 600;
+ color: var(--primary);
+ }
+ .controls input[type=range] { width: 160px; accent-color: #2b6cb0; }
+ .readout {
+ background: #fff;
+ border: 1px solid #bae6fd;
+ border-radius: 8px;
+ padding: 0.55rem 0.85rem;
+ margin: 0.45rem auto 0;
+ font-size: 0.93rem;
+ text-align: left;
+ line-height: 1.6;
+ }
+ canvas, svg {
+ max-width: 100%;
+ height: auto;
+ display: block;
+ margin: 0 auto;
+ }
+ svg text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+ footer {
+ text-align: center;
+ color: var(--muted);
+ font-size: 0.9rem;
+ padding: 1.5rem 1rem;
+ border-top: 1px solid var(--border);
+ margin-top: 2rem;
+ }
+ @media print {
+ body { background: #fff; }
+ section, figure, .callout { break-inside: avoid; box-shadow: none; }
+ .controls { display: none; }
+ }
+ @media (max-width: 680px) {
+ nav.toc ul { columns: 1; }
+ section { padding: 1.2rem 1.1rem; }
+ h1 { font-size: 1.55rem; }
+ }
+ </style>
+</head>
+<body class="tex2jax_process">
+
+<header>
+ <div class="container">
+ <span class="badge">PHẦN IV: QUANG HỌC &amp; VẬT LÝ HIỆN ĐẠI • CHƯƠNG 29</span>
+ <h1>Chương 29: Thuyết Tương Đối Hẹp</h1>
+ <p class="subtitle">Thí nghiệm Michelson–Morley và hai tiên đề của Einstein; tính tương đối của tính đồng thời, giãn nở thời gian và co độ dài; phép biến đổi Lorentz và bất biến không–thời gian; cộng vận tốc tương đối tính và hiệu ứng Doppler tương đối tính; động lượng, động năng và hệ thức năng lượng–động lượng tương đối tính.</p>
+ </div>
+</header>
+
+<div class="container">
+
+ <nav class="toc">
+ <h2>Mục lục nội dung Chương 29</h2>
+ <ul>
+ <li><a href="#sec1">1. Khủng Hoảng Vật Lý Cổ Điển &amp; Hai Tiên Đề Einstein</a></li>
+ <li><a href="#sec2">2. Tính Đồng Thời, Giãn Nở Thời Gian &amp; Co Độ Dài</a></li>
+ <li><a href="#sec3">3. Phép Biến Đổi Lorentz &amp; Bất Biến Không–Thời Gian</a></li>
+ <li><a href="#sec4">4. Cộng Vận Tốc &amp; Hiệu Ứng Doppler Tương Đối Tính</a></li>
+ <li><a href="#sec5">5. Động Lượng &amp; Năng Lượng Tương Đối Tính ($E = mc^2$)</a></li>
+ </ul>
+ </nav>
+
+ <!-- MỤC 1 -->
+ <section id="sec1">
+ <h2>1. Khủng Hoảng Vật Lý Cổ Điển &amp; Hai Tiên Đề Einstein</h2>
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: vì sao ánh sáng không bị "kéo chậm" hay "đẩy nhanh" bởi chuyển động của Trái Đất?</span>
+ <p>Nếu ánh sáng truyền trong môi trường ête (ether), tốc độ đo được theo hướng chuyển động của Trái Đất quanh Mặt Trời phải khác với hướng vuông góc; nhưng giao thoa kế Michelson–Morley không tìm thấy sai lệch nào.</p>
+ </div>
+ <p>Cuối thế kỷ XIX, cơ học Newton bất biến dưới <strong>phép biến đổi Galilei</strong> ($\vec{v}' = \vec{v} - \vec{u}$), trong khi hệ phương trình Maxwell dự đoán tốc độ ánh sáng trong chân không $c = 1/\sqrt{\mu_0\varepsilon_0} \approx 2.998 \times 10^8\text{ m/s}$ là một hằng số độc lập với trạng thái chuyển động của nguồn. Năm 1887, <strong>thí nghiệm Michelson–Morley (Michelson–Morley experiment)</strong> sử dụng giao thoa kế độ nhạy cực cao đã chứng minh rằng không hề tồn tại "gió ête" (ether wind) và tốc độ ánh sáng hoàn toàn đẳng hướng theo mọi phương chuyển động của Trái Đất.</p>
+
+ <p>Năm 1905, Albert Einstein giải quyết triệt để mâu thuẫn này bằng <strong>hai tiên đề của Thuyết tương đối hẹp (Special Relativity)</strong>:</p>
+
+ <div class="callout callout-info">
+ <span class="callout-title">Hai Tiên Đề Cơ Bản Của Thuyết Tương Đối Hẹp (Einstein, 1905)</span>
+ <ol>
+ <li><strong>Tiên đề I (Nguyên lý tương đối):</strong> Mọi định luật vật lý (cơ học, điện từ học, quang học...) đều có cùng dạng toán học trong tất cả các <strong>hệ quy chiếu quán tính (inertial reference frames)</strong>. Không có hệ quy chiếu quán tính nào là ưu tiên tuyệt đối.</li>
+ <li><strong>Tiên đề II (Tính bất biến của tốc độ ánh sáng):</strong> Tốc độ ánh sáng trong chân không có cùng giá trị $c = 2.99792458 \times 10^8\text{ m/s}$ trong mọi hệ quy chiếu quán tính, không phụ thuộc vào vận tốc của nguồn sáng hay của người quan sát.</li>
+ </ol>
+ </div>
+ </section>
+
+ <!-- MỤC 2 -->
+ <section id="sec2">
+ <h2>2. Tính Đồng Thời, Giãn Nở Thời Gian &amp; Co Độ Dài</h2>
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: vì sao muon sinh ra ở tầng khí quyển cao vẫn tới được mặt đất?</span>
+ <p>Trong hệ quy chiếu phòng thí nghiệm, đồng hồ sinh học của muon chuyển động gần tốc độ ánh sáng bị giãn nở thời gian, kéo dài quãng đường bay trước khi phân rã.</p>
+ </div>
+ <p>Từ tính bất biến của tốc độ ánh sáng $c$, khái niệm không gian tuyệt đối và thời gian tuyệt đối của Newton bị sụp đổ:</p>
+
+ <ul>
+ <li><strong>Tính tương đối của tính đồng thời (Relativity of simultaneity):</strong> Hai sự kiện xảy ra tại hai vị trí khác nhau ($\Delta x \ne 0$) và đồng thời trong một hệ quy chiếu quán tính $S$ ($\Delta t = 0$) sẽ <strong>không đồng thời</strong> trong hệ quy chiếu quán tính $S'$ chuyển động dọc theo phương nối hai điểm đó.</li>
+ <li><strong>Giãn nở thời gian (Time dilation):</strong> Gọi $\Delta\tau$ (hoặc $\Delta t_0$) là <strong>thời gian riêng (proper time)</strong> — khoảng thời gian giữa hai sự kiện đo trong hệ quy chiếu mà hai sự kiện xảy ra tại <em>cùng một vị trí không gian</em>. Trong bất kỳ hệ quy chiếu quán tính nào khác chuyển động với tốc độ $v$ đối với hệ riêng, khoảng thời gian $\Delta t$ đo được luôn dài hơn:</li>
+ </ul>
+
+ <div class="formula-block">
+ $$\Delta t = \gamma\,\Delta\tau = \frac{\Delta\tau}{\sqrt{1 - v^2/c^2}}, \qquad \text{với thừa số Lorentz } \gamma \equiv \frac{1}{\sqrt{1 - \beta^2}} \ge 1 \quad \left(\beta = \frac{v}{c}\right)$$
+ </div>
+
+ <figure>
+ <svg viewBox="0 0 640 195" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Đồng hồ ánh sáng minh họa sự giãn nở thời gian trong thuyết tương đối hẹp">
+ <rect x="35" y="20" width="210" height="155" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+ <text x="140" y="38" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e3a8a">Hệ quy chiếu S' (đứng yên với đồng hồ)</text>
+ <line x1="95" y1="55" x2="185" y2="55" stroke="#1e293b" stroke-width="3.5"/>
+ <line x1="95" y1="145" x2="185" y2="145" stroke="#1e293b" stroke-width="3.5"/>
+ <line x1="136" y1="143" x2="136" y2="57" stroke="#dd6b20" stroke-width="2"/>
+ <polygon points="136,57 132,65 140,65" fill="#dd6b20"/>
+ <line x1="144" y1="57" x2="144" y2="143" stroke="#2b6cb0" stroke-width="2"/>
+ <polygon points="144,143 140,135 148,135" fill="#2b6cb0"/>
+ <text x="122" y="103" text-anchor="end" font-size="10.5" font-weight="bold" fill="#475569">d</text>
+ <text x="140" y="165" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#c05621">Δτ = 2d / c (thời gian riêng)</text>
+
+ <rect x="275" y="20" width="330" height="155" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+ <text x="440" y="38" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e3a8a">Hệ quy chiếu S (đồng hồ chuyển động vận tốc v)</text>
+ <line x1="305" y1="145" x2="355" y2="145" stroke="#1e293b" stroke-width="3"/>
+ <line x1="515" y1="145" x2="565" y2="145" stroke="#1e293b" stroke-width="3"/>
+ <line x1="410" y1="55" x2="460" y2="55" stroke="#1e293b" stroke-width="3"/>
+ <line x1="330" y1="143" x2="435" y2="56" stroke="#dd6b20" stroke-width="2"/>
+ <polygon points="435,56 426,59 431,65" fill="#dd6b20"/>
+ <line x1="435" y1="56" x2="540" y2="143" stroke="#2b6cb0" stroke-width="2"/>
+ <polygon points="540,143 531,140 536,134" fill="#2b6cb0"/>
+ <line x1="435" y1="56" x2="435" y2="145" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,3"/>
+ <text x="442" y="106" font-size="10" fill="#475569">d</text>
+ <text x="435" y="165" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#22543d">cΔt/2 = √[d² + (vΔt/2)²] ⇒ Δt = γ Δτ</text>
+ </svg>
+ <figcaption><strong>Hình 29.1:</strong> Đồng hồ ánh sáng chứng minh sự giãn nở thời gian: trong hệ quy chiếu $S$, xung sáng đi theo quỹ đạo tam giác cân dài hơn $2d$ với cùng tốc độ $c$, dẫn tới $\Delta t = \gamma\Delta\tau$. <em>Đang thấy gì:</em> quãng đường sáng trong $S$ dài hơn $2d$. <em>Hãy thử:</em> tưởng tượng tăng $v \to c$. <em>Rút ra điều gì:</em> $\gamma$ tăng nhanh, $\Delta t \gg \Delta\tau$.</figcaption>
+ </figure>
+
+ <div class="callout callout-proof">
+ <span class="callout-title">Chứng minh: Giãn nở thời gian từ đồng hồ ánh sáng</span>
+ Trong hệ $S'$, xung sáng đi thẳng đứng từ gương dưới lên gương trên rồi quay lại sau thời gian riêng $\Delta\tau = 2d/c$. Trong hệ $S$, đồng hồ dịch chuyển ngang đoạn $v\Delta t$, nên mỗi nửa hành trình có độ dài $\sqrt{d^2 + (v\Delta t/2)^2} = c\Delta t/2$. Bình phương hai vế và rút $\Delta t$ thu được $\Delta t = \frac{2d/c}{\sqrt{1 - v^2/c^2}} = \gamma\,\Delta\tau$.
+ </div>
+
+ <ul>
+ <li><strong>Co độ dài (Length contraction):</strong> Gọi $L_0$ là <strong>độ dài riêng (proper length)</strong> của một vật đo trong hệ quy chiếu mà vật đứng yên. Khi vật chuyển động dọc theo phương chiều dài của nó với tốc độ $v$, độ dài $L$ đo được bị co ngắn lại theo hệ thức:</li>
+ </ul>
+
+ <div class="formula-block">
+ $$L = \frac{L_0}{\gamma} = L_0\sqrt{1 - \frac{v^2}{c^2}} \le L_0 \qquad (\text{các kích thước vuông góc với } \vec{v} \text{ không đổi: } L_\perp = L_{0\perp})$$
+ </div>
+
+ <figure class="widget" id="w29-gamma">
+ <div class="controls">
+ <label>Tốc độ $\beta = v/c$ = <output id="betaO">0.80</output> <input type="range" id="betaS" min="0" max="0.99" step="0.01" value="0.80"></label>
+ <label>Thời gian riêng $\Delta\tau$ (s) = <output id="tauO">1.00</output> <input type="range" id="tauS" min="0.5" max="5.0" step="0.1" value="1.0"></label>
+ </div>
+ <canvas id="gammaCanvas" width="660" height="150" aria-label="Mô phỏng tương tác thừa số Lorentz, giãn nở thời gian và co độ dài"></canvas>
+ <div class="readout" id="gammaOut"></div>
+ <figcaption><strong>Hình 29.2 (tương tác):</strong> Biến thiên thừa số Lorentz $\gamma(\beta)$ và tỉ lệ co độ dài $L/L_0 = 1/\gamma$. <em>Đang thấy gì:</em> ở $\beta < 0.3$, $\gamma \approx 1$; khi $\beta > 0.8$, $\gamma$ tăng vọt. <em>Hãy thử:</em> kéo $\beta$ từ $0.50$ lên $0.95$. <em>Rút ra điều gì:</em> hiệu ứng tương đối tính trở nên chi phối ở vùng siêu tương đối tính.</figcaption>
+ </figure>
+
+ <div class="callout callout-example">
+ <span class="callout-title">Ví dụ minh họa: Giãn nở thời gian và co độ dài ở $\beta = 0.80$</span>
+ <p><strong>Giả thiết:</strong> Một phi thuyền có chiều dài riêng $L_0 = 100\text{ m}$ bay với tốc độ $v = 0.80c$ ($\gamma = 1/\sqrt{1 - 0.64} = 1.667$). Quan sát viên trên Trái Đất đo chiều dài $L = 100/1.667 = 60.0\text{ m}$ và khoảng thời gian $\Delta t = 1.667\,\Delta\tau$.</p>
+ </div>
+ </section>
+
+ <!-- MỤC 3 -->
+ <section id="sec3">
+ <h2>3. Phép Biến Đổi Lorentz &amp; Bất Biến Không–Thời Gian</h2>
+ <p>Xét hai hệ quy chiếu quán tính $S(x, y, z, t)$ và $S'(x', y', z', t')$ trùng gốc tại $t = t' = 0$, với $S'$ chuyển động dọc theo chiều dương trục $+x$ của $S$ với vận tốc không đổi $v$. <strong>Phép biến đổi Lorentz (Lorentz transformation)</strong> thay thế phép biến đổi Galilei và bảo toàn phương trình sóng điện từ:</p>
+
+ <table>
+ <thead>
+ <tr>
+ <th>Biến đổi thuận ($S \to S'$)</th>
+ <th>Biến đổi nghịch ($S' \to S$, thay $v \to -v$)</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td>$$x' = \gamma(x - vt)$$</td>
+ <td>$$x = \gamma(x' + vt')$$</td>
+ </tr>
+ <tr>
+ <td>$$y' = y, \qquad z' = z$$</td>
+ <td>$$y = y', \qquad z = z'$$</td>
+ </tr>
+ <tr>
+ <td>$$t' = \gamma\left(t - \frac{vx}{c^2}\right)$$</td>
+ <td>$$t = \gamma\left(t' + \frac{vx'}{c^2}\right)$$</td>
+ </tr>
+ </tbody>
+ </table>
+
+ <p><strong>Khoảng không–thời gian bất biến (Spacetime interval):</strong> Mặc dù $\Delta x$ và $\Delta t$ thay đổi tùy theo hệ quy chiếu, đại lượng <strong>bình phương khoảng không–thời gian $(\Delta s)^2$</strong> hoàn toàn bất biến dưới phép biến đổi Lorentz:</p>
+
+ <div class="formula-block">
+ $$(\Delta s)^2 \equiv (c\Delta t)^2 - (\Delta x)^2 - (\Delta y)^2 - (\Delta z)^2 = (c\Delta t')^2 - (\Delta x')^2 - (\Delta y')^2 - (\Delta z')^2$$
+ </div>
+
+ <figure>
+ <svg viewBox="0 0 640 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Giản đồ không thời gian Minkowski và nón ánh sáng">
+ <line x1="320" y1="175" x2="320" y2="18" stroke="#1e293b" stroke-width="1.8"/>
+ <line x1="110" y1="100" x2="530" y2="100" stroke="#1e293b" stroke-width="1.8"/>
+ <line x1="220" y1="18" x2="420" y2="178" stroke="#dd6b20" stroke-width="1.6" stroke-dasharray="5,4"/>
+ <line x1="420" y1="18" x2="220" y2="178" stroke="#dd6b20" stroke-width="1.6" stroke-dasharray="5,4"/>
+ <polygon points="320,100 220,18 420,18" fill="rgba(43,108,176,0.10)"/>
+ <polygon points="320,100 220,178 420,178" fill="rgba(47,133,90,0.10)"/>
+ <text x="330" y="32" font-size="11" font-weight="bold" fill="#1e3a8a">ct (Tương lai)</text>
+ <text x="512" y="94" font-size="11" font-weight="bold" fill="#1e3a8a">x</text>
+ <text x="430" y="34" font-size="10.5" font-weight="bold" fill="#c05621">x = ct</text>
+ <text x="202" y="34" font-size="10.5" font-weight="bold" fill="#c05621">x = -ct</text>
+ <text x="320" y="168" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#22543d">Quá khứ ((Δs)² &gt; 0)</text>
+ <text x="155" y="120" text-anchor="middle" font-size="10" font-weight="bold" fill="#475569">Loại không gian ((Δs)² &lt; 0)</text>
+ </svg>
+ <figcaption><strong>Hình 29.3:</strong> Nón ánh sáng trên giản đồ không–thời gian: các sự kiện trong miền $(\Delta s)^2 > 0$ có quan hệ nhân quả (loại thời gian), còn miền $(\Delta s)^2 < 0$ không thể nối với nhau bằng tín hiệu chậm hơn ánh sáng. <em>Đang thấy gì:</em> đường ranh giới nghiêng $45^\circ$ ứng với $x = \pm ct$. <em>Hãy thử:</em> so sánh hai sự kiện nằm ngang (cùng $t$) và thẳng đứng (cùng $x$). <em>Rút ra điều gì:</em> chỉ miền bên trong nón mới giữ được thứ tự nhân quả tuyệt đối.</figcaption>
+ </figure>
+ </section>
+
+ <!-- MỤC 4 -->
+ <section id="sec4">
+ <h2>4. Cộng Vận Tốc &amp; Hiệu Ứng Doppler Tương Đối Tính</h2>
+ <p>Lấy vi phân các phương trình biến đổi Lorentz cho một hạt chuyển động với vận tốc $\vec{u} = (u_x, u_y, u_z)$ trong hệ $S$ và $\vec{u}' = (u_x', u_y', u_z')$ trong hệ $S'$ (chuyển động dọc trục $+x$ với vận tốc $v$), ta thu được <strong>quy tắc cộng vận tốc tương đối tính (relativistic velocity addition)</strong>:</p>
+
+ <div class="formula-block">
+ $$u_x' = \frac{u_x - v}{1 - \dfrac{u_x v}{c^2}}, \qquad u_x = \frac{u_x' + v}{1 + \dfrac{u_x' v}{c^2}}, \qquad u_y = \frac{u_y'}{\gamma\left(1 + \dfrac{u_x' v}{c^2}\right)}$$
+ </div>
+
+ <div class="callout callout-deep">
+ <span class="callout-title">Giải thích sâu: vì sao cộng vận tốc không bao giờ vượt quá $c$?</span>
+ Nếu đặt $u_x' = c$ (một xung photon phát theo chiều $+x$ từ tàu vũ trụ chạy tốc độ $v$), mẫu số $1 + v/c$ đảm bảo $u_x = \frac{c + v}{1 + v/c} = c$. Với mọi vận tốc vật chất $|u_x'| < c$ và $|v| < c$, biểu thức cộng Lorentz luôn thỏa mãn $|u_x| < c$.
+ </div>
+
+ <p><strong>Hiệu ứng Doppler tương đối tính đối với sóng ánh sáng:</strong> Khi nguồn sáng phát tần số riêng $f_0$ và máy thu chuyển động tương đối dọc theo đường nối với tốc độ $v$ ($\beta = v/c$), tần số thu được $f$ phụ thuộc duy nhất vào vận tốc tương đối giữa nguồn và máy thu:</p>
+
+ <div class="formula-block">
+ $$f = f_0\sqrt{\frac{1 + \beta}{1 - \beta}} \quad (\text{tiến lại gần}), \qquad\qquad f = f_0\sqrt{\frac{1 - \beta}{1 + \beta}} \quad (\text{chuyển động ra xa})$$
+ </div>
+ </section>
+
+ <!-- MỤC 5 -->
+ <section id="sec5">
+ <h2>5. Động Lượng &amp; Năng Lượng Tương Đối Tính ($E = mc^2$)</h2>
+ <p>Để định luật bảo toàn động lượng và bảo toàn năng lượng nghiệm đúng trong mọi hệ quy chiếu quán tính dưới phép biến đổi Lorentz, động lượng và năng lượng của một hạt có khối lượng nghỉ (khối lượng bất biến) $m$ chuyển động với tốc độ $v$ được định nghĩa lại như sau:</p>
+
+ <div class="formula-block">
+ $$\vec{p} = \gamma m \vec{v} = \frac{m\vec{v}}{\sqrt{1 - v^2/c^2}}$$
+ $$E_{\text{nghỉ}} = mc^2, \qquad E = \gamma mc^2 = E_{\text{nghỉ}} + K, \qquad K = (\gamma - 1)mc^2$$
+ </div>
+
+ <p>Khử tốc độ $v$ giữa biểu thức năng lượng toàn phần $E = \gamma mc^2$ và độ lớn động lượng $p = \gamma mv$, ta nhận được <strong>hệ thức bất biến năng lượng – động lượng</strong> cơ bản của vật lý hiện đại:</p>
+
+ <div class="formula-block">
+ $$E^2 = (pc)^2 + (mc^2)^2$$
+ </div>
+
+ <ul>
+ <li><strong>Giới hạn vận tốc nhỏ ($v \ll c$):</strong> Khai triển Taylor $\gamma = (1 - v^2/c^2)^{-1/2} \approx 1 + \frac{1}{2}\frac{v^2}{c^2} + \frac{3}{8}\frac{v^4}{c^4}$, động năng quy về biểu thức cổ điển $K = (\gamma - 1)mc^2 \approx \frac{1}{2}mv^2$.</li>
+ <li><strong>Hạt không khối lượng nghỉ ($m = 0$, như photon):</strong> Hệ thức rút gọn thành $E = pc$ và hạt luôn chuyển động với tốc độ $v = \frac{pc^2}{E} = c$.</li>
+ </ul>
+
+ <h3>5.1. Nguyên lý hoạt động của một số ứng dụng</h3>
+ <div class="callout callout-deep">
+ <span class="callout-title">(1) Hệ thống định vị vệ tinh GPS</span>
+ <p>Đồng hồ nguyên tử trên vệ tinh GPS chịu cả giãn nở thời gian do chuyển động quỹ đạo ($\Delta t$ chậm hơn) và hiệu ứng hấp dẫn (nhanh hơn theo thuyết tương đối rộng); bộ thu phải hiệu chỉnh tương đối tính để giữ độ chính xác định vị cỡ mét.</p>
+ </div>
+ <div class="callout callout-deep">
+ <span class="callout-title">(2) Máy gia tốc hạt &amp; vật lý năng lượng cao</span>
+ <p>Khi hạt đạt vận tốc gần $c$, năng lượng bổ sung chủ yếu làm tăng $\gamma$ và động lượng $\vec{p} = \gamma m\vec{v}$ thay vì tăng tốc độ đáng kể; các phản ứng va chạm tạo hạt mới tuân theo năng lượng toàn phần $E = \gamma mc^2$.</p>
+ </div>
+ </section>
+
+</div>
+
+<footer>
+ Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Phần IV, Chương 29 • Tài liệu học tập &amp; tra cứu chuẩn hóa
+</footer>
+
+<script>
+(function () {
+ const c = document.getElementById('gammaCanvas');
+ if (!c) return;
+ const ctx = c.getContext('2d');
+ const sB = document.getElementById('betaS'), sT = document.getElementById('tauS');
+ const oB = document.getElementById('betaO'), oT = document.getElementById('tauO');
+ const out = document.getElementById('gammaOut');
+ function draw() {
+ const beta = parseFloat(sB.value);
+ const tau = parseFloat(sT.value);
+ oB.textContent = beta.toFixed(2);
+ oT.textContent = tau.toFixed(2);
+ const gamma = 1 / Math.sqrt(1 - beta * beta);
+ const dt = gamma * tau;
+ const ratioL = 1 / gamma;
+ ctx.clearRect(0, 0, c.width, c.height);
+ const w = c.width, padX = 40, padY = 18, baseY = c.height - 24;
+ ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.2;
+ ctx.beginPath(); ctx.moveTo(padX, baseY); ctx.lineTo(w - padX, baseY); ctx.stroke();
+ ctx.strokeStyle = '#2b6cb0'; ctx.lineWidth = 2.3;
+ ctx.beginPath();
+ for (let i = 0; i <= 120; i++) {
+ const b = (i / 120) * 0.99;
+ const g = Math.min(1 / Math.sqrt(1 - b * b), 8);
+ const px = padX + (b / 0.99) * (w - 2 * padX);
+ const py = baseY - ((g - 1) / 7) * (baseY - padY);
+ if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+ }
+ ctx.stroke();
+ const gClamped = Math.min(gamma, 8);
+ const curX = padX + (beta / 0.99) * (w - 2 * padX);
+ const curY = baseY - ((gClamped - 1) / 7) * (baseY - padY);
+ ctx.fillStyle = '#dd6b20';
+ ctx.beginPath(); ctx.arc(curX, curY, 5.5, 0, Math.PI * 2); ctx.fill();
+ out.innerHTML = `γ = <b>${gamma.toFixed(3)}</b> &nbsp;|&nbsp; Δt = <b>${dt.toFixed(3)} s</b> &nbsp;|&nbsp; L / L₀ = <b>${ratioL.toFixed(3)}</b>`;
+ }
+ sB.addEventListener('input', draw); sT.addEventListener('input', draw);
+ draw();
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phụ lục Tổng hợp Ký hiệu, Hằng số Vật lý &amp; Bảng Tra cứu Công thức 36 Chương</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlClass: 'tex2jax_ignore',
+        processHtmlClass: 'tex2jax_process'
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --primary: #1a365d;
+      --secondary: #2b6cb0;
+      --accent: #dd6b20;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --box-info: #ebf8ff;
+      --box-warn: #fffaf0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.7;
+      color: var(--text);
+      background-color: var(--bg);
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2b6cb0);
+      color: #fff;
+      padding: 2.2rem 1.5rem;
+      border-bottom: 4px solid var(--accent);
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 1.2rem 1.2rem 3rem;
+    }
+    header .container { padding: 0; }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.6rem;
+    }
+    h1 {
+      margin: 0.2rem 0 0.6rem;
+      font-size: 1.9rem;
+      line-height: 1.3;
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 1.02rem;
+      opacity: 0.92;
+    }
+    nav.toc {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.4rem;
+      margin: 1.4rem 0 2rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    nav.toc h2 {
+      margin: 0 0 0.6rem;
+      font-size: 1.08rem;
+      color: var(--primary);
+      border: none;
+      padding: 0;
+    }
+    nav.toc ul {
+      margin: 0;
+      padding-left: 1.2rem;
+      columns: 2;
+      column-gap: 2rem;
+    }
+    nav.toc li { margin-bottom: 0.35rem; }
+    nav.toc a {
+      color: var(--secondary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav.toc a:hover { text-decoration: underline; }
+    section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.6rem 1.8rem;
+      margin-bottom: 1.6rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    h2 {
+      color: var(--primary);
+      font-size: 1.4rem;
+      margin-top: 0;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    h3 {
+      color: var(--secondary);
+      font-size: 1.14rem;
+      margin-top: 1.3rem;
+      margin-bottom: 0.45rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.85rem 0 1.2rem;
+      font-size: 0.92rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.55rem 0.72rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #edf2f7;
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .callout {
+      padding: 0.9rem 1.15rem;
+      border-radius: 8px;
+      margin: 1rem 0;
+      border-left: 4px solid var(--accent);
+      background: var(--box-warn);
+    }
+    .callout-title {
+      font-weight: 700;
+      color: #9c4221;
+      margin-bottom: 0.25rem;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 1.5rem 1rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+    @media (max-width: 680px) {
+      nav.toc ul { columns: 1; }
+      section { padding: 1.2rem 1.05rem; }
+      h1 { font-size: 1.5rem; }
+      table { font-size: 0.86rem; }
+    }
+  </style>
+</head>
+<body class="tex2jax_process">
+
+<header>
+  <div class="container">
+    <span class="badge">PHỤ LỤC TRA CỨU TOÀN BỘ • GIÁO TRÌNH VẬT LÝ ĐẠI CƯƠNG (36 CHƯƠNG)</span>
+    <h1>Phụ lục Tổng hợp Ký hiệu, Hằng số Vật lý &amp; Bảng Tra cứu Công thức 36 Chương</h1>
+    <p class="subtitle">Hệ thống tra cứu nhanh ký hiệu đại lượng và bảng chữ cái Hy Lạp, hằng số vật lý cơ bản và hệ quy đổi đơn vị SI, cùng bảng tổng hợp công thức cốt lõi trải dài 36 chương Vật lý Đại cương.</p>
+  </div>
+</header>
+
+<div class="container">
+
+  <nav class="toc">
+    <h2>Mục lục Phụ lục Tra cứu</h2>
+    <ul>
+      <li><a href="#sec1">A. Bảng Chữ Cái Hy Lạp &amp; Ký Hiệu Đại Lượng Chuẩn</a></li>
+      <li><a href="#sec2">B. Hằng Số Vật Lý Cơ Bản &amp; Hệ Quy Đổi Đơn Vị</a></li>
+      <li><a href="#sec3">C. Tra Cứu Công Thức — Phần I: Cơ Học &amp; Dao Động – Sóng</a></li>
+      <li><a href="#sec4">D. Tra Cứu Công Thức — Phần II: Nhiệt Động Lực &amp; Vật Lý Thống Kê</a></li>
+      <li><a href="#sec5">E. Tra Cứu Công Thức — Phần III: Điện – Từ Học &amp; Mạch Điện</a></li>
+      <li><a href="#sec6">F. Tra Cứu Công Thức — Phần IV: Quang Học, Tương Đối, Lượng Tử, Hạt &amp; Vũ Trụ</a></li>
+    </ul>
+  </nav>
+
+  <!-- PHẦN A -->
+  <section id="sec1">
+    <h2>A. Bảng Chữ Cái Hy Lạp &amp; Ký Hiệu Đại Lượng Chuẩn</h2>
+
+    <h3>1. Bảng chữ cái Hy Lạp thường dùng trong vật lý</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Chữ</th>
+          <th>Tên gọi</th>
+          <th>Ý nghĩa vật lý / toán học phổ biến</th>
+          <th>Chữ</th>
+          <th>Tên gọi</th>
+          <th>Ý nghĩa vật lý / toán học phổ biến</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>$\alpha, \text{A}$</td>
+          <td>Alpha</td>
+          <td>Gia tốc góc; hệ số giãn nở dài; hạt alpha; hằng số cấu trúc tinh tế</td>
+          <td>$\nu, \text{N}$</td>
+          <td>Nu</td>
+          <td>Tần số sóng/photon; bậc tự do; hạt neutrino</td>
+        </tr>
+        <tr>
+          <td>$\beta, \text{B}$</td>
+          <td>Beta</td>
+          <td>Tỉ số tốc độ $v/c$; hệ số tắt dần; phân rã beta</td>
+          <td>$\xi, \Xi$</td>
+          <td>Xi</td>
+          <td>Tọa độ suy rộng / tham số trường</td>
+        </tr>
+        <tr>
+          <td>$\gamma, \Gamma$</td>
+          <td>Gamma</td>
+          <td>Hệ số Lorentz $(1-\beta^2)^{-1/2}$; đoạn nhiệt $C_P/C_V$; tia gamma; hàm Gamma</td>
+          <td>$\pi, \Pi$</td>
+          <td>Pi</td>
+          <td>Hằng số $\pi$; hạt pion; tích / áp suất thẩm thấu</td>
+        </tr>
+        <tr>
+          <td>$\delta, \Delta$</td>
+          <td>Delta</td>
+          <td>Độ biến thiên hữu hạn ($\Delta$) / biến phân nhỏ ($\delta$); hàm delta Dirac</td>
+          <td>$\rho, \text{P}$</td>
+          <td>Rho</td>
+          <td>Khối lượng riêng ($\rho = m/V$); mật độ điện tích khối; điện trở suất</td>
+        </tr>
+        <tr>
+          <td>$\varepsilon, \text{E}$</td>
+          <td>Epsilon</td>
+          <td>Hằng số điện môi ($\varepsilon = \varepsilon_r \varepsilon_0$); suất điện động; sai số nhỏ</td>
+          <td>$\sigma, \Sigma$</td>
+          <td>Sigma</td>
+          <td>Mật độ điện tích mặt; độ dẫn điện; tiết diện tán xạ; Stefan–Boltzmann</td>
+        </tr>
+        <tr>
+          <td>$\zeta, \text{Z}$</td>
+          <td>Zeta</td>
+          <td>Hệ số tắt dần tương đối; hàm zeta Riemann</td>
+          <td>$\tau, \text{T}$</td>
+          <td>Tau</td>
+          <td>Mômen lực; hằng số thời gian ($\tau = RC, L/R$); chu kỳ bán rã/thời gian sống; hạt tau</td>
+        </tr>
+        <tr>
+          <td>$\eta, \text{H}$</td>
+          <td>Eta</td>
+          <td>Hiệu suất nhiệt động lực học; độ nhớt động lực học</td>
+          <td>$\phi, \varphi, \Phi$</td>
+          <td>Phi</td>
+          <td>Góc pha; điện thế / thế; từ thông ($\Phi_B$)</td>
+        </tr>
+        <tr>
+          <td>$\theta, \vartheta, \Theta$</td>
+          <td>Theta</td>
+          <td>Góc phẳng / góc cực / góc tới – khúc xạ – nhiễu xạ</td>
+          <td>$\chi, \text{X}$</td>
+          <td>Chi</td>
+          <td>Độ cảm điện ($\chi_e$) / độ cảm từ ($\chi_m$)</td>
+        </tr>
+        <tr>
+          <td>$\lambda, \Lambda$</td>
+          <td>Lambda</td>
+          <td>Bước sóng ($\lambda$); mật độ điện tích dài ($\lambda = dq/dl$); hằng số phân rã; hằng số vũ trụ</td>
+          <td>$\psi, \Psi$</td>
+          <td>Psi</td>
+          <td>Hàm sóng lượng tử ($\psi(\mathbf{r}, t)$)</td>
+        </tr>
+        <tr>
+          <td>$\mu, \text{M}$</td>
+          <td>Mu</td>
+          <td>Hệ số ma sát; độ từ thẩm ($\mu = \mu_r \mu_0$); khối lượng rút gọn; thế hóa học; hạt muon</td>
+          <td>$\omega, \Omega$</td>
+          <td>Omega</td>
+          <td>Tần số góc ($\omega = 2\pi f$); điện trở ($\Omega$); góc khối; mật độ vũ trụ</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>2. Ký hiệu đại lượng và đơn vị SI chuẩn</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Ký hiệu</th>
+          <th>Đại lượng</th>
+          <th>Đơn vị SI</th>
+          <th>Ký hiệu</th>
+          <th>Đại lượng</th>
+          <th>Đơn vị SI</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>$m, M$</td>
+          <td>Khối lượng</td>
+          <td>$\text{kg}$</td>
+          <td>$q, Q$</td>
+          <td>Điện tích</td>
+          <td>$\text{C}$</td>
+        </tr>
+        <tr>
+          <td>$\mathbf{r}, x, y, z$</td>
+          <td>Vectơ vị trí / tọa độ</td>
+          <td>$\text{m}$</td>
+          <td>$\mathbf{E}, V, \varphi$</td>
+          <td>Cường độ điện trường / điện thế</td>
+          <td>$\text{V/m}$, $\text{V}$</td>
+        </tr>
+        <tr>
+          <td>$\mathbf{v}, \mathbf{a}$</td>
+          <td>Vận tốc / gia tốc</td>
+          <td>$\text{m/s}$, $\text{m/s}^2$</td>
+          <td>$\mathbf{B}, \mathbf{H}$</td>
+          <td>Cảm ứng từ / cường độ từ trường</td>
+          <td>$\text{T}$, $\text{A/m}$</td>
+        </tr>
+        <tr>
+          <td>$\mathbf{F}, \mathbf{p}, \mathbf{L}$</td>
+          <td>Lực / động lượng / mômen động lượng</td>
+          <td>$\text{N}$, $\text{kg}\cdot\text{m/s}$, $\text{J}\cdot\text{s}$</td>
+          <td>$I, R, C, L$</td>
+          <td>Dòng điện / điện trở / điện dung / độ tự cảm</td>
+          <td>$\text{A}$, $\Omega$, $\text{F}$, $\text{H}$</td>
+        </tr>
+        <tr>
+          <td>$W, K, U, E, P$</td>
+          <td>Công / động năng / thế năng / năng lượng / công suất</td>
+          <td>$\text{J}$, $\text{W}$</td>
+          <td>$T, S, H, F, G$</td>
+          <td>Nhiệt độ / entropy / enthalpy / Helmholtz / Gibbs</td>
+          <td>$\text{K}$, $\text{J/K}$, $\text{J}$</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- PHẦN B -->
+  <section id="sec2">
+    <h2>B. Hằng Số Vật Lý Cơ Bản &amp; Hệ Quy Đổi Đơn Vị</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Hằng số / Đại lượng</th>
+          <th>Ký hiệu</th>
+          <th>Giá trị chuẩn SI</th>
+          <th>Ghi chú &amp; Ứng dụng</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Tốc độ ánh sáng trong chân không</td>
+          <td>$c$</td>
+          <td>$2.99792458 \times 10^8\text{ m/s}$ (thường dùng $2.998 \times 10^8\text{ m/s}$)</td>
+          <td>Giá trị định nghĩa cố định trong hệ SI hiện hành</td>
+        </tr>
+        <tr>
+          <td>Hằng số Planck</td>
+          <td>$h$</td>
+          <td>$6.62607015 \times 10^{-34}\text{ J}\cdot\text{s}$ (thường dùng $6.626 \times 10^{-34}\text{ J}\cdot\text{s}$)</td>
+          <td>$\hbar = h/(2\pi) \approx 1.0546 \times 10^{-34}\text{ J}\cdot\text{s}$; $\hbar c \approx 197.33\text{ MeV}\cdot\text{fm}$</td>
+        </tr>
+        <tr>
+          <td>Điện tích nguyên tố</td>
+          <td>$e$</td>
+          <td>$1.602176634 \times 10^{-19}\text{ C}$ (thường dùng $1.602 \times 10^{-19}\text{ C}$)</td>
+          <td>$1\text{ eV} = 1.602 \times 10^{-19}\text{ J}$; $1\text{ MeV} = 1.602 \times 10^{-13}\text{ J}$</td>
+        </tr>
+        <tr>
+          <td>Hằng số Boltzmann</td>
+          <td>$k_B$</td>
+          <td>$1.380649 \times 10^{-23}\text{ J/K}$ (thường dùng $1.381 \times 10^{-23}\text{ J/K}$)</td>
+          <td>$k_B \approx 8.617 \times 10^{-5}\text{ eV/K}$</td>
+        </tr>
+        <tr>
+          <td>Hằng số Avogadro</td>
+          <td>$N_A$</td>
+          <td>$6.02214076 \times 10^{23}\text{ mol}^{-1}$ (thường dùng $6.022 \times 10^{23}\text{ mol}^{-1}$)</td>
+          <td>Hằng số khí lý tưởng $R = N_A k_B \approx 8.3145\text{ J/(mol}\cdot\text{K)}$</td>
+        </tr>
+        <tr>
+          <td>Hằng số hấp dẫn Newton</td>
+          <td>$G$</td>
+          <td>$6.67430 \times 10^{-11}\text{ N}\cdot\text{m}^2/\text{kg}^2$ (thường dùng $6.674 \times 10^{-11}$)</td>
+          <td>Gia tốc rơi tự do chuẩn $g_n \approx 9.80\text{–}9.81\text{ m/s}^2$</td>
+        </tr>
+        <tr>
+          <td>Hằng số điện chân không</td>
+          <td>$\varepsilon_0$</td>
+          <td>$8.8541878128 \times 10^{-12}\text{ F/m}$ (thường dùng $8.854 \times 10^{-12}\text{ F/m}$)</td>
+          <td>$k_e = \frac{1}{4\pi\varepsilon_0} \approx 8.98755 \times 10^9\text{ N}\cdot\text{m}^2/\text{C}^2$</td>
+        </tr>
+        <tr>
+          <td>Hằng số từ chân không</td>
+          <td>$\mu_0$</td>
+          <td>$1.25663706212 \times 10^{-6}\text{ H/m}$ (thường dùng $4\pi \times 10^{-7}\text{ T}\cdot\text{m/A}$)</td>
+          <td>Liên hệ tốc độ ánh sáng: $c = 1/\sqrt{\mu_0 \varepsilon_0}$</td>
+        </tr>
+        <tr>
+          <td>Khối lượng nghỉ electron / proton</td>
+          <td>$m_e$, $m_p$</td>
+          <td>$m_e \approx 9.109 \times 10^{-31}\text{ kg}$ ($0.511\text{ MeV}/c^2$)<br>$m_p \approx 1.6726 \times 10^{-27}\text{ kg}$ ($938.27\text{ MeV}/c^2$)</td>
+          <td>$1\text{ u} \approx 1.6605 \times 10^{-27}\text{ kg} \approx 931.49\text{ MeV}/c^2$</td>
+        </tr>
+        <tr>
+          <td>Hằng số Stefan–Boltzmann &amp; Wien</td>
+          <td>$\sigma$, $b$</td>
+          <td>$\sigma \approx 5.6704 \times 10^{-8}\text{ W/(m}^2\cdot\text{K}^4)$<br>$b \approx 2.8978 \times 10^{-3}\text{ m}\cdot\text{K}$</td>
+          <td>Bức xạ vật đen: $j^* = \sigma T^4$; đỉnh phổ: $\lambda_{\text{peak}} T = b$</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <div class="callout-title">Quy Đổi Nhanh Các Tiền Tố &amp; Đơn Vị Thường Gặp</div>
+      <p>$1\text{ \AA} = 10^{-10}\text{ m}$; $1\text{ nm} = 10^{-9}\text{ m}$; $1\ \mu\text{m} = 10^{-6}\text{ m}$; $1\text{ fm} = 10^{-15}\text{ m}$; $1\text{ năm ánh sáng} \approx 9.461 \times 10^{15}\text{ m}$; $1\text{ pc} \approx 3.086 \times 10^{16}\text{ m} \approx 3.262\text{ năm ánh sáng}$; $1\text{ năm} \approx 3.156 \times 10^7\text{ s}$.</p>
+    </div>
+  </section>
+
+  <!-- PHẦN C -->
+  <section id="sec3">
+    <h2>C. Tra Cứu Công Thức — Phần I: Cơ Học &amp; Dao Động – Sóng</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Chủ đề / Hiện tượng</th>
+          <th>Công thức chuẩn</th>
+          <th>Giải thích ký hiệu</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Động học biến đều (1 chiều)</td>
+          <td>$v = v_0 + at$, $\quad x - x_0 = v_0 t + \frac{1}{2}at^2$, $\quad v^2 = v_0^2 + 2a(x - x_0)$</td>
+          <td>$v_0, v$: vận tốc đầu/cuối; $a$: gia tốc; $t$: thời gian</td>
+        </tr>
+        <tr>
+          <td>Định luật II Newton &amp; Động lượng</td>
+          <td>$\sum \mathbf{F} = m\mathbf{a} = \frac{d\mathbf{p}}{dt}$, $\quad \mathbf{p} = m\mathbf{v}$, $\quad \mathbf{J} = \int \mathbf{F}\,dt = \Delta\mathbf{p}$</td>
+          <td>$\mathbf{p}$: động lượng; $\mathbf{J}$: xung lượng</td>
+        </tr>
+        <tr>
+          <td>Công, Động năng &amp; Thế năng</td>
+          <td>$W = \int \mathbf{F}\cdot d\mathbf{r}$, $\quad K = \frac{1}{2}mv^2$, $\quad U_{\text{trọng}} = mgh$, $\quad U_{\text{đàn}} = \frac{1}{2}kx^2$</td>
+          <td>$K$: động năng; $U$: thế năng; $k$: độ cứng lò xo</td>
+        </tr>
+        <tr>
+          <td>Chuyển động quay vật rắn</td>
+          <td>$\boldsymbol{\tau} = \mathbf{r} \times \mathbf{F}$, $\quad \sum \tau_z = I\alpha_z$, $\quad \mathbf{L} = \mathbf{r} \times \mathbf{p}$, $\quad K_{\text{quay}} = \frac{1}{2}I\omega^2$</td>
+          <td>$\boldsymbol{\tau}$: mômen lực; $I$: mômen quán tính; $\mathbf{L}$: mômen động lượng</td>
+        </tr>
+        <tr>
+          <td>Hấp dẫn &amp; Cơ học chất lưu</td>
+          <td>$F_g = G\frac{m_1 m_2}{r^2}$, $\quad P = P_0 + \rho g h$, $\quad P + \frac{1}{2}\rho v^2 + \rho g y = \text{const}$</td>
+          <td>$P$: áp suất; $\rho$: khối lượng riêng; phương trình Bernoulli</td>
+        </tr>
+        <tr>
+          <td>Dao động điều hòa &amp; Tắt dần</td>
+          <td>$x(t) = A\cos(\omega t + \varphi)$, $\quad \omega_0 = \sqrt{\frac{k}{m}}$, $\quad x(t) = A_0 e^{-\beta t}\cos(\omega_d t + \varphi)$</td>
+          <td>$A$: biên độ; $\omega_0$: tần số riêng; $\beta$: hệ số tắt dần</td>
+        </tr>
+        <tr>
+          <td>Sóng cơ &amp; Sóng âm</td>
+          <td>$v = \lambda f = \frac{\omega}{k}$, $\quad v_{\text{dây}} = \sqrt{\frac{T}{\mu}}$, $\quad \beta_{\text{dB}} = 10\log_{10}\left(\frac{I}{I_0}\right)$</td>
+          <td>$k = 2\pi/\lambda$: số sóng; $T$: sức căng dây; $I_0 = 10^{-12}\text{ W/m}^2$</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- PHẦN D -->
+  <section id="sec4">
+    <h2>D. Tra Cứu Công Thức — Phần II: Nhiệt Động Lực &amp; Vật Lý Thống Kê</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Chủ đề / Hiện tượng</th>
+          <th>Công thức chuẩn</th>
+          <th>Giải thích ký hiệu</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Khí lý tưởng &amp; Thuyết động học</td>
+          <td>$PV = nRT = N k_B T$, $\quad \overline{K}_t = \frac{3}{2}k_B T$, $\quad v_{\text{rms}} = \sqrt{\frac{3k_B T}{m}}$</td>
+          <td>$n$: số mol; $N$: số phân tử; $v_{\text{rms}}$: tốc độ căn quân phương</td>
+        </tr>
+        <tr>
+          <td>Nguyên lý I Nhiệt động lực học</td>
+          <td>$\Delta U = Q - W$, $\quad W = \int P\,dV$, $\quad \Delta U_{\text{khí lý tưởng}} = n C_V \Delta T$</td>
+          <td>$Q$: nhiệt hệ nhận vào; $W$: công hệ sinh ra; $C_V$: nhiệt dung mol đẳng tích</td>
+        </tr>
+        <tr>
+          <td>Quá trình đoạn nhiệt khí lý tưởng</td>
+          <td>$PV^\gamma = \text{const}$, $\quad TV^{\gamma - 1} = \text{const}$, $\quad \gamma = \frac{C_P}{C_V}$</td>
+          <td>$\gamma$: chỉ số đoạn nhiệt ($\approx 5/3$ cho khí đơn nguyên tử, $7/5$ khí lưỡng nguyên tử)</td>
+        </tr>
+        <tr>
+          <td>Nguyên lý II, Entropy &amp; Carnot</td>
+          <td>$\Delta S = \int_{\text{TN}} \frac{dQ}{T} \ge 0$, $\quad S = k_B \ln W$, $\quad \eta_{\text{Carnot}} = 1 - \frac{T_C}{T_H}$</td>
+          <td>$S$: entropy; $W$: số trạng thái vi mô; $T_C, T_H$: nhiệt độ tuyệt đối nguồn lạnh/nóng</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- PHẦN E -->
+  <section id="sec5">
+    <h2>E. Tra Cứu Công Thức — Phần III: Điện – Từ Học &amp; Mạch Điện</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Chủ đề / Hiện tượng</th>
+          <th>Công thức chuẩn</th>
+          <th>Giải thích ký hiệu</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Tĩnh điện &amp; Định luật Gauss</td>
+          <td>$\mathbf{F}_e = \frac{1}{4\pi\varepsilon_0}\frac{q_1 q_2}{r^2}\hat{\mathbf{r}}$, $\quad \mathbf{E} = -\nabla V$, $\quad \oint \mathbf{E}\cdot d\mathbf{A} = \frac{Q_{\text{trong}}}{\varepsilon_0}$</td>
+          <td>$\mathbf{E}$: cường độ điện trường; $V$: điện thế</td>
+        </tr>
+        <tr>
+          <td>Tụ điện &amp; Năng lượng điện trường</td>
+          <td>$C = \frac{Q}{V}$, $\quad C_{\text{phẳng}} = \frac{\varepsilon A}{d}$, $\quad U_E = \frac{1}{2}CV^2 = \frac{1}{2}\int u_E\,d\tau$, $\quad u_E = \frac{1}{2}\varepsilon E^2$</td>
+          <td>$C$: điện dung; $u_E$: mật độ năng lượng điện trường</td>
+        </tr>
+        <tr>
+          <td>Dòng điện, Điện trở &amp; Mạch một chiều</td>
+          <td>$I = \frac{dQ}{dt} = nq v_d A$, $\quad R = \rho\frac{L}{A}$, $\quad V = IR$, $\quad P = IV = I^2 R$</td>
+          <td>$v_d$: tốc độ trôi hạt tải; $R$: điện trở; $P$: công suất tỏa nhiệt</td>
+        </tr>
+        <tr>
+          <td>Từ trường &amp; Lực Lorentz</td>
+          <td>$\mathbf{F}_B = q(\mathbf{v} \times \mathbf{B}) + I(\mathbf{L} \times \mathbf{B})$, $\quad \oint \mathbf{B}\cdot d\mathbf{l} = \mu_0 I_{\text{trong}}$</td>
+          <td>$\mathbf{B}$: cảm ứng từ; định luật Ampère – Maxwell bổ sung $\mu_0 \varepsilon_0 \frac{d\Phi_E}{dt}$</td>
+        </tr>
+        <tr>
+          <td>Cảm ứng điện từ, Tự cảm &amp; Mạch $RLC$</td>
+          <td>$\mathcal{E} = -\frac{d\Phi_B}{dt}$, $\quad \mathcal{E}_L = -L\frac{dI}{dt}$, $\quad \omega_r = \frac{1}{\sqrt{LC}}$, $\quad Z = \sqrt{R^2 + (X_L - X_C)^2}$</td>
+          <td>$L$: độ tự cảm; $X_L = \omega L$, $X_C = 1/(\omega C)$; $Z$: tổng trở xoay chiều</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- PHẦN F -->
+  <section id="sec6">
+    <h2>F. Tra Cứu Công Thức — Phần IV: Quang Học, Tương Đối, Lượng Tử, Hạt &amp; Vũ Trụ</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Chủ đề / Hiện tượng</th>
+          <th>Công thức chuẩn</th>
+          <th>Giải thích ký hiệu</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Quang hình học &amp; Quang sóng</td>
+          <td>$n = \frac{c}{v}$, $\quad n_1 \sin\theta_1 = n_2 \sin\theta_2$, $\quad \frac{1}{s} + \frac{1}{s'} = \frac{1}{f}$, $\quad d\sin\theta = m\lambda$</td>
+          <td>$n$: chiết suất; $s, s'$: khoảng cách vật/ảnh; $f$: tiêu cự</td>
+        </tr>
+        <tr>
+          <td>Thuyết tương đối hẹp</td>
+          <td>$\gamma = \frac{1}{\sqrt{1 - v^2/c^2}}$, $\quad \Delta t = \gamma\Delta t_0$, $\quad L = \frac{L_0}{\gamma}$, $\quad E^2 = (pc)^2 + (mc^2)^2$</td>
+          <td>$\Delta t_0, L_0$: thời gian riêng, chiều dài riêng; $E$: năng lượng toàn phần</td>
+        </tr>
+        <tr>
+          <td>Cơ học lượng tử &amp; Nguyên tử</td>
+          <td>$E = hf = \frac{hc}{\lambda}$, $\quad \lambda_{\text{dB}} = \frac{h}{p}$, $\quad \Delta x\,\Delta p_x \ge \frac{\hbar}{2}$, $\quad -\frac{\hbar^2}{2m}\frac{\partial^2\psi}{\partial x^2} + V\psi = i\hbar\frac{\partial\psi}{\partial t}$</td>
+          <td>$\lambda_{\text{dB}}$: bước sóng de Broglie; $\psi$: hàm sóng Schrödinger</td>
+        </tr>
+        <tr>
+          <td>Vật lý hạt nhân, Hạt cơ bản &amp; Vũ trụ học</td>
+          <td>$N(t) = N_0 e^{-\lambda t}$, $\quad T_{1/2} = \frac{\ln 2}{\lambda}$, $\quad v = H_0 d$, $\quad \lambda_{\text{peak}} T = b$</td>
+          <td>$\lambda$: hằng số phân rã; $H_0$: hằng số Hubble; $b$: hằng số Wien</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+</div>
+
+<footer>
+  Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Phụ lục Tra cứu Ký hiệu, Hằng số &amp; Công thức
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Chương 19: Điện dung &amp; Điện môi | Giáo trình Vật lý Đại cương 36 Chương</title>
+ <script>
+ window.MathJax = {
+ tex: {
+ inlineMath: [['$', '$'], ['\\(', '\\)']],
+ displayMath: [['$$', '$$'], ['\\[', '\\]']],
+ processEscapes: true
+ },
+ options: {
+ skipHtmlClass: 'tex2jax_ignore',
+ processHtmlClass: 'tex2jax_process'
+ }
+ };
+ </script>
+ <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+ <style>
+ :root {
+ --primary: #1a365d;
+ --secondary: #2b6cb0;
+ --accent: #dd6b20;
+ --bg: #f8fafc;
+ --card-bg: #ffffff;
+ --text: #1e293b;
+ --muted: #475569;
+ --border: #cbd5e1;
+ --box-info: #ebf8ff;
+ --box-warn: #fffaf0;
+ --box-proof: #f0fdf4;
+ --box-deep: #faf5ff;
+ --box-example: #fffbeb;
+ --box-discover: #ecfeff;
+ }
+ * { box-sizing: border-box; }
+ body {
+ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+ line-height: 1.72;
+ color: var(--text);
+ background-color: var(--bg);
+ margin: 0;
+ padding: 0;
+ }
+ header {
+ background: linear-gradient(135deg, #1e3a8a, #2b6cb0);
+ color: #fff;
+ padding: 2.2rem 1.5rem;
+ border-bottom: 4px solid var(--accent);
+ }
+ .container {
+ max-width: 920px;
+ margin: 0 auto;
+ padding: 1.2rem 1.2rem 3rem;
+ }
+ header .container { padding: 0; }
+ .badge {
+ display: inline-block;
+ background: rgba(255,255,255,0.18);
+ padding: 0.25rem 0.75rem;
+ border-radius: 999px;
+ font-size: 0.85rem;
+ font-weight: 600;
+ letter-spacing: 0.03em;
+ margin-bottom: 0.6rem;
+ }
+ h1 {
+ margin: 0.2rem 0 0.6rem;
+ font-size: 1.92rem;
+ line-height: 1.3;
+ }
+ .subtitle {
+ margin: 0;
+ font-size: 1.02rem;
+ opacity: 0.92;
+ }
+ nav.toc {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 10px;
+ padding: 1.1rem 1.4rem;
+ margin: 1.4rem 0 2rem;
+ box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+ }
+ nav.toc h2 {
+ margin: 0 0 0.6rem;
+ font-size: 1.08rem;
+ color: var(--primary);
+ border: none;
+ padding: 0;
+ }
+ nav.toc ul {
+ margin: 0;
+ padding-left: 1.2rem;
+ columns: 2;
+ column-gap: 2rem;
+ }
+ nav.toc li { margin-bottom: 0.35rem; }
+ nav.toc a {
+ color: var(--secondary);
+ text-decoration: none;
+ font-weight: 500;
+ }
+ nav.toc a:hover { text-decoration: underline; }
+ section {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 12px;
+ padding: 1.6rem 1.8rem;
+ margin-bottom: 1.6rem;
+ box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+ }
+ h2 {
+ color: var(--primary);
+ font-size: 1.42rem;
+ margin-top: 0;
+ padding-bottom: 0.45rem;
+ border-bottom: 2px solid #e2e8f0;
+ }
+ h3 {
+ color: var(--secondary);
+ font-size: 1.16rem;
+ margin-top: 1.4rem;
+ margin-bottom: 0.5rem;
+ }
+ .formula-block {
+ background: #f1f5f9;
+ border-left: 4px solid var(--secondary);
+ padding: 0.85rem 1.1rem;
+ margin: 1rem 0;
+ border-radius: 0 8px 8px 0;
+ overflow-x: auto;
+ }
+ .callout {
+ padding: 1rem 1.2rem;
+ border-radius: 8px;
+ margin: 1.1rem 0;
+ border-left: 4px solid;
+ }
+ .callout-info { background: var(--box-info); border-color: #3182ce; }
+ .callout-warn { background: var(--box-warn); border-color: var(--accent); }
+ .callout-proof { background: var(--box-proof); border-color: #2f855a; }
+ .callout-deep { background: var(--box-deep); border-color: #805ad5; }
+ .callout-example { background: var(--box-example); border-color: #d69e0e; }
+ .callout-discover { background: var(--box-discover); border-color: #0891b2; }
+ .callout-title {
+ font-weight: 700;
+ margin-bottom: 0.35rem;
+ display: block;
+ color: var(--primary);
+ }
+ .callout-proof .callout-title { color: #22543d; }
+ .callout-deep .callout-title { color: #553c9a; }
+ .callout-example .callout-title { color: #744210; }
+ .callout-discover .callout-title { color: #0e7490; }
+ .callout ol, .callout ul { margin: 0.4rem 0; padding-left: 1.3rem; }
+ .callout li { margin-bottom: 0.3rem; }
+ .callout p { margin: 0.5rem 0; }
+ .callout .formula-block { background: rgba(255,255,255,0.75); }
+ table {
+ width: 100%;
+ border-collapse: collapse;
+ margin: 1.1rem 0;
+ font-size: 0.95rem;
+ }
+ th, td {
+ border: 1px solid var(--border);
+ padding: 0.65rem 0.8rem;
+ text-align: left;
+ vertical-align: top;
+ }
+ th {
+ background: #edf2f7;
+ color: var(--primary);
+ font-weight: 700;
+ }
+ tr:nth-child(even) td { background: #f8fafc; }
+ figure {
+ margin: 1.4rem 0;
+ padding: 1rem;
+ background: #f8fafc;
+ border: 1px solid var(--border);
+ border-radius: 10px;
+ text-align: center;
+ }
+ figure.widget {
+ background: #f0f9ff;
+ border-color: #7dd3fc;
+ }
+ figcaption {
+ margin-top: 0.7rem;
+ font-size: 0.92rem;
+ color: var(--muted);
+ text-align: left;
+ }
+ .controls {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 0.6rem 1.3rem;
+ justify-content: center;
+ align-items: center;
+ margin: 0.8rem 0 0.4rem;
+ font-size: 0.92rem;
+ }
+ .controls label {
+ display: flex;
+ align-items: center;
+ gap: 0.4rem;
+ font-weight: 600;
+ color: var(--primary);
+ }
+ .controls input[type=range] { width: 150px; accent-color: #2b6cb0; }
+ .readout {
+ background: #fff;
+ border: 1px solid #bae6fd;
+ border-radius: 8px;
+ padding: 0.55rem 0.85rem;
+ margin: 0.45rem auto 0;
+ font-size: 0.93rem;
+ text-align: left;
+ line-height: 1.6;
+ }
+ canvas, svg {
+ max-width: 100%;
+ height: auto;
+ display: block;
+ margin: 0 auto;
+ }
+ svg text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+ .sr-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+ footer {
+ text-align: center;
+ color: var(--muted);
+ font-size: 0.9rem;
+ padding: 1.5rem 1rem;
+ border-top: 1px solid var(--border);
+ margin-top: 2rem;
+ }
+ @media print {
+ body { background: #fff; }
+ section, figure, .callout, table { break-inside: avoid; box-shadow: none; }
+ .controls { display: none; }
+ }
+ @media (max-width: 680px) {
+ nav.toc ul { columns: 1; }
+ section { padding: 1.2rem 1.1rem; }
+ h1 { font-size: 1.55rem; }
+ }
+ </style>
+</head>
+<body class="tex2jax_process">
+
+<svg class="sr-defs" aria-hidden="true" focusable="false">
+ <defs>
+ <marker id="m-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2b6cb0"/></marker>
+ <marker id="m-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#dd6b20"/></marker>
+ <marker id="m-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2f855a"/></marker>
+ <marker id="m-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#c53030"/></marker>
+ </defs>
+</svg>
+
+<header>
+ <div class="container">
+ <span class="badge">PHẦN III: ĐIỆN HỌC &amp; TỪ HỌC • CHƯƠNG 19</span>
+ <h1>Chương 19: Điện dung &amp; Điện môi</h1>
+ <p class="subtitle">Tụ điện và định nghĩa điện dung ($C = Q/\Delta V$); chứng minh và tính điện dung của tụ phẳng, tụ trụ và tụ cầu; ghép tụ điện nối tiếp và song song; năng lượng tích trữ trong tụ điện và mật độ năng lượng điện trường ($u_E$); sự phân cực điện môi, hằng số điện môi ($\kappa$) và cường độ đánh thủng điện.</p>
+ </div>
+</header>
+
+<div class="container">
+
+ <nav class="toc">
+ <h2>Mục lục nội dung Chương 19</h2>
+ <ul>
+ <li><a href="#sec1">1. Tụ điện &amp; Định nghĩa Điện dung ($C$)</a></li>
+ <li><a href="#sec2">2. Điện dung Của Các Tụ Điện Hình Học Cơ Bản</a></li>
+ <li><a href="#sec3">3. Ghép Tụ Điện Nối tiếp &amp; Song song</a></li>
+ <li><a href="#sec4">4. Năng lượng Tích trữ Trong Tụ Điện &amp; Mật độ Năng lượng</a></li>
+ <li><a href="#sec5">5. Chất Điện môi, Phân cực &amp; Đánh thủng Điện</a></li>
+ </ul>
+ </nav>
+
+ <!-- MỤC 1 -->
+ <section id="sec1">
+ <h2>1. Tụ điện &amp; Định nghĩa Điện dung ($C$)</h2>
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: vì sao đèn flash máy ảnh có thể phóng chớp sáng rất mạnh dù pin chỉ nhỏ?</span>
+ <p>Pin cung cấp dòng điện nhỏ trong thời gian dài để nạp điện tích vào tụ điện; khi chụp, tụ xả toàn bộ năng lượng tích trữ trong tích tắc.</p>
+ </div>
+ <p><strong>Tụ điện (capacitor)</strong> là hệ gồm hai vật dẫn (thường gọi là hai <em>bản tụ</em>) đặt gần nhau và ngăn cách nhau bởi chân không hoặc một lớp vật liệu cách điện (<em>điện môi</em>). Khi tích cho hai bản tụ các điện tích trái dấu có cùng độ lớn $Q$, giữa hai bản xuất hiện một hiệu điện thế $\Delta V$ (với $\Delta V > 0$). <strong>Điện dung (capacitance — $C$)</strong> của tụ điện được định nghĩa là tỉ số giữa độ lớn điện tích $Q$ trên mỗi bản và độ lớn hiệu điện thế $\Delta V$ giữa hai bản:</p>
+
+ <div class="formula-block">
+ $$C = \frac{Q}{\Delta V} \implies Q = C\,\Delta V$$
+ </div>
+ <p>Đơn vị điện dung trong hệ $\text{SI}$ là <strong>farad ($\text{F}$)</strong>, với $1\text{ F} = 1\text{ C/V}$. Vì farad là đơn vị khá lớn trong thực tế kỹ thuật, ta thường gặp các ước số như microfarad ($1\ \mu\text{F} = 10^{-6}\text{ F}$), nanofarad ($1\text{ nF} = 10^{-9}\text{ F}$) và picofarad ($1\text{ pF} = 10^{-12}\text{ F}$). Đối với một tụ điện cho trước, điện dung $C$ chỉ phụ thuộc <em>hình dạng, kích thước, khoảng cách giữa các bản</em> và <em>bản chất điện môi</em> giữa chúng, không phụ thuộc vào $Q$ hay $\Delta V$.</p>
+
+ <div class="callout callout-example">
+ <span class="callout-title">Ví dụ minh họa: điện tích và năng lượng trên tụ lọc nguồn</span>
+ <p><strong>Giả thiết:</strong> Tụ điện $C = 470\ \mu\text{F}$ được nạp tới hiệu điện thế $\Delta V = 12\text{ V}$. Điện tích trên mỗi bản là $Q = C\,\Delta V = 5.64\times 10^{-3}\text{ C}$ và năng lượng tích trữ là $U_E = \frac{1}{2}C(\Delta V)^2 \approx 3.38\times 10^{-2}\text{ J}$.</p>
+ </div>
+ </section>
+
+ <!-- MỤC 2 -->
+ <section id="sec2">
+ <h2>2. Điện dung Của Các Tụ Điện Hình Học Cơ Bản</h2>
+ <p>Bằng cách liên hệ điện tích $Q$ với cường độ điện trường (theo định lý Gauss) và tích phân $E$ để tìm $\Delta V = \int \vec{E}\cdot d\vec{r}$, ta rút ra công thức điện dung cho các cấu hình tụ điện chuẩn hóa trong chân không:</p>
+
+ <table>
+ <thead>
+ <tr>
+ <th>Loại tụ điện (trong chân không)</th>
+ <th>Thông số hình học</th>
+ <th>Biểu thức điện dung ($C$)</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td><strong>Tụ điện phẳng</strong></td>
+ <td>Hai bản phẳng diện tích $A$, cách nhau khoảng cách $d$ ($d \ll \sqrt{A}$)</td>
+ <td>$C = \dfrac{\varepsilon_0 A}{d}$</td>
+ </tr>
+ <tr>
+ <td><strong>Tụ điện trụ đồng trục</strong></td>
+ <td>Chiều dài $\ell$, bán kính bản trong $a$, bán kính bản ngoài $b$ ($b > a$)</td>
+ <td>$C = \dfrac{2\pi\varepsilon_0 \ell}{\ln(b/a)}$</td>
+ </tr>
+ <tr>
+ <td><strong>Tụ điện cầu đồng tâm</strong></td>
+ <td>Bán kính mặt cầu trong $a$, bán kính mặt cầu ngoài $b$ ($b > a$)</td>
+ <td>$C = 4\pi\varepsilon_0 \dfrac{a b}{b - a}$</td>
+ </tr>
+ </tbody>
+ </table>
+ <p><em>Lưu ý giới hạn:</em> Khi lấy $b \to \infty$ trong tụ cầu đồng tâm, ta thu được điện dung của một <strong>quả cầu dẫn cô lập</strong> bán kính $a$ (với bản ngoài ở vô cực): $C_{\text{cầu}} = 4\pi\varepsilon_0 a$.</p>
+
+ <div class="callout callout-proof">
+ <span class="callout-title">Chứng minh: Điện dung của tụ phẳng, tụ trụ và tụ cầu</span>
+ <ol>
+ <li><strong>Tụ phẳng:</strong> Theo định lý Gauss, điện trường đều giữa hai bản có độ lớn $E = \frac{Q}{\varepsilon_0 A}$, nên $\Delta V = Ed = \frac{Qd}{\varepsilon_0 A} \implies C = \frac{Q}{\Delta V} = \frac{\varepsilon_0 A}{d}$.</li>
+ <li><strong>Tụ trụ đồng trục:</strong> Mặt Gauss trụ bán kính $r$ cho $E = \frac{Q}{2\pi\varepsilon_0 \ell r}$. Tích phân từ $a$ đến $b$:
+ $$\Delta V = \int_a^b \frac{Q}{2\pi\varepsilon_0 \ell r}\,dr = \frac{Q}{2\pi\varepsilon_0 \ell}\ln\!\left(\frac{b}{a}\right) \implies C = \frac{2\pi\varepsilon_0 \ell}{\ln(b/a)}$$</li>
+ <li><strong>Tụ cầu đồng tâm:</strong> Mặt Gauss cầu bán kính $r$ cho $E = \frac{Q}{4\pi\varepsilon_0 r^2}$. Tích phân từ $a$ đến $b$:
+ $$\Delta V = \int_a^b \frac{Q}{4\pi\varepsilon_0 r^2}\,dr = \frac{Q}{4\pi\varepsilon_0}\left(\frac{1}{a} - \frac{1}{b}\right) \implies C = 4\pi\varepsilon_0\frac{ab}{b-a}$$</li>
+ </ol>
+ </div>
+ </section>
+
+ <!-- MỤC 3 -->
+ <section id="sec3">
+ <h2>3. Ghép Tụ Điện Nối tiếp &amp; Song song</h2>
+ <p>Trong mạch điện, nhiều tụ điện thường được mắc <strong>song song</strong> hoặc <strong>nối tiếp</strong> để đạt được điện dung tương đương $C_{\text{eq}}$ mong muốn hoặc chịu được điện áp làm việc cao hơn:</p>
+
+ <figure>
+ <svg viewBox="0 0 600 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ ghép tụ điện song song và nối tiếp">
+ <text x="150" y="22" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1a365d">Ghép song song</text>
+ <line x1="55" y1="95" x2="105" y2="95" stroke="#1e293b" stroke-width="2"/>
+ <line x1="105" y1="55" x2="105" y2="135" stroke="#1e293b" stroke-width="2"/>
+ <line x1="105" y1="55" x2="138" y2="55" stroke="#1e293b" stroke-width="1.8"/>
+ <line x1="138" y1="42" x2="138" y2="68" stroke="#2b6cb0" stroke-width="3"/>
+ <line x1="150" y1="42" x2="150" y2="68" stroke="#2b6cb0" stroke-width="3"/>
+ <line x1="150" y1="55" x2="195" y2="55" stroke="#1e293b" stroke-width="1.8"/>
+ <text x="144" y="36" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1e3a8a">C₁</text>
+ <line x1="105" y1="135" x2="138" y2="135" stroke="#1e293b" stroke-width="1.8"/>
+ <line x1="138" y1="122" x2="138" y2="148" stroke="#2b6cb0" stroke-width="3"/>
+ <line x1="150" y1="122" x2="150" y2="148" stroke="#2b6cb0" stroke-width="3"/>
+ <line x1="150" y1="135" x2="195" y2="135" stroke="#1e293b" stroke-width="1.8"/>
+ <text x="144" y="164" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1e3a8a">C₂</text>
+ <line x1="195" y1="55" x2="195" y2="135" stroke="#1e293b" stroke-width="2"/>
+ <line x1="195" y1="95" x2="245" y2="95" stroke="#1e293b" stroke-width="2"/>
+ <text x="150" y="180" text-anchor="middle" font-size="11" fill="#475569">ΔV₁ = ΔV₂ = ΔV ; Q_eq = Q₁ + Q₂</text>
+
+ <text x="440" y="22" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1a365d">Ghép nối tiếp</text>
+ <line x1="320" y1="95" x2="385" y2="95" stroke="#1e293b" stroke-width="2"/>
+ <line x1="385" y1="78" x2="385" y2="112" stroke="#dd6b20" stroke-width="3"/>
+ <line x1="399" y1="78" x2="399" y2="112" stroke="#dd6b20" stroke-width="3"/>
+ <text x="392" y="68" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#c05621">C₁</text>
+ <line x1="399" y1="95" x2="465" y2="95" stroke="#1e293b" stroke-width="2"/>
+ <line x1="465" y1="78" x2="465" y2="112" stroke="#dd6b20" stroke-width="3"/>
+ <line x1="479" y1="78" x2="479" y2="112" stroke="#dd6b20" stroke-width="3"/>
+ <text x="472" y="68" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#c05621">C₂</text>
+ <line x1="479" y1="95" x2="545" y2="95" stroke="#1e293b" stroke-width="2"/>
+ <text x="440" y="180" text-anchor="middle" font-size="11" fill="#475569">Q₁ = Q₂ = Q ; ΔV_eq = ΔV₁ + ΔV₂</text>
+ </svg>
+ <figcaption><strong>Hình 19.1:</strong> Hai cách ghép tụ điện cơ bản: ghép song song (cùng hiệu điện thế, cộng điện dung) và ghép nối tiếp (cùng điện tích trên các bản nối tiếp, cộng nghịch đảo điện dung). <em>Đang thấy gì:</em> ghép song song mở rộng tổng điện tích, ghép nối tiếp chia nhỏ hiệu điện thế. <em>Hãy thử:</em> so sánh $C_{\text{eq}}$ khi $C_1 = C_2 = C$. <em>Rút ra điều gì:</em> song song cho $2C$, nối tiếp cho $C/2$.</figcaption>
+ </figure>
+
+ <div class="formula-block">
+ $$\text{Song song: } C_{\text{eq}} = C_1 + C_2 + \dots + C_n \qquad (\Delta V_1 = \Delta V_2 = \dots = \Delta V)$$
+ $$\text{Nối tiếp: } \frac{1}{C_{\text{eq}}} = \frac{1}{C_1} + \frac{1}{C_2} + \dots + \frac{1}{C_n} \qquad (Q_1 = Q_2 = \dots = Q)$$
+ </div>
+ <p>Với hai tụ điện mắc nối tiếp, ta có công thức rút gọn $C_{\text{eq}} = \frac{C_1 C_2}{C_1 + C_2}$ (giá trị này luôn nhỏ hơn tụ nhỏ nhất trong cặp). Với hai tụ mắc song song, $C_{\text{eq}}$ luôn lớn hơn từng tụ thành phần.</p>
+
+ <div class="callout callout-proof">
+ <span class="callout-title">Chứng minh: Công thức điện dung tương đương</span>
+ <ul>
+ <li><strong>Song song:</strong> Các bản cùng phía nối chung nên $\Delta V_i = \Delta V$; tổng điện tích $Q_{\text{eq}} = \sum Q_i = \left(\sum C_i\right)\Delta V \implies C_{\text{eq}} = \sum C_i$.</li>
+ <li><strong>Nối tiếp:</strong> Bảo toàn điện tích trên đảo cô lập giữa hai tụ cho $Q_i = Q$; tổng hiệu điện thế $\Delta V_{\text{eq}} = \sum \Delta V_i = Q\sum \frac{1}{C_i} \implies \frac{1}{C_{\text{eq}}} = \sum \frac{1}{C_i}$.</li>
+ </ul>
+ </div>
+ </section>
+
+ <!-- MỤC 4 -->
+ <section id="sec4">
+ <h2>4. Năng lượng Tích trữ Trong Tụ Điện &amp; Mật độ Năng lượng</h2>
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: vì sao năng lượng tụ điện có hệ số $\frac{1}{2}$ chứ không phải $Q\,\Delta V$?</span>
+ <p>Trong quá trình nạp, hiệu điện thế giữa hai bản tăng tuyến tính từ $0$ đến $\Delta V$, nên diện tích dưới đồ thị $q(V)$ là một tam giác có diện tích $\frac{1}{2}Q\,\Delta V$.</p>
+ </div>
+ <p>Quá trình tích điện cho một tụ điện có điện dung $C$ tới điện tích $Q$ và hiệu điện thế $\Delta V$ cần thực hiện một công tích trữ dưới dạng <strong>thế năng điện trường $U_E$</strong> bên trong tụ điện. Các biểu thức tương đương của năng lượng này là:</p>
+
+ <div class="formula-block">
+ $$U_E = \frac{1}{2} Q\,\Delta V = \frac{1}{2} C (\Delta V)^2 = \frac{Q^2}{2C}$$
+ </div>
+ <p>Trong một tụ điện phẳng có diện tích bản $A$ và khoảng cách bản $d$ chứa môi trường có hằng số điện môi $\kappa$, thể tích vùng điện trường đều giữa hai bản là $\mathcal{V} = A d$. Thay $C = \frac{\kappa\varepsilon_0 A}{d}$ và $\Delta V = E d$ vào $U_E = \frac{1}{2}C(\Delta V)^2$, ta thu được <strong>mật độ năng lượng điện trường (electric energy density — $u_E$, đơn vị $\text{J/m}^3$)</strong>:</p>
+
+ <div class="formula-block">
+ $$u_E = \frac{U_E}{\mathcal{V}} = \frac{1}{2}\kappa\varepsilon_0 E^2$$
+ </div>
+ <p>Hệ thức $u_E = \frac{1}{2}\kappa\varepsilon_0 E^2$ mang tính tổng quát cho mọi vùng điện trường tĩnh (trong chân không thì $\kappa = 1$).</p>
+
+ <div class="callout callout-proof">
+ <span class="callout-title">Chứng minh: Năng lượng tụ điện và mật độ năng lượng điện trường</span>
+ Đưa phần tử điện tích $dq'$ từ bản âm sang bản dương khi hiệu điện thế tức thời là $V' = q'/C$ tốn công $dW = V'\,dq' = \frac{q'}{C}\,dq'$. Tích phân từ $0$ đến $Q$:
+ $$U_E = \int_0^Q \frac{q'}{C}\,dq' = \frac{Q^2}{2C} = \frac{1}{2}Q\,\Delta V = \frac{1}{2}C(\Delta V)^2$$
+ Với tụ phẳng có điện môi $\kappa$, thay $C = \frac{\kappa\varepsilon_0 A}{d}$, $\Delta V = Ed$ và $\mathcal{V} = Ad$ ta có $u_E = \frac{U_E}{Ad} = \frac{1}{2}\kappa\varepsilon_0 E^2$.
+ </div>
+ </section>
+
+ <!-- MỤC 5 -->
+ <section id="sec5">
+ <h2>5. Chất Điện môi, Phân cực &amp; Đánh thủng Điện</h2>
+ <p>Khi lấp đầy hoàn toàn không gian giữa hai bản tụ bằng một <strong>chất điện môi (dielectric)</strong> có <strong>hằng số điện môi (dielectric constant) $\kappa > 1$</strong> (còn gọi là độ điện thẩm tương đối $\varepsilon_r$):</p>
+ <ul>
+ <li><strong>Sự phân cực điện môi (dielectric polarization):</strong> Dưới tác dụng của điện trường $\vec{E}_0$, các phân tử điện môi bị kéo giãn hoặc xoay định hướng tạo nên điện trường phân cực $\vec{E}_{\text{pc}}$ ngược chiều với $\vec{E}_0$, làm giảm cường độ điện trường tổng hợp bên trong điện môi xuống còn $E = \frac{E_0}{\kappa}$ (nếu giữ cố định điện tích $Q$).</li>
+ <li><strong>Tăng điện dung:</strong> Với cùng hiệu điện thế $\Delta V$, điện môi cho phép tích được nhiều điện tích hơn theo hệ số $\kappa$, nên điện dung tăng $\kappa$ lần:
+ $$C = \kappa\,C_0$$
+ (với $C_0$ là điện dung khi không có điện môi).</li>
+ <li><strong>Cường độ đánh thủng điện (dielectric strength):</strong> Nếu cường độ điện trường trong điện môi vượt quá một ngưỡng đặc trưng gọi là <em>cường độ đánh thủng điện $E_{\text{max}}$</em> (ví dụ khoảng $3 \times 10^6\text{ V/m}$ đối với không khí khô ở điều kiện tiêu chuẩn), điện môi bị ion hóa mạnh và đánh thủng, mất tính cách điện. Do đó, mọi tụ điện đều có <strong>hiệu điện thế đánh thủng (breakdown voltage)</strong> giới hạn tối đa.</li>
+ </ul>
+
+ <figure class="widget" id="w19-cap">
+ <div class="controls">
+ <label>Hằng số điện môi $\kappa$ = <output id="kO">1.0</output> <input type="range" id="kS" min="1" max="8" step="0.5" value="1"></label>
+ <label>Khoảng cách $d$ (mm) = <output id="dO">2.0</output> <input type="range" id="dS" min="1" max="6" step="0.5" value="2"></label>
+ </div>
+ <canvas id="capCanvas" width="660" height="175" aria-label="Mô phỏng tương tác tụ điện phẳng có lớp điện môi giữa hai bản"></canvas>
+ <div class="readout" id="capOut"></div>
+ <figcaption><strong>Hình 19.2 (tương tác):</strong> Tụ điện phẳng với hằng số điện môi $\kappa$ và khoảng cách bản $d$ (cố định $A = 100\text{ cm}^2$, $\Delta V = 10\text{ V}$). <em>Đang thấy gì:</em> tăng $\kappa$ hoặc giảm $d$ làm điện dung $C$ và năng lượng tích trữ $U_E = \frac{1}{2}C(\Delta V)^2$ tăng lên. <em>Hãy thử:</em> tăng $\kappa$ từ $1.0$ lên $4.0$. <em>Rút ra điều gì:</em> điện môi làm tăng mật độ điện tích trên bản ở cùng điện áp.</figcaption>
+ </figure>
+
+ <h3>5.1. Nguyên lý hoạt động của một số ứng dụng</h3>
+ <div class="callout callout-deep">
+ <span class="callout-title">(1) Tụ lọc nguồn &amp; làm phẳng gợn sóng DC</span>
+ Tích lũy và giải phóng năng lượng nhanh để ổn định điện áp sau chỉnh lưu.
+ </div>
+ <div class="callout callout-deep">
+ <span class="callout-title">(2) Màn hình cảm ứng điện dung &amp; cảm biến mức chất lỏng</span>
+ Biến thiên hằng số điện môi $\kappa$ hoặc khoảng cách $d$ làm thay đổi $C$, được mạch đo chuyển thành tín hiệu số.
+ </div>
+ </section>
+
+</div>
+
+<footer>
+ Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Phần III, Chương 19 • Tài liệu học tập &amp; tra cứu chuẩn hóa
+</footer>
+
+<script>
+(function () {
+ const c = document.getElementById('capCanvas');
+ if (!c) return;
+ const ctx = c.getContext('2d');
+ const sk = document.getElementById('kS'), sd = document.getElementById('dS');
+ const ok = document.getElementById('kO'), od = document.getElementById('dO');
+ const out = document.getElementById('capOut');
+ const eps0 = 8.854e-12, A = 0.01, V = 10;
+ function draw() {
+ const k = parseFloat(sk.value), dmm = parseFloat(sd.value);
+ ok.textContent = k.toFixed(1); od.textContent = dmm.toFixed(1);
+ ctx.clearRect(0, 0, c.width, c.height);
+ const gap = 28 + (dmm - 1) * 14;
+ const topY = 88 - gap / 2, botY = 88 + gap / 2;
+ ctx.fillStyle = '#e0f2fe';
+ ctx.globalAlpha = Math.min(0.95, 0.25 + k * 0.09);
+ ctx.fillRect(160, topY + 6, 340, Math.max(8, gap - 12));
+ ctx.globalAlpha = 1;
+ ctx.fillStyle = '#c53030'; ctx.fillRect(150, topY - 6, 360, 8);
+ ctx.fillStyle = '#2b6cb0'; ctx.fillRect(150, botY - 2, 360, 8);
+ ctx.fillStyle = '#1a365d'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+ ctx.fillText(`Điện môi κ = ${k.toFixed(1)}`, 330, 92);
+ const C = k * eps0 * A / (dmm * 1e-3);
+ const Q = C * V;
+ const U = 0.5 * C * V * V;
+ out.innerHTML = `C = <b>${(C * 1e12).toFixed(1)} pF</b> &nbsp;|&nbsp; Q (tại 10 V) = <b>${(Q * 1e12).toFixed(1)} pC</b> &nbsp;|&nbsp; U_E = <b>${(U * 1e12).toFixed(1)} pJ</b>`;
+ }
+ sk.addEventListener('input', draw); sd.addEventListener('input', draw);
+ draw();
+})();
+</script>
+
+</body>
+</html>

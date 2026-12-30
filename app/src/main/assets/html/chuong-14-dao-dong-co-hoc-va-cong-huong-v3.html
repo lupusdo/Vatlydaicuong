@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Chương 14: Dao động Cơ học &amp; Cộng hưởng | Giáo trình Vật lý Đại cương 36 Chương</title>
+ <script>
+ window.MathJax = {
+ tex: {
+ inlineMath: [['$', '$'], ['\\(', '\\)']],
+ displayMath: [['$$', '$$'], ['\\[', '\\]']],
+ processEscapes: true
+ },
+ options: {
+ skipHtmlClass: 'tex2jax_ignore',
+ processHtmlClass: 'tex2jax_process'
+ }
+ };
+ </script>
+ <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+ <style>
+ :root {
+ --primary: #1a365d;
+ --secondary: #2b6cb0;
+ --accent: #dd6b20;
+ --bg: #f8fafc;
+ --card-bg: #ffffff;
+ --text: #1e293b;
+ --muted: #475569;
+ --border: #cbd5e1;
+ --box-info: #ebf8ff;
+ --box-warn: #fffaf0;
+ --box-proof: #f0fdf4;
+ --box-deep: #faf5ff;
+ --box-example: #fffbeb;
+ --box-discover: #ecfeff;
+ }
+ * { box-sizing: border-box; }
+ body {
+ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+ line-height: 1.72;
+ color: var(--text);
+ background-color: var(--bg);
+ margin: 0;
+ padding: 0;
+ }
+ header {
+ background: linear-gradient(135deg, #1e3a8a, #2b6cb0);
+ color: #fff;
+ padding: 2.2rem 1.5rem;
+ border-bottom: 4px solid var(--accent);
+ }
+ .container {
+ max-width: 920px;
+ margin: 0 auto;
+ padding: 1.2rem 1.2rem 3rem;
+ }
+ header .container { padding: 0; }
+ .badge {
+ display: inline-block;
+ background: rgba(255,255,255,0.18);
+ padding: 0.25rem 0.75rem;
+ border-radius: 999px;
+ font-size: 0.85rem;
+ font-weight: 600;
+ letter-spacing: 0.03em;
+ margin-bottom: 0.6rem;
+ }
+ h1 {
+ margin: 0.2rem 0 0.6rem;
+ font-size: 1.92rem;
+ line-height: 1.3;
+ }
+ .subtitle {
+ margin: 0;
+ font-size: 1.02rem;
+ opacity: 0.92;
+ }
+ nav.toc {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 10px;
+ padding: 1.1rem 1.4rem;
+ margin: 1.4rem 0 2rem;
+ box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+ }
+ nav.toc h2 {
+ margin: 0 0 0.6rem;
+ font-size: 1.08rem;
+ color: var(--primary);
+ border: none;
+ padding: 0;
+ }
+ nav.toc ul {
+ margin: 0;
+ padding-left: 1.2rem;
+ columns: 2;
+ column-gap: 2rem;
+ }
+ nav.toc li { margin-bottom: 0.35rem; }
+ nav.toc a {
+ color: var(--secondary);
+ text-decoration: none;
+ font-weight: 500;
+ }
+ nav.toc a:hover { text-decoration: underline; }
+ section {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 12px;
+ padding: 1.6rem 1.8rem;
+ margin-bottom: 1.6rem;
+ box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+ }
+ h2 {
+ color: var(--primary);
+ font-size: 1.42rem;
+ margin-top: 0;
+ padding-bottom: 0.45rem;
+ border-bottom: 2px solid #e2e8f0;
+ }
+ h3 {
+ color: var(--secondary);
+ font-size: 1.16rem;
+ margin-top: 1.4rem;
+ margin-bottom: 0.5rem;
+ }
+ .formula-block {
+ background: #f1f5f9;
+ border-left: 4px solid var(--secondary);
+ padding: 0.85rem 1.1rem;
+ margin: 1rem 0;
+ border-radius: 0 8px 8px 0;
+ overflow-x: auto;
+ }
+ .callout {
+ padding: 1rem 1.2rem;
+ border-radius: 8px;
+ margin: 1.1rem 0;
+ border-left: 4px solid;
+ }
+ .callout-info { background: var(--box-info); border-color: #3182ce; }
+ .callout-warn { background: var(--box-warn); border-color: var(--accent); }
+ .callout-proof { background: var(--box-proof); border-color: #2f855a; }
+ .callout-deep { background: var(--box-deep); border-color: #805ad5; }
+ .callout-example { background: var(--box-example); border-color: #d69e0e; }
+ .callout-discover { background: var(--box-discover); border-color: #0891b2; }
+ .callout-title {
+ font-weight: 700;
+ margin-bottom: 0.35rem;
+ display: block;
+ color: var(--primary);
+ }
+ .callout-deep .callout-title { color: #553c9a; }
+ .callout-example .callout-title { color: #744210; }
+ .callout-discover .callout-title { color: #0e7490; }
+ .callout ol, .callout ul { margin: 0.4rem 0; padding-left: 1.3rem; }
+ .callout li { margin-bottom: 0.3rem; }
+ .callout p { margin: 0.5rem 0; }
+ .callout .formula-block { background: rgba(255,255,255,0.75); }
+ table {
+ width: 100%;
+ border-collapse: collapse;
+ margin: 1.1rem 0;
+ font-size: 0.95rem;
+ }
+ th, td {
+ border: 1px solid var(--border);
+ padding: 0.65rem 0.8rem;
+ text-align: left;
+ vertical-align: top;
+ }
+ th {
+ background: #edf2f7;
+ color: var(--primary);
+ font-weight: 700;
+ }
+ tr:nth-child(even) td { background: #f8fafc; }
+ figure {
+ margin: 1.4rem 0;
+ padding: 1rem;
+ background: #f8fafc;
+ border: 1px solid var(--border);
+ border-radius: 10px;
+ text-align: center;
+ }
+ figure.widget {
+ background: #f0f9ff;
+ border-color: #7dd3fc;
+ }
+ figcaption {
+ margin-top: 0.7rem;
+ font-size: 0.92rem;
+ color: var(--muted);
+ text-align: left;
+ }
+ .controls {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 0.6rem 1.3rem;
+ justify-content: center;
+ align-items: center;
+ margin: 0.8rem 0 0.4rem;
+ font-size: 0.92rem;
+ }
+ .controls label {
+ display: flex;
+ align-items: center;
+ gap: 0.4rem;
+ font-weight: 600;
+ color: var(--primary);
+ }
+ .controls input[type=range] { width: 150px; accent-color: #2b6cb0; }
+ .controls select { padding: 0.22rem 0.4rem; border: 1px solid var(--border); border-radius: 6px; background: #fff; }
+ .btn {
+ padding: 0.35rem 0.9rem;
+ border: 1px solid #2b6cb0;
+ background: #2b6cb0;
+ color: #fff;
+ border-radius: 6px;
+ cursor: pointer;
+ font-size: 0.92rem;
+ }
+ .btn:hover { background: #1e4e8c; }
+ .readout {
+ background: #fff;
+ border: 1px solid #bae6fd;
+ border-radius: 8px;
+ padding: 0.55rem 0.85rem;
+ margin: 0.45rem auto 0;
+ font-size: 0.93rem;
+ text-align: left;
+ line-height: 1.6;
+ }
+ canvas, svg {
+ max-width: 100%;
+ height: auto;
+ display: block;
+ margin: 0 auto;
+ }
+ footer {
+ text-align: center;
+ color: var(--muted);
+ font-size: 0.9rem;
+ padding: 1.5rem 1rem;
+ border-top: 1px solid var(--border);
+ margin-top: 2rem;
+ }
+ @media print {
+ body { background: #fff; }
+ section, figure, .callout, table { break-inside: avoid; box-shadow: none; }
+ .controls { display: none; }
+ }
+ @media (max-width: 680px) {
+ nav.toc ul { columns: 1; }
+ section { padding: 1.2rem 1.1rem; }
+ h1 { font-size: 1.55rem; }
+ }
+ </style>
+</head>
+<body class="tex2jax_process">
+
+<header>
+ <div class="container">
+ <span class="badge">PHẦN II: DAO ĐỘNG, SÓNG &amp; NHIỆT HỌC • CHƯƠNG 14</span>
+ <h1>Chương 14: Dao động Cơ học &amp; Cộng hưởng</h1>
+ <p class="subtitle">Động học và động lực học của dao động điều hòa đơn giản (SHM); năng lượng trong dao động điều hòa; con lắc lò xo, con lắc đơn và con lắc vật lý; dao động tắt dần dưới tác dụng của lực cản nhớt; dao động cưỡng bức và hiện tượng cộng hưởng cơ học.</p>
+ </div>
+</header>
+
+<div class="container">
+
+ <nav class="toc">
+ <h2>Mục lục nội dung Chương 14</h2>
+ <ul>
+ <li><a href="#sec1">1. Động học của Dao động Điều hòa Đơn giản (SHM)</a></li>
+ <li><a href="#sec2">2. Động lực học &amp; Năng lượng trong Dao động Điều hòa</a></li>
+ <li><a href="#sec3">3. Các Hệ Dao động Điều hòa Tiêu biểu</a></li>
+ <li><a href="#sec4">4. Dao động Tắt dần (Damped Oscillations)</a></li>
+ <li><a href="#sec5">5. Dao động Cưỡng bức &amp; Hiện tượng Cộng hưởng</a></li>
+ </ul>
+ </nav>
+
+ <!-- MỤC 1 -->
+ <section id="sec1">
+ <h2>1. Động học của Dao động Điều hòa Đơn giản (SHM)</h2>
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: vì sao đồng hồ quả lắc có thể đếm từng giây gần như đều đặn dù biên độ đong đưa hơi thay đổi?</span>
+ <p>Mọi hệ ở gần vị trí cân bằng bền đều có lực kéo về tỉ lệ thuận với độ lệch. Khi đó, chuyển động lặp lại theo thời gian tuân theo hàm cosin/sin với chu kỳ độc lập với biên độ — đó là <strong>dao động điều hòa đơn giản (Simple Harmonic Motion — SHM)</strong>.</p>
+ </div>
+ <p>Li độ $x(t)$ ($\text{m}$) của vật dao động điều hòa quanh vị trí cân bằng bền $x = 0$ được mô tả bởi:</p>
+
+ <div class="formula-block">
+ $$x(t) = A \cos(\omega t + \phi)$$
+ </div>
+ <p>trong đó $A > 0$ là <strong>biên độ dao động (amplitude)</strong> ($\text{m}$), $\omega$ là <strong>tần số góc (angular frequency)</strong> ($\text{rad/s}$), $(\omega t + \phi)$ là <strong>pha dao động (phase)</strong> và $\phi$ là <strong>pha ban đầu</strong> ($\text{rad}$). Chu kỳ $T$ ($\text{s}$) và tần số $f$ ($\text{Hz}$) liên hệ với $\omega$ qua:</p>
+
+ <div class="formula-block">
+ $$T = \frac{2\pi}{\omega}, \qquad f = \frac{1}{T} = \frac{\omega}{2\pi}$$
+ </div>
+
+ <p>Lấy đạo hàm bậc nhất và bậc hai theo thời gian thu được <strong>vận tốc</strong> $v_x(t)$ ($\text{m/s}$) và <strong>gia tốc</strong> $a_x(t)$ ($\text{m/s}^2$):</p>
+ <div class="formula-block">
+ $$v_x(t) = \frac{dx}{dt} = -\omega A \sin(\omega t + \phi), \qquad a_x(t) = \frac{d^2 x}{dt^2} = -\omega^2 A \cos(\omega t + \phi) = -\omega^2 x(t)$$
+ </div>
+ <p>Phương trình vi phân đặc trưng là $\dfrac{d^2 x}{dt^2} + \omega^2 x = 0$. Ở biên ($x = \pm A$), $v_x = 0$ và $|a_x| = a_{\text{max}} = \omega^2 A$; qua vị trí cân bằng ($x = 0$), $a_x = 0$ và $|v_x| = v_{\text{max}} = \omega A$.</p>
+ </section>
+
+ <!-- MỤC 2 -->
+ <section id="sec2">
+ <h2>2. Động lực học &amp; Năng lượng trong Dao động Điều hòa</h2>
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: vì sao càng kéo lò xo xa vị trí cân bằng thì lực phục hồi càng mạnh?</span>
+ <p>Theo định luật II Newton, để tạo ra $a_x = -\omega^2 x$, hợp lực phải có dạng <strong>lực kéo về tuyến tính (định luật Hooke)</strong>: $\vec{F} = -k\vec{x}$ (độ lớn $F = kx$).</p>
+ </div>
+ <div class="formula-block">
+ $$F_x = -k x \implies \omega = \sqrt{\frac{k}{m}}, \qquad T = 2\pi\sqrt{\frac{m}{k}}$$
+ </div>
+ <p>Khi bỏ qua ma sát, <strong>cơ năng toàn phần $E$</strong> ($\text{J}$) — tổng động năng $K = \frac{1}{2}mv_x^2$ và thế năng đàn hồi $U = \frac{1}{2}kx^2$ — được bảo toàn:</p>
+ <div class="formula-block">
+ $$E = K + U = \frac{1}{2}m v_x^2 + \frac{1}{2}k x^2 = \frac{1}{2}k A^2 = \frac{1}{2}m \omega^2 A^2 = \text{const}$$
+ $$v_x = \pm \omega \sqrt{A^2 - x^2}$$
+ </div>
+ </section>
+
+ <figure class="widget" id="w14-shm">
+ <div class="controls">
+ <label>Biên độ $A$ = <output id="shmAo">1.0</output> m <input type="range" id="shmA" min="0.4" max="1.4" step="0.1" value="1.0"></label>
+ <label>Tần số góc $\omega_0$ = <output id="shmWo">2.0</output> rad/s <input type="range" id="shmW" min="1.0" max="3.5" step="0.1" value="2.0"></label>
+ <button type="button" class="btn" id="shmBtn">Tạm dừng / Chạy</button>
+ </div>
+ <canvas id="shmCanvas" width="660" height="225" aria-label="Mô phỏng tương tác li độ, vận tốc, gia tốc và năng lượng SHM"></canvas>
+ <div class="readout" id="shmOut"></div>
+ <figcaption><strong>Hình 14.4 (tương tác):</strong> Dao động điều hòa đơn giản $x(t)$, $v_x(t)$, $a_x(t)$ và phân bố năng lượng $K, U$. <em>Đang thấy gì:</em> đường cam là $x(t)$, xanh dương là $v_x(t)/\omega_0$, tím đứt là $a_x(t)/\omega_0^2$; thanh ngang biểu diễn tỉ lệ $K$ và $U$. <em>Hãy thử:</em> tăng $\omega_0$ hoặc tạm dừng ở biên ($x=\pm A$) và cân bằng ($x=0$). <em>Rút ra điều gì:</em> $E = K + U$ không đổi, trong khi $v_{\max} = \omega_0 A$ và $a_{\max} = \omega_0^2 A$.</figcaption>
+ </figure>
+
+ <!-- MỤC 3 -->
+ <section id="sec3">
+ <h2>3. Các Hệ Dao động Điều hòa Tiêu biểu</h2>
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: vì sao con lắc đơn chỉ dao động điều hòa gần đúng khi góc lệch nhỏ?</span>
+ <p>Với góc lệch $\theta$, mômen lực kéo về tỉ lệ với $\sin\theta$. Chỉ khi $\theta_0 \ll 1\text{ rad}$, phép xấp xỉ $\sin\theta \approx \theta$ mới đưa phương trình về dạng tuyến tính SHM.</p>
+ </div>
+ <table>
+ <thead>
+ <tr>
+ <th>Hệ dao động</th>
+ <th>Phương trình động lực học</th>
+ <th>Tần số góc riêng ($\omega_0$)</th>
+ <th>Chu kỳ dao động ($T$)</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td><strong>Con lắc lò xo</strong> (khối lượng $m$, độ cứng $k$)</td>
+ <td>$m\dfrac{d^2x}{dt^2} + k x = 0$</td>
+ <td>$\omega_0 = \sqrt{\dfrac{k}{m}}$</td>
+ <td>$T = 2\pi\sqrt{\dfrac{m}{k}}$</td>
+ </tr>
+ <tr>
+ <td><strong>Con lắc đơn</strong> (chiều dài $L$, góc nhỏ $\theta \ll 1$)</td>
+ <td>$\dfrac{d^2\theta}{dt^2} + \dfrac{g}{L}\theta = 0$</td>
+ <td>$\omega_0 = \sqrt{\dfrac{g}{L}}$</td>
+ <td>$T = 2\pi\sqrt{\dfrac{L}{g}}$</td>
+ </tr>
+ <tr>
+ <td><strong>Con lắc vật lý</strong> (mômen quán tính $I$, khoảng cách trục–khối tâm $d$)</td>
+ <td>$I\dfrac{d^2\theta}{dt^2} + m g d\,\theta = 0$</td>
+ <td>$\omega_0 = \sqrt{\dfrac{m g d}{I}}$</td>
+ <td>$T = 2\pi\sqrt{\dfrac{I}{m g d}}$</td>
+ </tr>
+ <tr>
+ <td><strong>Con lắc xoắn</strong> (mômen quán tính $I$, hằng số xoắn $\kappa$)</td>
+ <td>$I\dfrac{d^2\theta}{dt^2} + \kappa\theta = 0$</td>
+ <td>$\omega_0 = \sqrt{\dfrac{\kappa}{I}}$</td>
+ <td>$T = 2\pi\sqrt{\dfrac{I}{\kappa}}$</td>
+ </tr>
+ </tbody>
+ </table>
+
+ <div class="callout callout-example">
+ <span class="callout-title">Ví dụ minh họa: chu kỳ và cơ năng của con lắc lò xo</span>
+ <p><strong>Giả thiết:</strong> Con lắc lò xo có $m = 0.50\text{ kg}$, $k = 200\text{ N/m}$, biên độ $A = 0.10\text{ m}$.</p>
+ <ol>
+ <li><strong>Tần số góc &amp; chu kỳ:</strong> $\omega_0 = \sqrt{k/m} = \sqrt{200/0.50} = 20\text{ rad/s}$; $T = 2\pi/20 \approx 0.314\text{ s}$.</li>
+ <li><strong>Cơ năng &amp; tốc độ cực đại:</strong> $E = \frac{1}{2}kA^2 = \frac{1}{2}(200)(0.10)^2 = 1.00\text{ J}$; $v_{\text{max}} = \omega_0 A = 2.00\text{ m/s}$.</li>
+ </ol>
+ <p><strong>Nhận xét:</strong> Kiểm tra thứ nguyên: $\sqrt{(\text{N/m})/\text{kg}} = \sqrt{\text{s}^{-2}} = \text{s}^{-1}$, khớp với $\text{rad/s}$.</p>
+ </div>
+ </section>
+
+ <figure>
+ <svg viewBox="0 0 660 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ đối chiếu con lắc lò xo, con lắc đơn và con lắc vật lý">
+ <!-- Panel 1: Spring-mass -->
+ <rect x="12" y="10" width="202" height="165" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+ <text x="113" y="30" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a365d">Con lắc lò xo</text>
+ <line x1="28" y1="126" x2="198" y2="126" stroke="#475569" stroke-width="2"/>
+ <line x1="28" y1="90" x2="28" y2="132" stroke="#1e293b" stroke-width="3"/>
+ <path d="M 28 108 L 44 108 L 50 96 L 62 120 L 74 96 L 86 120 L 98 96 L 110 120 L 116 108 L 130 108" fill="none" stroke="#2b6cb0" stroke-width="2.2"/>
+ <rect x="130" y="92" width="34" height="34" rx="4" fill="#ebf8ff" stroke="#2b6cb0" stroke-width="2"/>
+ <line x1="147" y1="109" x2="184" y2="109" stroke="#dd6b20" stroke-width="2"/>
+ <polygon points="184,105 193,109 184,113" fill="#dd6b20"/>
+ <text x="113" y="156" text-anchor="middle" font-size="11.5" fill="#334155">T = 2π√(m/k)</text>
+
+ <!-- Panel 2: Simple pendulum -->
+ <rect x="229" y="10" width="202" height="165" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+ <text x="330" y="30" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a365d">Con lắc đơn (θ ≪ 1)</text>
+ <line x1="285" y1="44" x2="375" y2="44" stroke="#1e293b" stroke-width="3"/>
+ <line x1="330" y1="44" x2="330" y2="134" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4,3"/>
+ <path d="M 330 112 A 68 68 0 0 1 363 105" fill="none" stroke="#475569" stroke-width="1.4"/>
+ <text x="348" y="103" font-size="11" fill="#1a365d">θ</text>
+ <line x1="330" y1="44" x2="374" y2="124" stroke="#2b6cb0" stroke-width="2.2"/>
+ <circle cx="374" cy="124" r="10" fill="#dd6b20"/>
+ <text x="330" y="156" text-anchor="middle" font-size="11.5" fill="#334155">T = 2π√(L/g)</text>
+
+ <!-- Panel 3: Physical pendulum -->
+ <rect x="446" y="10" width="202" height="165" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+ <text x="547" y="30" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a365d">Con lắc vật lý</text>
+ <circle cx="547" cy="48" r="4" fill="#1e293b"/>
+ <path d="M 547 48 C 522 72, 520 116, 548 134 C 578 136, 586 88, 547 48 Z" fill="#ebf8ff" stroke="#2b6cb0" stroke-width="2"/>
+ <circle cx="554" cy="104" r="4.5" fill="#dd6b20"/>
+ <line x1="547" y1="48" x2="554" y2="104" stroke="#1e293b" stroke-width="1.5" stroke-dasharray="3,2"/>
+ <text x="567" y="82" font-size="11" fill="#1a365d">d</text>
+ <text x="547" y="156" text-anchor="middle" font-size="11.5" fill="#334155">T = 2π√(I / mgd)</text>
+ </svg>
+ <figcaption><strong>Hình 14.2:</strong> Đối chiếu ba hệ dao động tiêu biểu. <em>Đang thấy gì:</em> lực kéo về tuyến tính (lò xo) hoặc mômen phục hồi nhỏ (con lắc đơn, con lắc vật lý). <em>Hãy thử:</em> đối chiếu cột chu kỳ trong bảng trên với trục quay/điểm treo của từng hệ. <em>Rút ra điều gì:</em> mọi hệ đều có dạng $d^2q/dt^2 + \omega_0^2 q = 0$.</figcaption>
+ </figure>
+
+ <!-- MỤC 4 -->
+ <section id="sec4">
+ <h2>4. Dao động Tắt dần (Damped Oscillations)</h2>
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: vì sao bộ giảm xóc ô tô phải được thiết kế để tắt dao động nhanh thay vì nhún nhảy mãi?</span>
+ <p>Nếu lực cản quá yếu, xe sẽ nảy lên xuống lâu sau khi qua ổ gà; nếu quá mạnh, xe cứng và phục hồi chậm. Trạng thái tối ưu nằm gần giới hạn <strong>tắt dần tới hạn (critical damping)</strong>.</p>
+ </div>
+ <p>Với lực cản nhớt $\vec{F}_{\text{cản}} = -b\vec{v}$ ($b > 0$, đơn vị $\text{kg/s}$), phương trình chuyển động là:</p>
+ <div class="formula-block">
+ $$m\frac{d^2x}{dt^2} + b\frac{dx}{dt} + k x = 0$$
+ </div>
+ <p>Trong chế độ <strong>tắt dần yếu (underdamped)</strong> ($b < 2\sqrt{km}$), biên độ giảm theo hàm mũ với tần số góc $\omega' < \omega_0$:</p>
+ <div class="formula-block">
+ $$x(t) = A_0 e^{-(b/2m)t}\cos(\omega' t + \phi), \qquad \omega' = \sqrt{\omega_0^2 - \left(\frac{b}{2m}\right)^2}$$
+ </div>
+ <p>Khi $b = 2\sqrt{km}$ ($\omega' = 0$), hệ <strong>tắt dần tới hạn (critically damped)</strong> — về cân bằng nhanh nhất không dao động. Khi $b > 2\sqrt{km}$, hệ <strong>tắt dần mạnh (overdamped)</strong> và trượt chậm về cân bằng.</p>
+ </section>
+
+ <figure class="widget" id="w14-damp">
+ <div class="controls">
+ <label>Chế độ tắt dần:
+ <select id="dampMode">
+ <option value="under" selected>Tắt dần yếu (b &lt; 2√(km))</option>
+ <option value="crit">Tắt dần tới hạn (b = 2√(km))</option>
+ <option value="over">Tắt dần mạnh (b &gt; 2√(km))</option>
+ </select>
+ </label>
+ <label>Tỉ số cản $b/(2\sqrt{km})$ = <output id="dampRo">0.18</output> <input type="range" id="dampR" min="0.05" max="0.60" step="0.05" value="0.18"></label>
+ </div>
+ <canvas id="dampCanvas" width="660" height="225" aria-label="Đồ thị tương tác các chế độ dao động tắt dần"></canvas>
+ <div class="readout" id="dampOut"></div>
+ <figcaption><strong>Hình 14.3 (tương tác):</strong> So sánh li độ $x(t)/A_0$ theo thời gian (đơn vị chu kỳ $T_0$). <em>Đang thấy gì:</em> đường cam biểu diễn chế độ đang chọn, nét đứt xanh là đường bao $e^{-(b/2m)t}$ (khi tắt dần yếu), nét xám là tới hạn và xanh lá là quá tắt dần. <em>Hãy thử:</em> chuyển giữa ba chế độ trên danh sách. <em>Rút ra điều gì:</em> tắt dần tới hạn đưa hệ về cân bằng nhanh nhất mà không vượt qua $0$.</figcaption>
+ </figure>
+
+ </section>
+
+ <!-- MỤC 5 -->
+ <section id="sec5">
+ <h2>5. Dao động Cưỡng bức &amp; Hiện tượng Cộng hưởng</h2>
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: vì sao đẩy xích đu đúng nhịp lại đưa nó lên cao rất nhanh dù lực đẩy mỗi lần không lớn?</span>
+ <p>Khi tần số góc của ngoại lực cưỡng bức $\omega_d$ trùng với tần số góc riêng $\omega_0$ của hệ ít cản, năng lượng bơm vào được tích lũy tối đa, tạo nên <strong>cộng hưởng cơ học (mechanical resonance)</strong>.</p>
+ </div>
+ <p>Dưới ngoại lực cưỡng bức $F_{\text{ext}}(t) = F_0\cos(\omega_d t)$, sau giai đoạn chuyển tiếp, biên độ dao động ổn định $A(\omega_d)$ là:</p>
+ <div class="formula-block">
+ $$A(\omega_d) = \frac{F_0 / m}{\sqrt{(\omega_0^2 - \omega_d^2)^2 + \left(\dfrac{b\omega_d}{m}\right)^2}}$$
+ </div>
+
+ <figure class="widget" id="w14">
+ <div class="controls">
+ <label>Hệ số cản tương đối $\zeta = b/(2m\omega_0)$ = <output id="w14zo">0.15</output> <input type="range" id="w14z" min="0.05" max="0.90" step="0.05" value="0.15"></label>
+ </div>
+ <canvas id="resCanvas" width="660" height="230" aria-label="Đồ thị tương tác đường cong cộng hưởng cơ học"></canvas>
+ <div class="readout" id="w14out"></div>
+ <figcaption><strong>Hình 14.4 (tương tác):</strong> Đường cong cộng hưởng chuẩn hóa $A(\omega_d)/A_{\text{static}}$ theo tỉ số tần số $\omega_d/\omega_0$. <em>Đang thấy gì:</em> đường cam biểu diễn mức cản hiện tại, đường nét đứt xanh là tham chiếu $\zeta = 0.30$. <em>Hãy thử:</em> giảm $\zeta$ về $0.05$ rồi tăng lên $0.80$. <em>Rút ra điều gì:</em> cản càng nhỏ thì đỉnh cộng hưởng càng cao, nhọn và càng sát $\omega_d = \omega_0$.</figcaption>
+ </figure>
+
+ <div class="callout callout-info">
+ <span class="callout-title">Tần số cộng hưởng biên độ &amp; công suất</span>
+ Khi hệ số cản $b$ nhỏ, biên độ đạt cực đại tại $\omega_{\text{res}} = \sqrt{\omega_0^2 - \frac{b^2}{2m^2}} \approx \omega_0$, còn công suất hấp thụ trung bình đạt cực đại đúng tại $\omega_d = \omega_0$.
+ </div>
+
+ <h3>5.1. Nguyên lý hoạt động của một số ứng dụng</h3>
+ <div class="callout callout-deep">
+ <span class="callout-title">(1) Hộp cộng hưởng nhạc cụ &amp; đồng hồ thạch anh</span>
+ Thiết kế khoang khí hoặc tinh thể thạch anh có $\omega_0$ xác định và độ cản rất nhỏ để khuếch đại chọn lọc tần số mong muốn, duy trì cao độ và nhịp chuẩn ổn định.
+ </div>
+ <div class="callout callout-deep">
+ <span class="callout-title">(2) Bộ giảm chấn khối lượng (Tuned Mass Damper) trong nhà cao tầng</span>
+ Gắn một khối lượng lớn treo bằng lò xo/giảm chấn có tần số riêng trùng với tần số dao động của tòa nhà để hút bớt năng lượng khi có gió bão hoặc động đất.
+ </div>
+ </section>
+
+</div>
+
+<footer>
+ Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Phần II, Chương 14 • Tài liệu học tập &amp; tra cứu chuẩn hóa
+</footer>
+
+<script>
+(function () {
+ const canvas = document.getElementById('resCanvas');
+ if (!canvas) return;
+ const ctx = canvas.getContext('2d');
+ const sz = document.getElementById('w14z'), oz = document.getElementById('w14zo'), out = document.getElementById('w14out');
+
+ function mag(r, z) {
+ return 1 / Math.sqrt(Math.pow(1 - r * r, 2) + Math.pow(2 * z * r, 2));
+ }
+
+ function draw() {
+ const z = parseFloat(sz.value);
+ oz.textContent = z.toFixed(2);
+ const x0 = 62, y0 = 192, w = 565, h = 158, rMax = 2.5;
+ const peakMax = Math.max(4.0, mag(Math.sqrt(Math.max(0.01, 1 - 2 * z * z)), z) * 1.12);
+
+ ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+ // Grid line at r = 1
+ ctx.save();
+ ctx.strokeStyle = '#94a3b8'; ctx.setLineDash([5,4]); ctx.lineWidth = 1.4;
+ const rx1 = x0 + (1 / rMax) * w;
+ ctx.beginPath(); ctx.moveTo(rx1, 22); ctx.lineTo(rx1, y0); ctx.stroke();
+ ctx.restore();
+
+ // Axes
+ ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1.8;
+ ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x0 + w, y0); ctx.moveTo(x0, y0); ctx.lineTo(x0, 22); ctx.stroke();
+
+ function plot(zVal, color, dashed) {
+ ctx.save();
+ ctx.strokeStyle = color; ctx.lineWidth = 2.5;
+ if (dashed) ctx.setLineDash([6,4]);
+ ctx.beginPath();
+ for (let i = 0; i <= 250; i++) {
+ const r = (i / 250) * rMax;
+ const px = x0 + (r / rMax) * w;
+ const py = y0 - (mag(r, zVal) / peakMax) * h;
+ if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+ }
+ ctx.stroke();
+ ctx.restore();
+ }
+
+ plot(0.30, '#2b6cb0', true);
+ plot(z, '#dd6b20', false);
+
+ ctx.fillStyle = '#1a365d'; ctx.font = 'bold 12px sans-serif';
+ ctx.fillText('Tỉ số tần số ω_d / ω₀', x0 + w - 125, y0 + 24);
+ ctx.fillText('A / A₀', 16, 34);
+ ctx.fillText('1.0', rx1 - 9, y0 + 18);
+
+ const hasPeak = 1 - 2 * z * z > 0;
+ const rRes = hasPeak ? Math.sqrt(1 - 2 * z * z) : 0;
+ const aRes = mag(rRes, z);
+ out.innerHTML = hasPeak
+ ? `Đỉnh cộng hưởng tại ω<sub>res</sub>/ω₀ = <b>${rRes.toFixed(2)}</b> &nbsp;|&nbsp; Độ khuếch đại cực đại A<sub>max</sub>/A<sub>static</sub> = <b>${aRes.toFixed(2)}</b>`
+ : `Hệ cản lớn (ζ ≥ 1/√2 ≈ 0.71): không có đỉnh cộng hưởng (cực đại tại ω<sub>d</sub> = 0)`;
+ }
+
+ sz.addEventListener('input', draw);
+ draw();
+})();
+</script>
+
+
+<script>
+(function () {
+ /* W14-SHM: Động học & năng lượng SHM */
+ const c = document.getElementById('shmCanvas');
+ if (c) {
+ const ctx = c.getContext('2d');
+ const sA = document.getElementById('shmA'), sW = document.getElementById('shmW'), btn = document.getElementById('shmBtn');
+ const oA = document.getElementById('shmAo'), oW = document.getElementById('shmWo'), out = document.getElementById('shmOut');
+ let running = true, t = 0;
+ btn.addEventListener('click', () => { running = !running; });
+ function draw() {
+ const A = parseFloat(sA.value), w = parseFloat(sW.value);
+ oA.textContent = A.toFixed(1); oW.textContent = w.toFixed(1);
+ const x0 = 55, x1 = c.width - 25, midY = 102, ampPx = 56;
+ ctx.clearRect(0, 0, c.width, c.height);
+ ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.4;
+ ctx.beginPath(); ctx.moveTo(x0, midY); ctx.lineTo(x1, midY); ctx.moveTo(x0, 18); ctx.lineTo(x0, 182); ctx.stroke();
+
+ function plot(fn, color, dashed) {
+ ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = 2.2;
+ if (dashed) ctx.setLineDash([5, 4]);
+ ctx.beginPath();
+ for (let px = x0; px <= x1; px += 2) {
+ const tau = ((px - x0) / (x1 - x0)) * 4 * Math.PI;
+ const py = midY - fn(tau) * ampPx;
+ if (px === x0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+ }
+ ctx.stroke(); ctx.restore();
+ }
+ plot(tau => Math.cos(tau + t), '#dd6b20', false);
+ plot(tau => -Math.sin(tau + t), '#2b6cb0', false);
+ plot(tau => -Math.cos(tau + t), '#805ad5', true);
+
+ const xNow = A * Math.cos(t);
+ const vNow = -w * A * Math.sin(t);
+ const aNow = -w * w * A * Math.cos(t);
+ const fracK = Math.pow(Math.sin(t), 2);
+ const fracU = Math.pow(Math.cos(t), 2);
+
+ // Energy bar at bottom
+ const bx = 55, bw = c.width - 80, by = 196, bh = 14;
+ ctx.fillStyle = '#2b6cb0'; ctx.fillRect(bx, by, bw * fracK, bh);
+ ctx.fillStyle = '#dd6b20'; ctx.fillRect(bx + bw * fracK, by, bw * fracU, bh);
+ ctx.strokeStyle = '#334155'; ctx.strokeRect(bx, by, bw, bh);
+
+ const Erel = 0.5 * w * w * A * A;
+ out.innerHTML = `x = <b>${xNow.toFixed(2)} m</b> &nbsp;|&nbsp; v<sub>x</sub> = <b>${vNow.toFixed(2)} m/s</b> &nbsp;|&nbsp; a<sub>x</sub> = <b>${aNow.toFixed(2)} m/s²</b> &nbsp;|&nbsp; E/m = <b>${Erel.toFixed(2)} J/kg</b> (K: ${(fracK*100).toFixed(0)}%, U: ${(fracU*100).toFixed(0)}%)`;
+ if (running) t += 0.035;
+ requestAnimationFrame(draw);
+ }
+ draw();
+ }
+
+ /* W14-DAMP: Dao động tắt dần */
+ const dc = document.getElementById('dampCanvas');
+ if (dc) {
+ const ctx = dc.getContext('2d');
+ const sel = document.getElementById('dampMode'), sr = document.getElementById('dampR');
+ const ro = document.getElementById('dampRo'), out = document.getElementById('dampOut');
+ function drawDamp() {
+ const mode = sel.value;
+ const zetaSlider = parseFloat(sr.value);
+ ro.textContent = zetaSlider.toFixed(2);
+ const x0 = 58, x1 = dc.width - 25, midY = 112, ampPx = 78;
+ ctx.clearRect(0, 0, dc.width, dc.height);
+ ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.4;
+ ctx.beginPath(); ctx.moveTo(x0, midY); ctx.lineTo(x1, midY); ctx.moveTo(x0, 20); ctx.lineTo(x0, 205); ctx.stroke();
+
+ const w0 = 2 * Math.PI;
+ function curve(m, z) {
+ return function (tSec) {
+ if (m === 'under') return Math.exp(-z * w0 * tSec) * Math.cos(w0 * Math.sqrt(Math.max(0.01, 1 - z * z)) * tSec);
+ if (m === 'crit') return (1 + w0 * tSec) * Math.exp(-w0 * tSec);
+ const r1 = w0 * (2.2 + Math.sqrt(2.2 * 2.2 - 1));
+ const r2 = w0 * (2.2 - Math.sqrt(2.2 * 2.2 - 1));
+ return (r1 * Math.exp(-r2 * tSec) - r2 * Math.exp(-r1 * tSec)) / (r1 - r2);
+ };
+ }
+ // Reference curves
+ ctx.save(); ctx.strokeStyle = '#94a3b8'; ctx.setLineDash([4,4]); ctx.lineWidth = 1.5;
+ const fCrit = curve('crit', 1);
+ ctx.beginPath();
+ for (let px = x0; px <= x1; px += 2) {
+ const tSec = ((px - x0) / (x1 - x0)) * 5.0;
+ const py = midY - fCrit(tSec) * ampPx;
+ if (px === x0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+ }
+ ctx.stroke(); ctx.restore();
+
+ if (mode === 'under') {
+ ctx.save(); ctx.strokeStyle = '#2b6cb0'; ctx.setLineDash([5,4]); ctx.lineWidth = 1.4;
+ ctx.beginPath();
+ for (let px = x0; px <= x1; px += 3) {
+ const tSec = ((px - x0) / (x1 - x0)) * 5.0;
+ const py = midY - Math.exp(-zetaSlider * w0 * tSec) * ampPx;
+ if (px === x0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+ }
+ ctx.stroke(); ctx.restore();
+ }
+
+ const fActive = curve(mode, zetaSlider);
+ ctx.strokeStyle = '#dd6b20'; ctx.lineWidth = 2.6;
+ ctx.beginPath();
+ for (let px = x0; px <= x1; px += 2) {
+ const tSec = ((px - x0) / (x1 - x0)) * 5.0;
+ const py = midY - fActive(tSec) * ampPx;
+ if (px === x0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+ }
+ ctx.stroke();
+
+ ctx.fillStyle = '#1a365d'; ctx.font = 'bold 12px sans-serif';
+ ctx.fillText('Thời gian t / T₀', x1 - 95, midY + 86);
+ ctx.fillText('x / A₀', 12, 34);
+
+ out.innerHTML = mode === 'under'
+ ? `Tắt dần yếu (ζ = <b>${zetaSlider.toFixed(2)}</b>): ω' = ω₀√(1 − ζ²) = <b>${Math.sqrt(1 - zetaSlider*zetaSlider).toFixed(2)}ω₀</b>`
+ : (mode === 'crit'
+ ? `Tắt dần tới hạn (ζ = 1.00): trở về cân bằng nhanh nhất không dao động (nét đứt xám)`
+ : `Tắt dần mạnh (ζ &gt; 1.00): hồi phục chậm hơn tới hạn do lực cản lớn`);
+ }
+ sel.addEventListener('change', drawDamp);
+ sr.addEventListener('input', drawDamp);
+ drawDamp();
+ }
+})();
+</script>
+
+</body>
+</html>

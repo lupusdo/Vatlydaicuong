@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chương 19 (Phần 2): Bài tập &amp; Lời giải Chi tiết — Điện dung &amp; Điện môi</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlClass: 'tex2jax_ignore',
+        processHtmlClass: 'tex2jax_process'
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --primary: #1a365d;
+      --secondary: #2b6cb0;
+      --accent: #dd6b20;
+      --green: #2f855a;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --sol-bg: #f0fdf4;
+      --sol-border: #38a169;
+      --concept-bg: #ebf8ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.72;
+      color: var(--text);
+      background-color: var(--bg);
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2b6cb0);
+      color: #fff;
+      padding: 2.1rem 1.5rem;
+      border-bottom: 4px solid var(--accent);
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 1.2rem 1.2rem 3rem;
+    }
+    header .container { padding: 0; }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.6rem;
+    }
+    h1 {
+      margin: 0.2rem 0 0.6rem;
+      font-size: 1.9rem;
+      line-height: 1.3;
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 1.02rem;
+      opacity: 0.92;
+    }
+    nav.toc {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.4rem;
+      margin: 1.4rem 0 2rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    nav.toc h2 {
+      margin: 0 0 0.6rem;
+      font-size: 1.08rem;
+      color: var(--primary);
+      border: none;
+      padding: 0;
+    }
+    nav.toc ul {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+    nav.toc li { margin-bottom: 0.35rem; }
+    nav.toc a {
+      color: var(--secondary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav.toc a:hover { text-decoration: underline; }
+    section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.6rem 1.8rem;
+      margin-bottom: 1.6rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    h2 {
+      color: var(--primary);
+      font-size: 1.4rem;
+      margin-top: 0;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    .problem-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 1.25rem 1.4rem;
+      margin: 1.3rem 0;
+      background: #ffffff;
+    }
+    .problem-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.7rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+    .problem-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--primary);
+    }
+    .tag {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      background: var(--concept-bg);
+      color: var(--secondary);
+    }
+    .tag-adv {
+      background: #fffaf0;
+      color: #c05621;
+    }
+    details.solution {
+      margin-top: 0.9rem;
+      background: var(--sol-bg);
+      border-left: 4px solid var(--sol-border);
+      border-radius: 0 8px 8px 0;
+      padding: 0.85rem 1.15rem;
+    }
+    details.solution summary {
+      font-weight: 700;
+      color: #22543d;
+      cursor: pointer;
+      user-select: none;
+      padding: 0.2rem 0;
+    }
+    details.solution[open] summary {
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid #bbf7d0;
+    }
+    .formula-inline-box {
+      background: #ffffff;
+      border: 1px solid #bbf7d0;
+      border-radius: 6px;
+      padding: 0.65rem 0.95rem;
+      margin: 0.7rem 0;
+      overflow-x: auto;
+    }
+    figure {
+      margin: 1.2rem 0;
+      padding: 0.9rem;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-align: center;
+    }
+    figcaption {
+      margin-top: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: left;
+    }
+    svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 1.5rem 1rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+    @media (max-width: 680px) {
+      section { padding: 1.2rem 1.1rem; }
+      .problem-card { padding: 1rem 1.05rem; }
+      h1 { font-size: 1.52rem; }
+    }
+  </style>
+</head>
+<body class="tex2jax_process">
+
+<header>
+  <div class="container">
+    <span class="badge">PHẦN III: ĐIỆN HỌC &amp; TỪ HỌC • CHƯƠNG 19 (BÀI TẬP &amp; LỜI GIẢI)</span>
+    <h1>Bài tập &amp; Lời giải Chi tiết: Điện dung &amp; Điện môi</h1>
+    <p class="subtitle">Hệ thống câu hỏi định tính và 6 bài toán phân hóa từ cơ bản đến nâng cao về điện dung tụ phẳng – tụ trụ – tụ cầu, mạch ghép tụ hỗn hợp nối tiếp – song song, năng lượng và mật độ năng lượng điện trường, hai chế độ chèn điện môi (giữ nguồn vs. ngắt nguồn) và tụ phẳng ghép hai lớp điện môi nối tiếp.</p>
+  </div>
+</header>
+
+<div class="container">
+
+  <nav class="toc">
+    <h2>Mục lục Hệ thống Bài tập Chương 19</h2>
+    <ul>
+      <li><a href="#phan-a">Phần A: Câu hỏi Định tính &amp; Kiểm tra Bản chất Tụ điện – Điện môi (4 câu)</a></li>
+      <li><a href="#phan-b">Phần B: Bài tập Cơ bản &amp; Trung bình (Bài 19.1 – 19.4)</a></li>
+      <li><a href="#phan-c">Phần C: Bài tập Nâng cao &amp; Tích hợp Điện môi – Mạch Tụ (Bài 19.5 – 19.6)</a></li>
+    </ul>
+  </nav>
+
+  <!-- PHẦN A -->
+  <section id="phan-a">
+    <h2>Phần A: Câu hỏi Định tính &amp; Kiểm tra Bản chất Tụ điện – Điện môi</h2>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 19.1: Sự Phụ thuộc của Điện dung $C$ Vào $Q$ và $\Delta V$</span>
+        <span class="tag">Định nghĩa Điện dung</span>
+      </div>
+      <p>Nếu tăng gấp đôi hiệu điện thế $\Delta V$ đặt vào hai bản của một tụ điện phẳng không khí, thì điện tích $Q$ trên mỗi bản tụ và điện dung $C$ của tụ thay đổi như thế nào?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Đáp án: Điện tích $Q$ tăng gấp đôi, còn điện dung $C$ không đổi.</strong></p>
+        <p><strong>Giải thích:</strong> Theo hệ thức $Q = C\,\Delta V$, khi $\Delta V$ tăng gấp đôi thì lượng điện tích dịch chuyển giữa hai bản tăng gấp đôi. Tuy nhiên, điện dung $C = \frac{Q}{\Delta V} = \frac{\varepsilon_0 A}{d}$ chỉ phụ thuộc vào diện tích bản $A$, khoảng cách $d$ và môi trường giữa hai bản, nên $C$ hoàn toàn không đổi (chừng nào chưa vượt quá hiệu điện thế đánh thủng).</p>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 19.2: So Sánh Hai Chế Độ Chèn Điện Môi — Giữ Nguồn vs. Ngắt Nguồn</span>
+        <span class="tag">Điện môi &amp; Năng lượng</span>
+      </div>
+      <p>Một tụ điện phẳng không khí được nạp đầy tới hiệu điện thế $\Delta V_0$, tích trữ điện tích $Q_0$ và năng lượng $U_0$. Sau đó người ta lấp đầy khoảng không gian giữa hai bản bằng một tấm điện môi có hằng số điện môi $\kappa = 3.0$ trong hai trường hợp độc lập:</p>
+      <ol>
+        <li><strong>Trường hợp 1 (Vẫn nối nguồn):</strong> Tụ điện vẫn nối với nguồn điện giữ hiệu điện thế không đổi $\Delta V = \Delta V_0$.</li>
+        <li><strong>Trường hợp 2 (Đã ngắt nguồn):</strong> Ngắt tụ điện khỏi nguồn trước khi đưa tấm điện môi vào (điện tích $Q = Q_0$ được bảo toàn).</li>
+      </ol>
+      <p>Trong mỗi trường hợp, hãy cho biết các đại lượng $C$, $Q$, $\Delta V$ và năng lượng tích trữ $U_E$ tăng hay giảm bao nhiêu lần?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <ul>
+          <li><strong>Trường hợp 1 (Giữ $\Delta V = \Delta V_0$ không đổi):</strong> Điện dung tăng $\kappa = 3$ lần ($C = 3C_0$); điện tích hút thêm từ nguồn tăng $3$ lần ($Q = C\Delta V_0 = 3Q_0$); năng lượng $U_E = \frac{1}{2}C(\Delta V_0)^2$ <strong>tăng $3$ lần</strong> ($U_E = 3U_0$).</li>
+          <li><strong>Trường hợp 2 (Giữ $Q = Q_0$ không đổi):</strong> Điện dung tăng $3$ lần ($C = 3C_0$); hiệu điện thế giảm $3$ lần ($\Delta V = \frac{Q_0}{C} = \frac{\Delta V_0}{3}$); năng lượng $U_E = \frac{Q_0^2}{2C}$ <strong>giảm $3$ lần</strong> ($U_E = \frac{U_0}{3}$, phần năng lượng chênh lệch chuyển thành công cơ học hút tấm điện môi vào khe tụ).</li>
+        </ul>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 19.3: Kéo Dãn Khoảng Cách Hai Bản Tụ Khi Đã Ngắt Nguồn</span>
+        <span class="tag">Mật độ Năng lượng $u_E$</span>
+      </div>
+      <p>Một tụ điện phẳng chân không đã được tích điện $Q$ rồi ngắt khỏi nguồn. Nếu dùng ngoại lực kéo hai bản tụ ra xa nhau sao cho khoảng cách tăng từ $d$ lên $2d$, thì cường độ điện trường $E$ giữa hai bản và thế năng điện trường $U_E$ của tụ thay đổi thế nào? Giải thích nguồn gốc sự biến thiên năng lượng này.</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <ul>
+          <li><strong>Cường độ điện trường $E$ không đổi:</strong> Vì điện tích $Q$ trên các bản được bảo toàn nên mật độ điện mặt $\sigma = Q/A$ không đổi, dẫn đến $E = \frac{\sigma}{\varepsilon_0}$ không đổi (và mật độ năng lượng $u_E = \frac{1}{2}\varepsilon_0 E^2$ cũng không đổi).</li>
+          <li><strong>Thế năng $U_E$ tăng gấp đôi:</strong> Vì $C = \frac{\varepsilon_0 A}{d}$ giảm một nửa nên $U_E = \frac{Q^2}{2C}$ (hoặc $U_E = u_E \cdot (A d)$) tăng gấp đôi. Phần năng lượng tăng thêm này chính bằng <strong>công dương mà ngoại lực thực hiện</strong> để thắng lực hút tĩnh điện giữa hai bản trái dấu khi kéo chúng ra xa nhau.</li>
+        </ul>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 19.4: Điện Áp Chịu Đựng Khi Ghép Nối Tiếp Hai Tụ Điện Khác Nhau</span>
+        <span class="tag">Ghép Tụ &amp; Đánh thủng</span>
+      </div>
+      <p>Có hai tụ điện: tụ $C_1 = 2.0\ \mu\text{F}$ chịu được điện áp tối đa $V_{1,\text{max}} = 100\text{ V}$ và tụ $C_2 = 6.0\ \mu\text{F}$ chịu được điện áp tối đa $V_{2,\text{max}} = 100\text{ V}$. Nếu mắc nối tiếp hai tụ này, hiệu điện thế tối đa $\Delta V_{\text{max}}$ có thể đặt vào toàn bộ bộ tụ là bao nhiêu (có bằng $200\text{ V}$ không)?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Đáp án: $\Delta V_{\text{max}} = 133.3\text{ V}$ (không thể đạt $200\text{ V}$).</strong></p>
+        <p><strong>Giải thích:</strong> Khi mắc nối tiếp, hai tụ có cùng điện tích $Q = C_1 \Delta V_1 = C_2 \Delta V_2$. Điện tích tối đa mỗi tụ chịu được là $Q_{1,\text{max}} = (2.0\ \mu\text{F})(100\text{ V}) = 200\ \mu\text{C}$ và $Q_{2,\text{max}} = (6.0\ \mu\text{F})(100\text{ V}) = 600\ \mu\text{C}$. Do đó bộ tụ chỉ được tích tối đa $Q_{\text{max}} = 200\ \mu\text{C}$ (nếu vượt quá thì $C_1$ bị đánh thủng trước). Khi đó $\Delta V_1 = 100\text{ V}$ và $\Delta V_2 = \frac{200\ \mu\text{C}}{6.0\ \mu\text{F}} = 33.3\text{ V}$, nên $\Delta V_{\text{max}} = 100 + 33.3 = 133.3\text{ V}$.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- PHẦN B -->
+  <section id="phan-b">
+    <h2>Phần B: Bài tập Cơ bản &amp; Trung bình</h2>
+
+    <!-- BÀI 19.1 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 19.1: Thiết kế Tụ Phẳng Chứa Điện Môi &amp; Mật độ Năng lượng</span>
+        <span class="tag">Tụ phẳng &amp; Mật độ Năng lượng</span>
+      </div>
+      <p>Một tụ điện phẳng gồm hai bản kim loại hình vuông cạnh $L = 0.200\text{ m}$ đặt cách nhau $d = 1.00\text{ mm}$ ($1.00 \times 10^{-3}\text{ m}$), khoảng giữa lấp đầy một tấm nhựa cách điện có hằng số điện môi $\kappa = 3.50$ và cường độ đánh thủng điện $E_{\text{max}} = 1.60 \times 10^7\text{ V/m}$. Lấy $\varepsilon_0 = 8.85 \times 10^{-12}\text{ C}^2/(\text{N}\cdot\text{m}^2)$.</p>
+      <ol>
+        <li>Tính điện dung $C$ của tụ điện này theo đơn vị $\text{nF}$.</li>
+        <li>Tính hiệu điện thế đánh thủng $\Delta V_{\text{max}}$ của tụ điện và năng lượng cực đại $U_{E,\text{max}}$ mà tụ có thể tích trữ trước khi bị đánh thủng.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 19.1</summary>
+        <p><strong>1. Điện dung $C$ của tụ điện:</strong></p>
+        <p>Diện tích bản tụ $A = L^2 = (0.200)^2 = 0.0400\text{ m}^2$:</p>
+        <div class="formula-inline-box">
+          $$C = \frac{\kappa \varepsilon_0 A}{d} = \frac{(3.50)(8.85 \times 10^{-12})(0.0400)}{1.00 \times 10^{-3}} \approx 1.239 \times 10^{-9}\text{ F} = 1.24\text{ nF}$$
+        </div>
+        <p><strong>2. Hiệu điện thế đánh thủng $\Delta V_{\text{max}}$ và năng lượng cực đại $U_{E,\text{max}}$:</strong></p>
+        <div class="formula-inline-box">
+          $$\Delta V_{\text{max}} = E_{\text{max}} d = (1.60 \times 10^7)(1.00 \times 10^{-3}) = 1.60 \times 10^4\text{ V} = 16.0\text{ kV}$$
+          $$U_{E,\text{max}} = \frac{1}{2} C (\Delta V_{\text{max}})^2 = \frac{1}{2}(1.239 \times 10^{-9})(1.60 \times 10^4)^2 \approx 0.159\text{ J}$$
+        </div>
+      </details>
+    </div>
+
+    <!-- BÀI 19.2 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 19.2: Điện dung Cáp Đồng Trụ (Tụ Trụ) &amp; Tụ Cầu Đồng Tâm</span>
+        <span class="tag">Hình học Tụ điện</span>
+      </div>
+      <p>Lấy $\varepsilon_0 = 8.85 \times 10^{-12}\text{ C}^2/(\text{N}\cdot\text{m}^2)$.</p>
+      <ol>
+        <li>Một đoạn cáp đồng trục dài $\ell = 50.0\text{ m}$ có lõi dẫn trong bán kính $a = 1.00\text{ mm}$ và lớp vỏ dẫn ngoài bán kính trong $b = 4.00\text{ mm}$, ngăn cách nhau bởi lớp điện môi polyethylene có $\kappa = 2.30$. Tính điện dung của đoạn cáp này (biết $\ln 4 \approx 1.3863$).</li>
+        <li>Một tụ điện cầu đồng tâm trong không khí có bán kính quả cầu trong $a = 0.0500\text{ m}$ và bán kính mặt trong vỏ cầu ngoài $b = 0.0600\text{ m}$. Tính điện dung của tụ cầu này theo đơn vị $\text{pF}$.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 19.2</summary>
+        <p><strong>1. Điện dung của đoạn cáp đồng trục:</strong></p>
+        <div class="formula-inline-box">
+          $$C_{\text{trụ}} = \frac{2\pi\kappa\varepsilon_0 \ell}{\ln(b/a)} = \frac{2\pi (2.30)(8.85 \times 10^{-12})(50.0)}{\ln(4.00/1.00)} = \frac{6.395 \times 10^{-9}}{1.3863} \approx 4.61 \times 10^{-9}\text{ F} = 4.61\text{ nF}$$
+        </div>
+        <p><strong>2. Điện dung của tụ điện cầu đồng tâm:</strong></p>
+        <div class="formula-inline-box">
+          $$C_{\text{cầu}} = 4\pi\varepsilon_0 \frac{a b}{b - a} = 4\pi(8.85 \times 10^{-12}) \frac{(0.0500)(0.0600)}{0.0600 - 0.0500} \approx 3.34 \times 10^{-11}\text{ F} = 33.4\text{ pF}$$
+        </div>
+      </details>
+    </div>
+
+    <!-- BÀI 19.3 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 19.3: Phân tích Mạch Tụ Ghép Hỗn hợp (Song song &amp; Nối tiếp)</span>
+        <span class="tag">Ghép Tụ Điện</span>
+      </div>
+      <p>Cho bộ tụ điện mắc hỗn hợp như sau: hai tụ $C_1 = 4.00\ \mu\text{F}$ và $C_2 = 8.00\ \mu\text{F}$ mắc <strong>song song</strong> với nhau thành một nhánh, sau đó cả nhánh này mắc <strong>nối tiếp</strong> với tụ $C_3 = 6.00\ \mu\text{F}$. Đặt vào hai đầu đoạn mạch một hiệu điện thế không đổi $\Delta V = 120\text{ V}$.</p>
+      <ol>
+        <li>Tính điện dung tương đương $C_{\text{eq}}$ của toàn bộ bộ tụ điện.</li>
+        <li>Tính điện tích $Q_1, Q_2, Q_3$ và hiệu điện thế $\Delta V_1, \Delta V_2, \Delta V_3$ trên từng tụ điện.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 19.3</summary>
+        <p><strong>1. Điện dung tương đương $C_{\text{eq}}$:</strong></p>
+        <p>Nhánh song song $C_{12} = C_1 + C_2 = 4.00 + 8.00 = 12.0\ \mu\text{F}$. Mắc nối tiếp $C_{12}$ với $C_3 = 6.00\ \mu\text{F}$:</p>
+        <div class="formula-inline-box">
+          $$C_{\text{eq}} = \frac{C_{12} C_3}{C_{12} + C_3} = \frac{(12.0)(6.00)}{12.0 + 6.00} = 4.00\ \mu\text{F}$$
+        </div>
+        <p><strong>2. Điện tích và hiệu điện thế trên từng tụ:</strong></p>
+        <p>Tổng điện tích toàn mạch $Q_{\text{tổng}} = C_{\text{eq}}\,\Delta V = (4.00\ \mu\text{F})(120\text{ V}) = 480\ \mu\text{C}$. Vì $C_{12}$ nối tiếp với $C_3$ nên $Q_{12} = Q_3 = 480\ \mu\text{C}$:</p>
+        <div class="formula-inline-box">
+          $$\Delta V_3 = \frac{Q_3}{C_3} = \frac{480\ \mu\text{C}}{6.00\ \mu\text{F}} = 80.0\text{ V}, \qquad \Delta V_1 = \Delta V_2 = \Delta V_{12} = 120 - 80.0 = 40.0\text{ V}$$
+          $$Q_1 = C_1 \Delta V_1 = (4.00\ \mu\text{F})(40.0\text{ V}) = 160\ \mu\text{C}, \qquad Q_2 = C_2 \Delta V_2 = (8.00\ \mu\text{F})(40.0\text{ V}) = 320\ \mu\text{C}$$
+        </div>
+      </details>
+    </div>
+
+    <!-- BÀI 19.4 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 19.4: Nối Hai Tụ Điện Đã Tích Điện Vào Nhau (Bảo toàn Điện tích)</span>
+        <span class="tag">Năng lượng &amp; Bảo toàn Điện tích</span>
+      </div>
+      <p>Tụ điện $C_1 = 3.00\ \mu\text{F}$ được tích điện tới hiệu điện thế $\Delta V_1 = 100\text{ V}$, còn tụ điện $C_2 = 6.00\ \mu\text{F}$ được tích điện tới hiệu điện thế $\Delta V_2 = 40.0\text{ V}$. Ngắt cả hai tụ khỏi nguồn rồi nối bản dương của tụ này với bản dương của tụ kia, và bản âm với bản âm.</p>
+      <ol>
+        <li>Tính hiệu điện thế chung $\Delta V'$ giữa hai đầu bộ tụ sau khi nối và điện tích cuối cùng $Q_1', Q_2'$ trên mỗi tụ.</li>
+        <li>Tính tổng năng lượng tĩnh điện của hệ trước và sau khi nối; phần năng lượng chênh lệch đã chuyển hóa đi đâu?</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 19.4</summary>
+        <p><strong>1. Hiệu điện thế chung $\Delta V'$ và điện tích mới:</strong></p>
+        <p>Điện tích ban đầu trên hai tụ là $Q_1 = C_1 \Delta V_1 = 300\ \mu\text{C}$ và $Q_2 = C_2 \Delta V_2 = 240\ \mu\text{C}$. Khi nối hai bản cùng dấu với nhau, tổng điện tích được bảo toàn: $Q_{\text{tổng}} = Q_1 + Q_2 = 540\ \mu\text{C}$, chia cho điện dung song song $C_{\text{eq}} = C_1 + C_2 = 9.00\ \mu\text{F}$:</p>
+        <div class="formula-inline-box">
+          $$\Delta V' = \frac{Q_1 + Q_2}{C_1 + C_2} = \frac{540\ \mu\text{C}}{9.00\ \mu\text{F}} = 60.0\text{ V}$$
+          $$Q_1' = C_1 \Delta V' = 180\ \mu\text{C}, \qquad Q_2' = C_2 \Delta V' = 360\ \mu\text{C}$$
+        </div>
+        <p><strong>2. So sánh tổng năng lượng trước và sau khi nối:</strong></p>
+        <div class="formula-inline-box">
+          $$U_{\text{trước}} = \frac{1}{2}C_1(\Delta V_1)^2 + \frac{1}{2}C_2(\Delta V_2)^2 = \frac{1}{2}(3.00 \times 10^{-6})(100)^2 + \frac{1}{2}(6.00 \times 10^{-6})(40.0)^2 = 0.0150 + 0.00480 = 0.0198\text{ J}$$
+          $$U_{\text{sau}} = \frac{1}{2}(C_1 + C_2)(\Delta V')^2 = \frac{1}{2}(9.00 \times 10^{-6})(60.0)^2 = 0.0162\text{ J}$$
+        </div>
+        <p><em>Giải thích:</em> Phần năng lượng hao hụt $\Delta U = 0.0198 - 0.0162 = 0.00360\text{ J}$ ($3.60\text{ mJ}$) đã chuyển hóa thành <strong>nhiệt năng Joule</strong> trên dây nối và <strong>bức xạ sóng điện từ</strong> trong quá trình dòng điện cân bằng điện tích chạy qua dây dẫn.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- PHẦN C -->
+  <section id="phan-c">
+    <h2>Phần C: Bài tập Nâng cao &amp; Tích hợp Điện môi – Mạch Tụ</h2>
+
+    <!-- BÀI 19.5 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 19.5: Tụ Điện Phẳng Chứa Hai Lớp Điện Môi Ghép Nối Tiếp</span>
+        <span class="tag tag-adv">Nâng cao • Điện môi Nhiều lớp</span>
+      </div>
+      <p>Một tụ điện phẳng có diện tích mỗi bản $A = 0.0500\text{ m}^2$ và khoảng cách giữa hai bản $d = 4.00\text{ mm}$. Khoảng không gian giữa hai bản được lấp đầy bởi hai lớp điện môi đặt song song với hai bản tụ (ghép nối tiếp theo phương điện trường): lớp 1 dày $d_1 = 1.50\text{ mm}$ có hằng số điện môi $\kappa_1 = 2.00$, và lớp 2 dày $d_2 = 2.50\text{ mm}$ có hằng số điện môi $\kappa_2 = 5.00$. Lấy $\varepsilon_0 = 8.85 \times 10^{-12}\text{ C}^2/(\text{N}\cdot\text{m}^2)$.</p>
+
+      <figure>
+        <svg viewBox="0 0 560 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tụ điện phẳng có hai lớp điện môi kappa 1 dày d1 và kappa 2 dày d2 ghép nối tiếp">
+          <!-- Top plate -->
+          <rect x="130" y="32" width="220" height="10" fill="#1e3a8a"/>
+          <text x="240" y="24" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1e3a8a">Bản tụ trên (+Q, diện tích A)</text>
+
+          <!-- Dielectric 1 -->
+          <rect x="130" y="42" width="220" height="44" fill="#ebf8ff" stroke="#3182ce" stroke-width="1.5"/>
+          <text x="240" y="68" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">Lớp điện môi 1: κ₁, dày d₁</text>
+
+          <!-- Dielectric 2 -->
+          <rect x="130" y="86" width="220" height="62" fill="#fffaf0" stroke="#dd6b20" stroke-width="1.5"/>
+          <text x="240" y="121" text-anchor="middle" font-size="12" font-weight="bold" fill="#c05621">Lớp điện môi 2: κ₂, dày d₂</text>
+
+          <!-- Bottom plate -->
+          <rect x="130" y="148" width="220" height="10" fill="#1e3a8a"/>
+          <text x="240" y="176" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1e3a8a">Bản tụ dưới (-Q)</text>
+
+          <!-- Equivalent note -->
+          <text x="375" y="85" font-size="12" font-weight="bold" fill="#1a365d">Mô hình tương đương:</text>
+          <text x="375" y="106" font-size="11.5" fill="#334155">Hai tụ C₁ và C₂ mắc nối tiếp:</text>
+          <text x="375" y="126" font-size="11.5" font-weight="bold" fill="#2b6cb0">1/C_eq = 1/C₁ + 1/C₂</text>
+        </svg>
+        <figcaption><strong>Hình 19.5:</strong> Tụ điện phẳng gồm hai lớp điện môi song song với mặt bản tương đương với hai tụ phẳng $C_1 = \frac{\kappa_1 \varepsilon_0 A}{d_1}$ và $C_2 = \frac{\kappa_2 \varepsilon_0 A}{d_2}$ mắc nối tiếp.</figcaption>
+      </figure>
+
+      <ol>
+        <li>Chứng minh công thức điện dung tương đương $C_{\text{eq}} = \dfrac{\varepsilon_0 A}{\dfrac{d_1}{\kappa_1} + \dfrac{d_2}{\kappa_2}}$ và tính giá trị $C_{\text{eq}}$ theo đơn vị $\text{pF}$.</li>
+        <li>Nếu đặt hiệu điện thế $\Delta V = 500\text{ V}$ vào hai bản tụ, hãy tính cường độ điện trường $E_1$ trong lớp điện môi 1 và $E_2$ trong lớp điện môi 2.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 19.5</summary>
+        <p><strong>1. Chứng minh công thức và tính điện dung $C_{\text{eq}}$:</strong></p>
+        <p>Tưởng tượng chèn một lá kim loại siêu mỏng tại mặt phân cách giữa hai lớp điện môi, hệ tách thành hai tụ $C_1 = \frac{\kappa_1 \varepsilon_0 A}{d_1}$ và $C_2 = \frac{\kappa_2 \varepsilon_0 A}{d_2}$ mắc nối tiếp:</p>
+        <div class="formula-inline-box">
+          $$\frac{1}{C_{\text{eq}}} = \frac{1}{C_1} + \frac{1}{C_2} = \frac{d_1}{\kappa_1 \varepsilon_0 A} + \frac{d_2}{\kappa_2 \varepsilon_0 A} \implies C_{\text{eq}} = \frac{\varepsilon_0 A}{\dfrac{d_1}{\kappa_1} + \dfrac{d_2}{\kappa_2}}$$
+          $$C_{\text{eq}} = \frac{(8.85 \times 10^{-12})(0.0500)}{\dfrac{1.50 \times 10^{-3}}{2.00} + \dfrac{2.50 \times 10^{-3}}{5.00}} = \frac{4.425 \times 10^{-13}}{0.750 \times 10^{-3} + 0.500 \times 10^{-3}} = \frac{4.425 \times 10^{-13}}{1.25 \times 10^{-3}} = 354\text{ pF}$$
+        </div>
+        <p><strong>2. Cường độ điện trường $E_1$ và $E_2$ trong từng lớp điện môi:</strong></p>
+        <p>Điện tích trên bản tụ là $Q = C_{\text{eq}}\,\Delta V = (354 \times 10^{-12})(500) = 1.77 \times 10^{-7}\text{ C}$. Vì $E = \frac{\sigma}{\kappa \varepsilon_0} = \frac{Q}{\kappa \varepsilon_0 A}$:</p>
+        <div class="formula-inline-box">
+          $$E_1 = \frac{Q}{\kappa_1 \varepsilon_0 A} = \frac{1.77 \times 10^{-7}}{(2.00)(8.85 \times 10^{-12})(0.0500)} = 2.00 \times 10^5\text{ V/m}$$
+          $$E_2 = \frac{Q}{\kappa_2 \varepsilon_0 A} = \frac{1.77 \times 10^{-7}}{(5.00)(8.85 \times 10^{-12})(0.0500)} = 8.00 \times 10^4\text{ V/m}$$
+        </div>
+        <p><em>Kiểm tra lại:</em> $\Delta V_1 + \Delta V_2 = E_1 d_1 + E_2 d_2 = (2.00 \times 10^5)(1.50 \times 10^{-3}) + (8.00 \times 10^4)(2.50 \times 10^{-3}) = 300 + 200 = 500\text{ V}$ (hoàn toàn khớp!).</p>
+      </details>
+    </div>
+
+    <!-- BÀI 19.6 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 19.6: Lực Hút Cơ Học Của Tụ Điện Lên Tấm Điện Môi (Phương pháp Năng lượng Ảo)</span>
+        <span class="tag tag-adv">Nâng cao • Cơ – Điện Tích hợp</span>
+      </div>
+      <p>Một tụ điện phẳng gồm hai bản hình chữ nhật chiều dài $L$ và chiều rộng $w$ đặt cách nhau khoảng cách $d$. Tụ được nối với nguồn điện duy trì hiệu điện thế không đổi $\Delta V$. Người ta đưa một tấm điện môi phẳng có bề dày $d$, chiều rộng $w$, chiều dài $L$ và hằng số điện môi $\kappa$ trượt vào khe giữa hai bản tụ một đoạn $x$ ($0 < x < L$).</p>
+      <ol>
+        <li>Xem hệ như hai phần tụ mắc <strong>song song</strong> (phần có điện môi dài $x$ và phần không khí dài $L - x$), hãy viết biểu thức điện dung $C(x)$ và thế năng tĩnh điện $U_E(x) = \frac{1}{2} C(x)(\Delta V)^2$ của tụ theo biến $x$.</li>
+        <li>Dùng nguyên lý công ảo tại hiệu điện thế không đổi ($F_x = +\frac{dU_E}{dx}$, vì nguồn cung cấp công $dW_{\text{nguồn}} = 2\,dU_E$ để giữ $\Delta V$ hằng số), tìm biểu thức độ lớn lực điện hút tấm điện môi vào bên trong khe tụ.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 19.6</summary>
+        <p><strong>1. Điện dung $C(x)$ và thế năng tĩnh điện $U_E(x)$:</strong></p>
+        <p>Phần chứa điện môi có diện tích $w x$, phần không khí có diện tích $w(L - x)$ mắc song song với nhau:</p>
+        <div class="formula-inline-box">
+          $$C(x) = \frac{\kappa \varepsilon_0 w x}{d} + \frac{\varepsilon_0 w (L - x)}{d} = \frac{\varepsilon_0 w}{d}\big[L + (\kappa - 1)x\big]$$
+          $$U_E(x) = \frac{1}{2} C(x) (\Delta V)^2 = \frac{\varepsilon_0 w (\Delta V)^2}{2d}\big[L + (\kappa - 1)x\big]$$
+        </div>
+        <p><strong>2. Độ lớn lực điện hút tấm điện môi vào khe tụ:</strong></p>
+        <p>Theo định luật bảo toàn năng lượng khi nguồn giữ $\Delta V$ không đổi: $dW_{\text{nguồn}} = dU_E + F_x\,dx$, với $dW_{\text{nguồn}} = \Delta V\,dQ = (\Delta V)^2\,dC = 2\,dU_E \implies F_x\,dx = dU_E \implies F_x = \frac{dU_E}{dx}$:</p>
+        <div class="formula-inline-box">
+          $$F_x = \frac{dU_E}{dx} = \frac{\varepsilon_0 w (\kappa - 1)(\Delta V)^2}{2d}$$
+        </div>
+        <p><em>Nhận xét vật lý:</em> Vì $\kappa > 1$, $F_x > 0$ và không phụ thuộc vào tọa độ $x$ (miễn là tấm điện môi chưa vào hết hoặc ra hẳn khỏi tụ), giải thích tại sao tụ điện luôn hút tấm điện môi vào vùng có điện trường mạnh để tăng điện dung.</p>
+      </details>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Phần III, Chương 19 (Bài tập &amp; Lời giải)
+</footer>
+
+</body>
+</html>

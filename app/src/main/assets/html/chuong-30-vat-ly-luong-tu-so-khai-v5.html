@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Chương 30: Vật Lý Lượng Tử Sơ Khai — Photon &amp; Lưỡng Tính Sóng–Hạt | Giáo trình Vật lý Đại cương 36 Chương</title>
+ <script>
+ window.MathJax = {
+ tex: {
+ inlineMath: [['$', '$'], ['\\(', '\\)']],
+ displayMath: [['$$', '$$'], ['\\[', '\\]']],
+ processEscapes: true
+ },
+ options: {
+ skipHtmlClass: 'tex2jax_ignore',
+ processHtmlClass: 'tex2jax_process'
+ }
+ };
+ </script>
+ <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+ <style>
+ :root {
+ --primary: #1a365d;
+ --secondary: #2b6cb0;
+ --accent: #dd6b20;
+ --bg: #f8fafc;
+ --card-bg: #ffffff;
+ --text: #1e293b;
+ --muted: #475569;
+ --border: #cbd5e1;
+ --box-info: #ebf8ff;
+ --box-warn: #fffaf0;
+ --box-proof: #f0fdf4;
+ --box-deep: #faf5ff;
+ --box-example: #fffbeb;
+ --box-discover: #ecfeff;
+ }
+ * { box-sizing: border-box; }
+ body {
+ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+ line-height: 1.72;
+ color: var(--text);
+ background-color: var(--bg);
+ margin: 0;
+ padding: 0;
+ }
+ header {
+ background: linear-gradient(135deg, #1e3a8a, #2b6cb0);
+ color: #fff;
+ padding: 2.2rem 1.5rem;
+ border-bottom: 4px solid var(--accent);
+ }
+ .container {
+ max-width: 920px;
+ margin: 0 auto;
+ padding: 1.2rem 1.2rem 3rem;
+ }
+ header .container { padding: 0; }
+ .badge {
+ display: inline-block;
+ background: rgba(255,255,255,0.18);
+ padding: 0.25rem 0.75rem;
+ border-radius: 999px;
+ font-size: 0.85rem;
+ font-weight: 600;
+ letter-spacing: 0.03em;
+ margin-bottom: 0.6rem;
+ }
+ h1 {
+ margin: 0.2rem 0 0.6rem;
+ font-size: 1.92rem;
+ line-height: 1.3;
+ }
+ .subtitle {
+ margin: 0;
+ font-size: 1.02rem;
+ opacity: 0.92;
+ }
+ nav.toc {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 10px;
+ padding: 1.1rem 1.4rem;
+ margin: 1.4rem 0 2rem;
+ box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+ }
+ nav.toc h2 {
+ margin: 0 0 0.6rem;
+ font-size: 1.08rem;
+ color: var(--primary);
+ border: none;
+ padding: 0;
+ }
+ nav.toc ul {
+ margin: 0;
+ padding-left: 1.2rem;
+ columns: 2;
+ column-gap: 2rem;
+ }
+ nav.toc li { margin-bottom: 0.35rem; }
+ nav.toc a {
+ color: var(--secondary);
+ text-decoration: none;
+ font-weight: 500;
+ }
+ nav.toc a:hover { text-decoration: underline; }
+ section {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 12px;
+ padding: 1.6rem 1.8rem;
+ margin-bottom: 1.6rem;
+ box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+ }
+ h2 {
+ color: var(--primary);
+ font-size: 1.42rem;
+ margin-top: 0;
+ padding-bottom: 0.45rem;
+ border-bottom: 2px solid #e2e8f0;
+ }
+ h3 {
+ color: var(--secondary);
+ font-size: 1.15rem;
+ margin-top: 1.35rem;
+ margin-bottom: 0.5rem;
+ }
+ .formula-block {
+ background: #f1f5f9;
+ border-left: 4px solid var(--secondary);
+ padding: 0.85rem 1.1rem;
+ margin: 1rem 0;
+ border-radius: 0 8px 8px 0;
+ overflow-x: auto;
+ }
+ .callout {
+ padding: 0.95rem 1.15rem;
+ border-radius: 8px;
+ margin: 1rem 0;
+ border-left: 4px solid;
+ }
+ .callout-info { background: var(--box-info); border-color: #3182ce; }
+ .callout-warn { background: var(--box-warn); border-color: var(--accent); }
+ .callout-proof { background: var(--box-proof); border-color: #2f855a; }
+ .callout-deep { background: var(--box-deep); border-color: #805ad5; }
+ .callout-example { background: var(--box-example); border-color: #d69e0e; }
+ .callout-discover { background: var(--box-discover); border-color: #0891b2; }
+ .callout-title {
+ font-weight: 700;
+ margin-bottom: 0.35rem;
+ display: block;
+ color: var(--primary);
+ }
+ .callout-proof .callout-title { color: #22543d; }
+ .callout-deep .callout-title { color: #553c9a; }
+ .callout-example .callout-title { color: #744210; }
+ .callout-discover .callout-title { color: #0e7490; }
+ .callout ol, .callout ul { margin: 0.4rem 0; padding-left: 1.3rem; }
+ .callout li { margin-bottom: 0.35rem; }
+ .callout p { margin: 0.5rem 0; }
+ .callout .formula-block { background: rgba(255,255,255,0.75); }
+ table {
+ width: 100%;
+ border-collapse: collapse;
+ margin: 1rem 0;
+ font-size: 0.94rem;
+ }
+ th, td {
+ border: 1px solid var(--border);
+ padding: 0.6rem 0.75rem;
+ text-align: left;
+ }
+ th {
+ background: #edf2f7;
+ color: var(--primary);
+ font-weight: 700;
+ }
+ figure {
+ margin: 1.4rem 0;
+ padding: 1rem;
+ background: #f8fafc;
+ border: 1px solid var(--border);
+ border-radius: 10px;
+ text-align: center;
+ }
+ figure.widget {
+ background: #f0f9ff;
+ border-color: #7dd3fc;
+ }
+ figcaption {
+ margin-top: 0.7rem;
+ font-size: 0.92rem;
+ color: var(--muted);
+ text-align: left;
+ }
+ .controls {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 0.6rem 1.3rem;
+ justify-content: center;
+ align-items: center;
+ margin: 0.8rem 0 0.4rem;
+ font-size: 0.92rem;
+ }
+ .controls label {
+ display: flex;
+ align-items: center;
+ gap: 0.4rem;
+ font-weight: 600;
+ color: var(--primary);
+ }
+ .controls input[type=range] { width: 160px; accent-color: #2b6cb0; }
+ .readout {
+ background: #fff;
+ border: 1px solid #bae6fd;
+ border-radius: 8px;
+ padding: 0.55rem 0.85rem;
+ margin: 0.45rem auto 0;
+ font-size: 0.93rem;
+ text-align: left;
+ line-height: 1.6;
+ }
+ canvas, svg {
+ max-width: 100%;
+ height: auto;
+ display: block;
+ margin: 0 auto;
+ }
+ svg text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+ footer {
+ text-align: center;
+ color: var(--muted);
+ font-size: 0.9rem;
+ padding: 1.5rem 1rem;
+ border-top: 1px solid var(--border);
+ margin-top: 2rem;
+ }
+ @media print {
+ body { background: #fff; }
+ section, figure, .callout { break-inside: avoid; box-shadow: none; }
+ .controls { display: none; }
+ }
+ @media (max-width: 680px) {
+ nav.toc ul { columns: 1; }
+ section { padding: 1.2rem 1.1rem; }
+ h1 { font-size: 1.55rem; }
+ }
+ </style>
+</head>
+<body class="tex2jax_process">
+
+<header>
+ <div class="container">
+ <span class="badge">PHẦN IV: QUANG HỌC &amp; VẬT LÝ HIỆN ĐẠI • CHƯƠNG 30</span>
+ <h1>Chương 30: Vật Lý Lượng Tử Sơ Khai — Photon &amp; Lưỡng Tính Sóng–Hạt</h1>
+ <p class="subtitle">Bức xạ vật đen tuyệt đối, tai biến cực tím và giả thuyết lượng tử Planck; hiệu ứng quang điện và thuyết photon của Einstein; hiệu ứng tán xạ Compton và bước sóng Compton; bức xạ hãm tia X; sóng vật chất de Broglie, thí nghiệm nhiễu xạ electron Davisson–Germer và nguyên lý bất định Heisenberg.</p>
+ </div>
+</header>
+
+<div class="container">
+
+ <nav class="toc">
+ <h2>Mục lục nội dung Chương 30</h2>
+ <ul>
+ <li><a href="#sec1">1. Bức Xạ Vật Đen &amp; Giả Thuyết Lượng Tử Planck</a></li>
+ <li><a href="#sec2">2. Hiệu Ứng Quang Điện &amp; Thuyết Photon Einstein</a></li>
+ <li><a href="#sec3">3. Hiệu Ứng Tán Xạ Compton &amp; Bức Xạ Hãm Tia X</a></li>
+ <li><a href="#sec4">4. Sóng Vật Chất de Broglie &amp; Nhiễu Xạ Hạt</a></li>
+ <li><a href="#sec5">5. Nguyên Lý Bất Định Heisenberg &amp; Tính Bổ Sung</a></li>
+ </ul>
+ </nav>
+
+ <!-- MỤC 1 -->
+ <section id="sec1">
+ <h2>1. Bức Xạ Vật Đen &amp; Giả Thuyết Lượng Tử Planck</h2>
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: vì sao thanh sắt nung nóng chuyển từ đỏ sẫm sang vàng rồi trắng xanh?</span>
+ <p>Nhiệt độ càng cao thì tổng năng lượng bức xạ tăng mạnh ($\propto T^4$) và bước sóng phát xạ mạnh nhất dịch chuyển dần về phía bước sóng ngắn hơn theo định luật Wien.</p>
+ </div>
+ <p>Mọi vật thể ở nhiệt độ tuyệt đối $T > 0$ đều phát ra bức xạ điện từ nhiệt. Một <strong>vật đen tuyệt đối (blackbody)</strong> là vật hấp thụ $100\%$ mọi bức xạ điện từ chiếu tới ở mọi bước sóng, đồng thời là nguồn phát bức xạ nhiệt mạnh nhất ở nhiệt độ $T$ cho trước (thực nghiệm mô phỏng bằng một hốc rỗng giữ ở nhiệt độ không đổi $T$ có một lỗ nhỏ).</p>
+
+ <p>Ba định luật thực nghiệm và lý thuyết chi phối phổ phát xạ năng lượng $I(\lambda, T)$ (công suất bức xạ trên một đơn vị diện tích bề mặt và một đơn vị khoảng bước sóng) của vật đen tuyệt đối:</p>
+ <ul>
+ <li><strong>Định luật Stefan–Boltzmann:</strong> Tổng cường độ bức xạ trên toàn bộ dải bước sóng tỉ lệ với lũy thừa bậc bốn của nhiệt độ tuyệt đối:
+ $$I_{\text{toàn phần}} = \int_0^\infty I(\lambda, T)\,d\lambda = \sigma T^4, \qquad \sigma = 5.670 \times 10^{-8}\text{ W/(m}^2\cdot\text{K}^4)$$
+ </li>
+ <li><strong>Định luật dịch chuyển Wien:</strong> Bước sóng $\lambda_{\max}$ ứng với đỉnh cực đại của đường cong phổ bức xạ tỉ lệ nghịch với nhiệt độ tuyệt đối:
+ $$\lambda_{\max} T = b = 2.898 \times 10^{-3}\text{ m}\cdot\text{K}$$
+ </li>
+ <li><strong>Tai biến cực tím (Ultraviolet Catastrophe):</strong> Định luật Rayleigh–Jeans cổ điển dựa trên nguyên lý phân bố đều năng lượng cho dao động tử điều hòa ($E_{\text{tb}} = k_B T$) dẫn tới $I(\lambda, T) = \frac{2\pi c k_B T}{\lambda^4} \to \infty$ khi $\lambda \to 0$, mâu thuẫn hoàn toàn với thực nghiệm.</li>
+ </ul>
+
+ <div class="callout callout-info">
+ <span class="callout-title">Giả Thuyết Lượng Tử Năng Lượng Của Max Planck (1900)</span>
+ <p>Các dao động tử nguyên tử trên thành hốc vật đen không thể có năng lượng liên tục mà chỉ có thể nhận các giá trị năng lượng rời rạc bằng bội số nguyên của một <strong>lượng tử năng lượng (quantum)</strong> cơ bản $\varepsilon = hf$:</p>
+ $$E_n = n h f = \frac{n h c}{\lambda} \quad (n = 1, 2, 3, \dots), \qquad h = 6.626 \times 10^{-34}\text{ J}\cdot\text{s} = 4.136 \times 10^{-15}\text{ eV}\cdot\text{s}$$
+ <p>Từ đó Planck suy ra công thức phân bố phổ bức xạ vật đen khớp chính xác tuyệt đối với thực nghiệm trên toàn dải bước sóng:
+ $$I(\lambda, T) = \frac{2\pi h c^2}{\lambda^5 \left(e^{hc/(\lambda k_B T)} - 1\right)}$$</p>
+ </div>
+
+ <figure>
+ <svg viewBox="0 0 620 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Đồ thị phổ bức xạ vật đen Planck theo bước sóng ở các nhiệt độ khác nhau và đường phân kỳ Rayleigh-Jeans">
+ <line x1="65" y1="185" x2="575" y2="185" stroke="#334155" stroke-width="1.5"/>
+ <polygon points="575,185 567,181 567,189" fill="#334155"/>
+ <line x1="65" y1="185" x2="65" y2="20" stroke="#334155" stroke-width="1.5"/>
+ <polygon points="65,20 61,28 69,28" fill="#334155"/>
+ <text x="582" y="189" font-size="11" font-weight="bold" fill="#334155">λ (μm)</text>
+ <text x="56" y="28" text-anchor="end" font-size="11" font-weight="bold" fill="#334155">I(λ, T)</text>
+ <rect x="135" y="25" width="38" height="160" fill="#fef3c7" opacity="0.65"/>
+ <text x="154" y="199" text-anchor="middle" font-size="9.5" fill="#92400e">Khả kiến</text>
+ <path d="M 118,24 Q 145,115 260,162 T 530,182" fill="none" stroke="#c53030" stroke-width="1.8" stroke-dasharray="5,4"/>
+ <text x="200" y="42" font-size="10" font-weight="bold" fill="#9b2c2c">Rayleigh–Jeans (Tai biến cực tím)</text>
+ <path d="M 75,185 C 105,180 125,42 150,42 C 185,42 235,148 545,183" fill="none" stroke="#2b6cb0" stroke-width="2.4"/>
+ <circle cx="150" cy="42" r="3.5" fill="#1e3a8a"/>
+ <text x="235" y="75" font-size="10.5" font-weight="bold" fill="#1e3a8a">T = 6000 K (λ_max ≈ 0.48 μm)</text>
+ <path d="M 85,185 C 125,183 160,108 195,108 C 240,108 310,168 545,184" fill="none" stroke="#dd6b20" stroke-width="2.2"/>
+ <circle cx="195" cy="108" r="3.5" fill="#c05621"/>
+ <text x="265" y="114" font-size="10.5" font-weight="bold" fill="#c05621">T = 4500 K (λ_max ≈ 0.64 μm)</text>
+ <path d="M 150,42 L 195,108 L 265,155" fill="none" stroke="#2f855a" stroke-width="1.3" stroke-dasharray="3,3"/>
+ <text x="330" y="148" font-size="10" font-weight="bold" fill="#22543d">Đỉnh Wien: λ_max · T = const</text>
+ </svg>
+ <figcaption><strong>Hình 30.1:</strong> Phân bố cường độ bức xạ vật đen Planck theo bước sóng $\lambda$: khi nhiệt độ $T$ tăng, diện tích dưới đường cong tăng tỉ lệ với $T^4$ và đỉnh phổ dịch chuyển về phía bước sóng ngắn theo định luật Wien. <em>Đang thấy gì:</em> đường Rayleigh–Jeans phân kỳ ở $\lambda$ ngắn trong khi đường Planck hạ về $0$. <em>Hãy thử:</em> so sánh hai đường $4500\text{ K}$ và $6000\text{ K}$. <em>Rút ra điều gì:</em> nhiệt độ càng cao thì bức xạ càng mạnh và càng lệch về phía ánh sáng xanh.</figcaption>
+ </figure>
+ </section>
+
+ <!-- MỤC 2 -->
+ <section id="sec2">
+ <h2>2. Hiệu Ứng Quang Điện &amp; Thuyết Photon Einstein</h2>
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: vì sao ánh sáng đỏ rất mạnh vẫn không bật được electron khỏi một số kim loại?</span>
+ <p>Mỗi photon ánh sáng đỏ mang năng lượng $hf$ nhỏ hơn công thoát $\Phi$; tăng cường độ chỉ tăng số lượng photon chứ không làm tăng năng lượng của từng photon.</p>
+ </div>
+ <p><strong>Hiệu ứng quang điện (Photoelectric effect)</strong> là hiện tượng các electron (quang electron) bứt ra khỏi bề mặt kim loại khi được chiếu bởi ánh sáng có tần số đủ lớn. Thí nghiệm cho thấy các đặc điểm mà lý thuyết sóng điện từ cổ điển hoàn toàn bất lực không giải thích được:</p>
+ <ul>
+ <li>Tồn tại một <strong>tần số ngưỡng (giới hạn đỏ) $f_0$</strong> đặc trưng cho từng kim loại: nếu $f < f_0$ (tức $\lambda > \lambda_0 = c/f_0$), không có bất kỳ quang electron nào bật ra dù cường độ ánh sáng lớn đến đâu.</li>
+ <li>Khi $f \ge f_0$, sự phát xạ quang electron xảy ra <strong>tức thời</strong> (độ trễ $< 10^{-9}\text{ s}$), và động năng cực đại $K_{\max} = e V_{\text{hãm}}$ của quang electron tăng tuyến tính theo tần số $f$, hoàn toàn độc lập với cường độ chùm sáng.</li>
+ </ul>
+
+ <p>Năm 1905, Albert Einstein mở rộng ý tưởng lượng tử của Planck: bản thân trường điện từ cũng bị lượng tử hóa thành các hạt ánh sáng gọi là <strong>photon</strong>. Mỗi photon mang năng lượng $E = hf = hc/\lambda$ và động lượng $p = E/c = h/\lambda$. Khi một photon bị một electron trong kim loại hấp thụ trọn vẹn, <strong>phương trình quang điện Einstein</strong> phát biểu định luật bảo toàn năng lượng:</p>
+
+ <div class="formula-block">
+ $$hf = \Phi + K_{\max} = \Phi + eV_{\text{hãm}}, \qquad \text{với công thoát } \Phi = hf_0 = \frac{hc}{\lambda_0}$$
+ </div>
+
+ <p>Trong đó $\Phi$ (work function) là năng lượng tối thiểu cần thiết để bứt electron thoát khỏi lực liên kết trong mạng tinh thể kim loại, và $V_{\text{hãm}}$ (stopping potential) là hiệu điện thế hãm triệt tiêu hoàn toàn dòng quang điện. Đồ thị $K_{\max}(f)$ là một đường thẳng có hệ số góc đúng bằng hằng số Planck $h$.</p>
+
+ <figure class="widget" id="w30-pe">
+ <div class="controls">
+ <label>Bước sóng $\lambda$ (nm) = <output id="lamO">400</output> <input type="range" id="lamS" min="200" max="700" step="10" value="400"></label>
+ <label>Công thoát $\Phi$ (eV) = <output id="phiO">2.3</output> <input type="range" id="phiS" min="1.8" max="5.0" step="0.1" value="2.3"></label>
+ </div>
+ <canvas id="peCanvas" width="660" height="145" aria-label="Mô phỏng tương tác hiệu ứng quang điện Einstein"></canvas>
+ <div class="readout" id="peOut"></div>
+ <figcaption><strong>Hình 30.2 (tương tác):</strong> Đường thẳng động năng cực đại $K_{\max} = hc/\lambda - \Phi$ theo năng lượng photon $E_{\text{ph}}$. <em>Đang thấy gì:</em> khi $E_{\text{ph}} < \Phi$, không có electron bật ra ($K_{\max} = 0$). <em>Hãy thử:</em> giảm $\lambda$ hoặc tăng $\Phi$. <em>Rút ra điều gì:</em> tần số ngưỡng $f_0 = \Phi/h$ phụ thuộc bản chất kim loại.</figcaption>
+ </figure>
+
+ <div class="callout callout-example">
+ <span class="callout-title">Ví dụ minh họa: Tính động năng cực đại quang electron</span>
+ <p><strong>Giả thiết:</strong> Chiếu ánh sáng bước sóng $\lambda = 400\text{ nm}$ ($E_{\text{ph}} = \frac{1240}{400} = 3.10\text{ eV}$) vào bề mặt natri có công thoát $\Phi = 2.30\text{ eV}$. Động năng cực đại là $K_{\max} = 3.10 - 2.30 = 0.80\text{ eV}$, ứng với hiệu điện thế hãm $V_{\text{hãm}} = 0.80\text{ V}$.</p>
+ </div>
+ </section>
+
+ <!-- MỤC 3 -->
+ <section id="sec3">
+ <h2>3. Hiệu Ứng Tán Xạ Compton &amp; Bức Xạ Hãm Tia X</h2>
+ <p>Năm 1923, Arthur Holly Compton chiếu chùm tia X đơn sắc bước sóng $\lambda_0$ vào bia graphit và phát hiện chùm tia X tán xạ ở góc $\theta$ ngoài bước sóng ban đầu $\lambda_0$ còn xuất hiện một thành phần có bước sóng dài hơn $\lambda' > \lambda_0$. Xem quá trình tán xạ là va chạm đàn hồi tương đối tính giữa một photon tới ($E_0 = hc/\lambda_0$, $p_0 = h/\lambda_0$) và một electron tự do đứng yên ($E_e = m_e c^2$), bảo toàn năng lượng và động lượng 4-vectơ cho ra <strong>công thức dịch chuyển bước sóng Compton</strong>:</p>
+
+ <div class="formula-block">
+ $$\Delta\lambda \equiv \lambda' - \lambda_0 = \frac{h}{m_e c}(1 - \cos\theta) = \lambda_C (1 - \cos\theta)$$
+ $$\text{với bước sóng Compton của electron: } \lambda_C \equiv \frac{h}{m_e c} = 2.426 \times 10^{-12}\text{ m} = 0.002426\text{ nm}$$
+ </div>
+
+ <figure>
+ <svg viewBox="0 0 600 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ va chạm tán xạ Compton giữa photon tia X và electron đứng yên">
+ <path d="M 60,95 Q 70,83 80,95 T 100,95 T 120,95 T 140,95 T 160,95 T 180,95 T 200,95" fill="none" stroke="#dd6b20" stroke-width="2.2"/>
+ <polygon points="208,95 198,90 198,100" fill="#dd6b20"/>
+ <text x="130" y="75" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#c05621">Photon tới: λ₀, p₀ = h/λ₀</text>
+ <line x1="215" y1="95" x2="495" y2="95" stroke="#64748b" stroke-width="1.2" stroke-dasharray="5,4"/>
+ <circle cx="215" cy="95" r="7" fill="#2b6cb0"/>
+ <text x="215" y="120" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e3a8a">Electron nghỉ (m_e)</text>
+ <line x1="221" y1="90" x2="420" y2="25" stroke="#dd6b20" stroke-width="2.2" stroke-dasharray="6,3"/>
+ <polygon points="424,24 413,23 417,31" fill="#dd6b20"/>
+ <text x="375" y="20" font-size="10.5" font-weight="bold" fill="#c05621">Photon tán xạ: λ' &gt; λ₀, p' = h/λ'</text>
+ <path d="M 275,95 A 60,60 0 0,0 272,76" fill="none" stroke="#dd6b20" stroke-width="1.5"/>
+ <text x="284" y="86" font-size="11" font-weight="bold" fill="#c05621">θ</text>
+ <line x1="221" y1="100" x2="395" y2="165" stroke="#2f855a" stroke-width="2.2"/>
+ <polygon points="400,167 392,159 389,167" fill="#2f855a"/>
+ <text x="405" y="170" font-size="10.5" font-weight="bold" fill="#22543d">Electron giật lùi: p_e, K_e</text>
+ <path d="M 265,95 A 50,50 0 0,1 262,113" fill="none" stroke="#2f855a" stroke-width="1.5"/>
+ <text x="274" y="112" font-size="11" font-weight="bold" fill="#22543d">φ</text>
+ </svg>
+ <figcaption><strong>Hình 30.3:</strong> Tán xạ Compton: photon nhường một phần năng lượng cho electron giật lùi, khiến bước sóng tia X tán xạ tăng thêm một lượng $\Delta\lambda = \lambda_C(1 - \cos\theta)$. <em>Đang thấy gì:</em> góc tán xạ $\theta$ và góc giật lùi $\varphi$ của electron. <em>Hãy thử:</em> xét trường hợp tán xạ ngược $\theta = 180^\circ$. <em>Rút ra điều gì:</em> độ dịch bước sóng cực đại là $2\lambda_C$.</figcaption>
+ </figure>
+
+ <div class="callout callout-proof">
+ <span class="callout-title">Chứng minh: Tóm tắt bảo toàn năng lượng – động lượng trong tán xạ Compton</span>
+ Từ $\vec{p}_e = \vec{p}_0 - \vec{p}'$ ta có $p_e^2 = p_0^2 + p'^2 - 2p_0 p'\cos\theta$. Kết hợp bảo toàn năng lượng $E_e = E_0 - E' + m_e c^2$ và hệ thức $E_e^2 = p_e^2 c^2 + m_e^2 c^4$, khử $p_e$ và chia hai vế cho $2p_0 p' c^2$ cho ra $\frac{1}{p'} - \frac{1}{p_0} = \frac{1}{m_e c}(1 - \cos\theta)$, tức $\lambda' - \lambda_0 = \frac{h}{m_e c}(1 - \cos\theta)$.
+ </div>
+
+ <p><strong>Bức xạ hãm tia X (Bremsstrahlung):</strong> Ngược lại với hiệu ứng quang điện, khi chùm electron được gia tốc qua hiệu điện thế $U$ đạt động năng $K = eU$ đập vào bia kim loại nặng trong ống tia X, toàn bộ động năng $eU$ có thể chuyển hóa thành một photon tia X có năng lượng cực đại, xác định <strong>bước sóng cắt ngắn nhất $\lambda_{\min}$</strong> của phổ tia X liên tục:</p>
+
+ <div class="formula-block">
+ $$eU = hf_{\max} = \frac{hc}{\lambda_{\min}} \implies \lambda_{\min} = \frac{hc}{eU} \approx \frac{1.240 \times 10^{-6}\text{ V}\cdot\text{m}}{U} = \frac{1240\text{ V}\cdot\text{nm}}{U}$$
+ </div>
+ </section>
+
+ <!-- MỤC 4 -->
+ <section id="sec4">
+ <h2>4. Sóng Vật Chất de Broglie &amp; Nhiễu Xạ Hạt</h2>
+ <p>Năm 1924, Louis de Broglie đề xuất giả thuyết đối xứng sâu sắc của tự nhiên: nếu sóng ánh sáng có tính chất hạt (photon mang động lượng $p = h/\lambda$), thì mọi hạt vật chất (electron, proton, neutron, nguyên tử...) có động lượng $p$ cũng phải liên kết với một <strong>sóng vật chất (matter wave)</strong> có <strong>bước sóng de Broglie</strong> xác định bởi:</p>
+
+ <div class="formula-block">
+ $$\lambda = \frac{h}{p} = \frac{h}{\gamma m v} \qquad \left(\text{ở vận tốc nhỏ } v \ll c: \ \lambda = \frac{h}{mv} = \frac{h}{\sqrt{2mK}}\right)$$
+ </div>
+
+ <ul>
+ <li><strong>Kiểm chứng thực nghiệm (Davisson–Germer &amp; G. P. Thomson, 1927):</strong> Khi chiếu chùm electron được gia tốc qua hiệu điện thế $U = 54\text{ V}$ vào đơn tinh thể niken ($\text{Ni}$), chùm electron tạo ra đỉnh cực đại phản xạ nhiễu xạ Bragg ở góc $\phi = 50^\circ$, cho bước sóng đo được $\lambda = 0.165\text{ nm}$, trùng khớp hoàn toàn với công thức de Broglie $\lambda = h/\sqrt{2m_e e U} = 0.167\text{ nm}$.</li>
+ <li><strong>Điều kiện lượng tử hóa quỹ đạo Bohr:</strong> Sóng dừng de Broglie khép kín trên chu vi quỹ đạo tròn bán kính $r$ đòi hỏi $2\pi r = n\lambda = n\frac{h}{p}$, suy ra trực tiếp quy tắc lượng tử hóa mômen động lượng $L = rp = n\hbar$ ($n = 1, 2, 3, \dots$).</li>
+ </ul>
+ </section>
+
+ <!-- MỤC 5 -->
+ <section id="sec5">
+ <h2>5. Nguyên Lý Bất Định Heisenberg &amp; Tính Bổ Sung</h2>
+ <p>Vì một hạt vi mô được mô tả bởi một bó sóng cục bộ (wave packet) tạo thành từ sự chồng chập của nhiều sóng de Broglie có số sóng $k = 2\pi/\lambda$ khác nhau, việc thu hẹp độ bất định không gian $\Delta x$ tất yếu làm mở rộng phổ số sóng $\Delta k$ theo hệ thức Fourier $\Delta x \cdot \Delta k \ge \frac{1}{2}$. Nhân hai vế với hằng số Planck rút gọn $\hbar \equiv \frac{h}{2\pi} = 1.055 \times 10^{-34}\text{ J}\cdot\text{s}$, Werner Heisenberg phát biểu <strong>Nguyên lý bất định (Uncertainty Principle, 1927)</strong>:</p>
+
+ <div class="formula-block">
+ $$\Delta x\,\Delta p_x \ge \frac{\hbar}{2} = \frac{h}{4\pi}, \qquad\qquad \Delta E\,\Delta t \ge \frac{\hbar}{2}$$
+ </div>
+
+ <table>
+ <thead>
+ <tr>
+ <th>Khái niệm</th>
+ <th>Ý nghĩa vật lý cốt lõi</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td><strong>Bất định vị trí – động lượng ($\Delta x\,\Delta p_x \ge \hbar/2$)</strong></td>
+ <td>Không thể đồng thời xác định chính xác tuyệt đối cả tọa độ $x$ và thành phần động lượng $p_x$ của một hạt vi mô. Đây là bản chất sóng nội tại của tự nhiên, không phải sai số dụng cụ đo.</td>
+ </tr>
+ <tr>
+ <td><strong>Bất định năng lượng – thời gian ($\Delta E\,\Delta t \ge \hbar/2$)</strong></td>
+ <td>Một trạng thái kích thích của nguyên tử hoặc hạt không bền có thời gian sống trung bình $\Delta t$ sẽ có bề rộng mức năng lượng tự nhiên tối thiểu $\Delta E \ge \hbar/(2\Delta t)$.</td>
+ </tr>
+ <tr>
+ <td><strong>Nguyên lý bổ sung Bohr (Complementarity)</strong></td>
+ <td>Bản chất sóng (giao thoa, nhiễu xạ) và bản chất hạt (va chạm cục bộ, trao đổi lượng tử năng lượng – động lượng) là hai mặt bổ sung cho nhau của cùng một thực thể lượng tử và không bao giờ bộc lộ đồng thời trong cùng một phép đo.</td>
+ </tr>
+ </tbody>
+ </table>
+
+ <h3>5.1. Nguyên lý hoạt động của một số ứng dụng</h3>
+ <div class="callout callout-deep">
+ <span class="callout-title">(1) Pin mặt trời &amp; cảm biến ảnh CMOS/CCD</span>
+ <p>Hoạt động dựa trên hiệu ứng quang điện trong: các photon có năng lượng $hf \ge E_g$ (với $E_g$ là độ rộng vùng cấm bán dẫn) giải phóng cặp electron–lỗ trống để tạo dòng điện hoặc tích điện tại từng điểm ảnh.</p>
+ </div>
+ <div class="callout callout-deep">
+ <span class="callout-title">(2) Kính hiển vi điện tử truyền qua (TEM / SEM)</span>
+ <p>Nhờ bước sóng de Broglie $\lambda = h/\sqrt{2m_e eU}$ của electron rất ngắn (cỡ $10^{-3}\text{ nm}$ ở vài chục kV), kính hiển vi điện tử vượt xa giới hạn phân giải Rayleigh của kính hiển vi quang học để quan sát cấu trúc nguyên tử.</p>
+ </div>
+ </section>
+
+</div>
+
+<footer>
+ Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Phần IV, Chương 30 • Tài liệu học tập &amp; tra cứu chuẩn hóa
+</footer>
+
+<script>
+(function () {
+ const c = document.getElementById('peCanvas');
+ if (!c) return;
+ const ctx = c.getContext('2d');
+ const sLam = document.getElementById('lamS'), sPhi = document.getElementById('phiS');
+ const oLam = document.getElementById('lamO'), oPhi = document.getElementById('phiO');
+ const out = document.getElementById('peOut');
+ function draw() {
+ const lam = parseFloat(sLam.value);
+ const phi = parseFloat(sPhi.value);
+ oLam.textContent = lam.toFixed(0);
+ oPhi.textContent = phi.toFixed(1);
+ const ePh = 1240 / lam;
+ const kMax = Math.max(0, ePh - phi);
+ ctx.clearRect(0, 0, c.width, c.height);
+ const w = c.width, padX = 48, padY = 18, baseY = c.height - 26;
+ ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.2;
+ ctx.beginPath(); ctx.moveTo(padX, baseY); ctx.lineTo(w - padX, baseY); ctx.stroke();
+ ctx.beginPath(); ctx.moveTo(padX, padY); ctx.lineTo(padX, baseY); ctx.stroke();
+ const eMax = 6.5;
+ const toX = e => padX + (e / eMax) * (w - 2 * padX);
+ const toY = k => baseY - (k / 5.0) * (baseY - padY);
+ ctx.strokeStyle = '#2b6cb0'; ctx.lineWidth = 2.4;
+ ctx.beginPath();
+ ctx.moveTo(toX(phi), toY(0));
+ ctx.lineTo(toX(eMax), toY(Math.min(5.0, eMax - phi)));
+ ctx.stroke();
+ ctx.fillStyle = '#dd6b20';
+ ctx.beginPath(); ctx.arc(toX(ePh), toY(Math.min(5.0, kMax)), 5.5, 0, Math.PI * 2); ctx.fill();
+ out.innerHTML = `Năng lượng photon: E = <b>${ePh.toFixed(2)} eV</b> &nbsp;|&nbsp; Động năng cực đại: K<sub>max</sub> = <b>${kMax.toFixed(2)} eV</b> &nbsp;|&nbsp; Giới hạn đỏ: λ₀ = <b>${(1240/phi).toFixed(0)} nm</b>`;
+ }
+ sLam.addEventListener('input', draw); sPhi.addEventListener('input', draw);
+ draw();
+})();
+</script>
+
+</body>
+</html>

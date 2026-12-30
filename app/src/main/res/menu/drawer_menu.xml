@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <group android:checkableBehavior="single">
+        <item
+            android:id="@+id/nav_all_chapters"
+            android:icon="@drawable/ic_home"
+            android:title="Tất cả các chương" />
+
+        <item
+            android:id="@+id/nav_read_chapters"
+            android:icon="@drawable/ic_check_circle"
+            android:title="Bài học đã đọc" />
+
+        <item
+            android:id="@+id/nav_exercises"
+            android:icon="@drawable/ic_book"
+            android:title="Bài tập &amp; Lời giải" />
+    </group>
+
+    <item android:title="Tiện ích &amp; Ủng hộ">
+        <menu>
+            <item
+                android:id="@+id/nav_rate_app"
+                android:icon="@drawable/ic_star"
+                android:title="Đánh giá ứng dụng" />
+
+            <item
+                android:id="@+id/nav_support_author"
+                android:icon="@drawable/ic_favorite"
+                android:title="Ủng hộ tác giả (MoMo)" />
+
+            <item
+                android:id="@+id/nav_other_apps"
+                android:icon="@drawable/ic_apps"
+                android:title="Các ứng dụng khác" />
+
+            <item
+                android:id="@+id/nav_about"
+                android:icon="@drawable/ic_info"
+                android:title="Giới thiệu ứng dụng" />
+        </menu>
+    </item>
+
+</menu>

@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chương 17 (Phần 2): Bài tập &amp; Lời giải Chi tiết — Định lý Gauss</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlClass: 'tex2jax_ignore',
+        processHtmlClass: 'tex2jax_process'
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --primary: #1a365d;
+      --secondary: #2b6cb0;
+      --accent: #dd6b20;
+      --green: #2f855a;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --sol-bg: #f0fdf4;
+      --sol-border: #38a169;
+      --concept-bg: #ebf8ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.72;
+      color: var(--text);
+      background-color: var(--bg);
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2b6cb0);
+      color: #fff;
+      padding: 2.1rem 1.5rem;
+      border-bottom: 4px solid var(--accent);
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 1.2rem 1.2rem 3rem;
+    }
+    header .container { padding: 0; }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.6rem;
+    }
+    h1 {
+      margin: 0.2rem 0 0.6rem;
+      font-size: 1.9rem;
+      line-height: 1.3;
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 1.02rem;
+      opacity: 0.92;
+    }
+    nav.toc {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.4rem;
+      margin: 1.4rem 0 2rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    nav.toc h2 {
+      margin: 0 0 0.6rem;
+      font-size: 1.08rem;
+      color: var(--primary);
+      border: none;
+      padding: 0;
+    }
+    nav.toc ul {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+    nav.toc li { margin-bottom: 0.35rem; }
+    nav.toc a {
+      color: var(--secondary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav.toc a:hover { text-decoration: underline; }
+    section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.6rem 1.8rem;
+      margin-bottom: 1.6rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    h2 {
+      color: var(--primary);
+      font-size: 1.4rem;
+      margin-top: 0;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    .problem-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 1.25rem 1.4rem;
+      margin: 1.3rem 0;
+      background: #ffffff;
+    }
+    .problem-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.7rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+    .problem-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--primary);
+    }
+    .tag {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      background: var(--concept-bg);
+      color: var(--secondary);
+    }
+    .tag-adv {
+      background: #fffaf0;
+      color: #c05621;
+    }
+    details.solution {
+      margin-top: 0.9rem;
+      background: var(--sol-bg);
+      border-left: 4px solid var(--sol-border);
+      border-radius: 0 8px 8px 0;
+      padding: 0.85rem 1.15rem;
+    }
+    details.solution summary {
+      font-weight: 700;
+      color: #22543d;
+      cursor: pointer;
+      user-select: none;
+      padding: 0.2rem 0;
+    }
+    details.solution[open] summary {
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid #bbf7d0;
+    }
+    .formula-inline-box {
+      background: #ffffff;
+      border: 1px solid #bbf7d0;
+      border-radius: 6px;
+      padding: 0.65rem 0.95rem;
+      margin: 0.7rem 0;
+      overflow-x: auto;
+    }
+    figure {
+      margin: 1.2rem 0;
+      padding: 0.9rem;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-align: center;
+    }
+    figcaption {
+      margin-top: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: left;
+    }
+    svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 1.5rem 1rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+    @media (max-width: 680px) {
+      section { padding: 1.2rem 1.1rem; }
+      .problem-card { padding: 1rem 1.05rem; }
+      h1 { font-size: 1.52rem; }
+    }
+  </style>
+</head>
+<body class="tex2jax_process">
+
+<header>
+  <div class="container">
+    <span class="badge">PHẦN III: ĐIỆN HỌC &amp; TỪ HỌC • CHƯƠNG 17 (BÀI TẬP &amp; LỜI GIẢI)</span>
+    <h1>Bài tập &amp; Lời giải Chi tiết: Định lý Gauss</h1>
+    <p class="subtitle">Hệ thống câu hỏi định tính và 6 bài toán phân hóa từ cơ bản đến nâng cao về thông lượng điện trường, định lý Gauss qua mặt kín, điện trường của đối xứng cầu – trụ – mặt phẳng, hệ hai tấm phẳng tích điện và phân bố điện tích cảm ứng trên vỏ dẫn cầu đồng tâm.</p>
+  </div>
+</header>
+
+<div class="container">
+
+  <nav class="toc">
+    <h2>Mục lục Hệ thống Bài tập Chương 17</h2>
+    <ul>
+      <li><a href="#phan-a">Phần A: Câu hỏi Định tính &amp; Kiểm tra Bản chất Định lý Gauss (4 câu)</a></li>
+      <li><a href="#phan-b">Phần B: Bài tập Cơ bản &amp; Trung bình (Bài 17.1 – 17.4)</a></li>
+      <li><a href="#phan-c">Phần C: Bài tập Nâng cao &amp; Tích hợp Đối xứng – Vật dẫn (Bài 17.5 – 17.6)</a></li>
+    </ul>
+  </nav>
+
+  <!-- PHẦN A -->
+  <section id="phan-a">
+    <h2>Phần A: Câu hỏi Định tính &amp; Kiểm tra Bản chất Định lý Gauss</h2>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 17.1: Thông lượng Qua Mặt Cầu Khi Thay Đổi Bán Kính &amp; Vị Trí Điện Tích</span>
+        <span class="tag">Thông lượng &amp; Mặt Gauss</span>
+      </div>
+      <p>Một điện tích điểm $q = +5.0\ \mu\text{C}$ được đặt tại tâm của một mặt cầu tưởng tượng bán kính $R = 0.20\text{ m}$.</p>
+      <ol>
+        <li>Nếu tăng gấp đôi bán kính mặt cầu lên $2R = 0.40\text{ m}$ (giữ nguyên điện tích $q$ ở tâm), thông lượng điện trường $\Phi_E$ qua mặt cầu và độ lớn cường độ điện trường $E$ tại bề mặt cầu thay đổi như thế nào?</li>
+        <li>Nếu dịch chuyển điện tích $q$ lệch khỏi tâm một đoạn $0.10\text{ m}$ (vẫn nằm hoàn toàn bên trong mặt cầu), thông lượng $\Phi_E$ qua mặt cầu có thay đổi không? Khi đó có thể dùng định lý Gauss để tính trực tiếp $E$ tại một điểm trên mặt cầu được nữa không?</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <ul>
+          <li><strong>1. Khi tăng bán kính lên $2R$:</strong> Theo định lý Gauss, $\Phi_E = \frac{q_{\text{in}}}{\varepsilon_0}$ <strong>không đổi</strong> (vì điện tích bao bọc bên trong vẫn là $q$). Trong khi đó, cường độ điện trường trên mặt cầu giảm đi $2^2 = 4$ lần ($E = \frac{k_e q}{r^2}$), bù trừ chính xác cho diện tích mặt cầu tăng $4$ lần ($A = 4\pi r^2$).</li>
+          <li><strong>2. Khi dịch chuyển $q$ lệch tâm (nhưng vẫn ở trong mặt cầu):</strong> Thông lượng toàn phần $\Phi_E = \frac{q}{\varepsilon_0}$ <strong>vẫn không đổi</strong>. Tuy nhiên, tính đối xứng cầu đã bị phá vỡ nên $E$ không còn hằng số trên mặt cầu và góc giữa $\vec{E}$ với $d\vec{A}$ không còn bằng $0^\circ$ tại mọi điểm; do đó <strong>không thể</strong> đưa $E$ ra khỏi dấu tích phân để tính trực tiếp bằng định lý Gauss nữa.</li>
+        </ul>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 17.2: Điện tích Điểm Đặt Tại Tâm Khối Lập Phương</span>
+        <span class="tag">Tính Đối xứng Hình học</span>
+      </div>
+      <p>Một điện tích điểm $q$ được đặt chính xác tại tâm hình học của một hình lập phương tưởng tượng cạnh $a$. Hãy tìm thông lượng điện trường $\Phi_{E,\text{1 mặt}}$ gửi qua <strong>một mặt phẳng duy nhất</strong> của hình lập phương đó.</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Đáp án: $\Phi_{E,\text{1 mặt}} = \dfrac{q}{6\varepsilon_0}$.</strong></p>
+        <p><strong>Giải thích:</strong> Theo định lý Gauss, tổng thông lượng qua toàn bộ $6$ mặt kín của hình lập phương là $\Phi_{E,\text{toàn phần}} = \frac{q}{\varepsilon_0}$. Vì điện tích $q$ nằm ngay tại tâm đối xứng của hình lập phương, cả $6$ mặt đều hoàn toàn bình đẳng về hình học so với $q$, nên thông lượng qua mỗi mặt bằng đúng $\frac{1}{6}$ tổng thông lượng.</p>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 17.3: Lồng Chắn Faraday &amp; Điện Tích Trong Khoang Rỗng Vật Dẫn</span>
+        <span class="tag">Vật dẫn Cân bằng Tĩnh điện</span>
+      </div>
+      <p>Một khối kim loại trung hòa điện có một khoang rỗng bên trong. Người ta đưa một điện tích điểm $q = +3.0\ \mu\text{C}$ vào nằm lơ lửng bên trong khoang rỗng (không chạm vào thành kim loại). Ở trạng thái cân bằng tĩnh điện, hãy xác định:</p>
+      <ol>
+        <li>Điện tích cảm ứng $q_{\text{trong}}$ xuất hiện trên bề mặt trong của khoang rỗng.</li>
+        <li>Điện tích $q_{\text{ngoài}}$ xuất hiện trên bề mặt ngoài cùng của khối kim loại.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <ul>
+          <li><strong>1. Điện tích trên thành trong của khoang: $q_{\text{trong}} = -3.0\ \mu\text{C}$.</strong> Chọn một mặt Gauss kín nằm hoàn toàn bên trong phần thịt kim loại bao quanh khoang rỗng. Vì bên trong kim loại cân bằng tĩnh điện $\vec{E} = \vec{0}$, thông lượng qua mặt Gauss bằng $0$, suy ra tổng điện tích bên trong mặt Gauss bằng $0$: $q + q_{\text{trong}} = 0 \implies q_{\text{trong}} = -q = -3.0\ \mu\text{C}$.</li>
+          <li><strong>2. Điện tích trên bề mặt ngoài cùng: $q_{\text{ngoài}} = +3.0\ \mu\text{C}$.</strong> Vì khối kim loại ban đầu trung hòa điện ($Q_{\text{tổng}} = 0$) và cô lập, bảo toàn điện tích cho $q_{\text{trong}} + q_{\text{ngoài}} = 0 \implies q_{\text{ngoài}} = +3.0\ \mu\text{C}$.</li>
+        </ul>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 17.4: Tại Sao Hai Công Thức $E = \frac{\sigma}{2\varepsilon_0}$ và $E = \frac{\sigma}{\varepsilon_0}$ Khác Nhau Hệ Số 2?</span>
+        <span class="tag">Tấm Phẳng &amp; Vật Dẫn</span>
+      </div>
+      <p>Cường độ điện trường do một tấm phẳng mỏng cách điện vô hạn tích điện đều mật độ $\sigma$ gây ra là $E = \frac{\sigma}{2\varepsilon_0}$, trong khi cường độ điện trường ngay sát bề mặt một vật dẫn cân bằng tĩnh điện có mật độ điện mặt $\sigma$ lại là $E = \frac{\sigma}{\varepsilon_0}$. Giải thích sự khác biệt hệ số $2$ này bằng định lý Gauss.</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Vì tấm phẳng mỏng cách điện gửi đường sức đối xứng ra cả hai phía, còn bên trong vật dẫn cân bằng tĩnh điện thì $\vec{E} = \vec{0}$ nên toàn bộ thông lượng chỉ thoát ra ở một phía mặt ngoài.</strong></p>
+        <p><strong>Giải thích:</strong> Khi dựng mặt Gauss hình trụ nhỏ tiết diện đáy $A$ xuyên qua mặt phẳng tích điện: với tấm mỏng cách điện, thông lượng đi qua <em>cả hai đáy</em> nên $\Phi_E = EA + EA = 2EA = \frac{\sigma A}{\varepsilon_0} \implies E = \frac{\sigma}{2\varepsilon_0}$. Với vật dẫn, đáy nằm trong kim loại có $E_{\text{trong}} = 0$ nên thông lượng chỉ đi qua <em>một đáy ngoài</em>: $\Phi_E = EA + 0 = \frac{\sigma A}{\varepsilon_0} \implies E = \frac{\sigma}{\varepsilon_0}$.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- PHẦN B -->
+  <section id="phan-b">
+    <h2>Phần B: Bài tập Cơ bản &amp; Trung bình</h2>
+
+    <!-- BÀI 17.1 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 17.1: Tính Thông lượng Điện trường Qua Mặt Phẳng Nghiêng</span>
+        <span class="tag">Thông lượng Điện trường</span>
+      </div>
+      <p>Một vùng không gian có điện trường đều $\vec{E} = (4.00 \times 10^3\text{ N/C})\,\hat{i}$ hướng dọc theo trục $+x$. Một khung phẳng hình chữ nhật kích thước $0.200\text{ m} \times 0.300\text{ m}$ đặt trong điện trường đó.</p>
+      <ol>
+        <li>Tính thông lượng điện trường $\Phi_E$ qua khung khi mặt phẳng khung vuông góc với đường sức điện trường (vectơ pháp tuyến $\hat{n}$ hợp với $\vec{E}$ góc $\theta = 0^\circ$).</li>
+        <li>Tính thông lượng điện trường $\Phi_E$ khi mặt phẳng khung nghiêng một góc $30.0^\circ$ so với phương của đường sức điện trường (lưu ý xác định đúng góc $\theta$ giữa vectơ pháp tuyến $\hat{n}$ và $\vec{E}$).</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 17.1</summary>
+        <p><strong>1. Khi mặt phẳng khung vuông góc với $\vec{E}$ ($\theta = 0^\circ$):</strong></p>
+        <p>Diện tích khung $A = 0.200 \times 0.300 = 0.0600\text{ m}^2$:</p>
+        <div class="formula-inline-box">
+          $$\Phi_E = E A \cos 0^\circ = (4.00 \times 10^3)(0.0600)(1) = 240\text{ N}\cdot\text{m}^2/\text{C}$$
+        </div>
+        <p><strong>2. Khi mặt phẳng khung nghiêng góc $30.0^\circ$ so với $\vec{E}$:</strong></p>
+        <p>Vectơ pháp tuyến $\hat{n}$ vuông góc với mặt phẳng khung nên hợp với $\vec{E}$ một góc $\theta = 90.0^\circ - 30.0^\circ = 60.0^\circ$:</p>
+        <div class="formula-inline-box">
+          $$\Phi_E = E A \cos 60.0^\circ = (4.00 \times 10^3)(0.0600)(0.500) = 120\text{ N}\cdot\text{m}^2/\text{C}$$
+        </div>
+      </details>
+    </div>
+
+    <!-- BÀI 17.2 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 17.2: Điện trường Bên Trong &amp; Bên Ngoài Quả Cầu Đặc Tích Điện Đều</span>
+        <span class="tag">Đối xứng Cầu</span>
+      </div>
+      <p>Một quả cầu cách điện đặc bán kính $R = 0.150\text{ m}$ mang tổng điện tích dương $Q = +12.0\ \mu\text{C}$ phân bố đều trong toàn bộ thể tích của nó. Lấy $\varepsilon_0 = 8.85 \times 10^{-12}\text{ C}^2/(\text{N}\cdot\text{m}^2)$ và $k_e = 8.99 \times 10^9\text{ N}\cdot\text{m}^2/\text{C}^2$.</p>
+      <ol>
+        <li>Tính mật độ điện khối $\rho$ của quả cầu và độ lớn cường độ điện trường tại điểm cách tâm $r_1 = 0.0500\text{ m}$ (bên trong quả cầu).</li>
+        <li>Tính độ lớn cường độ điện trường ngay tại bề mặt quả cầu ($r_2 = 0.150\text{ m}$) và tại điểm bên ngoài cách tâm $r_3 = 0.300\text{ m}$.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 17.2</summary>
+        <p><strong>1. Mật độ điện khối $\rho$ và điện trường tại $r_1 = 0.0500\text{ m} < R$:</strong></p>
+        <div class="formula-inline-box">
+          $$\rho = \frac{Q}{\frac{4}{3}\pi R^3} = \frac{12.0 \times 10^{-6}}{\frac{4}{3}\pi (0.150)^3} \approx 8.488 \times 10^{-4}\text{ C/m}^3$$
+          $$E_1 = \frac{k_e Q r_1}{R^3} = \frac{(8.99 \times 10^9)(12.0 \times 10^{-6})(0.0500)}{(0.150)^3} \approx 1.60 \times 10^6\text{ N/C}$$
+        </div>
+        <p><strong>2. Điện trường tại bề mặt ($r_2 = 0.150\text{ m}$) và bên ngoài ($r_3 = 0.300\text{ m}$):</strong></p>
+        <div class="formula-inline-box">
+          $$E_2 = \frac{k_e Q}{R^2} = \frac{(8.99 \times 10^9)(12.0 \times 10^{-6})}{(0.150)^2} \approx 4.79 \times 10^6\text{ N/C}$$
+          $$E_3 = \frac{k_e Q}{r_3^2} = \frac{(8.99 \times 10^9)(12.0 \times 10^{-6})}{(0.300)^2} = \frac{E_2}{4} \approx 1.20 \times 10^6\text{ N/C}$$
+        </div>
+      </details>
+    </div>
+
+    <!-- BÀI 17.3 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 17.3: Đối xứng Trụ — Cáp Đồng Trục Dài Vô Hạn</span>
+        <span class="tag">Đối xứng Trụ</span>
+      </div>
+      <p>Một sợi dây dẫn thẳng dài vô hạn mang mật độ điện dài đều $\lambda = +2.50 \times 10^{-7}\text{ C/m}$ nằm dọc theo trục của một ống trụ kim loại rỗng đồng trục bán kính trong $R_1 = 0.0200\text{ m}$ và bán kính ngoài $R_2 = 0.0300\text{ m}$. Ống trụ kim loại ban đầu trung hòa điện. Lấy $\varepsilon_0 = 8.85 \times 10^{-12}\text{ C}^2/(\text{N}\cdot\text{m}^2)$.</p>
+      <ol>
+        <li>Tính độ lớn cường độ điện trường tại điểm cách trục dây một khoảng $r_1 = 0.0100\text{ m}$ (vùng giữa dây và thành trong ống trụ).</li>
+        <li>Xác định mật độ điện dài cảm ứng $\lambda_{\text{trong}}$ trên mặt trong ống trụ, $\lambda_{\text{ngoài}}$ trên mặt ngoài ống trụ, và tính cường độ điện trường tại $r_2 = 0.0500\text{ m}$ (bên ngoài ống trụ).</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 17.3</summary>
+        <p><strong>1. Cường độ điện trường tại $r_1 = 0.0100\text{ m} < R_1$:</strong></p>
+        <p>Chọn mặt Gauss hình trụ đồng trục bán kính $r_1$, chiều dài $\ell$: $E_1(2\pi r_1 \ell) = \frac{\lambda \ell}{\varepsilon_0}$:</p>
+        <div class="formula-inline-box">
+          $$E_1 = \frac{\lambda}{2\pi\varepsilon_0 r_1} = \frac{2.50 \times 10^{-7}}{2\pi (8.85 \times 10^{-12})(0.0100)} \approx 4.50 \times 10^5\text{ N/C} \quad (\text{hướng xuyên tâm ra xa trục})$$
+        </div>
+        <p><strong>2. Mật độ điện dài cảm ứng và điện trường bên ngoài ($r_2 = 0.0500\text{ m} > R_2$):</strong></p>
+        <p>Trong thành kim loại ($R_1 < r < R_2$), $E = 0 \implies \lambda + \lambda_{\text{trong}} = 0 \implies \lambda_{\text{trong}} = -2.50 \times 10^{-7}\text{ C/m}$. Vì ống trụ trung hòa điện nên $\lambda_{\text{ngoài}} = +2.50 \times 10^{-7}\text{ C/m}$. Tại $r_2 = 0.0500\text{ m}$, tổng điện tích dài bao bọc bên trong là $\lambda_{\text{tổng}} = \lambda + \lambda_{\text{trong}} + \lambda_{\text{ngoài}} = +2.50 \times 10^{-7}\text{ C/m}$:</p>
+        <div class="formula-inline-box">
+          $$E_2 = \frac{\lambda}{2\pi\varepsilon_0 r_2} = \frac{2.50 \times 10^{-7}}{2\pi (8.85 \times 10^{-12})(0.0500)} \approx 8.99 \times 10^4\text{ N/C}$$
+        </div>
+      </details>
+    </div>
+
+    <!-- BÀI 17.4 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 17.4: Hệ Hai Tấm Phẳng Song Song Tích Điện Trái Dấu (Mô hình Tụ Phẳng)</span>
+        <span class="tag">Đối xứng Phẳng</span>
+      </div>
+      <p>Hai tấm phẳng mỏng cách điện lớn vô hạn đặt song song với nhau, mang mật độ điện mặt đều trái dấu lần lượt là $\sigma_1 = +1.77 \times 10^{-5}\text{ C/m}^2$ (tấm bên trái) và $\sigma_2 = -1.77 \times 10^{-5}\text{ C/m}^2$ (tấm bên phải). Lấy $\varepsilon_0 = 8.85 \times 10^{-12}\text{ C}^2/(\text{N}\cdot\text{m}^2)$.</p>
+      <ol>
+        <li>Xác định vectơ cường độ điện trường tổng hợp $\vec{E}$ ở vùng bên trái cả hai tấm và vùng bên phải cả hai tấm.</li>
+        <li>Tính độ lớn và hướng của vectơ cường độ điện trường tổng hợp $\vec{E}_{\text{giữa}}$ ở vùng không gian nằm giữa hai tấm phẳng.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 17.4</summary>
+        <p>Mỗi tấm phẳng tạo ra điện trường đều có độ lớn $E_0 = \frac{|\sigma|}{2\varepsilon_0} = \frac{1.77 \times 10^{-5}}{2(8.85 \times 10^{-12})} = 1.00 \times 10^6\text{ N/C}$.</p>
+        <p><strong>1. Ở vùng bên trái và bên phải cả hai tấm:</strong></p>
+        <p>Ở hai vùng bên ngoài, $\vec{E}_1$ (hướng ra xa tấm dương) và $\vec{E}_2$ (hướng vào tấm âm) luôn <strong>ngược chiều nhau</strong> và có cùng độ lớn $E_0$, nên chúng triệt tiêu hoàn toàn: $\vec{E}_{\text{trái}} = \vec{E}_{\text{phải}} = \vec{0}$.</p>
+        <p><strong>2. Ở vùng không gian giữa hai tấm phẳng:</strong></p>
+        <p>Cả $\vec{E}_1$ và $\vec{E}_2$ đều hướng <strong>từ trái sang phải (từ tấm dương sang tấm âm)</strong> nên cộng hưởng với nhau:</p>
+        <div class="formula-inline-box">
+          $$E_{\text{giữa}} = E_1 + E_2 = \frac{|\sigma|}{2\varepsilon_0} + \frac{|\sigma|}{2\varepsilon_0} = \frac{|\sigma|}{\varepsilon_0} = 2.00 \times 10^6\text{ N/C} \quad (\text{hướng từ tấm }+\text{ sang tấm }-)$$
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- PHẦN C -->
+  <section id="phan-c">
+    <h2>Phần C: Bài tập Nâng cao &amp; Tích hợp Đối xứng – Vật dẫn</h2>
+
+    <!-- BÀI 17.5 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 17.5: Điện tích Điểm Đặt Bên Trong Vỏ Cầu Dẫn Đồng Tâm</span>
+        <span class="tag tag-adv">Nâng cao • Vật dẫn &amp; Định lý Gauss</span>
+      </div>
+      <p>Một điện tích điểm $q_0 = +4.00\ \mu\text{C}$ được đặt tại tâm của một vỏ cầu kim loại rỗng có bán kính trong $a = 0.100\text{ m}$ và bán kính ngoài $b = 0.200\text{ m}$. Tổng điện tích ròng ban đầu của vỏ cầu kim loại là $Q_{\text{vỏ}} = -6.00\ \mu\text{C}$. Lấy $k_e = 8.99 \times 10^9\text{ N}\cdot\text{m}^2/\text{C}^2$.</p>
+
+      <figure>
+        <svg viewBox="0 0 560 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Điện tích điểm +q0 ở tâm vỏ cầu dẫn có bán kính trong a và bán kính ngoài b">
+          <!-- Outer shell -->
+          <circle cx="230" cy="110" r="85" fill="#cbd5e1" fill-opacity="0.65" stroke="#334155" stroke-width="2"/>
+          <!-- Inner cavity -->
+          <circle cx="230" cy="110" r="45" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+          <!-- Central charge -->
+          <circle cx="230" cy="110" r="9" fill="#fed7d7" stroke="#c53030" stroke-width="2"/>
+          <text x="230" y="133" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#9b2c2c">+q₀</text>
+
+          <!-- Radii annotations -->
+          <line x1="230" y1="110" x2="262" y2="78" stroke="#2b6cb0" stroke-width="1.6"/>
+          <text x="252" y="92" font-size="11.5" font-weight="bold" fill="#1e3a8a">a</text>
+
+          <line x1="230" y1="110" x2="315" y2="110" stroke="#dd6b20" stroke-width="1.6"/>
+          <text x="292" y="104" font-size="11.5" font-weight="bold" fill="#c05621">b</text>
+
+          <!-- Legend -->
+          <text x="345" y="75" font-size="12" font-weight="bold" fill="#1a365d">Ba vùng khảo sát:</text>
+          <text x="345" y="98" font-size="11.5" fill="#334155">1. Trong khoang (r &lt; a): E = k_e q₀ / r²</text>
+          <text x="345" y="120" font-size="11.5" fill="#334155">2. Trong vỏ dẫn (a &lt; r &lt; b): E = 0</text>
+          <text x="345" y="142" font-size="11.5" fill="#334155">3. Ngoài vỏ (r &gt; b): E = k_e (q₀ + Q_vỏ) / r²</text>
+        </svg>
+        <figcaption><strong>Hình 17.5:</strong> Hệ đối xứng cầu gồm điện tích điểm $+q_0$ đặt tại tâm một vỏ cầu kim loại rỗng bán kính trong $a$, bán kính ngoài $b$ mang tổng điện tích ròng $Q_{\text{vỏ}}$.</figcaption>
+      </figure>
+
+      <ol>
+        <li>Tính điện tích cảm ứng $q_{\text{trong}}$ trên mặt cầu trong ($r = a$) và điện tích $q_{\text{ngoài}}$ trên mặt cầu ngoài ($r = b$), cùng mật độ điện mặt $\sigma_{\text{trong}}$ và $\sigma_{\text{ngoài}}$ tương ứng.</li>
+        <li>Tính độ lớn và hướng của vectơ cường độ điện trường $\vec{E}$ tại ba vị trí: $r_1 = 0.0500\text{ m}$ ($r_1 < a$), $r_2 = 0.150\text{ m}$ ($a < r_2 < b$), và $r_3 = 0.300\text{ m}$ ($r_3 > b$).</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 17.5</summary>
+        <p><strong>1. Điện tích và mật độ điện mặt trên hai bề mặt vỏ cầu:</strong></p>
+        <p>Vì $E = 0$ bên trong phần kim loại ($a < r < b$), mặt Gauss cầu bán kính $r \in (a, b)$ cho $q_0 + q_{\text{trong}} = 0 \implies q_{\text{trong}} = -q_0 = -4.00\ \mu\text{C}$. Mặt khác, $q_{\text{trong}} + q_{\text{ngoài}} = Q_{\text{vỏ}} = -6.00\ \mu\text{C} \implies q_{\text{ngoài}} = -6.00 - (-4.00) = -2.00\ \mu\text{C}$:</p>
+        <div class="formula-inline-box">
+          $$\sigma_{\text{trong}} = \frac{q_{\text{trong}}}{4\pi a^2} = \frac{-4.00 \times 10^{-6}}{4\pi (0.100)^2} \approx -3.18 \times 10^{-5}\text{ C/m}^2$$
+          $$\sigma_{\text{ngoài}} = \frac{q_{\text{ngoài}}}{4\pi b^2} = \frac{-2.00 \times 10^{-6}}{4\pi (0.200)^2} \approx -3.98 \times 10^{-6}\text{ C/m}^2$$
+        </div>
+        <p><strong>2. Cường độ điện trường tại ba vùng:</strong></p>
+        <div class="formula-inline-box">
+          $$\text{Tại } r_1 = 0.0500\text{ m } (r_1 < a): \quad E_1 = \frac{k_e |q_0|}{r_1^2} = \frac{(8.99 \times 10^9)(4.00 \times 10^{-6})}{(0.0500)^2} \approx 1.44 \times 10^7\text{ N/C (hướng ra xa tâm)}$$
+          $$\text{Tại } r_2 = 0.150\text{ m } (a < r_2 < b): \quad E_2 = 0\text{ N/C (bên trong vật dẫn cân bằng tĩnh điện)}$$
+          $$\text{Tại } r_3 = 0.300\text{ m } (r_3 > b): \quad E_3 = \frac{k_e |q_0 + Q_{\text{vỏ}}|}{r_3^2} = \frac{(8.99 \times 10^9)(2.00 \times 10^{-6})}{(0.300)^2} \approx 2.00 \times 10^5\text{ N/C (hướng vào tâm)}$$
+        </div>
+      </details>
+    </div>
+
+    <!-- BÀI 17.6 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 17.6: Quả Cầu Cách Điện Có Mật Độ Điện Khối Biến Thiên Theo Bán Kính</span>
+        <span class="tag tag-adv">Nâng cao • Tích phân theo Định lý Gauss</span>
+      </div>
+      <p>Một quả cầu cách điện bán kính $R = 0.200\text{ m}$ có mật độ điện khối không đồng đều biến thiên theo khoảng cách $r$ tính từ tâm theo quy luật $\rho(r) = \rho_0 \left(\frac{r}{R}\right)$ với $0 \le r \le R$, trong đó $\rho_0 = 3.54 \times 10^{-5}\text{ C/m}^3$. Lấy $\varepsilon_0 = 8.85 \times 10^{-12}\text{ C}^2/(\text{N}\cdot\text{m}^2)$.</p>
+      <ol>
+        <li>Thiết lập biểu thức tổng điện tích $q_{\text{in}}(r)$ chứa bên trong mặt cầu đồng tâm bán kính $r \le R$ bằng phép tích phân theo các lớp vỏ cầu mỏng $dq = \rho(r')\,4\pi r'^2\,dr'$, từ đó suy ra tổng điện tích $Q$ của toàn bộ quả cầu.</li>
+        <li>Áp dụng định lý Gauss để tìm biểu thức $E(r)$ với $r \le R$ và tính giá trị cường độ điện trường tại bề mặt quả cầu ($r = R$).</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 17.6</summary>
+        <p><strong>1. Điện tích bao bọc $q_{\text{in}}(r)$ và tổng điện tích $Q$:</strong></p>
+        <div class="formula-inline-box">
+          $$q_{\text{in}}(r) = \int_0^r \rho(r')\,4\pi r'^2\,dr' = \frac{4\pi \rho_0}{R} \int_0^r r'^3\,dr' = \frac{\pi \rho_0 r^4}{R}$$
+          $$Q = q_{\text{in}}(R) = \pi \rho_0 R^3 = \pi (3.54 \times 10^{-5})(0.200)^3 \approx 8.90 \times 10^{-7}\text{ C} = 0.890\ \mu\text{C}$$
+        </div>
+        <p><strong>2. Biểu thức $E(r)$ bên trong quả cầu và giá trị tại bề mặt $r = R$:</strong></p>
+        <p>Áp dụng định lý Gauss cho mặt cầu bán kính $r \le R$: $E(r)(4\pi r^2) = \frac{q_{\text{in}}(r)}{\varepsilon_0} = \frac{\pi \rho_0 r^4}{\varepsilon_0 R}$:</p>
+        <div class="formula-inline-box">
+          $$E(r) = \frac{\rho_0 r^2}{4\varepsilon_0 R} \qquad (0 \le r \le R)$$
+          $$E(R) = \frac{\rho_0 R}{4\varepsilon_0} = \frac{(3.54 \times 10^{-5})(0.200)}{4(8.85 \times 10^{-12})} = 2.00 \times 10^5\text{ N/C}$$
+        </div>
+      </details>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Phần III, Chương 17 (Bài tập &amp; Lời giải)
+</footer>
+
+</body>
+</html>

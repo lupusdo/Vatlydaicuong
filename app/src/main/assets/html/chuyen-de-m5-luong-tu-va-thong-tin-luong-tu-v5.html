@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Chuyên Đề M5: Thông Tin Lượng Tử, Qubit &amp; Mặt Cầu Bloch</title>
+ <script>
+ window.MathJax = {
+ tex: {
+ inlineMath: [['$', '$'], ['\\(', '\\)']],
+ displayMath: [['$$', '$$'], ['\\[', '\\]']],
+ processEscapes: true
+ },
+ options: {
+ skipHtmlClass: 'tex2jax_ignore',
+ processHtmlClass: 'tex2jax_process'
+ }
+ };
+ </script>
+ <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+ <style>
+ :root {
+ --primary: #0f294a;
+ --secondary: #1d4ed8;
+ --accent: #d97706;
+ --teal: #0f766e;
+ --purple: #6d28d9;
+ --bg: #f1f5f9;
+ --card-bg: #ffffff;
+ --text: #1e293b;
+ --muted: #475569;
+ --border: #cbd5e1;
+ --hook-bg: #eff6ff;
+ --proof-bg: #f0fdf4;
+ --proof-border: #16a34a;
+ --sim-bg: #f8fafc;
+ --app-bg: #fffbeb;
+ --code-bg: #0f172a;
+ --code-text: #e2e8f0;
+ --box-deep: #faf5ff;
+ --box-example: #fffbeb;
+ --box-discover: #ecfeff;
+ }
+ * { box-sizing: border-box; }
+ body {
+ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+ line-height: 1.75;
+ color: var(--text);
+ background-color: var(--bg);
+ margin: 0;
+ padding: 0;
+ }
+ header {
+ background: linear-gradient(135deg, #0f172a, #1d4ed8 55%, #0f766e);
+ color: #fff;
+ padding: 2.5rem 1.5rem;
+ border-bottom: 5px solid var(--accent);
+ }
+ .container {
+ max-width: 960px;
+ margin: 0 auto;
+ padding: 1.2rem 1.2rem 3.5rem;
+ }
+ header .container { padding: 0; }
+ .badge {
+ display: inline-block;
+ background: rgba(255,255,255,0.16);
+ border: 1px solid rgba(255,255,255,0.28);
+ padding: 0.28rem 0.85rem;
+ border-radius: 999px;
+ font-size: 0.84rem;
+ font-weight: 600;
+ letter-spacing: 0.03em;
+ margin-bottom: 0.7rem;
+ }
+ h1 {
+ margin: 0.2rem 0 0.7rem;
+ font-size: 1.94rem;
+ line-height: 1.28;
+ }
+ .subtitle {
+ margin: 0;
+ font-size: 1.04rem;
+ opacity: 0.94;
+ max-width: 860px;
+ }
+ nav.toc {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 12px;
+ padding: 1.2rem 1.5rem;
+ margin: 1.5rem 0 2rem;
+ box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+ }
+ nav.toc h2 {
+ margin: 0 0 0.65rem;
+ font-size: 1.08rem;
+ color: var(--primary);
+ border: none;
+ padding: 0;
+ }
+ nav.toc ul {
+ margin: 0;
+ padding-left: 1.2rem;
+ columns: 2;
+ column-gap: 2rem;
+ }
+ nav.toc li { margin-bottom: 0.4rem; }
+ nav.toc a {
+ color: var(--secondary);
+ text-decoration: none;
+ font-weight: 500;
+ }
+ nav.toc a:hover { text-decoration: underline; }
+ section {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 14px;
+ padding: 1.85rem 2rem;
+ margin-bottom: 1.85rem;
+ box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+ }
+ h2 {
+ color: var(--primary);
+ font-size: 1.48rem;
+ margin-top: 0;
+ padding-bottom: 0.5rem;
+ border-bottom: 2px solid #e2e8f0;
+ }
+ h3 {
+ color: var(--secondary);
+ font-size: 1.18rem;
+ margin-top: 1.5rem;
+ margin-bottom: 0.55rem;
+ }
+ .hook-box {
+ background: var(--hook-bg);
+ border-left: 5px solid var(--secondary);
+ border-radius: 0 10px 10px 0;
+ padding: 1.05rem 1.25rem;
+ margin: 1rem 0 1.3rem;
+ }
+ .hook-title {
+ font-weight: 700;
+ color: #1e3a8a;
+ font-size: 0.96rem;
+ text-transform: uppercase;
+ letter-spacing: 0.03em;
+ margin-bottom: 0.35rem;
+ }
+ .derivation-box {
+ background: var(--proof-bg);
+ border: 1px solid #bbf7d0;
+ border-left: 5px solid var(--proof-border);
+ border-radius: 0 10px 10px 0;
+ padding: 1.1rem 1.3rem;
+ margin: 1.2rem 0;
+ }
+ .derivation-title {
+ font-weight: 700;
+ color: #166534;
+ margin-bottom: 0.5rem;
+ font-size: 1.02rem;
+ }
+ .callout {
+ padding: 0.95rem 1.15rem;
+ border-radius: 8px;
+ margin: 1rem 0;
+ border-left: 4px solid;
+ }
+ .callout-deep { background: var(--box-deep); border-color: #805ad5; }
+ .callout-example { background: var(--box-example); border-color: #d69e0e; }
+ .callout-discover { background: var(--box-discover); border-color: #0891b2; }
+ .callout-title {
+ font-weight: 700;
+ margin-bottom: 0.35rem;
+ display: block;
+ color: var(--primary);
+ }
+ .callout-deep .callout-title { color: #553c9a; }
+ .callout-example .callout-title { color: #744210; }
+ .callout-discover .callout-title { color: #0e7490; }
+ .step-list {
+ margin: 0.4rem 0 0;
+ padding-left: 1.25rem;
+ }
+ .step-list li { margin-bottom: 0.55rem; }
+ .figure-card {
+ background: #f8fafc;
+ border: 1px solid #cbd5e1;
+ border-radius: 12px;
+ padding: 1rem 1.2rem;
+ margin: 1.25rem 0;
+ }
+ .figure-card svg {
+ width: 100%;
+ max-width: 720px;
+ height: auto;
+ display: block;
+ margin: 0 auto;
+ }
+ .sim-lab {
+ background: var(--sim-bg);
+ border: 1px solid #94a3b8;
+ border-radius: 12px;
+ padding: 1.25rem 1.35rem;
+ margin: 1.4rem 0;
+ }
+ .sim-header {
+ display: flex;
+ flex-wrap: wrap;
+ justify-content: space-between;
+ align-items: center;
+ gap: 0.5rem;
+ margin-bottom: 0.8rem;
+ padding-bottom: 0.5rem;
+ border-bottom: 1px solid #cbd5e1;
+ }
+ .sim-title {
+ font-weight: 700;
+ color: var(--primary);
+ font-size: 1.05rem;
+ }
+ .sim-badge {
+ background: #0f766e;
+ color: #fff;
+ font-size: 0.78rem;
+ font-weight: 700;
+ padding: 0.2rem 0.65rem;
+ border-radius: 999px;
+ }
+ .controls-grid {
+ display: grid;
+ grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+ gap: 0.9rem;
+ margin-bottom: 0.9rem;
+ }
+ .control-item {
+ background: #fff;
+ border: 1px solid #cbd5e1;
+ border-radius: 8px;
+ padding: 0.65rem 0.85rem;
+ }
+ .control-item label {
+ display: flex;
+ justify-content: space-between;
+ font-size: 0.88rem;
+ font-weight: 600;
+ color: var(--primary);
+ margin-bottom: 0.35rem;
+ }
+ .control-item input[type="range"] {
+ width: 100%;
+ accent-color: var(--teal);
+ cursor: pointer;
+ }
+ .btn-row {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 0.5rem;
+ margin-bottom: 0.85rem;
+ }
+ .sim-btn {
+ background: #0f766e;
+ color: #ffffff;
+ border: none;
+ border-radius: 6px;
+ padding: 0.42rem 0.85rem;
+ font-size: 0.84rem;
+ font-weight: 600;
+ cursor: pointer;
+ }
+ .sim-btn:hover { background: #115e59; }
+ .sim-btn.secondary-btn {
+ background: #e2e8f0;
+ color: #1e293b;
+ border: 1px solid #cbd5e1;
+ }
+ .sim-btn.secondary-btn:hover { background: #cbd5e1; }
+ .sim-readout {
+ background: #fff;
+ border: 1px solid #cbd5e1;
+ border-radius: 8px;
+ padding: 0.75rem 1rem;
+ margin-top: 0.85rem;
+ font-size: 0.92rem;
+ }
+ .app-anatomy {
+ background: var(--app-bg);
+ border: 1px solid #fde68a;
+ border-left: 5px solid var(--accent);
+ border-radius: 0 10px 10px 0;
+ padding: 1.1rem 1.3rem;
+ margin: 1.25rem 0;
+ }
+ .app-title {
+ font-weight: 700;
+ color: #92400e;
+ margin-bottom: 0.45rem;
+ font-size: 1.02rem;
+ }
+ pre {
+ background: var(--code-bg);
+ color: var(--code-text);
+ padding: 1rem 1.2rem;
+ border-radius: 10px;
+ overflow-x: auto;
+ font-size: 0.88rem;
+ line-height: 1.55;
+ }
+ code { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; }
+ table {
+ width: 100%;
+ border-collapse: collapse;
+ margin: 1rem 0;
+ font-size: 0.93rem;
+ }
+ th, td {
+ border: 1px solid var(--border);
+ padding: 0.62rem 0.78rem;
+ text-align: left;
+ vertical-align: top;
+ }
+ th {
+ background: #e2e8f0;
+ color: var(--primary);
+ font-weight: 700;
+ }
+ canvas {
+ max-width: 100%;
+ height: auto;
+ display: block;
+ margin: 0 auto;
+ }
+ figcaption {
+ margin-top: 0.65rem;
+ font-size: 0.9rem;
+ color: var(--muted);
+ text-align: left;
+ }
+ footer {
+ text-align: center;
+ color: var(--muted);
+ font-size: 0.9rem;
+ padding: 1.6rem 1rem;
+ border-top: 1px solid var(--border);
+ margin-top: 2rem;
+ }
+ @media print {
+ body { background: #fff; }
+ section, .sim-lab, .callout, .derivation-box, .figure-card { break-inside: avoid; box-shadow: none; }
+ .controls-grid, .btn-row { display: none; }
+ }
+ @media (max-width: 680px) {
+ nav.toc ul { columns: 1; }
+ section { padding: 1.3rem 1.1rem; }
+ h1 { font-size: 1.56rem; }
+ }
+ </style>
+</head>
+<body class="tex2jax_process">
+
+<header>
+ <div class="container">
+ <span class="badge">CHUYÊN ĐỀ MỞ RỘNG • M5: THÔNG TIN LƯỢNG TỬ &amp; CƠ HỌC LƯỢNG TỬ HIỆN ĐẠI</span>
+ <h1>Chuyên Đề M5: Thông Tin Lượng Tử, Qubit &amp; Mặt Cầu Bloch</h1>
+ <p class="subtitle">Từ chồng chất trạng thái lượng tử và hình học mặt cầu Bloch đến vướng víu lượng tử, cổng logic lượng tử, bất đẳng thức Bell và phòng thí nghiệm tương tác đo lường xác suất.</p>
+ </div>
+</header>
+
+<div class="container">
+
+ <nav class="toc">
+ <h2>Mục lục Chuyên đề M5</h2>
+ <ul>
+ <li><a href="#sec1">1. Vì Sao Bit Cổ Điển Không Đủ Mô Tả Trạng Thái Lượng Tử?</a></li>
+ <li><a href="#sec2">2. Qubit, Mặt Cầu Bloch &amp; Giá Trị Kỳ Vọng Spin</a></li>
+ <li><a href="#sec3">3. Phòng Thí Nghiệm Tương Tác M5.1: Mặt Cầu Bloch &amp; Xác Suất Đo</a></li>
+ <li><a href="#sec4">4. Vướng Víu Lượng Tử, Cổng Logic &amp; Bất Đẳng Thức Bell</a></li>
+ <li><a href="#sec5">5. Liên Kết 36 Chương &amp; Mã Python Mô Phỏng Qubit</a></li>
+ </ul>
+ </nav>
+
+ <!-- ==================== MỤC 1 ==================== -->
+ <section id="sec1">
+ <h2>1. Vì Sao Bit Cổ Điển Không Đủ Mô Tả Trạng Thái Lượng Tử?</h2>
+
+ <div class="hook-box">
+ <div class="hook-title">Câu hỏi dẫn nhập</div>
+ <p>Một bit cổ điển chỉ có thể ở trạng thái $0$ hoặc $1$. Nhưng một hệ lượng tử hai mức — như spin của electron, phân cực của photon hay trạng thái cơ bản–kích thích của nguyên tử siêu dẫn — có thể tồn tại trong <strong>chồng chất lượng tử (quantum superposition)</strong> của cả hai trạng thái cơ sở $|0\rangle$ và $|1\rangle$. Chính pha tương đối giữa các biên độ xác suất tạo nên giao thoa lượng tử, nền tảng của tính toán và mật mã lượng tử.</p>
+ </div>
+
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: vì sao đổi dấu một biên độ lại đổi hoàn toàn kết quả đo sau cổng Hadamard?</span>
+ <p>Trạng thái $|+\rangle = \frac{1}{\sqrt{2}}(|0\rangle + |1\rangle)$ và $|-\rangle = \frac{1}{\sqrt{2}}(|0\rangle - |1\rangle)$ đều cho xác suất đo $0$ và $1$ bằng $50\%$ nếu đo trực tiếp. Nhưng khi đi qua giao thoa kế (cổng Hadamard), pha $\pi$ biến $|+\rangle \to |0\rangle$ còn $|-\rangle \to |1\rangle$.</p>
+ </div>
+
+ <div class="figure-card">
+ <svg viewBox="0 0 720 230" role="img" aria-label="Biểu đồ trực quan mặt cầu Bloch và quỹ đạo pha lượng tử">
+ <!-- Background circle -->
+ <circle cx="170" cy="115" r="86" fill="#dbeafe" fill-opacity="0.65" stroke="#0f294a" stroke-width="3"/>
+ <!-- Equator curve -->
+ <path d="M 84 115 Q 170 158 256 115" fill="none" stroke="#0f294a" stroke-width="2.5"/>
+ <path d="M 84 115 Q 170 86 256 115" fill="none" stroke="#0f294a" stroke-width="1.8" stroke-dasharray="5,4"/>
+ <!-- Meridians -->
+ <path d="M 170 29 Q 124 115 170 201" fill="none" stroke="#0f294a" stroke-width="2.2"/>
+ <path d="M 170 29 Q 216 115 170 201" fill="none" stroke="#0f294a" stroke-width="2.2"/>
+ <!-- Polar axis arrows -->
+ <path d="M 132 10 Q 170 42 170 29" fill="none" stroke="#0f294a" stroke-width="2.5"/>
+ <path d="M 208 10 Q 170 42 170 29" fill="none" stroke="#0f294a" stroke-width="2.5"/>
+ <path d="M 132 220 Q 170 188 170 201" fill="none" stroke="#0f294a" stroke-width="2.5"/>
+ <path d="M 208 220 Q 170 188 170 201" fill="none" stroke="#0f294a" stroke-width="2.5"/>
+ <!-- Azimuth arrows -->
+ <path d="M 218 72 A 64 64 0 0 1 232 146" fill="none" stroke="#0f766e" stroke-width="2.4"/>
+ <polygon points="232,146 223,140 235,135" fill="#0f766e"/>
+ <path d="M 118 158 A 64 64 0 0 1 108 86" fill="none" stroke="#0f766e" stroke-width="2.4"/>
+ <polygon points="108,86 117,92 105,97" fill="#0f766e"/>
+ <!-- State point -->
+ <circle cx="106" cy="84" r="11" fill="#f59e0b" stroke="#0f294a" stroke-width="2.5"/>
+ <text x="170" y="18" text-anchor="middle" fill="#0f294a" font-size="13" font-weight="700">|0⟩</text>
+ <text x="170" y="224" text-anchor="middle" fill="#0f294a" font-size="13" font-weight="700">|1⟩</text>
+ <!-- Right panel -->
+ <rect x="315" y="32" width="370" height="166" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+ <text x="338" y="64" fill="#0f294a" font-size="14" font-weight="700">Ý nghĩa hình học của trạng thái qubit</text>
+ <text x="338" y="94" fill="#334155" font-size="13">• Cực Bắc / Nam: trạng thái cơ sở |0⟩ và |1⟩</text>
+ <text x="338" y="122" fill="#1d4ed8" font-size="13">• Vĩ độ θ: điều chỉnh xác suất P(0), P(1)</text>
+ <text x="338" y="150" fill="#0f766e" font-size="13">• Kinh độ φ: pha tương đối gây giao thoa</text>
+ <text x="338" y="178" fill="#b45309" font-size="13" font-weight="600">• Điểm cam: vectơ Bloch r⃗ = (⟨σₓ⟩, ⟨σᵧ⟩, ⟨σ_z⟩)</text>
+ </svg>
+ <figcaption><strong>Hình M5.0 (minh họa hình học):</strong> Biểu diễn trạng thái thuần của qubit trên mặt cầu Bloch. <em>Đang thấy gì:</em> mọi trạng thái thuần tương ứng với một điểm trên mặt cầu đơn vị, trong đó kinh độ $\phi$ mang thông tin pha. <em>Nên thử thay đổi gì:</em> tưởng tượng quay điểm cam quanh trục $z$ (tăng $\phi$) mà giữ nguyên $\theta$. <em>Rút ra điều gì:</em> pha tương đối không đổi xác suất đo ở cơ sở $z$ nhưng làm quay hình chiếu trong mặt phẳng $xy$.</figcaption>
+ </div>
+ </section>
+
+ <!-- ==================== MỤC 2 ==================== -->
+ <section id="sec2">
+ <h2>2. Qubit, Mặt Cầu Bloch &amp; Giá Trị Kỳ Vọng Spin</h2>
+
+ <p>Một trạng thái thuần của <strong>qubit (quantum bit)</strong> được viết dưới dạng tổ hợp tuyến tính chuẩn hóa:</p>
+ $$|\psi\rangle = \alpha|0\rangle + \beta|1\rangle, \qquad |\alpha|^2 + |\beta|^2 = 1$$
+
+ <div class="derivation-box">
+ <div class="derivation-title">Suy luận từng bước: Tham số hóa góc $(\theta, \phi)$ và vectơ Bloch $\vec{r}$</div>
+ <ol class="step-list">
+ <li>Bỏ qua pha toàn cục không quan sát được, ta đặt $\alpha = \cos(\theta/2)$ và $\beta = e^{i\phi}\sin(\theta/2)$ với $\theta \in [0, \pi]$ và $\phi \in [0, 2\pi)$:
+ $$|\psi\rangle = \cos\!\left(\frac{\theta}{2}\right)|0\rangle + e^{i\phi}\sin\!\left(\frac{\theta}{2}\right)|1\rangle$$</li>
+ <li>Xác suất thu được kết quả $0$ và $1$ khi đo theo cơ sở $\{|0\rangle, |1\rangle\}$ là:
+ $$P(0) = \cos^2\!\left(\frac{\theta}{2}\right) = \frac{1 + \cos\theta}{2}, \qquad P(1) = \sin^2\!\left(\frac{\theta}{2}\right) = \frac{1 - \cos\theta}{2}$$</li>
+ <li>Dùng các ma trận Pauli $\sigma_x, \sigma_y, \sigma_z$, giá trị kỳ vọng của toán tử spin tạo thành <strong>vectơ Bloch</strong> $\vec{r} = (\langle\sigma_x\rangle, \langle\sigma_y\rangle, \langle\sigma_z\rangle)$:
+ $$\langle\sigma_x\rangle = \sin\theta\cos\phi, \qquad \langle\sigma_y\rangle = \sin\theta\sin\phi, \qquad \langle\sigma_z\rangle = \cos\theta$$
+ với độ lớn $|\vec{r}| = 1$ đặc trưng cho trạng thái thuần.</li>
+ </ol>
+ </div>
+
+ <div class="callout callout-example">
+ <span class="callout-title">Ví dụ minh họa: Trạng thái $|+\rangle$ và xác suất đo ở hai cơ sở</span>
+ <p><strong>Giả thiết:</strong> Chọn $\theta = \pi/2$, $\phi = 0$, ta có $|+\rangle = \frac{1}{\sqrt{2}}(|0\rangle + |1\rangle)$. Khi đo theo trục $z$, $P(0) = P(1) = 0.5$ và $\langle\sigma_z\rangle = 0$. Ngược lại, khi đo theo trục $x$, vectơ Bloch nằm đúng trên trục $+x$ nên $\langle\sigma_x\rangle = +1$ (kết quả tất định).</p>
+ </div>
+ </section>
+
+ <!-- ==================== MỤC 3 ==================== -->
+ <section id="sec3">
+ <h2>3. Phòng Thí Nghiệm Tương Tác M5.1: Mặt Cầu Bloch &amp; Xác Suất Đo</h2>
+
+ <div class="sim-lab">
+ <div class="sim-header">
+ <span class="sim-title">Mô phỏng trực tiếp: Hình chiếu mặt cầu Bloch &amp; phân bố xác suất đo $P(0), P(1)$</span>
+ <span class="sim-badge">Tương tác trực tiếp</span>
+ </div>
+ <p style="font-size:0.9rem; margin-top:0;">Chọn trạng thái chuẩn hoặc kéo thanh trượt <strong>Góc cực $\theta$</strong> và <strong>Pha phương vị $\phi$</strong> để quan sát vị trí vectơ Bloch $\vec{r}$ và xác suất đo theo cơ sở $\{|0\rangle, |1\rangle\}$.</p>
+
+ <div class="btn-row">
+ <button class="sim-btn" onclick="setQubitPreset(0, 0)">|0⟩ (θ = 0°)</button>
+ <button class="sim-btn" onclick="setQubitPreset(180, 0)">|1⟩ (θ = 180°)</button>
+ <button class="sim-btn secondary-btn" onclick="setQubitPreset(90, 0)">|+⟩ (θ = 90°, φ = 0°)</button>
+ <button class="sim-btn secondary-btn" onclick="setQubitPreset(90, 180)">|−⟩ (θ = 90°, φ = 180°)</button>
+ <button class="sim-btn secondary-btn" onclick="setQubitPreset(90, 90)">|+i⟩ (θ = 90°, φ = 90°)</button>
+ </div>
+
+ <div class="controls-grid">
+ <div class="control-item">
+ <label><span>Góc cực $\theta$ (độ):</span> <span id="lbl-theta">90</span></label>
+ <input type="range" id="sl-theta" min="0" max="180" step="1" value="90" oninput="runBlochLab()">
+ </div>
+ <div class="control-item">
+ <label><span>Pha phương vị $\phi$ (độ):</span> <span id="lbl-phi">0</span></label>
+ <input type="range" id="sl-phi" min="0" max="360" step="1" value="0" oninput="runBlochLab()">
+ </div>
+ </div>
+
+ <canvas id="bloch-canvas" width="760" height="260" style="background:#ffffff; border:1px solid #cbd5e1; border-radius:8px;"></canvas>
+ <div class="sim-readout" id="bloch-output">Đang tính toán trạng thái qubit...</div>
+ <figcaption><strong>Hình M5.1 (tương tác):</strong> Mặt cầu Bloch (trái) và cột xác suất đo $P(0), P(1)$ (phải). <em>Đang thấy gì:</em> thay đổi $\theta$ làm dịch chuyển cột xác suất giữa $|0\rangle$ và $|1\rangle$; thay đổi $\phi$ quay vectơ Bloch quanh trục $z$. <em>Hãy thử:</em> chuyển từ <em>|+⟩</em> sang <em>|−⟩</em>. <em>Rút ra điều gì:</em> hai trạng thái đối xứng qua tâm cầu có cùng xác suất $P(0) = P(1) = 0.5$ nhưng ngược dấu $\langle\sigma_x\rangle$.</figcaption>
+ </div>
+ </section>
+
+ <!-- ==================== MỤC 4 ==================== -->
+ <section id="sec4">
+ <h2>4. Vướng Víu Lượng Tử, Cổng Logic &amp; Bất Đẳng Thức Bell</h2>
+
+ <div class="app-anatomy">
+ <div class="app-title">Giải phẫu Thông tin Lượng tử: Từ Qubit Đơn đến Vướng Víu</div>
+ <ul>
+ <li><strong>Cổng lượng tử đơn qubit:</strong> Các phép biến đổi unita $U$ quay vectơ Bloch (ví dụ: $X$ là cổng NOT lượng tử, $H$ tạo chồng chất).</li>
+ <li><strong>Trạng thái Bell (vướng víu tối đa):</strong> $|\Phi^+\rangle = \frac{1}{\sqrt{2}}(|00\rangle + |11\rangle)$ không thể tách thành tích hai trạng thái riêng lẻ; đo qubit thứ nhất lập tức xác định tương quan của qubit thứ hai.</li>
+ <li><strong>Bất đẳng thức CHSH–Bell:</strong> Trong thí nghiệm tương quan đo ở các góc khác nhau, lý thuyết biến ẩn cục bộ bị giới hạn bởi $|S_{\text{CHSH}}| \le 2$, trong khi cơ học lượng tử đạt tới $2\sqrt{2} \approx 2.828$.</li>
+ </ul>
+ </div>
+
+ <div class="callout callout-deep">
+ <span class="callout-title">Nguyên lý hoạt động trong mật mã lượng tử (QKD) &amp; cảm biến lượng tử</span>
+ <p>Định lý không sao chép (no-cloning) và sự sụp đổ trạng thái khi đo cho phép phát hiện mọi hành vi nghe lén trong giao thức BB84, trong khi giao thoa Ramsey trên qubit khai thác độ nhạy pha để chế tạo đồng hồ nguyên tử và từ kế lượng tử.</p>
+ </div>
+ </section>
+
+ <!-- ==================== MỤC 5 ==================== -->
+ <section id="sec5">
+ <h2>5. Liên Kết 36 Chương &amp; Mã Python Mô Phỏng Qubit</h2>
+
+ <table>
+ <thead>
+ <tr>
+ <th>Khía cạnh</th>
+ <th>Liên kết trong Giáo trình</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td><strong>Nền tảng lượng tử</strong></td>
+ <td>Kế thừa trực tiếp từ <em>Hàm sóng, Nguyên lý chồng chất, Giao thoa</em> và <em>M4 (hệ hai mức / spin)</em>.</td>
+ </tr>
+ <tr>
+ <td><strong>Đại số tuyến tính &amp; số</strong></td>
+ <td>Dùng phép nhân ma trận unita và tích phân xác suất tương tự các mô phỏng số ở <em>M1–M4</em>.</td>
+ </tr>
+ </tbody>
+ </table>
+
+ <pre><code>import numpy as np
+
+ket0 = np.array([[1.0], [0.0]], dtype=complex)
+ket1 = np.array([[0.0], [1.0]], dtype=complex)
+H = (1.0 / np.sqrt(2.0)) * np.array([[1.0, 1.0], [1.0, -1.0]], dtype=complex)
+
+def bloch_state(theta_deg, phi_deg):
+ th = np.deg2rad(theta_deg)
+ ph = np.deg2rad(phi_deg)
+ return np.cos(th / 2.0) * ket0 + np.exp(1j * ph) * np.sin(th / 2.0) * ket1
+
+psi = bloch_state(90.0, 0.0)
+p0 = np.abs(np.vdot(ket0, psi))**2
+p1 = np.abs(np.vdot(ket1, psi))**2
+print(f"|+> sau H: P(0)={np.abs(np.vdot(ket0, H @ psi))**2:.3f}, ban dau P(0)={p0:.3f}, P(1)={p1:.3f}")</code></pre>
+ </section>
+
+</div>
+
+<footer>
+ Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Chuyên đề mở rộng M5 (Thông tin lượng tử, qubit &amp; mặt cầu Bloch)
+</footer>
+
+<script>
+ function setQubitPreset(thetaDeg, phiDeg) {
+ document.getElementById('sl-theta').value = thetaDeg;
+ document.getElementById('sl-phi').value = phiDeg;
+ runBlochLab();
+ }
+
+ function runBlochLab() {
+ const thetaDeg = parseFloat(document.getElementById('sl-theta').value);
+ const phiDeg = parseFloat(document.getElementById('sl-phi').value);
+ document.getElementById('lbl-theta').textContent = thetaDeg.toFixed(0);
+ document.getElementById('lbl-phi').textContent = phiDeg.toFixed(0);
+
+ const th = (thetaDeg * Math.PI) / 180.0;
+ const ph = (phiDeg * Math.PI) / 180.0;
+
+ const rx = Math.sin(th) * Math.cos(ph);
+ const ry = Math.sin(th) * Math.sin(ph);
+ const rz = Math.cos(th);
+
+ const p0 = Math.cos(th / 2.0) ** 2;
+ const p1 = Math.sin(th / 2.0) ** 2;
+
+ const canvas = document.getElementById('bloch-canvas');
+ const ctx = canvas.getContext('2d');
+ ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+ // Left: Bloch sphere projection
+ const cx = 190, cy = 132, R = 90;
+ ctx.fillStyle = '#eff6ff';
+ ctx.beginPath();
+ ctx.arc(cx, cy, R, 0, 2 * Math.PI);
+ ctx.fill();
+ ctx.strokeStyle = '#0f294a';
+ ctx.lineWidth = 2;
+ ctx.stroke();
+
+ // Equator ellipse
+ ctx.strokeStyle = '#94a3b8';
+ ctx.setLineDash([4, 4]);
+ ctx.beginPath();
+ ctx.ellipse(cx, cy, R, R * 0.32, 0, 0, 2 * Math.PI);
+ ctx.stroke();
+ ctx.setLineDash([]);
+
+ // Z axis
+ ctx.strokeStyle = '#64748b';
+ ctx.beginPath();
+ ctx.moveTo(cx, cy - R - 14);
+ ctx.lineTo(cx, cy + R + 14);
+ ctx.stroke();
+
+ // Projected Bloch vector (3D -> 2D oblique)
+ const px = cx + (rx * 0.85 + ry * 0.35) * R;
+ const py = cy - (rz * 0.92 + ry * 0.18) * R;
+
+ ctx.strokeStyle = '#1d4ed8';
+ ctx.lineWidth = 3;
+ ctx.beginPath();
+ ctx.moveTo(cx, cy);
+ ctx.lineTo(px, py);
+ ctx.stroke();
+
+ ctx.fillStyle = '#d97706';
+ ctx.beginPath();
+ ctx.arc(px, py, 7, 0, 2 * Math.PI);
+ ctx.fill();
+ ctx.strokeStyle = '#0f294a';
+ ctx.lineWidth = 1.5;
+ ctx.stroke();
+
+ ctx.fillStyle = '#0f294a';
+ ctx.font = 'bold 12px sans-serif';
+ ctx.fillText('|0⟩', cx - 10, cy - R - 18);
+ ctx.fillText('|1⟩', cx - 10, cy + R + 26);
+
+ // Right: Probability bars
+ const bx0 = 390, bw = 110, bhMax = 150, bBase = 210;
+ const h0 = p0 * bhMax;
+ const h1 = p1 * bhMax;
+
+ ctx.fillStyle = '#1d4ed8';
+ ctx.fillRect(bx0, bBase - h0, bw, h0);
+ ctx.strokeStyle = '#0f294a';
+ ctx.strokeRect(bx0, bBase - bhMax, bw, bhMax);
+
+ ctx.fillStyle = '#0f766e';
+ ctx.fillRect(bx0 + 165, bBase - h1, bw, h1);
+ ctx.strokeRect(bx0 + 165, bBase - bhMax, bw, bhMax);
+
+ ctx.fillStyle = '#0f294a';
+ ctx.font = 'bold 12px sans-serif';
+ ctx.fillText(`P(0) = ${(p0 * 100).toFixed(1)}%`, bx0 + 14, bBase + 20);
+ ctx.fillText(`P(1) = ${(p1 * 100).toFixed(1)}%`, bx0 + 179, bBase + 20);
+ ctx.fillText('Phân bố xác suất đo cơ sở z', bx0 + 38, 34);
+
+ document.getElementById('bloch-output').innerHTML =
+ `<strong>Vectơ Bloch:</strong> r⃗ = (${rx.toFixed(2)}, ${ry.toFixed(2)}, ${rz.toFixed(2)}) &nbsp;|&nbsp; ` +
+ `<strong>Xác suất đo:</strong> P(0) = <strong style="color:#1d4ed8">${p0.toFixed(3)}</strong>, P(1) = <strong style="color:#0f766e">${p1.toFixed(3)}</strong>.`;
+ }
+
+ window.addEventListener('DOMContentLoaded', runBlochLab);
+</script>
+
+</body>
+</html>

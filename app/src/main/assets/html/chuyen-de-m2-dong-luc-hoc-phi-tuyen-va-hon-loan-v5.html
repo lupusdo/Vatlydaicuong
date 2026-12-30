@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Chuyên Đề M2: Động Lực Học Phi Tuyến, Dao Động Hỗn Loạn &amp; Không Gian Pha</title>
+ <script>
+ window.MathJax = {
+ tex: {
+ inlineMath: [['$', '$'], ['\\(', '\\)']],
+ displayMath: [['$$', '$$'], ['\\[', '\\]']],
+ processEscapes: true
+ },
+ options: {
+ skipHtmlClass: 'tex2jax_ignore',
+ processHtmlClass: 'tex2jax_process'
+ }
+ };
+ </script>
+ <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+ <style>
+ :root {
+ --primary: #0f294a;
+ --secondary: #1d4ed8;
+ --accent: #d97706;
+ --teal: #0f766e;
+ --purple: #6d28d9;
+ --bg: #f1f5f9;
+ --card-bg: #ffffff;
+ --text: #1e293b;
+ --muted: #475569;
+ --border: #cbd5e1;
+ --hook-bg: #eff6ff;
+ --proof-bg: #f0fdf4;
+ --proof-border: #16a34a;
+ --sim-bg: #f8fafc;
+ --app-bg: #fffbeb;
+ --code-bg: #0f172a;
+ --code-text: #e2e8f0;
+ --box-deep: #faf5ff;
+ --box-example: #fffbeb;
+ --box-discover: #ecfeff;
+ }
+ * { box-sizing: border-box; }
+ body {
+ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+ line-height: 1.75;
+ color: var(--text);
+ background-color: var(--bg);
+ margin: 0;
+ padding: 0;
+ }
+ header {
+ background: linear-gradient(135deg, #0f172a, #4c1d95 58%, #0f766e);
+ color: #fff;
+ padding: 2.5rem 1.5rem;
+ border-bottom: 5px solid var(--accent);
+ }
+ .container {
+ max-width: 960px;
+ margin: 0 auto;
+ padding: 1.2rem 1.2rem 3.5rem;
+ }
+ header .container { padding: 0; }
+ .badge {
+ display: inline-block;
+ background: rgba(255,255,255,0.16);
+ border: 1px solid rgba(255,255,255,0.28);
+ padding: 0.28rem 0.85rem;
+ border-radius: 999px;
+ font-size: 0.84rem;
+ font-weight: 600;
+ letter-spacing: 0.03em;
+ margin-bottom: 0.7rem;
+ }
+ h1 {
+ margin: 0.2rem 0 0.7rem;
+ font-size: 1.94rem;
+ line-height: 1.28;
+ }
+ .subtitle {
+ margin: 0;
+ font-size: 1.04rem;
+ opacity: 0.94;
+ max-width: 860px;
+ }
+ nav.toc {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 12px;
+ padding: 1.2rem 1.5rem;
+ margin: 1.5rem 0 2rem;
+ box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+ }
+ nav.toc h2 {
+ margin: 0 0 0.65rem;
+ font-size: 1.08rem;
+ color: var(--primary);
+ border: none;
+ padding: 0;
+ }
+ nav.toc ul {
+ margin: 0;
+ padding-left: 1.2rem;
+ columns: 2;
+ column-gap: 2rem;
+ }
+ nav.toc li { margin-bottom: 0.4rem; }
+ nav.toc a {
+ color: var(--secondary);
+ text-decoration: none;
+ font-weight: 500;
+ }
+ nav.toc a:hover { text-decoration: underline; }
+ section {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 14px;
+ padding: 1.85rem 2rem;
+ margin-bottom: 1.85rem;
+ box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+ }
+ h2 {
+ color: var(--primary);
+ font-size: 1.48rem;
+ margin-top: 0;
+ padding-bottom: 0.5rem;
+ border-bottom: 2px solid #e2e8f0;
+ }
+ h3 {
+ color: var(--secondary);
+ font-size: 1.18rem;
+ margin-top: 1.5rem;
+ margin-bottom: 0.55rem;
+ }
+ .hook-box {
+ background: var(--hook-bg);
+ border-left: 5px solid var(--secondary);
+ border-radius: 0 10px 10px 0;
+ padding: 1.05rem 1.25rem;
+ margin: 1rem 0 1.3rem;
+ }
+ .hook-title {
+ font-weight: 700;
+ color: #1e3a8a;
+ font-size: 0.96rem;
+ text-transform: uppercase;
+ letter-spacing: 0.03em;
+ margin-bottom: 0.35rem;
+ }
+ .derivation-box {
+ background: var(--proof-bg);
+ border: 1px solid #bbf7d0;
+ border-left: 5px solid var(--proof-border);
+ border-radius: 0 10px 10px 0;
+ padding: 1.1rem 1.3rem;
+ margin: 1.2rem 0;
+ }
+ .derivation-title {
+ font-weight: 700;
+ color: #166534;
+ margin-bottom: 0.5rem;
+ font-size: 1.02rem;
+ }
+ .callout {
+ padding: 0.95rem 1.15rem;
+ border-radius: 8px;
+ margin: 1rem 0;
+ border-left: 4px solid;
+ }
+ .callout-deep { background: var(--box-deep); border-color: #805ad5; }
+ .callout-example { background: var(--box-example); border-color: #d69e0e; }
+ .callout-discover { background: var(--box-discover); border-color: #0891b2; }
+ .callout-title {
+ font-weight: 700;
+ margin-bottom: 0.35rem;
+ display: block;
+ color: var(--primary);
+ }
+ .callout-deep .callout-title { color: #553c9a; }
+ .callout-example .callout-title { color: #744210; }
+ .callout-discover .callout-title { color: #0e7490; }
+ .step-list {
+ margin: 0.4rem 0 0;
+ padding-left: 1.25rem;
+ }
+ .step-list li { margin-bottom: 0.55rem; }
+ .sim-lab {
+ background: var(--sim-bg);
+ border: 1px solid #94a3b8;
+ border-radius: 12px;
+ padding: 1.25rem 1.35rem;
+ margin: 1.4rem 0;
+ }
+ .sim-header {
+ display: flex;
+ flex-wrap: wrap;
+ justify-content: space-between;
+ align-items: center;
+ gap: 0.5rem;
+ margin-bottom: 0.8rem;
+ padding-bottom: 0.5rem;
+ border-bottom: 1px solid #cbd5e1;
+ }
+ .sim-title {
+ font-weight: 700;
+ color: var(--primary);
+ font-size: 1.05rem;
+ }
+ .sim-badge {
+ background: #6d28d9;
+ color: #fff;
+ font-size: 0.78rem;
+ font-weight: 700;
+ padding: 0.2rem 0.65rem;
+ border-radius: 999px;
+ }
+ .controls-grid {
+ display: grid;
+ grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+ gap: 0.9rem;
+ margin-bottom: 0.9rem;
+ }
+ .control-item {
+ background: #fff;
+ border: 1px solid #cbd5e1;
+ border-radius: 8px;
+ padding: 0.65rem 0.85rem;
+ }
+ .control-item label {
+ display: flex;
+ justify-content: space-between;
+ font-size: 0.88rem;
+ font-weight: 600;
+ color: var(--primary);
+ margin-bottom: 0.35rem;
+ }
+ .control-item input[type="range"] {
+ width: 100%;
+ accent-color: var(--purple);
+ cursor: pointer;
+ }
+ .btn-row {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 0.5rem;
+ margin-bottom: 0.85rem;
+ }
+ .sim-btn {
+ background: #6d28d9;
+ color: #ffffff;
+ border: none;
+ border-radius: 6px;
+ padding: 0.42rem 0.85rem;
+ font-size: 0.84rem;
+ font-weight: 600;
+ cursor: pointer;
+ }
+ .sim-btn:hover { background: #5b21b6; }
+ .sim-btn.secondary-btn {
+ background: #e2e8f0;
+ color: #1e293b;
+ border: 1px solid #cbd5e1;
+ }
+ .sim-btn.secondary-btn:hover { background: #cbd5e1; }
+ .sim-readout {
+ background: #fff;
+ border: 1px solid #cbd5e1;
+ border-radius: 8px;
+ padding: 0.75rem 1rem;
+ margin-top: 0.85rem;
+ font-size: 0.92rem;
+ }
+ .app-anatomy {
+ background: var(--app-bg);
+ border: 1px solid #fde68a;
+ border-left: 5px solid var(--accent);
+ border-radius: 0 10px 10px 0;
+ padding: 1.1rem 1.3rem;
+ margin: 1.25rem 0;
+ }
+ .app-title {
+ font-weight: 700;
+ color: #92400e;
+ margin-bottom: 0.45rem;
+ font-size: 1.02rem;
+ }
+ pre {
+ background: var(--code-bg);
+ color: var(--code-text);
+ padding: 1rem 1.2rem;
+ border-radius: 10px;
+ overflow-x: auto;
+ font-size: 0.88rem;
+ line-height: 1.55;
+ }
+ code { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; }
+ table {
+ width: 100%;
+ border-collapse: collapse;
+ margin: 1rem 0;
+ font-size: 0.93rem;
+ }
+ th, td {
+ border: 1px solid var(--border);
+ padding: 0.62rem 0.78rem;
+ text-align: left;
+ vertical-align: top;
+ }
+ th {
+ background: #e2e8f0;
+ color: var(--primary);
+ font-weight: 700;
+ }
+ canvas {
+ max-width: 100%;
+ height: auto;
+ display: block;
+ margin: 0 auto;
+ }
+ .legend-row {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 1rem;
+ font-size: 0.86rem;
+ margin: 0.4rem 0 0.7rem;
+ justify-content: center;
+ }
+ .legend-item { display: inline-flex; align-items: center; gap: 0.35rem; }
+ .dot { width: 12px; height: 4px; display: inline-block; border-radius: 2px; }
+ figcaption {
+ margin-top: 0.65rem;
+ font-size: 0.9rem;
+ color: var(--muted);
+ text-align: left;
+ }
+ footer {
+ text-align: center;
+ color: var(--muted);
+ font-size: 0.9rem;
+ padding: 1.6rem 1rem;
+ border-top: 1px solid var(--border);
+ margin-top: 2rem;
+ }
+ @media print {
+ body { background: #fff; }
+ section, .sim-lab, .callout, .derivation-box { break-inside: avoid; box-shadow: none; }
+ .controls-grid, .btn-row { display: none; }
+ }
+ @media (max-width: 680px) {
+ nav.toc ul { columns: 1; }
+ section { padding: 1.3rem 1.1rem; }
+ h1 { font-size: 1.56rem; }
+ }
+ </style>
+</head>
+<body class="tex2jax_process">
+
+<header>
+ <div class="container">
+ <span class="badge">CHUYÊN ĐỀ MỞ RỘNG • M2: ĐỘNG LỰC HỌC PHI TUYẾN &amp; HỆ PHỨC TẠP</span>
+ <h1>Chuyên Đề M2: Động Lực Học Phi Tuyến, Dao Động Hỗn Loạn &amp; Không Gian Pha</h1>
+ <p class="subtitle">Khi nguyên lý chồng chất bị phá vỡ: không gian pha và cấu trúc điểm cân bằng, con lắc cưỡng bức phi tuyến có ma sát, sự nhạy cảm với điều kiện ban đầu (hiệu ứng cánh bướm), số mũ Lyapunov và phòng thí nghiệm pha – hỗn loạn tương tác trực tiếp.</p>
+ </div>
+</header>
+
+<div class="container">
+
+ <nav class="toc">
+ <h2>Mục lục Chuyên đề M2</h2>
+ <ul>
+ <li><a href="#sec1">1. Phi Tuyến Là Gì &amp; Vì Sao Nguyên Lý Chồng Chất Sụp Đổ?</a></li>
+ <li><a href="#sec2">2. Không Gian Pha, Điểm Cân Bằng &amp; Con Lắc Phi Tuyến</a></li>
+ <li><a href="#sec3">3. Hỗn Loạn Tất Định, Nhạy Cảm Điều Kiện Ban Đầu &amp; Số Mũ Lyapunov</a></li>
+ <li><a href="#sec4">4. Phòng Thí Nghiệm Tương Tác M2.1: Quỹ Đạo Pha &amp; Phân Tách Hỗn Loạn</a></li>
+ <li><a href="#sec5">5. Ứng Dụng Kỹ Thuật, Liên Kết 36 Chương &amp; Mã Python</a></li>
+ </ul>
+ </nav>
+
+ <!-- ==================== MỤC 1 ==================== -->
+ <section id="sec1">
+ <h2>1. Phi Tuyến Là Gì &amp; Vì Sao Nguyên Lý Chồng Chất Sụp Đổ?</h2>
+
+ <div class="hook-box">
+ <div class="hook-title">Câu hỏi dẫn nhập</div>
+ <p>Với phương trình dao động điều hòa tuyến tính $m\ddot{x} + kx = 0$, nếu $x_1(t)$ và $x_2(t)$ là hai nghiệm thì $c_1 x_1(t) + c_2 x_2(t)$ cũng là nghiệm. Nhưng khi xét con lắc đơn thực tế $\ddot{\theta} + \frac{g}{\ell}\sin\theta = 0$ hoặc hệ thống có lực cản khí động $\propto v|v|$, <strong>tổng hai nghiệm không còn là nghiệm nữa</strong>. Sự phi tuyến biến các quy luật tưởng chừng đơn giản thành kho tàng hiện tượng phong phú: đa ổn định, cộng hưởng phi tuyến, tự dao động và hỗn loạn tất định.</p>
+ </div>
+
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: vì sao hỗn loạn vẫn có thể xuất hiện trong hệ không có nhiễu ngẫu nhiên?</span>
+ <p>Trong các hệ phi tuyến tiêu tán có cưỡng bức, sai số vi mô ban đầu bị kéo giãn theo hàm mũ dọc theo các hướng bất ổn, khiến quỹ đạo thực tế tách khỏi dự đoán dài hạn dù phương trình hoàn toàn tất định.</p>
+ </div>
+
+ <p>Một toán tử vi phân $\mathcal{L}[x]$ gọi là <strong>tuyến tính</strong> nếu thỏa mãn tính cộng và tính thuần nhất: $\mathcal{L}[c_1 x_1 + c_2 x_2] = c_1\mathcal{L}[x_1] + c_2\mathcal{L}[x_2]$. Chỉ cần xuất hiện số hạng chứa lũy thừa bậc cao của biến trạng thái (như $x^3$, $v^2$), tích của các biến, hoặc hàm phi tuyến như $\sin\theta$, phương trình trở thành <strong>phi tuyến</strong> và nguyên lý chồng chất bị phá vỡ.</p>
+ </section>
+
+ <!-- ==================== MỤC 2 ==================== -->
+ <section id="sec2">
+ <h2>2. Không Gian Pha, Điểm Cân Bằng &amp; Con Lắc Phi Tuyến</h2>
+
+ <p>Thay vì chỉ nhìn đồ thị $x(t)$ theo thời gian, <strong>không gian pha (phase space)</strong> biểu diễn toàn bộ trạng thái tức thời của hệ bằng một điểm $(\theta, \dot{\theta})$ (với con lắc góc). Khi thời gian trôi, điểm này vạch nên một <strong>quỹ đạo pha</strong> cho thấy toàn cảnh hành vi của hệ với mọi điều kiện ban đầu cùng lúc.</p>
+
+ <div class="derivation-box">
+ <div class="derivation-title">Suy luận từng bước: Điểm cân bằng và thế hiệu dụng của con lắc không ma sát</div>
+ <ol class="step-list">
+ <li>Phương trình chuyển động của con lắc đơn chiều dài $\ell$ khối lượng $m$ là:
+ $$\ddot{\theta} + \omega_0^2 \sin\theta = 0, \qquad \omega_0 = \sqrt{\frac{g}{\ell}}$$</li>
+ <li>Nhân hai vế với $\dot{\theta}$ và lấy tích phân theo thời gian ta thu được cơ năng bảo toàn (chia cho $m\ell^2$):
+ $$\frac{1}{2}\dot{\theta}^2 + \omega_0^2(1 - \cos\theta) = E_{\text{n}}$$
+ Từ đây suy ra phương trình đường cong quỹ đạo trong mặt phẳng pha $(\theta, \dot{\theta})$:
+ $$\dot{\theta} = \pm\sqrt{2\left[E_{\text{n}} - \omega_0^2(1 - \cos\theta)\right]}$$</li>
+ <li><strong>Phân loại điểm cân bằng</strong> (nơi $\dot{\theta} = 0$ và $\ddot{\theta} = 0$, tức $\sin\theta = 0$):
+ <ul>
+ <li><strong>Điểm cân bằng bền (tâm / center)</strong> tại $\theta = 0, \pm 2\pi, \dots$: ứng với đáy thế năng. Với năng lượng nhỏ ($E_{\text{n}} < 2\omega_0^2$), quỹ đạo pha là những vòng kín bao quanh tâm (dao động tuần hoàn).</li>
+ <li><strong>Điểm cân bằng không bền (điểm yên ngựa / saddle)</strong> tại $\theta = \pm\pi, \pm 3\pi, \dots$: ứng với đỉnh thế năng (vị trí thẳng đứng lên trên). Đường phân cách giữa dao động tuần hoàn kín và chuyển động quay tròn liên tục gọi là <strong>đường phân ly (separatrix)</strong>.</li>
+ </ul></li>
+ </ol>
+ </div>
+ </section>
+
+ <!-- ==================== MỤC 3 ==================== -->
+ <section id="sec3">
+ <h2>3. Hỗn Loạn Tất Định, Nhạy Cảm Điều Kiện Ban Đầu &amp; Số Mũ Lyapunov</h2>
+
+ <p>Một ngộ nhận phổ biến là "hỗn loạn" đồng nghĩa với "ngẫu nhiên hoặc thiếu quy luật". Thực ra, <strong>hỗn loạn tất định (deterministic chaos)</strong> xảy ra trong các hệ phi tuyến hoàn toàn tuân theo phương trình vi phân xác định (không hề có nhiễu ngẫu nhiên bên ngoài), nhưng lại có tính <strong>nhạy cảm cực độ với điều kiện ban đầu</strong>.</p>
+
+ <ul>
+ <li><strong>Sự phân tách theo cấp số nhân:</strong> Nếu hai quỹ đạo xuất phát cách nhau một độ lệch rất nhỏ $\delta\mathbf{Z}_0$ trong không gian pha của hệ tiêu tán có cưỡng bức (như con lắc cưỡng bức có ma sát $\ddot{\theta} + b\dot{\theta} + \omega_0^2\sin\theta = A\cos(\Omega t)$), khoảng cách giữa chúng ở thời điểm $t$ tăng trung bình theo quy luật:
+ $$|\delta\mathbf{Z}(t)| \approx |\delta\mathbf{Z}_0|\,e^{\lambda t}$$</li>
+ <li><strong>Số mũ Lyapunov lớn nhất ($\lambda$):</strong> Đo tốc độ trung bình mà hai quỹ đạo lân cận tách rời hoặc hội tụ. Nếu $\lambda < 0$, các quỹ đạo hội tụ về điểm cân bằng hoặc chu trình giới hạn (ổn định). Nếu $\lambda > 0$, sai số vi mô ban đầu bị khuếch đại theo hàm mũ, khiến dự đoán dài hạn trở nên bất khả thi trên thực tế dù phương trình hoàn toàn tất định.</li>
+ </ul>
+
+ <div class="callout callout-example">
+ <span class="callout-title">Ví dụ minh họa: Độ phóng đại độ lệch ban đầu theo luật Lyapunov</span>
+ <p><strong>Giả thiết:</strong> Hai quỹ đạo xuất phát lệch nhau $\delta_0 = 10^{-4}\text{ rad}$ trong chế độ có $\lambda \approx 0.25\text{ s}^{-1}$. Sau $t = 20\text{ s}$, ước lượng bậc độ lớn là $\delta(20) \approx 10^{-4} e^{5} \approx 1.5 \times 10^{-2}\text{ rad}$ (trước khi bão hòa bởi miền góc bị gấp cuộn).</p>
+ </div>
+ </section>
+
+ <!-- ==================== MỤC 4 ==================== -->
+ <section id="sec4">
+ <h2>4. Phòng Thí Nghiệm Tương Tác M2.1: Quỹ Đạo Pha &amp; Phân Tách Hỗn Loạn</h2>
+
+ <div class="sim-lab">
+ <div class="sim-header">
+ <span class="sim-title">Mô phỏng trực tiếp: Mặt phẳng pha $(\theta, \dot{\theta})$ &amp; hai quỹ đạo lệch nhau $\Delta\theta_0 = 10^{-4}\text{ rad}$</span>
+ <span class="sim-badge">Tương tác trực tiếp</span>
+ </div>
+ <p style="font-size:0.9rem; margin-top:0;">Thử các chế độ bằng nút mẫu hoặc kéo thanh trượt biên độ cưỡng bức $A$ và hệ số cản $b$ (với $\omega_0 = 1.5$, $\Omega = 1.0$). Quan sát quỹ đạo 1 (tím) và quỹ đạo 2 xuất phát lệch chỉ $0.0001\text{ rad}$ (cam) có thể tách rời mạnh khi chuyển sang chế độ hỗn loạn.</p>
+
+ <div class="btn-row">
+ <button class="sim-btn" onclick="setChaosPreset('periodic')">Chế độ tuần hoàn (A = 0.50, b = 0.50)</button>
+ <button class="sim-btn" onclick="setChaosPreset('chaos')">Chế độ hỗn loạn (A = 1.15, b = 0.22)</button>
+ <button class="sim-btn secondary-btn" onclick="setChaosPreset('undamped')">Con lắc tự do không cản (A = 0, b = 0)</button>
+ </div>
+
+ <div class="controls-grid">
+ <div class="control-item">
+ <label><span>Biên độ cưỡng bức $A$:</span> <span id="lbl-A">1.15</span></label>
+ <input type="range" id="sl-A" min="0" max="1.6" step="0.05" value="1.15" oninput="runPhaseLab()">
+ </div>
+ <div class="control-item">
+ <label><span>Hệ số cản $b$:</span> <span id="lbl-b">0.22</span></label>
+ <input type="range" id="sl-b" min="0" max="1.0" step="0.02" value="0.22" oninput="runPhaseLab()">
+ </div>
+ <div class="control-item">
+ <label><span>Góc ban đầu $\theta_0$ (rad):</span> <span id="lbl-th0">0.20</span></label>
+ <input type="range" id="sl-th0" min="-2.5" max="2.5" step="0.05" value="0.20" oninput="runPhaseLab()">
+ </div>
+ </div>
+
+ <div class="legend-row">
+ <span class="legend-item"><span class="dot" style="background:#6d28d9;"></span> Quỹ đạo pha $\theta_0$</span>
+ <span class="legend-item"><span class="dot" style="background:#ea580c;"></span> Quỹ đạo lệch $\theta_0 + 10^{-4}$</span>
+ </div>
+
+ <canvas id="phase-canvas" width="760" height="270" style="background:#ffffff; border:1px solid #cbd5e1; border-radius:8px;"></canvas>
+ <div class="sim-readout" id="phase-output">Đang tính toán không gian pha...</div>
+ <figcaption><strong>Hình M2.1 (tương tác):</strong> Mặt phẳng pha $(\theta, \dot{\theta})$ của con lắc cưỡng bức phi tuyến. <em>Đang thấy gì:</em> ở chế độ hỗn loạn, hai quỹ đạo lệch nhau $10^{-4}\text{ rad}$ nhanh chóng rẽ sang các nhánh khác nhau. <em>Hãy thử:</em> chuyển từ <em>Chế độ hỗn loạn</em> sang <em>Chế độ tuần hoàn</em>. <em>Rút ra điều gì:</em> lực cản lớn hơn làm triệt tiêu phân tách dài hạn và đưa hệ về quỹ đạo ổn định.</figcaption>
+ </div>
+ </section>
+
+ <!-- ==================== MỤC 5 ==================== -->
+ <section id="sec5">
+ <h2>5. Ứng Dụng Kỹ Thuật, Liên Kết 36 Chương &amp; Mã Python</h2>
+
+ <table>
+ <thead>
+ <tr>
+ <th>Khía cạnh</th>
+ <th>Ý nghĩa trong Vật lý &amp; Kỹ thuật</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td><strong>Kỹ thuật &amp; tự nhiên</strong></td>
+ <td>Đồng bộ hóa mạch dao động phi tuyến, dự báo thời tiết/khí hậu, ổn định cấu trúc cơ khí chịu rung động cưỡng bức và thiết kế hệ điều khiển phi tuyến.</td>
+ </tr>
+ <tr>
+ <td><strong>Liên kết 36 chương</strong></td>
+ <td>Mở rộng trực tiếp từ <em>Dao động điều hòa, Dao động tắt dần – cưỡng bức</em> và <em>Chuyên đề M1 (RK4)</em> vì hệ phi tuyến bắt buộc tích phân số bằng RK4.</td>
+ </tr>
+ </tbody>
+ </table>
+
+ <div class="callout callout-deep">
+ <span class="callout-title">Nguyên lý hoạt động trong điều khiển &amp; cảm biến phi tuyến</span>
+ <p>Bộ điều khiển phi tuyến và kỹ thuật đồng hóa số liệu (data assimilation) kết hợp mô hình RK4 với đo đạc định kỳ để kìm hãm sự tăng trưởng của sai số dọc theo các hướng Lyapunov dương.</p>
+ </div>
+
+ <pre><code>import numpy as np
+
+def rk4_step(f, t, y, h):
+ k1 = f(t, y)
+ k2 = f(t + 0.5*h, y + 0.5*h*k1)
+ k3 = f(t + 0.5*h, y + 0.5*h*k2)
+ k4 = f(t + h, y + h*k3)
+ return y + (h / 6.0) * (k1 + 2*k2 + 2*k3 + k4)
+
+w0, b, A, Om = 1.5, 0.22, 1.15, 1.0
+def forced_pendulum(t, y):
+ th, w = y
+ return np.array([w, -b*w - (w0**2)*np.sin(th) + A*np.cos(Om*t)])
+
+h, steps = 0.02, 2000
+y1 = np.array([0.20, 0.0])
+y2 = np.array([0.20 + 1e-4, 0.0])
+t = 0.0
+for _ in range(steps):
+ y1 = rk4_step(forced_pendulum, t, y1, h)
+ y2 = rk4_step(forced_pendulum, t, y2, h)
+ t += h
+
+print(f"Sau t = {t:.1f}s: |Δθ| = {abs(y2[0] - y1[0]):.4e} rad")</code></pre>
+ </section>
+
+</div>
+
+<footer>
+ Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Chuyên đề mở rộng M2 (Động lực học phi tuyến, dao động hỗn loạn &amp; không gian pha)
+</footer>
+
+<script>
+ function setChaosPreset(mode) {
+ if (mode === 'periodic') {
+ document.getElementById('sl-A').value = 0.50;
+ document.getElementById('sl-b').value = 0.50;
+ document.getElementById('sl-th0').value = 0.20;
+ } else if (mode === 'chaos') {
+ document.getElementById('sl-A').value = 1.15;
+ document.getElementById('sl-b').value = 0.22;
+ document.getElementById('sl-th0').value = 0.20;
+ } else {
+ document.getElementById('sl-A').value = 0.0;
+ document.getElementById('sl-b').value = 0.0;
+ document.getElementById('sl-th0').value = 1.10;
+ }
+ runPhaseLab();
+ }
+
+ function stepPendulum(t, th, w, h, b, A, w0, Om) {
+ const f = (tt, x, v) => v;
+ const g = (tt, x, v) => -b * v - w0 * w0 * Math.sin(x) + A * Math.cos(Om * tt);
+
+ const k1x = f(t, th, w), k1v = g(t, th, w);
+ const k2x = f(t + 0.5*h, th + 0.5*h*k1x, w + 0.5*h*k1v);
+ const k2v = g(t + 0.5*h, th + 0.5*h*k1x, w + 0.5*h*k1v);
+ const k3x = f(t + 0.5*h, th + 0.5*h*k2x, w + 0.5*h*k2v);
+ const k3v = g(t + 0.5*h, th + 0.5*h*k2x, w + 0.5*h*k2v);
+ const k4x = f(t + h, th + h*k3x, w + h*k3v);
+ const k4v = g(t + h, th + h*k3x, w + h*k3v);
+
+ return [
+ th + (h / 6) * (k1x + 2*k2x + 2*k3x + k4x),
+ w + (h / 6) * (k1v + 2*k2v + 2*k3v + k4v)
+ ];
+ }
+
+ function wrapPi(angle) {
+ let a = (angle + Math.PI) % (2 * Math.PI);
+ if (a < 0) a += 2 * Math.PI;
+ return a - Math.PI;
+ }
+
+ function runPhaseLab() {
+ const A = parseFloat(document.getElementById('sl-A').value);
+ const b = parseFloat(document.getElementById('sl-b').value);
+ const th0 = parseFloat(document.getElementById('sl-th0').value);
+
+ document.getElementById('lbl-A').textContent = A.toFixed(2);
+ document.getElementById('lbl-b').textContent = b.toFixed(2);
+ document.getElementById('lbl-th0').textContent = th0.toFixed(2);
+
+ const w0 = 1.5, Om = 1.0, h = 0.02, steps = 2200;
+ let th1 = th0, w1 = 0.0;
+ let th2 = th0 + 1e-4, w2 = 0.0;
+ let t = 0.0;
+
+ const traj1 = [[wrapPi(th1), w1]];
+ const traj2 = [[wrapPi(th2), w2]];
+
+ for (let i = 0; i < steps; i++) {
+ [th1, w1] = stepPendulum(t, th1, w1, h, b, A, w0, Om);
+ [th2, w2] = stepPendulum(t, th2, w2, h, b, A, w0, Om);
+ t += h;
+ traj1.push([wrapPi(th1), w1]);
+ traj2.push([wrapPi(th2), w2]);
+ }
+
+ const canvas = document.getElementById('phase-canvas');
+ const ctx = canvas.getContext('2d');
+ ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+ const padL = 55, padR = 25, padT = 22, padB = 34;
+ const w = canvas.width - padL - padR;
+ const ch = canvas.height - padT - padB;
+ const xMid = padL + w / 2;
+ const yMid = padT + ch / 2;
+
+ const maxW = 4.5;
+ const toX = th => xMid + (th / Math.PI) * (w / 2);
+ const toY = vel => Math.max(padT + 4, Math.min(padT + ch - 4, yMid - (vel / maxW) * (ch / 2)));
+
+ ctx.strokeStyle = '#cbd5e1';
+ ctx.lineWidth = 1;
+ ctx.strokeRect(padL, padT, w, ch);
+ ctx.beginPath();
+ ctx.moveTo(padL, yMid); ctx.lineTo(padL + w, yMid);
+ ctx.moveTo(xMid, padT); ctx.lineTo(xMid, padT + ch);
+ ctx.stroke();
+
+ ctx.strokeStyle = 'rgba(109, 40, 217, 0.72)';
+ ctx.lineWidth = 1.3;
+ ctx.beginPath();
+ traj1.forEach(([x, v], idx) => {
+ if (idx === 0) ctx.moveTo(toX(x), toY(v));
+ else {
+ const prevX = traj1[idx - 1][0];
+ if (Math.abs(x - prevX) > Math.PI) ctx.moveTo(toX(x), toY(v));
+ else ctx.lineTo(toX(x), toY(v));
+ }
+ });
+ ctx.stroke();
+
+ ctx.strokeStyle = 'rgba(234, 88, 12, 0.75)';
+ ctx.lineWidth = 1.2;
+ ctx.setLineDash([3, 3]);
+ ctx.beginPath();
+ traj2.forEach(([x, v], idx) => {
+ if (idx === 0) ctx.moveTo(toX(x), toY(v));
+ else {
+ const prevX = traj2[idx - 1][0];
+ if (Math.abs(x - prevX) > Math.PI) ctx.moveTo(toX(x), toY(v));
+ else ctx.lineTo(toX(x), toY(v));
+ }
+ });
+ ctx.stroke();
+ ctx.setLineDash([]);
+
+ ctx.fillStyle = '#0f172a';
+ ctx.font = '11px sans-serif';
+ ctx.fillText('θ (rad): -π → +π', padL + w / 2 - 42, canvas.height - 8);
+ ctx.fillText('dθ/dt', 12, padT + 12);
+
+ const diffTh = Math.abs(th2 - th1);
+ const lyapApprox = Math.log(Math.max(diffTh, 1e-12) / 1e-4) / t;
+ const regimeText = lyapApprox > 0.08
+ ? '<strong style="color:#dc2626">Hỗn loạn / nhạy cảm mạnh (λ ước lượng &gt; 0)</strong>'
+ : '<strong style="color:#15803d">Ổn định / tuần hoàn hoặc tắt dần (λ ước lượng ≤ 0)</strong>';
+
+ document.getElementById('phase-output').innerHTML =
+ `<strong>Tại t = ${t.toFixed(1)} s:</strong> Độ lệch góc giữa hai quỹ đạo ban đầu cách nhau $10^{-4}\\text{ rad}$ là ` +
+ `<strong>|Δθ| = ${diffTh.toExponential(3)} rad</strong> &nbsp;|&nbsp; Trạng thái: ${regimeText}.`;
+
+ if (window.MathJax && MathJax.typesetPromise) {
+ MathJax.typesetPromise([document.getElementById('phase-output')]);
+ }
+ }
+
+ window.addEventListener('DOMContentLoaded', runPhaseLab);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chương 09 (Phần 2): Bài tập &amp; Lời giải Chi tiết — Dao động Điều hòa &amp; Con lắc Vật lý</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlClass: 'tex2jax_ignore',
+        processHtmlClass: 'tex2jax_process'
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --primary: #1a365d;
+      --secondary: #2b6cb0;
+      --accent: #dd6b20;
+      --green: #2f855a;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --sol-bg: #f0fdf4;
+      --sol-border: #38a169;
+      --concept-bg: #ebf8ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.72;
+      color: var(--text);
+      background-color: var(--bg);
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2b6cb0);
+      color: #fff;
+      padding: 2.1rem 1.5rem;
+      border-bottom: 4px solid var(--accent);
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 1.2rem 1.2rem 3rem;
+    }
+    header .container { padding: 0; }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.6rem;
+    }
+    h1 {
+      margin: 0.2rem 0 0.6rem;
+      font-size: 1.9rem;
+      line-height: 1.3;
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 1.02rem;
+      opacity: 0.92;
+    }
+    nav.toc {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.4rem;
+      margin: 1.4rem 0 2rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    nav.toc h2 {
+      margin: 0 0 0.6rem;
+      font-size: 1.08rem;
+      color: var(--primary);
+      border: none;
+      padding: 0;
+    }
+    nav.toc ul {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+    nav.toc li { margin-bottom: 0.35rem; }
+    nav.toc a {
+      color: var(--secondary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav.toc a:hover { text-decoration: underline; }
+    section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.6rem 1.8rem;
+      margin-bottom: 1.6rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    h2 {
+      color: var(--primary);
+      font-size: 1.4rem;
+      margin-top: 0;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    .problem-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 1.25rem 1.4rem;
+      margin: 1.3rem 0;
+      background: #ffffff;
+    }
+    .problem-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.7rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+    .problem-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--primary);
+    }
+    .tag {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      background: var(--concept-bg);
+      color: var(--secondary);
+    }
+    .tag-adv {
+      background: #fffaf0;
+      color: #c05621;
+    }
+    details.solution {
+      margin-top: 0.9rem;
+      background: var(--sol-bg);
+      border-left: 4px solid var(--sol-border);
+      border-radius: 0 8px 8px 0;
+      padding: 0.85rem 1.15rem;
+    }
+    details.solution summary {
+      font-weight: 700;
+      color: #22543d;
+      cursor: pointer;
+      user-select: none;
+      padding: 0.2rem 0;
+    }
+    details.solution[open] summary {
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid #bbf7d0;
+    }
+    .formula-inline-box {
+      background: #ffffff;
+      border: 1px solid #bbf7d0;
+      border-radius: 6px;
+      padding: 0.65rem 0.95rem;
+      margin: 0.7rem 0;
+      overflow-x: auto;
+    }
+    figure {
+      margin: 1.2rem 0;
+      padding: 0.9rem;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-align: center;
+    }
+    figcaption {
+      margin-top: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: left;
+    }
+    svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 1.5rem 1rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+    @media (max-width: 680px) {
+      section { padding: 1.2rem 1.1rem; }
+      .problem-card { padding: 1rem 1.05rem; }
+      h1 { font-size: 1.52rem; }
+    }
+  </style>
+</head>
+<body class="tex2jax_process">
+
+<header>
+  <div class="container">
+    <span class="badge">PHẦN II: DAO ĐỘNG, SÓNG &amp; NHIỆT HỌC • CHƯƠNG 09 (BÀI TẬP &amp; LỜI GIẢI)</span>
+    <h1>Bài tập &amp; Lời giải Chi tiết: Dao động Điều hòa &amp; Con lắc Vật lý</h1>
+    <p class="subtitle">Hệ thống câu hỏi định tính và 6 bài toán phân hóa từ cơ bản đến nâng cao về phương trình dao động điều hòa, năng lượng con lắc lò xo, con lắc đơn trong hệ quy chiếu gia tốc, con lắc vật lý (thanh mảnh, đĩa tròn) và dao động tắt dần.</p>
+  </div>
+</header>
+
+<div class="container">
+
+  <nav class="toc">
+    <h2>Mục lục Hệ thống Bài tập Chương 09</h2>
+    <ul>
+      <li><a href="#phan-a">Phần A: Câu hỏi Định tính &amp; Kiểm tra Bản chất Dao động (4 câu)</a></li>
+      <li><a href="#phan-b">Phần B: Bài tập Cơ bản &amp; Trung bình (Bài 9.1 – 9.4)</a></li>
+      <li><a href="#phan-c">Phần C: Bài tập Nâng cao &amp; Tích hợp Con lắc Vật lý – Tắt dần (Bài 9.5 – 9.6)</a></li>
+    </ul>
+  </nav>
+
+  <!-- PHẦN A -->
+  <section id="phan-a">
+    <h2>Phần A: Câu hỏi Định tính &amp; Kiểm tra Bản chất Dao động</h2>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 9.1: Con lắc Lò xo &amp; Con lắc Đơn trên Mặt Trăng</span>
+        <span class="tag">Chu kỳ Dao động</span>
+      </div>
+      <p>Mang đồng thời một con lắc lò xo (khối lượng $m$, độ cứng $k$) và một con lắc đơn (chiều dài $\ell$) từ Trái Đất lên Mặt Trăng (nơi gia tốc trọng trường $g_{\text{Mặt Trăng}} \approx \frac{1}{6}g_{\text{Trái Đất}}$). Chu kỳ dao động nhỏ của mỗi con lắc sẽ thay đổi như thế nào?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <ul>
+          <li><strong>Con lắc lò xo:</strong> Chu kỳ $T_{\text{lò xo}} = 2\pi\sqrt{\frac{m}{k}}$ chỉ phụ thuộc vào khối lượng quán tính $m$ và độ cứng $k$, <strong>hoàn toàn không đổi</strong> khi lên Mặt Trăng.</li>
+          <li><strong>Con lắc đơn:</strong> Chu kỳ $T_{\text{đơn}} = 2\pi\sqrt{\frac{\ell}{g}}$ tỉ lệ nghịch với $\sqrt{g}$. Khi $g$ giảm $6$ lần, chu kỳ con lắc đơn <strong>tăng lên $\sqrt{6} \approx 2.45$ lần</strong> (dao động chậm hơn).</li>
+        </ul>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 9.2: Cắt Đôi Lò xo &amp; Ghép Song song</span>
+        <span class="tag">Độ cứng Tương đương</span>
+      </div>
+      <p>Một lò xo đồng chất có độ cứng $k$ và chiều dài tự nhiên $\ell_0$ được cắt thành hai nửa bằng nhau, sau đó hai nửa này được mắc song song với nhau để treo cùng một vật khối lượng $m$. Tần số dao động điều hòa của hệ mới gấp bao nhiêu lần tần số ban đầu?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Tần số mới gấp $2$ lần tần số ban đầu ($f' = 2f$).</strong></p>
+        <p><strong>Giải thích:</strong> Vì độ cứng của một đoạn lò xo đồng chất tỉ lệ nghịch với chiều dài tự nhiên ($k \propto 1/\ell_0$), mỗi nửa lò xo có độ cứng $k_1 = k_2 = 2k$. Khi mắc song song hai nửa này, độ cứng tương đương của hệ là $k_{\text{eq}} = k_1 + k_2 = 4k$. Do đó tần số góc mới là $\omega' = \sqrt{\frac{4k}{m}} = 2\sqrt{\frac{k}{m}} = 2\omega \implies f' = 2f$.</p>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 9.3: Vị trí Động năng Bằng Thế năng trong Dao động Điều hòa</span>
+        <span class="tag">Năng lượng Dao động</span>
+      </div>
+      <p>Trong một dao động điều hòa với biên độ $A$, tại những li độ $x$ nào thì động năng của vật bằng $3$ lần thế năng hồi phục ($K = 3U$)? Trong một chu kỳ $T$, có bao nhiêu lần xảy ra trạng thái này?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p>Tổng cơ năng $E = K + U = 3U + U = 4U \implies \frac{1}{2}m\omega^2 A^2 = 4\left(\frac{1}{2}m\omega^2 x^2\right) \implies x^2 = \frac{A^2}{4}$, suy ra:</p>
+        <p>$$x = \pm \frac{A}{2}$$</p>
+        <p>Trong mỗi chu kỳ dao động, vật đi qua vị trí $x = +A/2$ hai lần (một lần theo chiều dương, một lần theo chiều âm) và qua $x = -A/2$ hai lần, nên tổng cộng có <strong>$4$ lần</strong> trong một chu kỳ.</p>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 9.4: Tần số Cộng hưởng Thực tế Khi Có Lực cản Nhớt</span>
+        <span class="tag">Dao động Cưỡng bức &amp; Cộng hưởng</span>
+      </div>
+      <p>Một hệ dao động có tần số góc riêng không cản $\omega_0$ chịu tác dụng của lực cản nhớt $-bv$ và ngoại lực tuần hoàn $F_0\cos(\omega_{\text{ext}} t)$. Khi hệ số cản $b$ tăng lên (nhưng vẫn ở chế độ tắt dần yếu), biên độ cực đại tại cộng hưởng và tần số góc cộng hưởng $\omega_r$ thay đổi như thế nào?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <ul>
+          <li><strong>Biên độ cực đại tại cộng hưởng giảm mạnh</strong> (đường cong cộng hưởng tù đi và thấp xuống) vì tốc độ tiêu tán năng lượng do ma sát nhớt tăng lên.</li>
+          <li><strong>Tần số góc cộng hưởng dịch chuyển về phía tần số thấp hơn:</strong> Vì $\omega_r = \sqrt{\omega_0^2 - 2\gamma^2}$ với $\gamma = \frac{b}{2m}$, khi $b$ tăng thì $\gamma$ tăng nên $\omega_r$ giảm nhẹ xuống dưới $\omega_0$.</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <!-- PHẦN B -->
+  <section id="phan-b">
+    <h2>Phần B: Bài tập Cơ bản &amp; Trung bình</h2>
+
+    <!-- BÀI 9.1 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 9.1: Xác định Phương trình Dao động &amp; Năng lượng Con lắc Lò xo</span>
+        <span class="tag">Động học &amp; Năng lượng SHM</span>
+      </div>
+      <p>Một vật khối lượng $m = 0.40\text{ kg}$ gắn vào lò xo nhẹ có độ cứng $k = 160\text{ N/m}$ dao động điều hòa không ma sát trên mặt phẳng nằm ngang dọc theo trục $Ox$. Tại thời điểm $t = 0$, vật đang ở vị trí có li độ $x_0 = +0.050\text{ m}$ và chuyển động theo chiều âm với tốc độ $|v_0| = 1.00\text{ m/s}$.</p>
+      <ol>
+        <li>Tính tần số góc $\omega$, chu kỳ $T$, cơ năng toàn phần $E$ và biên độ dao động $A$.</li>
+        <li>Viết phương trình li độ $x(t)$ dưới dạng $x(t) = A\cos(\omega t + \varphi_0)$ với $\varphi_0 \in (-\pi, \pi]$.</li>
+        <li>Tính độ lớn gia tốc cực đại $a_{\max}$ và tốc độ của vật khi đi qua vị trí $x = -0.040\text{ m}$.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 9.1</summary>
+        <p><strong>1. Tần số góc $\omega$, chu kỳ $T$, cơ năng $E$ và biên độ $A$:</strong></p>
+        <div class="formula-inline-box">
+          $$\omega = \sqrt{\frac{k}{m}} = \sqrt{\frac{160}{0.40}} = \sqrt{400} = 20.0\text{ rad/s}, \qquad T = \frac{2\pi}{\omega} = \frac{2\pi}{20.0} = \frac{\pi}{10} \approx 0.314\text{ s}$$
+          $$E = \frac{1}{2}kx_0^2 + \frac{1}{2}mv_0^2 = \frac{1}{2}(160)(0.050)^2 + \frac{1}{2}(0.40)(-1.00)^2 = 0.20 + 0.20 = 0.40\text{ J}$$
+          $$A = \sqrt{\frac{2E}{k}} = \sqrt{\frac{2 \times 0.40}{160}} = \sqrt{0.005} \approx 0.0707\text{ m} \quad (= 5\sqrt{2}\text{ cm})$$
+        </div>
+        <p><strong>2. Pha ban đầu $\varphi_0$ và phương trình $x(t)$:</strong></p>
+        <ul>
+          <li>Tại $t = 0$: $\cos\varphi_0 = \frac{x_0}{A} = \frac{0.050}{0.050\sqrt{2}} = \frac{\sqrt{2}}{2} \implies \varphi_0 = \pm \frac{\pi}{4}\text{ rad}$.</li>
+          <li>Vì vật đang đi theo chiều âm ($v_0 = -\omega A\sin\varphi_0 < 0 \implies \sin\varphi_0 > 0$), ta chọn $\varphi_0 = +\frac{\pi}{4}\text{ rad}$:
+          $$x(t) = 0.0707\cos\left(20.0\,t + \frac{\pi}{4}\right)\text{ (m)}$$</li>
+        </ul>
+        <p><strong>3. Gia tốc cực đại và tốc độ tại $x = -0.040\text{ m}$:</strong></p>
+        <ul>
+          <li>$a_{\max} = \omega^2 A = (20.0)^2 (0.07071) \approx 28.28\text{ m/s}^2$.</li>
+          <li>$|v| = \omega\sqrt{A^2 - x^2} = 20.0\sqrt{0.0050 - (-0.040)^2} = 20.0\sqrt{0.0034} \approx 1.17\text{ m/s}$.</li>
+        </ul>
+      </details>
+    </div>
+
+    <!-- BÀI 9.2 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 9.2: Va chạm Mềm Gắn Liền với Con lắc Lò xo</span>
+        <span class="tag">Bảo toàn Động lượng &amp; SHM</span>
+      </div>
+      <p>Một khối gỗ khối lượng $M = 1.98\text{ kg}$ nằm yên trên mặt phẳng ngang nhẵn, gắn với một đầu của lò xo nhẹ có độ cứng $k = 200\text{ N/m}$ (đầu kia cố định). Một viên đạn khối lượng $m = 0.020\text{ kg}$ bay theo phương ngang dọc theo trục lò xo với tốc độ $v_0 = 100\text{ m/s}$ đến cắm ngập vào khối gỗ. Coi thời gian va chạm là cực ngắn.</p>
+      <ol>
+        <li>Tính tốc độ $V$ của hệ (gỗ + đạn) ngay sau va chạm và phần trăm cơ năng ban đầu của viên đạn bị chuyển hóa thành nhiệt trong va chạm.</li>
+        <li>Tính biên độ $A$ và chu kỳ $T$ của dao động điều hòa sau va chạm.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 9.2</summary>
+        <p><strong>1. Tốc độ ngay sau va chạm và độ hao hụt cơ năng:</strong></p>
+        <p>Áp dụng định luật bảo toàn động lượng theo phương ngang trong va chạm mềm:</p>
+        <div class="formula-inline-box">
+          $$m v_0 = (M + m)V \implies V = \frac{0.020 \times 100}{1.98 + 0.020} = \frac{2.0}{2.00} = 1.00\text{ m/s}$$
+        </div>
+        <ul>
+          <li>Động năng ban đầu của đạn: $K_0 = \frac{1}{2}mv_0^2 = \frac{1}{2}(0.020)(100)^2 = 100\text{ J}$.</li>
+          <li>Động năng hệ ngay sau va chạm: $K_{\text{sau}} = \frac{1}{2}(M + m)V^2 = \frac{1}{2}(2.00)(1.00)^2 = 1.00\text{ J}$.</li>
+          <li>Phần trăm cơ năng chuyển thành nhiệt: $\frac{100 - 1.00}{100} \times 100\% = 99.0\%$.</li>
+        </ul>
+        <p><strong>2. Biên độ $A$ và chu kỳ $T$ sau va chạm:</strong></p>
+        <div class="formula-inline-box">
+          $$\omega = \sqrt{\frac{k}{M + m}} = \sqrt{\frac{200}{2.00}} = 10.0\text{ rad/s} \implies T = \frac{2\pi}{10.0} \approx 0.628\text{ s}$$
+          $$A = \frac{V}{\omega} = \frac{1.00}{10.0} = 0.10\text{ m} = 10.0\text{ cm}$$
+        </div>
+      </details>
+    </div>
+
+    <!-- BÀI 9.3 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 9.3: Con lắc Đơn trong Thang máy Chuyển động Có Gia tốc</span>
+        <span class="tag">Con lắc Đơn &amp; Gia tốc Biểu kiến</span>
+      </div>
+      <p>Một con lắc đơn chiều dài $\ell = 1.00\text{ m}$ được treo vào trần một thang máy tại nơi có gia tốc trọng trường $g = 9.80\text{ m/s}^2$. Tính chu kỳ dao động nhỏ của con lắc trong ba trường hợp sau:</p>
+      <ol>
+        <li>Thang máy đứng yên hoặc chuyển động thẳng đều.</li>
+        <li>Thang máy đi lên nhanh dần đều với gia tốc có độ lớn $a = 2.20\text{ m/s}^2$.</li>
+        <li>Thang máy đi xuống nhanh dần đều với gia tốc có độ lớn $a = 2.20\text{ m/s}^2$.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 9.3</summary>
+        <p>Trong hệ quy chiếu gắn với thang máy có gia tốc $\vec{a}$, con lắc chịu trọng lực biểu kiến $\vec{P}_{\text{bk}} = m\vec{g}_{\text{bk}} = m(\vec{g} - \vec{a})$.</p>
+        <ol>
+          <li><strong>Thang máy đứng yên ($g_{\text{bk}} = g = 9.80\text{ m/s}^2$):</strong>
+          $$T_1 = 2\pi\sqrt{\frac{\ell}{g}} = 2\pi\sqrt{\frac{1.00}{9.80}} \approx 2.007\text{ s}$$</li>
+          <li><strong>Thang máy đi lên nhanh dần đều ($\vec{a}$ hướng lên $\implies g_{\text{bk}} = g + a = 9.80 + 2.20 = 12.00\text{ m/s}^2$):</strong>
+          $$T_2 = 2\pi\sqrt{\frac{1.00}{12.00}} \approx 1.814\text{ s}$$</li>
+          <li><strong>Thang máy đi xuống nhanh dần đều ($\vec{a}$ hướng xuống $\implies g_{\text{bk}} = g - a = 9.80 - 2.20 = 7.60\text{ m/s}^2$):</strong>
+          $$T_3 = 2\pi\sqrt{\frac{1.00}{7.60}} \approx 2.280\text{ s}$$</li>
+        </ol>
+      </details>
+    </div>
+
+    <!-- BÀI 9.4 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 9.4: Thanh Mảnh Đồng Chất Dao động Như Con lắc Vật lý</span>
+        <span class="tag">Con lắc Vật lý</span>
+      </div>
+      <p>Một thanh mảnh đồng chất có chiều dài $L = 1.20\text{ m}$ và khối lượng $M = 0.90\text{ kg}$ được treo thẳng đứng tại một đầu mút $O$ trên một trục nằm ngang không ma sát và dao động với biên độ góc nhỏ trong mặt phẳng thẳng đứng (lấy $g = 9.80\text{ m/s}^2$).</p>
+      <ol>
+        <li>Tính mômen quán tính $I_O$ của thanh đối với trục quay qua đầu mút $O$ và chiều dài tương đương $\ell_{\text{eq}}$ của con lắc đơn có cùng chu kỳ.</li>
+        <li>Tính chu kỳ dao động nhỏ $T$ của thanh.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 9.4</summary>
+        <p><strong>1. Mômen quán tính $I_O$ và chiều dài tương đương $\ell_{\text{eq}}$:</strong></p>
+        <p>Khối tâm $\text{CM}$ của thanh đồng chất nằm ở trung điểm nên khoảng cách từ trục quay $O$ đến $\text{CM}$ là $d = \frac{L}{2} = 0.60\text{ m}$:</p>
+        <div class="formula-inline-box">
+          $$I_O = \frac{1}{3}ML^2 = \frac{1}{3}(0.90)(1.20)^2 = 0.432\text{ kg}\cdot\text{m}^2$$
+          $$\ell_{\text{eq}} = \frac{I_O}{Md} = \frac{\frac{1}{3}ML^2}{M(L/2)} = \frac{2}{3}L = \frac{2}{3}(1.20) = 0.80\text{ m}$$
+        </div>
+        <p><strong>2. Chu kỳ dao động nhỏ $T$:</strong></p>
+        <p>$$T = 2\pi\sqrt{\frac{I_O}{Mgd}} = 2\pi\sqrt{\frac{\ell_{\text{eq}}}{g}} = 2\pi\sqrt{\frac{0.80}{9.80}} \approx 1.795\text{ s}$$</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- PHẦN C -->
+  <section id="phan-c">
+    <h2>Phần C: Bài tập Nâng cao &amp; Tích hợp Con lắc Vật lý – Tắt dần</h2>
+
+    <!-- BÀI 9.5 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 9.5: Cực tiểu hóa Chu kỳ của Đĩa Tròn Đồng Chất (Con lắc Vật lý)</span>
+        <span class="tag tag-adv">Nâng cao • Định lý Trục Song song &amp; Cực trị</span>
+      </div>
+      <p>Một đĩa tròn đồng chất bán kính $R = 0.40\text{ m}$, khối lượng $M$ được khoan một lỗ nhỏ cách tâm đĩa $C$ một khoảng $d$ ($0 < d \le R$) để treo lên một chốt ngang cố định $O$ và dao động nhỏ trong mặt phẳng của đĩa (như Hình 9.5, lấy $g = 9.80\text{ m/s}^2$).</p>
+
+      <figure>
+        <svg viewBox="0 0 560 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Đĩa tròn đồng chất bán kính R treo tại chốt O cách tâm đĩa C một khoảng d">
+          <!-- Vertical reference line -->
+          <line x1="280" y1="15" x2="280" y2="205" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4,4"/>
+          <!-- Tilted disk centered at C, pivoted at O(280, 48) -->
+          <!-- Tilt angle = 20 deg: dx = d*sin(20), dy = d*cos(20); with d = 55px -> C = (298.8, 99.7) -->
+          <circle cx="298.8" cy="99.7" r="78" fill="rgba(147, 197, 253, 0.35)" stroke="#1e3a8a" stroke-width="2.2"/>
+          <!-- Line O to C to rim -->
+          <line x1="280" y1="48" x2="325.5" y2="173.0" stroke="#475569" stroke-width="1.5" stroke-dasharray="3,3"/>
+          <!-- Pivot O -->
+          <circle cx="280" cy="48" r="5" fill="#1e3a8a"/>
+          <text x="260" y="45" font-size="13" font-weight="bold" fill="#1a365d">O</text>
+          <!-- Center C -->
+          <circle cx="298.8" cy="99.7" r="4.5" fill="#dd6b20"/>
+          <text x="308" y="102" font-size="13" font-weight="bold" fill="#c05621">C</text>
+          <!-- Labels d and R -->
+          <text x="273" y="82" font-size="12.5" font-weight="bold" fill="#22543d">d</text>
+          <line x1="298.8" y1="99.7" x2="372" y2="73" stroke="#2b6cb0" stroke-width="1.8"/>
+          <text x="335" y="79" font-size="12.5" font-weight="bold" fill="#1e3a8a">R</text>
+        </svg>
+        <figcaption><strong>Hình 9.5:</strong> Đĩa tròn đồng chất bán kính $R$ dao động quanh chốt ngang $O$ cách khối tâm $C$ một đoạn $d$.</figcaption>
+      </figure>
+
+      <ol>
+        <li>Thiết lập biểu thức chu kỳ dao động nhỏ $T(d)$ theo $R, d, g$ bằng Định lý trục song song (Huygens – Steiner).</li>
+        <li>Tìm khoảng cách $d_{\min}$ theo $R$ để chu kỳ dao động của đĩa đạt giá trị cực tiểu $T_{\min}$ và tính giá trị số của $d_{\min}$ và $T_{\min}$.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 9.5</summary>
+        <p><strong>1. Biểu thức chu kỳ $T(d)$:</strong></p>
+        <p>Mômen quán tính của đĩa tròn qua tâm $C$ là $I_C = \frac{1}{2}MR^2$. Áp dụng định lý trục song song cho trục qua $O$ cách $C$ một đoạn $d$: $I_O = I_C + Md^2 = \frac{1}{2}MR^2 + Md^2$. Thay vào công thức chu kỳ con lắc vật lý:</p>
+        <div class="formula-inline-box">
+          $$T(d) = 2\pi\sqrt{\frac{I_O}{Mgd}} = 2\pi\sqrt{\frac{\frac{1}{2}MR^2 + Md^2}{Mgd}} = 2\pi\sqrt{\frac{R^2}{2gd} + \frac{d}{g}}$$
+        </div>
+        <p><strong>2. Tìm $d_{\min}$ để $T(d)$ đạt cực tiểu $T_{\min}$:</strong></p>
+        <ul>
+          <li>Áp dụng bất đẳng thức Cauchy (AM – GM) cho hai số dương $\frac{R^2}{2d}$ và $d$:
+          $$\frac{R^2}{2d} + d \ge 2\sqrt{\frac{R^2}{2d}\cdot d} = R\sqrt{2}$$</li>
+          <li>Dấu bằng xảy ra (chu kỳ cực tiểu) khi $\frac{R^2}{2d_{\min}} = d_{\min} \implies d_{\min} = \frac{R}{\sqrt{2}} \approx 0.707\,R$:
+          $$d_{\min} = \frac{0.40}{\sqrt{2}} \approx 0.283\text{ m} = 28.3\text{ cm}$$
+          $$T_{\min} = 2\pi\sqrt{\frac{R\sqrt{2}}{g}} = 2\pi\sqrt{\frac{0.40\sqrt{2}}{9.80}} \approx 1.510\text{ s}$$</li>
+        </ul>
+      </details>
+    </div>
+
+    <!-- BÀI 9.6 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 9.6: Phân tích Dao động Tắt dần Yếu của Con lắc Lò xo</span>
+        <span class="tag tag-adv">Nâng cao • Dao động Tắt dần &amp; Tiêu hao Năng lượng</span>
+      </div>
+      <p>Một vật khối lượng $m = 0.50\text{ kg}$ gắn vào lò xo có độ cứng $k = 50.0\text{ N/m}$ dao động tắt dần trong môi trường nhớt có hệ số cản $b = 0.20\text{ kg/s}$. Tại thời điểm ban đầu $t = 0$, biên độ dao động là $A_0 = 0.12\text{ m}$.</p>
+      <ol>
+        <li>Tính tần số góc riêng không cản $\omega_0$, hệ số tắt dần $\gamma = \frac{b}{2m}$ và tần số góc tắt dần $\omega_d$. Nhận xét độ chênh lệch tương đối giữa $\omega_d$ và $\omega_0$.</li>
+        <li>Sau bao lâu kể từ $t = 0$ thì biên độ dao động giảm xuống còn một nửa biên độ ban đầu ($A(t_{1/2}) = \frac{1}{2}A_0$)? Khi đó cơ năng của hệ đã giảm đi bao nhiêu phần trăm so với ban đầu?</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 9.6</summary>
+        <p><strong>1. Các thông số tần số và hệ số tắt dần:</strong></p>
+        <div class="formula-inline-box">
+          $$\omega_0 = \sqrt{\frac{k}{m}} = \sqrt{\frac{50.0}{0.50}} = 10.0\text{ rad/s}, \qquad \gamma = \frac{b}{2m} = \frac{0.20}{2 \times 0.50} = 0.20\text{ s}^{-1}$$
+          $$\omega_d = \sqrt{\omega_0^2 - \gamma^2} = \sqrt{10.0^2 - 0.20^2} = \sqrt{99.96} \approx 9.998\text{ rad/s}$$
+        </div>
+        <p>Độ chênh lệch tương đối giữa $\omega_d$ và $\omega_0$ chỉ khoảng $\frac{10.0 - 9.998}{10.0} = 0.02\%$ (rất nhỏ).</p>
+        <p><strong>2. Thời gian biên độ giảm một nửa và độ giảm cơ năng:</strong></p>
+        <ul>
+          <li>Từ quy luật hàm bao biên độ $A(t) = A_0 e^{-\gamma t} = \frac{1}{2}A_0$:
+          $$e^{-\gamma t_{1/2}} = \frac{1}{2} \implies t_{1/2} = \frac{\ln 2}{\gamma} = \frac{0.69315}{0.20} \approx 3.47\text{ s}$$</li>
+          <li>Vì cơ năng tỉ lệ thuận với bình phương biên độ ($E(t) \approx \frac{1}{2}k A^2(t)$), khi biên độ giảm còn $\frac{1}{2}A_0$ thì cơ năng còn lại là $E(t_{1/2}) = \left(\frac{1}{2}\right)^2 E_0 = \frac{1}{4}E_0 = 25\%\,E_0$. Vậy cơ năng đã giảm đi <strong>$75.0\%$</strong>.</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Phần II, Chương 09 (Bài tập &amp; Lời giải)
+</footer>
+
+</body>
+</html>

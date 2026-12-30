@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Chương 34: Vật Lý Hạt Nhân &amp; Phóng Xạ | Giáo trình Vật lý Đại cương 36 Chương</title>
+ <script>
+ window.MathJax = {
+ tex: {
+ inlineMath: [['$', '$'], ['\\(', '\\)']],
+ displayMath: [['$$', '$$'], ['\\[', '\\]']],
+ processEscapes: true
+ },
+ options: {
+ skipHtmlClass: 'tex2jax_ignore',
+ processHtmlClass: 'tex2jax_process'
+ }
+ };
+ </script>
+ <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+ <style>
+ :root {
+ --primary: #1a365d;
+ --secondary: #2b6cb0;
+ --accent: #dd6b20;
+ --bg: #f8fafc;
+ --card-bg: #ffffff;
+ --text: #1e293b;
+ --muted: #475569;
+ --border: #cbd5e1;
+ --box-info: #ebf8ff;
+ --box-warn: #fffaf0;
+ --box-proof: #f0fdf4;
+ --box-deep: #faf5ff;
+ --box-example: #fffbeb;
+ --box-discover: #ecfeff;
+ }
+ * { box-sizing: border-box; }
+ body {
+ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+ line-height: 1.72;
+ color: var(--text);
+ background-color: var(--bg);
+ margin: 0;
+ padding: 0;
+ }
+ header {
+ background: linear-gradient(135deg, #1e3a8a, #2b6cb0);
+ color: #fff;
+ padding: 2.2rem 1.5rem;
+ border-bottom: 4px solid var(--accent);
+ }
+ .container {
+ max-width: 920px;
+ margin: 0 auto;
+ padding: 1.2rem 1.2rem 3rem;
+ }
+ header .container { padding: 0; }
+ .badge {
+ display: inline-block;
+ background: rgba(255,255,255,0.18);
+ padding: 0.25rem 0.75rem;
+ border-radius: 999px;
+ font-size: 0.85rem;
+ font-weight: 600;
+ letter-spacing: 0.03em;
+ margin-bottom: 0.6rem;
+ }
+ h1 {
+ margin: 0.2rem 0 0.6rem;
+ font-size: 1.92rem;
+ line-height: 1.3;
+ }
+ .subtitle {
+ margin: 0;
+ font-size: 1.02rem;
+ opacity: 0.92;
+ }
+ nav.toc {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 10px;
+ padding: 1.1rem 1.4rem;
+ margin: 1.4rem 0 2rem;
+ box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+ }
+ nav.toc h2 {
+ margin: 0 0 0.6rem;
+ font-size: 1.08rem;
+ color: var(--primary);
+ border: none;
+ padding: 0;
+ }
+ nav.toc ul {
+ margin: 0;
+ padding-left: 1.2rem;
+ columns: 2;
+ column-gap: 2rem;
+ }
+ nav.toc li { margin-bottom: 0.35rem; }
+ nav.toc a {
+ color: var(--secondary);
+ text-decoration: none;
+ font-weight: 500;
+ }
+ nav.toc a:hover { text-decoration: underline; }
+ section {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 12px;
+ padding: 1.6rem 1.8rem;
+ margin-bottom: 1.6rem;
+ box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+ }
+ h2 {
+ color: var(--primary);
+ font-size: 1.42rem;
+ margin-top: 0;
+ padding-bottom: 0.45rem;
+ border-bottom: 2px solid #e2e8f0;
+ }
+ h3 {
+ color: var(--secondary);
+ font-size: 1.15rem;
+ margin-top: 1.35rem;
+ margin-bottom: 0.5rem;
+ }
+ .formula-block {
+ background: #f1f5f9;
+ border-left: 4px solid var(--secondary);
+ padding: 0.85rem 1.1rem;
+ margin: 1rem 0;
+ border-radius: 0 8px 8px 0;
+ overflow-x: auto;
+ }
+ .callout {
+ padding: 0.95rem 1.15rem;
+ border-radius: 8px;
+ margin: 1rem 0;
+ border-left: 4px solid;
+ }
+ .callout-info { background: var(--box-info); border-color: #3182ce; }
+ .callout-warn { background: var(--box-warn); border-color: var(--accent); }
+ .callout-proof { background: var(--box-proof); border-color: #2f855a; }
+ .callout-deep { background: var(--box-deep); border-color: #805ad5; }
+ .callout-example { background: var(--box-example); border-color: #d69e0e; }
+ .callout-discover { background: var(--box-discover); border-color: #0891b2; }
+ .callout-title {
+ font-weight: 700;
+ margin-bottom: 0.35rem;
+ display: block;
+ color: var(--primary);
+ }
+ .callout-proof .callout-title { color: #22543d; }
+ .callout-deep .callout-title { color: #553c9a; }
+ .callout-example .callout-title { color: #744210; }
+ .callout-discover .callout-title { color: #0e7490; }
+ .callout ol, .callout ul { margin: 0.4rem 0; padding-left: 1.3rem; }
+ .callout li { margin-bottom: 0.35rem; }
+ .callout p { margin: 0.5rem 0; }
+ .callout .formula-block { background: rgba(255,255,255,0.75); }
+ table {
+ width: 100%;
+ border-collapse: collapse;
+ margin: 1rem 0;
+ font-size: 0.94rem;
+ }
+ th, td {
+ border: 1px solid var(--border);
+ padding: 0.6rem 0.75rem;
+ text-align: left;
+ }
+ th {
+ background: #edf2f7;
+ color: var(--primary);
+ font-weight: 700;
+ }
+ figure {
+ margin: 1.4rem 0;
+ padding: 1rem;
+ background: #f8fafc;
+ border: 1px solid var(--border);
+ border-radius: 10px;
+ text-align: center;
+ }
+ figure.widget {
+ background: #f0f9ff;
+ border-color: #7dd3fc;
+ }
+ figcaption {
+ margin-top: 0.7rem;
+ font-size: 0.92rem;
+ color: var(--muted);
+ text-align: left;
+ }
+ .controls {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 0.6rem 1.3rem;
+ justify-content: center;
+ align-items: center;
+ margin: 0.8rem 0 0.4rem;
+ font-size: 0.92rem;
+ }
+ .controls label {
+ display: flex;
+ align-items: center;
+ gap: 0.4rem;
+ font-weight: 600;
+ color: var(--primary);
+ }
+ .controls input[type=range] { width: 160px; accent-color: #2b6cb0; }
+ .readout {
+ background: #fff;
+ border: 1px solid #bae6fd;
+ border-radius: 8px;
+ padding: 0.55rem 0.85rem;
+ margin: 0.45rem auto 0;
+ font-size: 0.93rem;
+ text-align: left;
+ line-height: 1.6;
+ }
+ canvas, svg {
+ max-width: 100%;
+ height: auto;
+ display: block;
+ margin: 0 auto;
+ }
+ svg text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+ footer {
+ text-align: center;
+ color: var(--muted);
+ font-size: 0.9rem;
+ padding: 1.5rem 1rem;
+ border-top: 1px solid var(--border);
+ margin-top: 2rem;
+ }
+ @media print {
+ body { background: #fff; }
+ section, figure, .callout { break-inside: avoid; box-shadow: none; }
+ .controls { display: none; }
+ }
+ @media (max-width: 680px) {
+ nav.toc ul { columns: 1; }
+ section { padding: 1.2rem 1.1rem; }
+ h1 { font-size: 1.55rem; }
+ }
+ </style>
+</head>
+<body class="tex2jax_process">
+
+<header>
+ <div class="container">
+ <span class="badge">PHẦN IV: QUANG HỌC &amp; VẬT LÝ HIỆN ĐẠI • CHƯƠNG 34</span>
+ <h1>Chương 34: Vật Lý Hạt Nhân &amp; Phóng Xạ</h1>
+ <p class="subtitle">Cấu trúc hạt nhân (số proton $Z$, số neutron $N$, số khối $A$), bán kính và khối lượng riêng hạt nhân; lực hạt nhân tầm ngắn và năng lượng liên kết riêng; định luật phóng xạ, chu kỳ bán rã và các dạng phân rã $\alpha$, $\beta^-$, $\beta^+$, bắt electron và $\gamma$; phản ứng hạt nhân, phân hạch và nhiệt hạch.</p>
+ </div>
+</header>
+
+<div class="container">
+
+ <nav class="toc">
+ <h2>Mục lục nội dung Chương 34</h2>
+ <ul>
+ <li><a href="#sec1">1. Cấu Trúc, Kích Thước &amp; Khối Lượng Riêng Hạt Nhân</a></li>
+ <li><a href="#sec2">2. Năng Lượng Liên Kết &amp; Đường Cong Bền Vững</a></li>
+ <li><a href="#sec3">3. Định Luật Phóng Xạ &amp; Chu Kỳ Bán Rã</a></li>
+ <li><a href="#sec4">4. Các Dạng Phân Rã Phóng Xạ ($\alpha$, $\beta$, $\gamma$)</a></li>
+ <li><a href="#sec5">5. Phản Ứng Hạt Nhân: Phân Hạch &amp; Nhiệt Hạch</a></li>
+ </ul>
+ </nav>
+
+ <!-- MỤC 1 -->
+ <section id="sec1">
+ <h2>1. Cấu Trúc, Kích Thước &amp; Khối Lượng Riêng Hạt Nhân</h2>
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: vì sao khối lượng riêng hạt nhân gần như không phụ thuộc vào nguyên tố?</span>
+ <p>Bán kính hạt nhân tỉ lệ với $A^{1/3}$ nên thể tích tỉ lệ với $A$, làm triệt tiêu $A$ trong $\rho_{\text{hn}} = m_{\text{hn}}/V \approx 2.3 \times 10^{17}\text{ kg/m}^3$.</p>
+ </div>
+ <p>Hạt nhân nguyên tử ký hiệu ${}_Z^A\text{X}$ gồm $Z$ <strong>proton</strong> (điện tích $+e$, khối lượng $m_p \approx 1.007276\text{ u}$) và $N = A - Z$ <strong>neutron</strong> (không mang điện, khối lượng $m_n \approx 1.008665\text{ u}$), gọi chung là các <strong>nucleon</strong>, với $A$ là <strong>số khối</strong> và $1\text{ u} = 1.660539 \times 10^{-27}\text{ kg} \leftrightarrow 931.494\text{ MeV}/c^2$. Các hạt nhân có cùng $Z$ nhưng khác $N$ là các <strong>đồng vị (isotopes)</strong>.</p>
+
+ <p>Do lực hạt nhân có bán kính tác dụng hữu hạn và mật độ nucleon trong hạt nhân gần như không đổi, bán kính hiệu dụng $R$ của hạt nhân tỉ lệ với căn bậc ba của số khối $A$, kéo theo khối lượng riêng hạt nhân $\rho_{\text{hn}}$ cực lớn và xấp xỉ hằng số với mọi hạt nhân:</p>
+
+ <div class="formula-block">
+ $$R \approx R_0 A^{1/3}, \qquad R_0 \approx 1.2 \times 10^{-15}\text{ m} = 1.2\text{ fm} \ (\text{femtometer})$$
+ $$\rho_{\text{hn}} = \frac{m_{\text{hn}}}{\frac{4}{3}\pi R^3} \approx \frac{A \cdot m_u}{\frac{4}{3}\pi R_0^3 A} = \frac{3 m_u}{4\pi R_0^3} \approx 2.3 \times 10^{17}\text{ kg/m}^3$$
+ </div>
+ </section>
+
+ <!-- MỤC 2 -->
+ <section id="sec2">
+ <h2>2. Năng Lượng Liên Kết &amp; Đường Cong Bền Vững</h2>
+ <p>Khối lượng nghỉ thực tế $m({}_Z^A\text{X})$ của hạt nhân luôn <strong>nhỏ hơn</strong> tổng khối lượng nghỉ của các nucleon thành phần ở trạng thái tự do. Độ hụt khối $\Delta m$ và <strong>năng lượng liên kết toàn phần $E_b$</strong> (năng lượng tối thiểu cần cung cấp để tách hạt nhân thành các nucleon riêng rẽ) là:</p>
+
+ <div class="formula-block">
+ $$\Delta m = \left[Z m_p + (A - Z) m_n\right] - m_{\text{hn}}, \qquad E_b = \Delta m\,c^2$$
+ </div>
+
+ <p><strong>Năng lượng liên kết riêng $\frac{E_b}{A}$</strong> (năng lượng liên kết trung bình trên mỗi nucleon) đặc trưng cho độ bền vững của hạt nhân. Đồ thị $\frac{E_b}{A}$ theo số khối $A$ tăng nhanh ở vùng hạt nhân nhẹ, đạt cực đại khoảng $8.7\text{–}8.8\text{ MeV/nucleon}$ quanh vùng sắt – niken ($A \approx 56\text{–}62$, như $^{56}\text{Fe}$ và $^{62}\text{Ni}$), rồi giảm dần ở các hạt nhân nặng ($A > 62$) do lực đẩy Coulomb giữa ngày càng nhiều proton làm giảm độ bền.</p>
+
+ <div class="callout callout-info">
+ <span class="callout-title">Nguyên Lý Giải Phóng Năng Lượng Hạt Nhân</span>
+ <p>Mọi quá trình biến đổi hạt nhân làm tăng tổng năng lượng liên kết của hệ (tức tăng $\frac{E_b}{A}$ của các hạt nhân sản phẩm so với hạt nhân ban đầu) đều tỏa năng lượng với năng lượng phản ứng $Q = \left(\sum m_{\text{đầu}} - \sum m_{\text{sau}}\right)c^2 > 0$: <strong>nhiệt hạch</strong> ghép các hạt nhân nhẹ ($A < 56$) thành hạt nhân nặng hơn, còn <strong>phân hạch</strong> tách các hạt nhân rất nặng ($A \gtrsim 230$) thành các hạt nhân trung bình bền vững hơn.</p>
+ </div>
+ </section>
+
+ <!-- MỤC 3 -->
+ <section id="sec3">
+ <h2>3. Định Luật Phóng Xạ &amp; Chu Kỳ Bán Rã</h2>
+ <p>Nhiều hạt nhân không bền vững tự phát biến đổi thành hạt nhân khác kèm theo phát xạ bức xạ — gọi là <strong>phóng xạ (radioactivity)</strong>. Quá trình phân rã từng hạt nhân mang tính ngẫu nhiên lượng tử thuần túy với xác suất phân rã trong một đơn vị thời gian không đổi là <strong>hằng số phân rã $\lambda$</strong> (đơn vị $\text{s}^{-1}$). Nếu ban đầu ($t = 0$) có $N_0$ hạt nhân phóng xạ, số hạt nhân chưa phân rã còn lại ở thời điểm $t$, <strong>chu kỳ bán rã $T_{1/2}$</strong>, thời gian sống trung bình $\tau$ và <strong>độ phóng xạ $A_{\text{px}}(t) = -\frac{dN}{dt}$</strong> tuân theo quy luật hàm mũ:</p>
+
+ <div class="formula-block">
+ $$N(t) = N_0 e^{-\lambda t}, \qquad A_{\text{px}}(t) = \lambda N(t) = A_0 e^{-\lambda t}$$
+ $$T_{1/2} = \frac{\ln 2}{\lambda} \approx \frac{0.6931}{\lambda}, \qquad \tau = \frac{1}{\lambda} = \frac{T_{1/2}}{\ln 2}$$
+ </div>
+
+ <div class="callout callout-proof">
+ <span class="callout-title">Chứng minh: Liên hệ $T_{1/2} = (\ln 2)/\lambda$ từ định luật phân rã</span>
+ Từ phương trình động học $\frac{dN}{dt} = -\lambda N$, tích phân cho $N(t) = N_0 e^{-\lambda t}$. Đặt $N(T_{1/2}) = \frac{1}{2}N_0$ ta được $e^{-\lambda T_{1/2}} = \frac{1}{2} \implies \lambda T_{1/2} = \ln 2 \implies T_{1/2} = \frac{\ln 2}{\lambda}$.
+ </div>
+
+ <figure class="widget" id="w34-decay">
+ <div class="controls">
+ <label>Chu kỳ $T_{1/2}$ (năm) = <output id="thO">10</output> <input type="range" id="thS" min="1" max="50" step="1" value="10"></label>
+ <label>Thời gian $t$ (năm) = <output id="tdO">10</output> <input type="range" id="tdS" min="0" max="60" step="1" value="10"></label>
+ </div>
+ <canvas id="decayCanvas" width="660" height="145" aria-label="Mô phỏng tương tác định luật phân rã phóng xạ theo thời gian"></canvas>
+ <div class="readout" id="decayOut"></div>
+ <figcaption><strong>Hình 34.1 (tương tác):</strong> Đường cong phân rã phóng xạ $N(t)/N_0 = e^{-\lambda t}$. <em>Đang thấy gì:</em> tỉ số hạt nhân còn lại giảm theo hàm mũ. <em>Hãy thử:</em> đặt $t = T_{1/2}$ rồi $t = 2T_{1/2}$. <em>Rút ra điều gì:</em> sau mỗi chu kỳ bán rã, số hạt nhân còn lại giảm đi một nửa.</figcaption>
+ </figure>
+
+ <div class="callout callout-example">
+ <span class="callout-title">Ví dụ minh họa: Tỉ số hạt nhân còn lại sau $3$ chu kỳ bán rã</span>
+ <p><strong>Giả thiết:</strong> Một mẫu đồng vị phóng xạ có chu kỳ bán rã $T_{1/2}$. Sau $t = 3T_{1/2}$, tỉ số còn lại là $\frac{N}{N_0} = \left(\frac{1}{2}\right)^3 = 0.125$ ($12.5\%$), tức $87.5\%$ đã phân rã.</p>
+ </div>
+
+ <p>Trong hệ SI, đơn vị độ phóng xạ là <strong>Becquerel</strong> ($1\text{ Bq} = 1\text{ phân rã/s}$), ngoài ra còn dùng đơn vị <strong>Curie</strong> ($1\text{ Ci} = 3.70 \times 10^{10}\text{ Bq}$).</p>
+ </section>
+
+ <!-- MỤC 4 -->
+ <section id="sec4">
+ <h2>4. Các Dạng Phân Rã Phóng Xạ ($\alpha$, $\beta$, $\gamma$)</h2>
+ <p>Trong mọi phân rã phóng xạ đều bảo toàn điện tích toàn phần, số nucleon ($A$), năng lượng – động lượng và mômen động lượng. Ba kênh phân rã chính gồm:</p>
+
+ <table>
+ <thead>
+ <tr>
+ <th>Dạng phân rã</th>
+ <th>Phương trình đặc trưng</th>
+ <th>Bản chất vật lý &amp; đặc điểm phổ</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td><strong>Phân rã $\alpha$</strong></td>
+ <td>${}_Z^A\text{X} \to {}_{Z-2}^{A-4}\text{Y} + {}_2^4\text{He}$</td>
+ <td>Hạt nhân nặng phát ra hạt $\alpha$ (hạt nhân ${}_2^4\text{He}$) nhờ hiệu ứng xuyên hầm lượng tử qua hàng rào thế Coulomb; hạt $\alpha$ có động năng xác định rời rạc.</td>
+ </tr>
+ <tr>
+ <td><strong>Phân rã $\beta^-$</strong></td>
+ <td>${}_Z^A\text{X} \to {}_{Z+1}^{A}\text{Y} + e^- + \bar{\nu}_e$</td>
+ <td>Một neutron trong hạt nhân biến đổi thành proton ($n \to p + e^- + \bar{\nu}_e$), phát ra electron ($e^-$) và phản neutrino electron ($\bar{\nu}_e$) với phổ động năng liên tục.</td>
+ </tr>
+ <tr>
+ <td><strong>Phân rã $\beta^+$ &amp; Bắt $e$</strong></td>
+ <td>${}_Z^A\text{X} \to {}_{Z-1}^{A}\text{Y} + e^+ + \nu_e$</td>
+ <td>Proton biến đổi thành neutron ($p \to n + e^+ + \nu_e$) kèm positron ($e^+$) và neutrino ($\nu_e$), hoặc hạt nhân bắt một electron vỏ trong ($p + e^- \to n + \nu_e$).</td>
+ </tr>
+ <tr>
+ <td><strong>Phân rã $\gamma$</strong></td>
+ <td>${}_Z^A\text{X}^* \to {}_Z^A\text{X} + \gamma$</td>
+ <td>Hạt nhân con ở trạng thái kích thích chuyển về mức năng lượng thấp hơn và phát ra photon tia $\gamma$ năng lượng cao; $Z$ và $A$ không đổi.</td>
+ </tr>
+ </tbody>
+ </table>
+ </section>
+
+ <!-- MỤC 5 -->
+ <section id="sec5">
+ <h2>5. Phản Ứng Hạt Nhân: Phân Hạch &amp; Nhiệt Hạch</h2>
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: vì sao cả phân hạch lẫn nhiệt hạch đều có thể tỏa năng lượng?</span>
+ <p>Đường cong năng lượng liên kết riêng $E_b/A$ đạt đỉnh quanh vùng sắt – niken, nên đi từ hai phía (ghép hạt nhẹ hoặc tách hạt nặng) đều tăng độ bền vững của hệ.</p>
+ </div>
+ <p>Trong một <strong>phản ứng hạt nhân</strong> tổng quát $a + X \to Y + b$, năng lượng phản ứng $Q$ được xác định từ độ chênh khối lượng nghỉ:</p>
+
+ <div class="formula-block">
+ $$Q = \left(m_a + m_X - m_Y - m_b\right)c^2$$
+ </div>
+
+ <p>Nếu $Q > 0$, phản ứng tỏa năng lượng (<em>exothermic</em>); nếu $Q < 0$, phản ứng thu năng lượng (<em>endothermic</em>) và cần hạt đạn có động năng ngưỡng tối thiểu mới xảy ra được.</p>
+
+ <figure>
+ <svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ nguyên lý phân hạch dây chuyền n + U-235 và phản ứng nhiệt hạch D + T">
+ <rect x="18" y="15" width="272" height="150" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+ <text x="154" y="34" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1e3a8a">a) Phân hạch hạt nhân (n + ²³⁵U)</text>
+ <circle cx="52" cy="88" r="5" fill="#dd6b20"/>
+ <text x="52" y="106" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#c05621">n chậm</text>
+ <line x1="59" y1="88" x2="86" y2="88" stroke="#dd6b20" stroke-width="1.8"/>
+ <polygon points="89,88 82,84 82,92" fill="#dd6b20"/>
+ <circle cx="106" cy="88" r="15" fill="#2b6cb0"/>
+ <text x="106" y="91" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#fff">²³⁵U</text>
+ <circle cx="176" cy="64" r="11" fill="#2f855a"/>
+ <text x="176" y="67" text-anchor="middle" font-size="8" font-weight="bold" fill="#fff">Mảnh 1</text>
+ <circle cx="176" cy="112" r="10" fill="#2f855a"/>
+ <text x="176" y="115" text-anchor="middle" font-size="8" font-weight="bold" fill="#fff">Mảnh 2</text>
+ <circle cx="222" cy="54" r="4" fill="#dd6b20"/>
+ <circle cx="226" cy="88" r="4" fill="#dd6b20"/>
+ <circle cx="222" cy="122" r="4" fill="#dd6b20"/>
+ <text x="254" y="91" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#c05621">2–3 n</text>
+ <text x="154" y="150" text-anchor="middle" font-size="9" font-weight="bold" fill="#1e3a8a">Tỏa ~ 200 MeV/phân hạch + phản ứng dây chuyền</text>
+ <rect x="310" y="15" width="272" height="150" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+ <text x="446" y="34" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1e3a8a">b) Nhiệt hạch (²H + ³H → ⁴He + n)</text>
+ <circle cx="352" cy="72" r="9" fill="#2b6cb0"/>
+ <text x="352" y="75" text-anchor="middle" font-size="8" font-weight="bold" fill="#fff">D (²H)</text>
+ <circle cx="352" cy="108" r="10.5" fill="#2b6cb0"/>
+ <text x="352" y="111" text-anchor="middle" font-size="8" font-weight="bold" fill="#fff">T (³H)</text>
+ <path d="M 366,76 Q 395,90 412,90" fill="none" stroke="#475569" stroke-width="1.6"/>
+ <path d="M 366,104 Q 395,90 412,90" fill="none" stroke="#475569" stroke-width="1.6"/>
+ <circle cx="462" cy="84" r="12" fill="#2f855a"/>
+ <text x="462" y="87" text-anchor="middle" font-size="8" font-weight="bold" fill="#fff">⁴He (α)</text>
+ <circle cx="496" cy="104" r="4.5" fill="#dd6b20"/>
+ <text x="518" y="107" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#c05621">n (14.1 MeV)</text>
+ <text x="446" y="150" text-anchor="middle" font-size="9" font-weight="bold" fill="#1e3a8a">Tỏa Q = 17.6 MeV • Cần nhiệt độ ~ 10⁸ K</text>
+ </svg>
+ <figcaption><strong>Hình 34.2:</strong> So sánh hai quá trình giải phóng năng lượng hạt nhân: (a) Phân hạch hạt nhân nặng $^{235}\text{U}$ kích thích bởi neutron chậm giải phóng $\sim 200\text{ MeV}$ và các neutron thứ cấp duy trì phản ứng dây chuyền; (b) Phản ứng tổng hợp nhiệt hạch D–T tỏa $17.6\text{ MeV}$ và đòi hỏi nhiệt độ plasma cỡ $10^8\text{ K}$ để thắng hàng rào đẩy Coulomb. <em>Đang thấy gì:</em> phân hạch tạo 2–3 neutron thứ cấp, còn nhiệt hạch ghép D–T thành $^4\text{He}$ và $n$. <em>Hãy thử:</em> so sánh năng lượng tỏa ra trên mỗi nucleon. <em>Rút ra điều gì:</em> nhiệt hạch đạt mật độ năng lượng rất cao trên mỗi đơn vị khối lượng nhiên liệu.</figcaption>
+ </figure>
+
+ <h3>5.1. Nguyên lý hoạt động của một số ứng dụng</h3>
+ <div class="callout callout-deep">
+ <span class="callout-title">(1) Chụp cắt lớp phát xạ positron (PET)</span>
+ <p>Đồng vị phát $\beta^+$ đánh dấu sinh học giải phóng positron; sau quãng chạy ngắn, positron hủy cặp với electron tạo hai photon $\gamma$ ngược chiều ($180^\circ$) giúp tái tạo ảnh chuyển hóa.</p>
+ </div>
+ <div class="callout callout-deep">
+ <span class="callout-title">(2) Lò phản ứng phân hạch &amp; định tuổi đồng vị</span>
+ <p>Thanh điều khiển hấp thụ neutron giữ hệ số nhân neutron $k \approx 1$ trong lò điện hạt nhân, trong khi tỉ số đồng vị phóng xạ (như $^{14}\text{C}$) đo tuổi mẫu khảo cổ.</p>
+ </div>
+ </section>
+
+</div>
+
+<footer>
+ Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Phần IV, Chương 34 • Tài liệu học tập &amp; tra cứu chuẩn hóa
+</footer>
+
+<script>
+(function () {
+ const c = document.getElementById('decayCanvas');
+ if (!c) return;
+ const ctx = c.getContext('2d');
+ const sTh = document.getElementById('thS'), sTd = document.getElementById('tdS');
+ const oTh = document.getElementById('thO'), oTd = document.getElementById('tdO');
+ const out = document.getElementById('decayOut');
+ function draw() {
+ const th = parseFloat(sTh.value), td = parseFloat(sTd.value);
+ oTh.textContent = Math.round(th); oTd.textContent = Math.round(td);
+ ctx.clearRect(0, 0, c.width, c.height);
+ const padL = 55, padR = 25, w = c.width - padL - padR, topY = 18, baseY = c.height - 26;
+ ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1.8;
+ ctx.beginPath(); ctx.moveTo(padL, topY); ctx.lineTo(padL, baseY); ctx.lineTo(padL + w, baseY); ctx.stroke();
+ const tMax = 60, lam = Math.LN2 / th;
+ ctx.strokeStyle = '#2b6cb0'; ctx.lineWidth = 2.4;
+ ctx.beginPath();
+ for (let i = 0; i <= 200; i++) {
+ const t = (i / 200) * tMax;
+ const frac = Math.exp(-lam * t);
+ const px = padL + (t / tMax) * w;
+ const py = baseY - frac * (baseY - topY - 8);
+ if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+ }
+ ctx.stroke();
+ const fracNow = Math.exp(-lam * td);
+ const cx = padL + (td / tMax) * w;
+ const cy = baseY - fracNow * (baseY - topY - 8);
+ ctx.fillStyle = '#dd6b20';
+ ctx.beginPath(); ctx.arc(cx, cy, 5, 0, Math.PI * 2); ctx.fill();
+ ctx.fillStyle = '#334155'; ctx.font = 'bold 11px sans-serif';
+ ctx.fillText('N/N₀', 14, topY + 10);
+ out.innerHTML = `Hằng số λ = <b>${lam.toFixed(4)} năm⁻¹</b> &nbsp;|&nbsp; Còn lại: <b>${(fracNow * 100).toFixed(1)}%</b> &nbsp;|&nbsp; Số chu kỳ t/T<sub>1/2</sub> = <b>${(td / th).toFixed(2)}</b>`;
+ }
+ sTh.addEventListener('input', draw); sTd.addEventListener('input', draw);
+ draw();
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Chuyên Đề M11: Vật Lý Thiên Văn &amp; Tiến Hóa Sao</title>
+ <script>
+ window.MathJax = {
+ tex: {
+ inlineMath: [['$', '$'], ['\\(', '\\)']],
+ displayMath: [['$$', '$$'], ['\\[', '\\]']],
+ processEscapes: true
+ },
+ options: {
+ skipHtmlClass: 'tex2jax_ignore',
+ processHtmlClass: 'tex2jax_process'
+ }
+ };
+ </script>
+ <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+ <style>
+ :root {
+ --primary: #0f294a;
+ --secondary: #1d4ed8;
+ --accent: #d97706;
+ --amber: #b45309;
+ --bg: #f1f5f9;
+ --card-bg: #ffffff;
+ --text: #1e293b;
+ --muted: #475569;
+ --border: #cbd5e1;
+ --hook-bg: #eff6ff;
+ --proof-bg: #f0fdf4;
+ --proof-border: #16a34a;
+ --sim-bg: #f8fafc;
+ --app-bg: #fffbeb;
+ --code-bg: #0f172a;
+ --code-text: #e2e8f0;
+ --box-deep: #faf5ff;
+ --box-example: #fffbeb;
+ --box-discover: #ecfeff;
+ }
+ * { box-sizing: border-box; }
+ body {
+ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+ line-height: 1.75;
+ color: var(--text);
+ background-color: var(--bg);
+ margin: 0;
+ padding: 0;
+ }
+ header {
+ background: linear-gradient(135deg, #090d16, #311042 55%, #b45309);
+ color: #fff;
+ padding: 2.5rem 1.5rem;
+ border-bottom: 5px solid #fbbf24;
+ }
+ .container {
+ max-width: 960px;
+ margin: 0 auto;
+ padding: 1.2rem 1.2rem 3.5rem;
+ }
+ header .container { padding: 0; }
+ .badge {
+ display: inline-block;
+ background: rgba(255,255,255,0.16);
+ border: 1px solid rgba(255,255,255,0.28);
+ padding: 0.28rem 0.85rem;
+ border-radius: 999px;
+ font-size: 0.84rem;
+ font-weight: 600;
+ letter-spacing: 0.03em;
+ margin-bottom: 0.7rem;
+ }
+ h1 {
+ margin: 0.2rem 0 0.7rem;
+ font-size: 1.94rem;
+ line-height: 1.28;
+ }
+ .subtitle {
+ margin: 0;
+ font-size: 1.04rem;
+ opacity: 0.94;
+ max-width: 860px;
+ }
+ nav.toc {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 12px;
+ padding: 1.2rem 1.5rem;
+ margin: 1.5rem 0 2rem;
+ box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+ }
+ nav.toc h2 {
+ margin: 0 0 0.65rem;
+ font-size: 1.08rem;
+ color: var(--primary);
+ border: none;
+ padding: 0;
+ }
+ nav.toc ul {
+ margin: 0;
+ padding-left: 1.2rem;
+ columns: 2;
+ column-gap: 2rem;
+ }
+ nav.toc li { margin-bottom: 0.4rem; }
+ nav.toc a {
+ color: var(--secondary);
+ text-decoration: none;
+ font-weight: 500;
+ }
+ nav.toc a:hover { text-decoration: underline; }
+ section {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 14px;
+ padding: 1.85rem 2rem;
+ margin-bottom: 1.85rem;
+ box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+ }
+ h2 {
+ color: var(--primary);
+ font-size: 1.48rem;
+ margin-top: 0;
+ padding-bottom: 0.5rem;
+ border-bottom: 2px solid #e2e8f0;
+ }
+ .hook-box {
+ background: var(--hook-bg);
+ border-left: 5px solid var(--secondary);
+ border-radius: 0 10px 10px 0;
+ padding: 1.05rem 1.25rem;
+ margin: 1rem 0 1.3rem;
+ }
+ .hook-title {
+ font-weight: 700;
+ color: #1e3a8a;
+ font-size: 0.96rem;
+ text-transform: uppercase;
+ letter-spacing: 0.03em;
+ margin-bottom: 0.35rem;
+ }
+ .derivation-box {
+ background: var(--proof-bg);
+ border: 1px solid #bbf7d0;
+ border-left: 5px solid var(--proof-border);
+ border-radius: 0 10px 10px 0;
+ padding: 1.1rem 1.3rem;
+ margin: 1.2rem 0;
+ }
+ .derivation-title {
+ font-weight: 700;
+ color: #166534;
+ margin-bottom: 0.5rem;
+ font-size: 1.02rem;
+ }
+ .callout {
+ padding: 0.95rem 1.15rem;
+ border-radius: 8px;
+ margin: 1rem 0;
+ border-left: 4px solid;
+ }
+ .callout-deep { background: var(--box-deep); border-color: #805ad5; }
+ .callout-example { background: var(--box-example); border-color: #d69e0e; }
+ .callout-discover { background: var(--box-discover); border-color: #0891b2; }
+ .callout-title {
+ font-weight: 700;
+ margin-bottom: 0.35rem;
+ display: block;
+ color: var(--primary);
+ }
+ .callout-deep .callout-title { color: #553c9a; }
+ .callout-example .callout-title { color: #744210; }
+ .callout-discover .callout-title { color: #0e7490; }
+ .step-list {
+ margin: 0.4rem 0 0;
+ padding-left: 1.25rem;
+ }
+ .step-list li { margin-bottom: 0.55rem; }
+ .figure-card {
+ background: #f8fafc;
+ border: 1px solid #cbd5e1;
+ border-radius: 12px;
+ padding: 1rem 1.2rem;
+ margin: 1.25rem 0;
+ }
+ .sim-lab {
+ background: var(--sim-bg);
+ border: 1px solid #94a3b8;
+ border-radius: 12px;
+ padding: 1.25rem 1.35rem;
+ margin: 1.4rem 0;
+ }
+ .sim-header {
+ display: flex;
+ flex-wrap: wrap;
+ justify-content: space-between;
+ align-items: center;
+ gap: 0.5rem;
+ margin-bottom: 0.8rem;
+ padding-bottom: 0.5rem;
+ border-bottom: 1px solid #cbd5e1;
+ }
+ .sim-title {
+ font-weight: 700;
+ color: var(--primary);
+ font-size: 1.05rem;
+ }
+ .sim-badge {
+ background: #b45309;
+ color: #fff;
+ font-size: 0.78rem;
+ font-weight: 700;
+ padding: 0.2rem 0.65rem;
+ border-radius: 999px;
+ }
+ .controls-grid {
+ display: grid;
+ grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+ gap: 0.9rem;
+ margin-bottom: 0.9rem;
+ }
+ .control-item {
+ background: #fff;
+ border: 1px solid #cbd5e1;
+ border-radius: 8px;
+ padding: 0.65rem 0.85rem;
+ }
+ .control-item label {
+ display: flex;
+ justify-content: space-between;
+ font-size: 0.88rem;
+ font-weight: 600;
+ color: var(--primary);
+ margin-bottom: 0.35rem;
+ }
+ .control-item input[type="range"] {
+ width: 100%;
+ accent-color: var(--amber);
+ cursor: pointer;
+ }
+ .btn-row {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 0.5rem;
+ margin-bottom: 0.85rem;
+ }
+ .sim-btn {
+ background: #b45309;
+ color: #ffffff;
+ border: none;
+ border-radius: 6px;
+ padding: 0.42rem 0.85rem;
+ font-size: 0.84rem;
+ font-weight: 600;
+ cursor: pointer;
+ }
+ .sim-btn:hover { background: #92400e; }
+ .sim-btn.secondary-btn {
+ background: #e2e8f0;
+ color: #1e293b;
+ border: 1px solid #cbd5e1;
+ }
+ .sim-btn.secondary-btn:hover { background: #cbd5e1; }
+ .sim-readout {
+ background: #fff;
+ border: 1px solid #cbd5e1;
+ border-radius: 8px;
+ padding: 0.75rem 1rem;
+ margin-top: 0.85rem;
+ font-size: 0.92rem;
+ }
+ .app-anatomy {
+ background: var(--app-bg);
+ border: 1px solid #fde68a;
+ border-left: 5px solid var(--accent);
+ border-radius: 0 10px 10px 0;
+ padding: 1.1rem 1.3rem;
+ margin: 1.25rem 0;
+ }
+ .app-title {
+ font-weight: 700;
+ color: #92400e;
+ margin-bottom: 0.45rem;
+ font-size: 1.02rem;
+ }
+ pre {
+ background: var(--code-bg);
+ color: var(--code-text);
+ padding: 1rem 1.2rem;
+ border-radius: 10px;
+ overflow-x: auto;
+ font-size: 0.88rem;
+ line-height: 1.55;
+ }
+ code { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; }
+ table {
+ width: 100%;
+ border-collapse: collapse;
+ margin: 1rem 0;
+ font-size: 0.93rem;
+ }
+ th, td {
+ border: 1px solid var(--border);
+ padding: 0.62rem 0.78rem;
+ text-align: left;
+ vertical-align: top;
+ }
+ th {
+ background: #e2e8f0;
+ color: var(--primary);
+ font-weight: 700;
+ }
+ canvas {
+ max-width: 100%;
+ height: auto;
+ display: block;
+ margin: 0 auto;
+ }
+ figcaption {
+ margin-top: 0.65rem;
+ font-size: 0.9rem;
+ color: var(--muted);
+ text-align: left;
+ }
+ footer {
+ text-align: center;
+ color: var(--muted);
+ font-size: 0.9rem;
+ padding: 1.6rem 1rem;
+ border-top: 1px solid var(--border);
+ margin-top: 2rem;
+ }
+ @media print {
+ body { background: #fff; }
+ section, .sim-lab, .callout, .derivation-box, .figure-card { break-inside: avoid; box-shadow: none; }
+ .controls-grid, .btn-row { display: none; }
+ }
+ @media (max-width: 680px) {
+ nav.toc ul { columns: 1; }
+ section { padding: 1.3rem 1.1rem; }
+ h1 { font-size: 1.56rem; }
+ }
+ </style>
+</head>
+<body class="tex2jax_process">
+
+<header>
+ <div class="container">
+ <span class="badge">CHUYÊN ĐỀ MỞ RỘNG • M11: VẬT LÝ THIÊN VĂN &amp; TIẾN HÓA SAO</span>
+ <h1>Chuyên Đề M11: Vật Lý Thiên Văn, Độ Sáng Sao &amp; Tiến Hóa Sao</h1>
+ <p class="subtitle">Cân bằng thủy tĩnh và nhiệt hạch trong lòng sao: độ sáng theo khối lượng, thời gian sống dãy chính, định luật Wien, giới hạn Chandrasekhar và phòng thí nghiệm tiến hóa sao tương tác.</p>
+ </div>
+</header>
+
+<div class="container">
+
+ <nav class="toc">
+ <h2>Mục lục Chuyên đề M11</h2>
+ <ul>
+ <li><a href="#sec1">1. Cân Bằng Thủy Tĩnh, Nhiệt Hạch &amp; Độ Sáng Sao</a></li>
+ <li><a href="#sec2">2. Thời Gian Sống Trên Dãy Chính &amp; Tàn Dư Sao</a></li>
+ <li><a href="#sec3">3. Phòng Thí Nghiệm Tương Tác M11.1: Độ Sáng &amp; Tuổi Thọ Dãy Chính Theo Khối Lượng</a></li>
+ <li><a href="#sec4">4. Định Luật Dịch Chuyển Wien, Giản Đồ H-R &amp; Tổng Hợp Hạt Nhân</a></li>
+ <li><a href="#sec5">5. Liên Kết 36 Chương &amp; Mã Python Tính Độ Sáng &amp; Tuổi Thọ Sao</a></li>
+ </ul>
+ </nav>
+
+ <!-- ==================== MỤC 1 ==================== -->
+ <section id="sec1">
+ <h2>1. Cân Bằng Thủy Tĩnh, Nhiệt Hạch &amp; Độ Sáng Sao</h2>
+
+ <div class="hook-box">
+ <div class="hook-title">Câu hỏi dẫn nhập</div>
+ <p>Một ngôi sao là một quả cầu plasma khổng lồ luôn chịu hai xu hướng đối nghịch: lực hấp dẫn kéo mọi lớp vật chất ép về tâm, còn áp suất nhiệt (cùng áp suất bức xạ ở sao lớn) đẩy ra ngoài. Sự duy trì <strong>cân bằng thủy tĩnh</strong> kết hợp với phản ứng <strong>nhiệt hạch</strong> giúp sao tỏa sáng ổn định suốt hàng triệu đến hàng chục tỷ năm.</p>
+ </div>
+
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: vì sao sao có nhiệt độ âm (nhiệt dung hiệu dụng âm)?</span>
+ <p>Theo định lý virial, khi sao bức xạ năng lượng ra không gian và co lại dưới tác dụng hấp dẫn, một nửa thế năng hấp dẫn giải phóng chuyển thành nội năng làm lõi nóng lên — khiến quá trình nhiệt hạch tự điều chỉnh thay vì tắt hẳn hay bùng nổ ngay lập tức.</p>
+ </div>
+
+ <div class="derivation-box">
+ <div class="derivation-title">Quy luật độ sáng – khối lượng trên dãy chính</div>
+ <p>Với các sao dãy chính có khối lượng gần thang Mặt Trời, độ sáng $L$ phụ thuộc mạnh vào khối lượng sao $M$ theo quy luật lũy thừa xấp xỉ ($\alpha \approx 3.5$):</p>
+ $$\frac{L}{L_\odot} \approx \left(\frac{M}{M_\odot}\right)^{3.5}$$
+ <p>trong đó $L_\odot \approx 3.828 \times 10^{26}\text{ W}$ là độ sáng Mặt Trời và $M_\odot \approx 1.989 \times 10^{30}\text{ kg}$ là khối lượng Mặt Trời.</p>
+ </div>
+ </section>
+
+ <!-- ==================== MỤC 2 ==================== -->
+ <section id="sec2">
+ <h2>2. Thời Gian Sống Trên Dãy Chính &amp; Tàn Dư Sao</h2>
+
+ <div class="figure-card">
+ <svg viewBox="0 0 720 230" role="img" aria-label="Sơ đồ nhánh tiến hóa sao theo khối lượng và ranh giới tàn dư">
+ <rect x="0" y="0" width="720" height="230" rx="10" fill="#ffffff"/>
+ <text x="26" y="30" fill="#0f294a" font-size="13" font-weight="700">Tiến hóa sao &amp; tàn dư theo khối lượng dãy chính</text>
+
+ <!-- Main sequence trunk -->
+ <rect x="40" y="88" width="160" height="54" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+ <text x="120" y="112" text-anchor="middle" fill="#92400e" font-size="11.5" font-weight="700">Dãy chính (H → He)</text>
+ <text x="120" y="130" text-anchor="middle" fill="#475569" font-size="10">L/L☉ ≈ (M/M☉)³·⁵</text>
+
+ <!-- Branches -->
+ <line x1="200" y1="100" x2="295" y2="56" stroke="#0284c7" stroke-width="2"/>
+ <line x1="200" y1="115" x2="295" y2="115" stroke="#b45309" stroke-width="2"/>
+ <line x1="200" y1="130" x2="295" y2="178" stroke="#6d28d9" stroke-width="2"/>
+
+ <!-- Low/Solar mass -->
+ <rect x="295" y="34" width="385" height="44" rx="7" fill="#f0f9ff" stroke="#7dd3fc"/>
+ <text x="310" y="54" fill="#0369a1" font-size="11" font-weight="700">Sao khối lượng thấp &amp; Mặt Trời (&lt; ~8 M☉)</text>
+ <text x="310" y="70" fill="#334155" font-size="10">Sao khổng lồ đỏ → tinh vân hành tinh → Sao lùn trắng (&lt; 1.44 M☉ Chandrasekhar)</text>
+
+ <!-- Intermediate/High mass neutron star -->
+ <rect x="295" y="93" width="385" height="44" rx="7" fill="#fffbeb" stroke="#fcd34d"/>
+ <text x="310" y="113" fill="#92400e" font-size="11" font-weight="700">Sao khối lượng lớn (~8–20 M☉)</text>
+ <text x="310" y="129" fill="#334155" font-size="10">Siêu tân tinh lõi sụp → Sao neutron (áp suất suy biến neutron)</text>
+
+ <!-- Very massive black hole -->
+ <rect x="295" y="152" width="385" height="44" rx="7" fill="#f5f3ff" stroke="#c4b5fd"/>
+ <text x="310" y="172" fill="#5b21b6" font-size="11" font-weight="700">Sao rất nặng (&gt; ~20 M☉)</text>
+ <text x="310" y="188" fill="#334155" font-size="10">Sụp đổ hấp dẫn vượt ngưỡng → Hố đen sao</text>
+
+ <text x="40" y="216" fill="#475569" font-size="9.8">Lưu ý: ranh giới khối lượng thực tế phụ thuộc độ kim loại, độ quay và tương tác sao đôi.</text>
+ </svg>
+ <figcaption><strong>Hình M11.0 (minh họa):</strong> Phân nhánh tiến hóa và tàn dư sau giai đoạn dãy chính theo khối lượng ban đầu, gắn với giới hạn Chandrasekhar ($\approx 1.44\, M_\odot$).</figcaption>
+ </div>
+
+ <p>Lượng nhiên liệu hạt nhân khả dụng tỉ lệ thuận với khối lượng $M$, trong khi tốc độ tiêu hao năng lượng chính là độ sáng $L$. Do đó, thời gian sống ước tính trên dãy chính $t_{\text{ms}}$ tỉ lệ với $M / L$:</p>
+ $$t_{\text{ms}} \propto \frac{M}{L} \approx t_\odot \left(\frac{M}{M_\odot}\right)^{1 - 3.5} = t_\odot \left(\frac{M}{M_\odot}\right)^{-2.5}$$
+ <p>với tuổi dãy chính đặc trưng của Mặt Trời $t_\odot \approx 10^{10}\text{ năm}$ ($10\text{ tỷ năm}$). Sao càng nặng thì tỏa sáng càng dữ dội và đốt nhiên liệu càng nhanh. Khi cạn nhiên liệu và suy sụp hấp dẫn, số phận tàn dư phụ thuộc khối lượng lõi: <strong>sao lùn trắng</strong> (giới hạn khối lượng Chandrasekhar $\approx 1.44\, M_\odot$ nhờ áp suất suy biến electron), <strong>sao neutron</strong>, hoặc <strong>hố đen</strong>.</p>
+
+ <div class="callout callout-example">
+ <span class="callout-title">Ví dụ minh họa: Sao khối lượng lớn $5\, M_\odot$</span>
+ <p><strong>Giả thiết:</strong> Áp dụng quy luật xấp xỉ dãy chính với $t_\odot = 10\text{ tỷ năm}$. Độ sáng ước tính là $L \approx 5^{3.5}\, L_\odot \approx 279.5\, L_\odot$, còn tuổi thọ dãy chính chỉ còn $t_{\text{ms}} \approx 10 \times 5^{-2.5} \approx 0.179\text{ tỷ năm}$ ($\approx 179\text{ triệu năm}$).</p>
+ </div>
+ </section>
+
+ <!-- ==================== MỤC 3 ==================== -->
+ <section id="sec3">
+ <h2>3. Phòng Thí Nghiệm Tương Tác M11.1: Độ Sáng &amp; Tuổi Thọ Dãy Chính Theo Khối Lượng</h2>
+
+ <div class="sim-lab">
+ <div class="sim-header">
+ <span class="sim-title">Mô phỏng trực tiếp: Độ sáng $L/L_\odot$ và thời gian sống dãy chính $t_{\text{ms}}$ theo khối lượng $M/M_\odot$</span>
+ <span class="sim-badge">Tương tác trực tiếp</span>
+ </div>
+ <p style="font-size:0.9rem; margin-top:0;">Kéo thanh trượt khối lượng sao <strong>$M / M_\odot$</strong> để so sánh độ sáng và tuổi thọ dãy chính giữa sao lùn đỏ, Mặt Trời và các sao khối lượng lớn.</p>
+
+ <div class="btn-row">
+ <button class="sim-btn" onclick="setStarPreset(0.3)">Sao lùn đỏ (0.3 M<sub>☉</sub>)</button>
+ <button class="sim-btn" onclick="setStarPreset(1.0)">Mặt Trời (1.0 M<sub>☉</sub>)</button>
+ <button class="sim-btn secondary-btn" onclick="setStarPreset(5.0)">Sao 5 M<sub>☉</sub></button>
+ <button class="sim-btn secondary-btn" onclick="setStarPreset(20.0)">Sao siêu nặng 20 M<sub>☉</sub></button>
+ </div>
+
+ <div class="controls-grid">
+ <div class="control-item">
+ <label><span>Khối lượng sao $M / M_\odot$:</span> <span id="lbl-mm">1.0</span></label>
+ <input type="range" id="sl-mm" min="0.2" max="25.0" step="0.1" value="1.0" oninput="runStarLab()">
+ </div>
+ </div>
+
+ <canvas id="star-canvas" width="760" height="230" style="background:#ffffff; border:1px solid #cbd5e1; border-radius:8px;"></canvas>
+ <div class="sim-readout" id="star-output">Đang tính toán thông số sao dãy chính...</div>
+ <figcaption><strong>Hình M11.1 (tương tác):</strong> Quan hệ độ sáng dãy chính $L/L_\odot$ (thang logarit) theo khối lượng $M/M_\odot$. <em>Đang thấy gì:</em> độ sáng tăng rất dốc khi dịch sang phải, kéo theo thời gian sống $t_{\text{ms}} \propto M^{-2.5}$ rút ngắn mạnh. <em>Hãy thử:</em> chuyển từ <em>Sao lùn đỏ ($0.3\, M_\odot$)</em> sang <em>Mặt Trời ($1.0\, M_\odot$)</em> rồi <em>Sao siêu nặng ($20\, M_\odot$)</em>. <em>Rút ra điều gì:</em> sao càng nặng càng đốt nhiên liệu nhanh và kết thúc vòng đời sớm hơn nhiều.</figcaption>
+ </div>
+ </section>
+
+ <!-- ==================== MỤC 4 ==================== -->
+ <section id="sec4">
+ <h2>4. Định Luật Dịch Chuyển Wien, Giản Đồ H-R &amp; Tổng Hợp Hạt Nhân</h2>
+
+ <div class="app-anatomy">
+ <div class="app-title">Các công cụ cốt lõi của vật lý thiên văn sao</div>
+ <ul>
+ <li><strong>Định luật dịch chuyển Wien:</strong> $\lambda_{\max} T = b \approx 2.898 \times 10^{-3}\text{ m}\cdot\text{K}$ liên hệ màu sắc/bước sóng cực đại với nhiệt độ quang cầu (sao nóng có $\lambda_{\max}$ ngắn thiên về xanh lam; sao mát hơn thiên về đỏ cam).</li>
+ <li><strong>Giản đồ Hertzsprung–Russell (H-R):</strong> Phân loại sao theo độ sáng (hoặc cấp sao tuyệt đối) và nhiệt độ hiệu dụng/quang phổ, làm nổi bật dãy chính, nhánh sao khổng lồ/siêu khổng lồ và dãy sao lùn trắng.</li>
+ <li><strong>Tổng hợp hạt nhân sao:</strong> Chuỗi proton–proton và chu trình CNO biến đổi hydro thành heli; các sao khối lượng lớn tiếp tục tổng hợp các nguyên tố nặng hơn cho tới sắt/niken và giải phóng các nguyên tố nặng hơn sắt trong các vụ nổ siêu tân tinh.</li>
+ </ul>
+ </div>
+
+ <div class="callout callout-deep">
+ <span class="callout-title">Tại sao tổng hợp nhiệt hạch dừng lại ở vùng sắt/niken trong lõi sao?</span>
+ <p>Năng lượng liên kết riêng đạt cực đại quanh nhóm sắt–niken; việc tổng hợp các hạt nhân nặng hơn không còn tỏa năng lượng ròng mà thu năng lượng, nên lõi mất nguồn áp suất nhiệt chống lại lực hấp dẫn.</p>
+ </div>
+ </section>
+
+ <!-- ==================== MỤC 5 ==================== -->
+ <section id="sec5">
+ <h2>5. Liên Kết 36 Chương &amp; Mã Python Tính Độ Sáng &amp; Tuổi Thọ Sao</h2>
+
+ <p>Chuyên đề M11 hội tụ <em>Cơ học (hấp dẫn, cân bằng)</em>, <em>Nhiệt động lực học &amp; bức xạ vật đen</em>, <em>Cơ học lượng tử (hiệu ứng đường hầm lượng tử trong nhiệt hạch và suy biến Fermi)</em> và <em>Vật lý hạt nhân</em>.</p>
+
+ <pre><code>import numpy as np
+
+t_sun_gyr = 10.0 # tỷ năm trên dãy chính
+
+def star_props(m_over_msun):
+ lum_ratio = m_over_msun ** 3.5
+ t_ms_gyr = t_sun_gyr * (m_over_msun ** -2.5)
+ return lum_ratio, t_ms_gyr
+
+for m in [0.3, 1.0, 5.0, 20.0]:
+ l_r, t_g = star_props(m)
+ print(f"M/Msun = {m:4.1f} | L/Lsun = {l_r:9.2f} | t_ms ≈ {t_g:.4e} tỷ năm")</code></pre>
+ </section>
+
+</div>
+
+<footer>
+ Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Chuyên đề mở rộng M11 (Vật lý thiên văn, độ sáng sao &amp; tiến hóa sao)
+</footer>
+
+<script>
+ function setStarPreset(val) {
+ document.getElementById('sl-mm').value = val;
+ runStarLab();
+ }
+
+ function runStarLab() {
+ const m = parseFloat(document.getElementById('sl-mm').value);
+ document.getElementById('lbl-mm').textContent = m.toFixed(1);
+
+ const lumRatio = Math.pow(m, 3.5);
+ const tGyr = 10.0 * Math.pow(m, -2.5);
+
+ const canvas = document.getElementById('star-canvas');
+ const ctx = canvas.getContext('2d');
+ ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+ // Log scale of L/Lsun from (0.2)^3.5 ~ 0.0035 to (25)^3.5 ~ 78125
+ const lMin = Math.log10(Math.pow(0.2, 3.5));
+ const lMax = Math.log10(Math.pow(25.0, 3.5));
+ const padL = 70, padR = 30, padT = 26, padB = 36;
+ const w = canvas.width - padL - padR;
+ const ch = canvas.height - padT - padB;
+
+ const toX = mass => padL + ((mass - 0.2) / (25.0 - 0.2)) * w;
+ const toY = lum => padT + (1.0 - (Math.log10(lum) - lMin) / (lMax - lMin)) * ch;
+
+ ctx.strokeStyle = '#cbd5e1';
+ ctx.lineWidth = 1;
+ ctx.strokeRect(padL, padT, w, ch);
+
+ ctx.strokeStyle = '#b45309';
+ ctx.lineWidth = 2.5;
+ ctx.beginPath();
+ for (let i = 0; i <= 200; i++) {
+ const mv = 0.2 + (i / 200) * (25.0 - 0.2);
+ const lv = Math.pow(mv, 3.5);
+ if (i === 0) ctx.moveTo(toX(mv), toY(lv));
+ else ctx.lineTo(toX(mv), toY(lv));
+ }
+ ctx.stroke();
+
+ const cx = toX(m);
+ const cy = toY(lumRatio);
+ ctx.fillStyle = '#1d4ed8';
+ ctx.beginPath();
+ ctx.arc(cx, cy, 6, 0, 2 * Math.PI);
+ ctx.fill();
+
+ ctx.fillStyle = '#0f172a';
+ ctx.font = '11px sans-serif';
+ ctx.fillText('L/L☉ (log)', 10, padT - 8);
+ ctx.fillText('Khối lượng sao M / M☉: 0.2 → 25.0', padL + w / 2 - 105, canvas.height - 8);
+
+ const tFormatted = tGyr >= 1.0 ? `${tGyr.toFixed(2)} tỷ năm` : `${(tGyr * 1000).toFixed(1)} triệu năm`;
+ document.getElementById('star-output').innerHTML =
+ `<strong>Với M = ${m.toFixed(1)} M<sub>☉</sub>:</strong> ` +
+ `Độ sáng dãy chính <strong>L ≈ <span style="color:#b45309">${lumRatio >= 100 ? lumRatio.toExponential(2) : lumRatio.toFixed(3)} L<sub>☉</sub></span></strong> &nbsp;|&nbsp; ` +
+ `Thời gian sống ước tính <strong>t<sub>ms</sub> ≈ <span style="color:#1d4ed8">${tFormatted}</span></strong>.`;
+ }
+
+ window.addEventListener('DOMContentLoaded', runStarLab);
+</script>
+
+</body>
+</html>

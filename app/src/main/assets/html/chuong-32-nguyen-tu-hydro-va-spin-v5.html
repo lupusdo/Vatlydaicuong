@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Chương 32: Nguyên Tử Hydro, Spin &amp; Cấu Trúc Nguyên Tử | Giáo trình Vật lý Đại cương 36 Chương</title>
+ <script>
+ window.MathJax = {
+ tex: {
+ inlineMath: [['$', '$'], ['\\(', '\\)']],
+ displayMath: [['$$', '$$'], ['\\[', '\\]']],
+ processEscapes: true
+ },
+ options: {
+ skipHtmlClass: 'tex2jax_ignore',
+ processHtmlClass: 'tex2jax_process'
+ }
+ };
+ </script>
+ <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+ <style>
+ :root {
+ --primary: #1a365d;
+ --secondary: #2b6cb0;
+ --accent: #dd6b20;
+ --bg: #f8fafc;
+ --card-bg: #ffffff;
+ --text: #1e293b;
+ --muted: #475569;
+ --border: #cbd5e1;
+ --box-info: #ebf8ff;
+ --box-warn: #fffaf0;
+ --box-proof: #f0fdf4;
+ --box-deep: #faf5ff;
+ --box-example: #fffbeb;
+ --box-discover: #ecfeff;
+ }
+ * { box-sizing: border-box; }
+ body {
+ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+ line-height: 1.72;
+ color: var(--text);
+ background-color: var(--bg);
+ margin: 0;
+ padding: 0;
+ }
+ header {
+ background: linear-gradient(135deg, #1e3a8a, #2b6cb0);
+ color: #fff;
+ padding: 2.2rem 1.5rem;
+ border-bottom: 4px solid var(--accent);
+ }
+ .container {
+ max-width: 920px;
+ margin: 0 auto;
+ padding: 1.2rem 1.2rem 3rem;
+ }
+ header .container { padding: 0; }
+ .badge {
+ display: inline-block;
+ background: rgba(255,255,255,0.18);
+ padding: 0.25rem 0.75rem;
+ border-radius: 999px;
+ font-size: 0.85rem;
+ font-weight: 600;
+ letter-spacing: 0.03em;
+ margin-bottom: 0.6rem;
+ }
+ h1 {
+ margin: 0.2rem 0 0.6rem;
+ font-size: 1.92rem;
+ line-height: 1.3;
+ }
+ .subtitle {
+ margin: 0;
+ font-size: 1.02rem;
+ opacity: 0.92;
+ }
+ nav.toc {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 10px;
+ padding: 1.1rem 1.4rem;
+ margin: 1.4rem 0 2rem;
+ box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+ }
+ nav.toc h2 {
+ margin: 0 0 0.6rem;
+ font-size: 1.08rem;
+ color: var(--primary);
+ border: none;
+ padding: 0;
+ }
+ nav.toc ul {
+ margin: 0;
+ padding-left: 1.2rem;
+ columns: 2;
+ column-gap: 2rem;
+ }
+ nav.toc li { margin-bottom: 0.35rem; }
+ nav.toc a {
+ color: var(--secondary);
+ text-decoration: none;
+ font-weight: 500;
+ }
+ nav.toc a:hover { text-decoration: underline; }
+ section {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 12px;
+ padding: 1.6rem 1.8rem;
+ margin-bottom: 1.6rem;
+ box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+ }
+ h2 {
+ color: var(--primary);
+ font-size: 1.42rem;
+ margin-top: 0;
+ padding-bottom: 0.45rem;
+ border-bottom: 2px solid #e2e8f0;
+ }
+ h3 {
+ color: var(--secondary);
+ font-size: 1.15rem;
+ margin-top: 1.35rem;
+ margin-bottom: 0.5rem;
+ }
+ .formula-block {
+ background: #f1f5f9;
+ border-left: 4px solid var(--secondary);
+ padding: 0.85rem 1.1rem;
+ margin: 1rem 0;
+ border-radius: 0 8px 8px 0;
+ overflow-x: auto;
+ }
+ .callout {
+ padding: 0.95rem 1.15rem;
+ border-radius: 8px;
+ margin: 1rem 0;
+ border-left: 4px solid;
+ }
+ .callout-info { background: var(--box-info); border-color: #3182ce; }
+ .callout-warn { background: var(--box-warn); border-color: var(--accent); }
+ .callout-proof { background: var(--box-proof); border-color: #2f855a; }
+ .callout-deep { background: var(--box-deep); border-color: #805ad5; }
+ .callout-example { background: var(--box-example); border-color: #d69e0e; }
+ .callout-discover { background: var(--box-discover); border-color: #0891b2; }
+ .callout-title {
+ font-weight: 700;
+ margin-bottom: 0.35rem;
+ display: block;
+ color: var(--primary);
+ }
+ .callout-proof .callout-title { color: #22543d; }
+ .callout-deep .callout-title { color: #553c9a; }
+ .callout-example .callout-title { color: #744210; }
+ .callout-discover .callout-title { color: #0e7490; }
+ .callout ol, .callout ul { margin: 0.4rem 0; padding-left: 1.3rem; }
+ .callout li { margin-bottom: 0.35rem; }
+ .callout p { margin: 0.5rem 0; }
+ .callout .formula-block { background: rgba(255,255,255,0.75); }
+ table {
+ width: 100%;
+ border-collapse: collapse;
+ margin: 1rem 0;
+ font-size: 0.94rem;
+ }
+ th, td {
+ border: 1px solid var(--border);
+ padding: 0.6rem 0.75rem;
+ text-align: left;
+ }
+ th {
+ background: #edf2f7;
+ color: var(--primary);
+ font-weight: 700;
+ }
+ figure {
+ margin: 1.4rem 0;
+ padding: 1rem;
+ background: #f8fafc;
+ border: 1px solid var(--border);
+ border-radius: 10px;
+ text-align: center;
+ }
+ figure.widget {
+ background: #f0f9ff;
+ border-color: #7dd3fc;
+ }
+ figcaption {
+ margin-top: 0.7rem;
+ font-size: 0.92rem;
+ color: var(--muted);
+ text-align: left;
+ }
+ .controls {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 0.6rem 1.3rem;
+ justify-content: center;
+ align-items: center;
+ margin: 0.8rem 0 0.4rem;
+ font-size: 0.92rem;
+ }
+ .controls label {
+ display: flex;
+ align-items: center;
+ gap: 0.4rem;
+ font-weight: 600;
+ color: var(--primary);
+ }
+ .controls input[type=range] { width: 160px; accent-color: #2b6cb0; }
+ .readout {
+ background: #fff;
+ border: 1px solid #bae6fd;
+ border-radius: 8px;
+ padding: 0.55rem 0.85rem;
+ margin: 0.45rem auto 0;
+ font-size: 0.93rem;
+ text-align: left;
+ line-height: 1.6;
+ }
+ canvas, svg {
+ max-width: 100%;
+ height: auto;
+ display: block;
+ margin: 0 auto;
+ }
+ svg text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+ footer {
+ text-align: center;
+ color: var(--muted);
+ font-size: 0.9rem;
+ padding: 1.5rem 1rem;
+ border-top: 1px solid var(--border);
+ margin-top: 2rem;
+ }
+ @media print {
+ body { background: #fff; }
+ section, figure, .callout { break-inside: avoid; box-shadow: none; }
+ .controls { display: none; }
+ }
+ @media (max-width: 680px) {
+ nav.toc ul { columns: 1; }
+ section { padding: 1.2rem 1.1rem; }
+ h1 { font-size: 1.55rem; }
+ }
+ </style>
+</head>
+<body class="tex2jax_process">
+
+<header>
+ <div class="container">
+ <span class="badge">PHẦN IV: QUANG HỌC &amp; VẬT LÝ HIỆN ĐẠI • CHƯƠNG 32</span>
+ <h1>Chương 32: Nguyên Tử Hydro, Spin &amp; Cấu Trúc Nguyên Tử</h1>
+ <p class="subtitle">Bài toán nguyên tử hydro trong cơ học lượng tử ba chiều và các số lượng tử $(n, \ell, m_\ell)$; mômen động lượng quỹ đạo, hiệu ứng Zeeman và spin của electron; nguyên lý loại trừ Pauli và cấu hình electron của nguyên tử nhiều electron; phổ tia X đặc trưng và nguyên lý laser.</p>
+ </div>
+</header>
+
+<div class="container">
+
+ <nav class="toc">
+ <h2>Mục lục nội dung Chương 32</h2>
+ <ul>
+ <li><a href="#sec1">1. Nguyên Tử Hydro 3D &amp; Các Số Lượng Tử</a></li>
+ <li><a href="#sec2">2. Mômen Động Lượng Quỹ Đạo, Hiệu Ứng Zeeman &amp; Spin</a></li>
+ <li><a href="#sec3">3. Nguyên Lý Loại Trừ Pauli &amp; Bảng Tuần Hoàn</a></li>
+ <li><a href="#sec4">4. Phổ Tia X Đặc Trưng (Định Luật Moseley)</a></li>
+ <li><a href="#sec5">5. Bức Xạ Cảm Ứng &amp; Nguyên Lý Hoạt Động Của Laser</a></li>
+ </ul>
+ </nav>
+
+ <!-- MỤC 1 -->
+ <section id="sec1">
+ <h2>1. Nguyên Tử Hydro 3D &amp; Các Số Lượng Tử</h2>
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: vì sao nguyên tử hydro chỉ phát ra các vạch quang phổ rời rạc?</span>
+ <p>Electron trong thế Coulomb chỉ tồn tại ở các mức năng lượng rời rạc $E_n = -13.606/n^2\text{ eV}$; khi chuyển mức, photon phát ra có năng lượng đúng bằng hiệu hai mức năng lượng.</p>
+ </div>
+ <p>Trong cơ học lượng tử ba chiều, electron khối lượng $m_e$ chuyển động trong thế hút Coulomb của hạt nhân có điện tích $+Ze$ ($Z = 1$ đối với hydro), với thế năng $U(r) = -\frac{Ze^2}{4\pi\varepsilon_0 r}$. Khi giải phương trình Schrödinger dừng ba chiều trong tọa độ cầu $(r, \theta, \varphi)$, hàm sóng riêng $\psi_{n\ell m_\ell}(r, \theta, \varphi) = R_{n\ell}(r)\,Y_{\ell}^{m_\ell}(\theta, \varphi)$ chỉ tồn tại nghiệm đơn trị, hữu hạn và chuẩn hóa được khi các thông số thỏa mãn quy tắc lượng tử hóa của ba <strong>số lượng tử không gian</strong>:</p>
+
+ <table>
+ <thead>
+ <tr>
+ <th>Số lượng tử</th>
+ <th>Ký hiệu</th>
+ <th>Miền giá trị cho phép</th>
+ <th>Vai trò vật lý</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td><strong>Số lượng tử chính</strong></td>
+ <td>$n$</td>
+ <td>$n = 1, 2, 3, \dots$</td>
+ <td>Quyết định kích thước trung bình của quỹ đạo/đám mây electron và mức năng lượng (trong nguyên tử kiểu hydro bỏ qua hiệu ứng tương đối tính &amp; spin: $E_n = -\frac{Z^2 \cdot 13.606\text{ eV}}{n^2}$).</td>
+ </tr>
+ <tr>
+ <td><strong>Số lượng tử quỹ đạo</strong></td>
+ <td>$\ell$</td>
+ <td>$\ell = 0, 1, 2, \dots, (n - 1)$</td>
+ <td>Quyết định độ lớn mômen động lượng quỹ đạo $L = \sqrt{\ell(\ell + 1)}\,\hbar$ và hình dạng hàm góc; ký hiệu phân lớp: $\ell = 0, 1, 2, 3, 4 \leftrightarrow s, p, d, f, g$.</td>
+ </tr>
+ <tr>
+ <td><strong>Số lượng tử từ quỹ đạo</strong></td>
+ <td>$m_\ell$</td>
+ <td>$m_\ell = -\ell, -\ell + 1, \dots, 0, \dots, +\ell$ ($2\ell + 1$ giá trị)</td>
+ <td>Quyết định hình chiếu của mômen động lượng quỹ đạo lên trục $z$: $L_z = m_\ell \hbar$.</td>
+ </tr>
+ </tbody>
+ </table>
+
+ <div class="formula-block">
+ $$E_n = -\frac{m_e Z^2 e^4}{8\varepsilon_0^2 h^2 n^2} = -\frac{13.606\,Z^2}{n^2}\text{ eV}, \qquad a_1 = \frac{4\pi\varepsilon_0 \hbar^2}{m_e e^2} = 0.05292\text{ nm} \ (\text{bán kính Bohr})$$
+ </div>
+
+ <figure class="widget" id="w32-h">
+ <div class="controls">
+ <label>Mức ban đầu $n_i$ = <output id="niO">3</output> <input type="range" id="niS" min="2" max="6" step="1" value="3"></label>
+ <label>Mức cuối $n_f$ = <output id="nfO">2</output> <input type="range" id="nfS" min="1" max="5" step="1" value="2"></label>
+ </div>
+ <canvas id="hCanvas" width="660" height="145" aria-label="Mô phỏng tương tác chuyển mức năng lượng nguyên tử hydro"></canvas>
+ <div class="readout" id="hOut"></div>
+ <figcaption><strong>Hình 32.1 (tương tác):</strong> Chuyển mức phát xạ của electron trong nguyên tử hydro ($Z = 1$). <em>Đang thấy gì:</em> các vạch năng lượng $E_n = -13.606/n^2\text{ eV}$ dày dần khi $n$ tăng. <em>Hãy thử:</em> chọn $n_i = 3, n_f = 2$ (vạch đỏ Balmer $H_\alpha$). <em>Rút ra điều gì:</em> năng lượng photon phát ra là $\Delta E = E_{n_i} - E_{n_f}$.</figcaption>
+ </figure>
+
+ <div class="callout callout-example">
+ <span class="callout-title">Ví dụ minh họa: Bước sóng vạch $H_\alpha$ của dãy Balmer</span>
+ <p><strong>Giả thiết:</strong> Electron trong nguyên tử hydro chuyển từ mức $n_i = 3$ ($E_3 = -1.51\text{ eV}$) về mức $n_f = 2$ ($E_2 = -3.40\text{ eV}$). Năng lượng photon là $\Delta E = 1.89\text{ eV}$, ứng với bước sóng $\lambda = \frac{1240}{1.89} \approx 656\text{ nm}$ (vùng ánh sáng đỏ).</p>
+ </div>
+ </section>
+
+ <!-- MỤC 2 -->
+ <section id="sec2">
+ <h2>2. Mômen Động Lượng Quỹ Đạo, Hiệu Ứng Zeeman &amp; Spin</h2>
+ <p>Trong cơ học lượng tử, vectơ mômen động lượng quỹ đạo $\vec{L}$ không thể hướng thẳng hoàn toàn dọc theo trục $z$ vì $\Delta L_x$ và $\Delta L_y$ không thể đồng thời bằng không khi $L_z$ xác định. Độ lớn của $\vec{L}$ và hình chiếu $L_z$ được lượng tử hóa theo:</p>
+
+ <div class="formula-block">
+ $$|\vec{L}| = \sqrt{\ell(\ell + 1)}\,\hbar, \qquad L_z = m_\ell \hbar \qquad (m_\ell = -\ell, \dots, +\ell)$$
+ </div>
+
+ <p><strong>Mômen từ quỹ đạo &amp; Hiệu ứng Zeeman:</strong> Electron mang điện tích $-e$ chuyển động quỹ đạo tạo thành dòng điện tương đương với mômen từ quỹ đạo $\vec{\mu}_\ell = -\frac{e}{2m_e}\vec{L}$, có thành phần dọc theo từ trường đều $\vec{B} = B\hat{k}$ là $\mu_{\ell, z} = -m_\ell \mu_B$, trong đó <strong>magneton Bohr</strong> là $\mu_B = \frac{e\hbar}{2m_e} = 5.788 \times 10^{-5}\text{ eV/T} = 9.274 \times 10^{-24}\text{ J/T}$. Năng lượng tương tác từ $\Delta U = -\vec{\mu}_\ell \cdot \vec{B} = m_\ell \mu_B B$ tách mỗi mức năng lượng có số lượng tử $\ell$ thành $2\ell + 1$ mức con cách đều nhau (<strong>hiệu ứng Zeeman chuẩn</strong>).</p>
+
+ <p><strong>Spin của electron:</strong> Thí nghiệm Stern–Gerlach (1922) và cấu trúc tinh tế của vạch quang phổ chứng minh electron còn sở hữu một mômen động lượng nội tại gọi là <strong>spin</strong> với số lượng tử spin $s = \frac{1}{2}$ và <strong>số lượng tử từ spin</strong> $m_s = \pm\frac{1}{2}$ (thường gọi là spin "lên" $\uparrow$ và spin "xuống" $\downarrow$):</p>
+
+ <div class="formula-block">
+ $$|\vec{S}| = \sqrt{s(s + 1)}\,\hbar = \frac{\sqrt{3}}{2}\hbar, \qquad S_z = m_s\hbar = \pm\frac{1}{2}\hbar$$
+ </div>
+ </section>
+
+ <!-- MỤC 3 -->
+ <section id="sec3">
+ <h2>3. Nguyên Lý Loại Trừ Pauli &amp; Bảng Tuần Hoàn</h2>
+ <div class="callout callout-info">
+ <span class="callout-title">Nguyên Lý Loại Trừ Pauli (1925)</span>
+ <p>Trong một hệ gồm nhiều fermion đồng nhất (như các electron trong nguyên tử), <strong>không thể có hai electron nào cùng tồn tại trong cùng một trạng thái lượng tử</strong>, nghĩa là không thể có hai electron nào có đồng thời cả bốn số lượng tử $(n, \ell, m_\ell, m_s)$ giống nhau.</p>
+ </div>
+
+ <div class="callout callout-proof">
+ <span class="callout-title">Chứng minh: Tóm tắt số electron tối đa $2n^2$ trong lớp thứ $n$</span>
+ Với mỗi $n$, số lượng tử $\ell$ chạy từ $0$ đến $n - 1$, và mỗi $\ell$ có $2\ell + 1$ giá trị $m_\ell$. Tổng số trạng thái quỹ đạo là $\sum_{\ell=0}^{n-1}(2\ell + 1) = n^2$. Do mỗi trạng thái quỹ đạo chứa tối đa $2$ electron ($m_s = \pm\frac{1}{2}$), tổng số electron tối đa trong lớp $n$ là $2n^2$.
+ </div>
+
+ <p>Nhờ nguyên lý loại trừ Pauli, ở mỗi lớp chính $n$ có tối đa $2n^2$ trạng thái electron. Các electron tuần tự lấp đầy các phân lớp theo thứ tự năng lượng tăng dần (quy tắc Madelung / Klechkowsky), tạo nên cấu trúc vỏ điện tử và tính tuần hoàn hóa học của các nguyên tố trong bảng tuần hoàn.</p>
+ </section>
+
+ <!-- MỤC 4 -->
+ <section id="sec4">
+ <h2>4. Phổ Tia X Đặc Trưng (Định Luật Moseley)</h2>
+ <p>Khi electron động năng cao đập vào bia kim loại nặng có số hiệu nguyên tử $Z$, nó có thể đánh bật một electron ở lớp vỏ trong (ví dụ lớp $K$ với $n = 1$) ra khỏi nguyên tử. Khi một electron ở lớp ngoài hơn (lớp $L$ với $n = 2$, hoặc lớp $M$ với $n = 3$) rơi lấp đầy chỗ trống đó, nguyên tử phát ra photon <strong>tia X đặc trưng</strong> (vạch $K_\alpha$, $K_\beta$,...). Do electron lớp $K$ chỉ bị chắn yếu bởi một electron lớp $K$ còn lại, hiệu điện thế hiệu dụng hạt nhân cảm nhận xấp xỉ $(Z - 1)e$. Năm 1913, Henry Moseley thiết lập <strong>định luật Moseley</strong> cho tần số (hoặc căn bậc hai tần số) vạch $K_\alpha$:</p>
+
+ <div class="formula-block">
+ $$\sqrt{f_{K_\alpha}} = C(Z - 1), \qquad \Delta E_{K_\alpha} = hf_{K_\alpha} \approx (13.6\text{ eV})(Z - 1)^2\left(\frac{1}{1^2} - \frac{1}{2^2}\right) = (10.2\text{ eV})(Z - 1)^2$$
+ </div>
+ </section>
+
+ <!-- MỤC 5 -->
+ <section id="sec5">
+ <h2>5. Bức Xạ Cảm Ứng &amp; Nguyên Lý Hoạt Động Của Laser</h2>
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: vì sao ánh sáng laser khác hẳn ánh sáng đèn sợi đốt?</span>
+ <p>Phát xạ cảm ứng tạo ra các photon đồng pha, cùng tần số và cùng hướng truyền, nên chùm laser có độ kết hợp và độ đơn sắc rất cao.</p>
+ </div>
+ <p>Xét hai mức năng lượng nguyên tử $E_1 < E_2$ với hiệu năng lượng $\Delta E = E_2 - E_1 = hf$. Khi có bức xạ điện từ tần số $f$ chiếu tới, có ba quá trình cơ bản xảy ra:</p>
+ <ul>
+ <li><strong>Hấp thụ (Absorption):</strong> Nguyên tử ở mức thấp $E_1$ hấp thụ một photon $hf$ và nhảy lên mức cao $E_2$.</li>
+ <li><strong>Phát xạ tự phát (Spontaneous emission):</strong> Nguyên tử ở mức kích thích $E_2$ tự động chuyển về mức $E_1$ và phát ra photon $hf$ theo hướng, pha và phân cực ngẫu nhiên.</li>
+ <li><strong>Phát xạ cảm ứng (Stimulated emission — Einstein, 1917):</strong> Một photon tới có đúng năng lượng $hf = E_2 - E_1$ kích thích nguyên tử đang ở mức $E_2$ chuyển xuống mức $E_1$, giải phóng thêm một photon thứ hai có <strong>cùng tần số, cùng hướng truyền, cùng pha và cùng độ phân cực</strong> với photon kích thích.</li>
+ </ul>
+
+ <figure>
+ <svg viewBox="0 0 600 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ ba quá trình tương tác bức xạ - nguyên tử: hấp thụ, phát xạ tự phát và phát xạ cảm ứng">
+ <rect x="15" y="15" width="180" height="155" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+ <text x="105" y="34" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1e3a8a">a) Hấp thụ</text>
+ <line x1="35" y1="62" x2="175" y2="62" stroke="#475569" stroke-width="2"/>
+ <line x1="35" y1="128" x2="175" y2="128" stroke="#475569" stroke-width="2"/>
+ <circle cx="75" cy="128" r="6" fill="#2b6cb0"/>
+ <path d="M 35,105 L 68,122" stroke="#dd6b20" stroke-width="2"/>
+ <polygon points="69,123 61,122 65,115" fill="#dd6b20"/>
+ <text x="38" y="98" font-size="9.5" font-weight="bold" fill="#c05621">hf</text>
+ <path d="M 85,122 L 125,68" stroke="#2b6cb0" stroke-width="1.8" stroke-dasharray="4,3"/>
+ <polygon points="127,65 119,70 125,75" fill="#2b6cb0"/>
+ <circle cx="132" cy="62" r="6" fill="#2b6cb0"/>
+ <rect x="210" y="15" width="180" height="155" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+ <text x="300" y="34" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1e3a8a">b) Phát xạ tự phát</text>
+ <line x1="230" y1="62" x2="370" y2="62" stroke="#475569" stroke-width="2"/>
+ <line x1="230" y1="128" x2="370" y2="128" stroke="#475569" stroke-width="2"/>
+ <circle cx="272" cy="62" r="6" fill="#dd6b20"/>
+ <path d="M 282,68 L 322,122" stroke="#dd6b20" stroke-width="1.8" stroke-dasharray="4,3"/>
+ <polygon points="324,125 322,115 316,120" fill="#dd6b20"/>
+ <circle cx="330" cy="128" r="6" fill="#2b6cb0"/>
+ <path d="M 338,118 L 362,92" stroke="#2f855a" stroke-width="2"/>
+ <polygon points="365,89 356,92 361,98" fill="#2f855a"/>
+ <text x="364" y="86" font-size="9.5" font-weight="bold" fill="#22543d">hf</text>
+ <rect x="405" y="15" width="180" height="155" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+ <text x="495" y="34" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1e3a8a">c) Phát xạ cảm ứng</text>
+ <line x1="425" y1="62" x2="565" y2="62" stroke="#475569" stroke-width="2"/>
+ <line x1="425" y1="128" x2="565" y2="128" stroke="#475569" stroke-width="2"/>
+ <circle cx="468" cy="62" r="6" fill="#dd6b20"/>
+ <path d="M 425,85 L 460,68" stroke="#dd6b20" stroke-width="2"/>
+ <polygon points="462,67 453,67 457,74" fill="#dd6b20"/>
+ <text x="424" y="78" font-size="9.5" font-weight="bold" fill="#c05621">hf</text>
+ <path d="M 476,68 L 516,122" stroke="#dd6b20" stroke-width="1.8" stroke-dasharray="4,3"/>
+ <circle cx="524" cy="128" r="6" fill="#2b6cb0"/>
+ <path d="M 526,112 L 560,95" stroke="#2f855a" stroke-width="2"/>
+ <path d="M 528,118 L 562,101" stroke="#2f855a" stroke-width="2"/>
+ <polygon points="565,99 556,99 560,106" fill="#2f855a"/>
+ <text x="548" y="88" font-size="9.5" font-weight="bold" fill="#22543d">2 photon hf</text>
+ </svg>
+ <figcaption><strong>Hình 32.2:</strong> Ba quá trình lượng tử cơ bản giữa bức xạ và nguyên tử: phát xạ cảm ứng tạo ra hai photon kết hợp (đồng pha, cùng hướng, cùng tần số), là nền tảng vật lý của bộ khuếch đại ánh sáng <strong>LASER</strong> (<em>Light Amplification by Stimulated Emission of Radiation</em>). <em>Đang thấy gì:</em> sự khác biệt giữa hấp thụ, phát xạ tự phát và phát xạ cảm ứng. <em>Hãy thử:</em> so sánh số photon đi ra ở (b) và (c). <em>Rút ra điều gì:</em> phát xạ cảm ứng khuếch đại chùm photon kết hợp.</figcaption>
+ </figure>
+
+ <p>Để phát xạ cảm ứng lấn át hấp thụ và tạo chùm tia laser mạnh, môi trường hoạt chất cần đạt trạng thái <strong>nghịch đảo độ số (population inversion)</strong> — tức số nguyên tử ở mức năng lượng cao $E_2$ lớn hơn số nguyên tử ở mức năng lượng thấp $E_1$ ($N_2 > N_1$), thường thực hiện thông qua hệ ba mức hoặc bốn mức năng lượng được bơm năng lượng liên tục đặt trong buồng cộng hưởng quang học.</p>
+
+ <h3>5.1. Nguyên lý hoạt động của một số ứng dụng</h3>
+ <div class="callout callout-deep">
+ <span class="callout-title">(1) Chụp cộng hưởng từ hạt nhân (MRI)</span>
+ <p>Dựa trên sự tách mức năng lượng spin hạt nhân (chủ yếu là proton $^1\text{H}$) trong từ trường mạnh tương tự hiệu ứng Zeeman; xung sóng vô tuyến cộng hưởng làm đảo spin và tín hiệu hồi phục tạo ảnh mô mềm không bức xạ ion hóa.</p>
+ </div>
+ <div class="callout callout-deep">
+ <span class="callout-title">(2) Đồng hồ nguyên tử &amp; laser bán dẫn</span>
+ <p>Đồng hồ nguyên tử khóa tần số dao động theo chuyển mức siêu tinh tế của nguyên tử (như $^{133}\text{Cs}$), còn laser bán dẫn dùng bơm điện tạo nghịch đảo độ số trong tiếp giáp $p$–$n$ để phát tia kết hợp trong viễn thông quang.</p>
+ </div>
+ </section>
+
+</div>
+
+<footer>
+ Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Phần IV, Chương 32 • Tài liệu học tập &amp; tra cứu chuẩn hóa
+</footer>
+
+<script>
+(function () {
+ const c = document.getElementById('hCanvas');
+ if (!c) return;
+ const ctx = c.getContext('2d');
+ const sNi = document.getElementById('niS'), sNf = document.getElementById('nfS');
+ const oNi = document.getElementById('niO'), oNf = document.getElementById('nfO');
+ const out = document.getElementById('hOut');
+ function draw() {
+ let ni = parseInt(sNi.value, 10), nf = parseInt(sNf.value, 10);
+ if (nf >= ni) { nf = Math.max(1, ni - 1); sNf.value = nf; }
+ oNi.textContent = ni; oNf.textContent = nf;
+ ctx.clearRect(0, 0, c.width, c.height);
+ const toY = e => 18 + (-e / 13.606) * 112;
+ for (let n = 1; n <= 6; n++) {
+ const e = -13.606 / (n * n);
+ const y = toY(e);
+ ctx.strokeStyle = (n === ni || n === nf) ? '#2b6cb0' : '#cbd5e1';
+ ctx.lineWidth = (n === ni || n === nf) ? 2.6 : 1.3;
+ ctx.beginPath(); ctx.moveTo(80, y); ctx.lineTo(580, y); ctx.stroke();
+ ctx.fillStyle = '#334155'; ctx.font = 'bold 11px sans-serif';
+ ctx.fillText(`n=${n}`, 40, y + 4);
+ }
+ const yi = toY(-13.606 / (ni * ni)), yf = toY(-13.606 / (nf * nf));
+ ctx.strokeStyle = '#dd6b20'; ctx.lineWidth = 2.6;
+ ctx.beginPath(); ctx.moveTo(330, yi); ctx.lineTo(330, yf); ctx.stroke();
+ ctx.fillStyle = '#dd6b20';
+ ctx.beginPath(); ctx.moveTo(330, yf); ctx.lineTo(324, yf - 8); ctx.lineTo(336, yf - 8); ctx.closePath(); ctx.fill();
+ const dE = 13.606 * (1 / (nf * nf) - 1 / (ni * ni));
+ const lam = 1240 / dE;
+ out.innerHTML = `Chuyển mức: n = ${ni} → ${nf} &nbsp;|&nbsp; Năng lượng photon: ΔE = <b>${dE.toFixed(2)} eV</b> &nbsp;|&nbsp; Bước sóng: λ ≈ <b>${lam.toFixed(0)} nm</b>`;
+ }
+ sNi.addEventListener('input', draw); sNf.addEventListener('input', draw);
+ draw();
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Chương 26: Quang hình học — Phản xạ, Khúc xạ &amp; Gương – Thấu kính | Giáo trình Vật lý Đại cương 36 Chương</title>
+ <script>
+ window.MathJax = {
+ tex: {
+ inlineMath: [['$', '$'], ['\\(', '\\)']],
+ displayMath: [['$$', '$$'], ['\\[', '\\]']],
+ processEscapes: true
+ },
+ options: {
+ skipHtmlClass: 'tex2jax_ignore',
+ processHtmlClass: 'tex2jax_process'
+ }
+ };
+ </script>
+ <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+ <style>
+ :root {
+ --primary: #1a365d;
+ --secondary: #2b6cb0;
+ --accent: #dd6b20;
+ --bg: #f8fafc;
+ --card-bg: #ffffff;
+ --text: #1e293b;
+ --muted: #475569;
+ --border: #cbd5e1;
+ --box-info: #ebf8ff;
+ --box-warn: #fffaf0;
+ --box-proof: #f0fdf4;
+ --box-deep: #faf5ff;
+ --box-example: #fffbeb;
+ --box-discover: #ecfeff;
+ }
+ * { box-sizing: border-box; }
+ body {
+ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+ line-height: 1.72;
+ color: var(--text);
+ background-color: var(--bg);
+ margin: 0;
+ padding: 0;
+ }
+ header {
+ background: linear-gradient(135deg, #1e3a8a, #2b6cb0);
+ color: #fff;
+ padding: 2.2rem 1.5rem;
+ border-bottom: 4px solid var(--accent);
+ }
+ .container {
+ max-width: 920px;
+ margin: 0 auto;
+ padding: 1.2rem 1.2rem 3rem;
+ }
+ header .container { padding: 0; }
+ .badge {
+ display: inline-block;
+ background: rgba(255,255,255,0.18);
+ padding: 0.25rem 0.75rem;
+ border-radius: 999px;
+ font-size: 0.85rem;
+ font-weight: 600;
+ letter-spacing: 0.03em;
+ margin-bottom: 0.6rem;
+ }
+ h1 {
+ margin: 0.2rem 0 0.6rem;
+ font-size: 1.92rem;
+ line-height: 1.3;
+ }
+ .subtitle {
+ margin: 0;
+ font-size: 1.02rem;
+ opacity: 0.92;
+ }
+ nav.toc {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 10px;
+ padding: 1.1rem 1.4rem;
+ margin: 1.4rem 0 2rem;
+ box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+ }
+ nav.toc h2 {
+ margin: 0 0 0.6rem;
+ font-size: 1.08rem;
+ color: var(--primary);
+ border: none;
+ padding: 0;
+ }
+ nav.toc ul {
+ margin: 0;
+ padding-left: 1.2rem;
+ columns: 2;
+ column-gap: 2rem;
+ }
+ nav.toc li { margin-bottom: 0.35rem; }
+ nav.toc a {
+ color: var(--secondary);
+ text-decoration: none;
+ font-weight: 500;
+ }
+ nav.toc a:hover { text-decoration: underline; }
+ section {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 12px;
+ padding: 1.6rem 1.8rem;
+ margin-bottom: 1.6rem;
+ box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+ }
+ h2 {
+ color: var(--primary);
+ font-size: 1.42rem;
+ margin-top: 0;
+ padding-bottom: 0.45rem;
+ border-bottom: 2px solid #e2e8f0;
+ }
+ h3 {
+ color: var(--secondary);
+ font-size: 1.15rem;
+ margin-top: 1.35rem;
+ margin-bottom: 0.5rem;
+ }
+ .formula-block {
+ background: #f1f5f9;
+ border-left: 4px solid var(--secondary);
+ padding: 0.85rem 1.1rem;
+ margin: 1rem 0;
+ border-radius: 0 8px 8px 0;
+ overflow-x: auto;
+ }
+ .callout {
+ padding: 0.95rem 1.15rem;
+ border-radius: 8px;
+ margin: 1rem 0;
+ border-left: 4px solid;
+ }
+ .callout-info { background: var(--box-info); border-color: #3182ce; }
+ .callout-warn { background: var(--box-warn); border-color: var(--accent); }
+ .callout-proof { background: var(--box-proof); border-color: #2f855a; }
+ .callout-deep { background: var(--box-deep); border-color: #805ad5; }
+ .callout-example { background: var(--box-example); border-color: #d69e0e; }
+ .callout-discover { background: var(--box-discover); border-color: #0891b2; }
+ .callout-title {
+ font-weight: 700;
+ margin-bottom: 0.35rem;
+ display: block;
+ color: var(--primary);
+ }
+ .callout-proof .callout-title { color: #22543d; }
+ .callout-deep .callout-title { color: #553c9a; }
+ .callout-example .callout-title { color: #744210; }
+ .callout-discover .callout-title { color: #0e7490; }
+ .callout ol, .callout ul { margin: 0.4rem 0; padding-left: 1.3rem; }
+ .callout li { margin-bottom: 0.35rem; }
+ .callout p { margin: 0.5rem 0; }
+ .callout .formula-block { background: rgba(255,255,255,0.75); }
+ table {
+ width: 100%;
+ border-collapse: collapse;
+ margin: 1rem 0;
+ font-size: 0.94rem;
+ }
+ th, td {
+ border: 1px solid var(--border);
+ padding: 0.6rem 0.75rem;
+ text-align: left;
+ }
+ th {
+ background: #edf2f7;
+ color: var(--primary);
+ font-weight: 700;
+ }
+ figure {
+ margin: 1.4rem 0;
+ padding: 1rem;
+ background: #f8fafc;
+ border: 1px solid var(--border);
+ border-radius: 10px;
+ text-align: center;
+ }
+ figure.widget {
+ background: #f0f9ff;
+ border-color: #7dd3fc;
+ }
+ figcaption {
+ margin-top: 0.7rem;
+ font-size: 0.92rem;
+ color: var(--muted);
+ text-align: left;
+ }
+ .controls {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 0.6rem 1.3rem;
+ justify-content: center;
+ align-items: center;
+ margin: 0.8rem 0 0.4rem;
+ font-size: 0.92rem;
+ }
+ .controls label {
+ display: flex;
+ align-items: center;
+ gap: 0.4rem;
+ font-weight: 600;
+ color: var(--primary);
+ }
+ .controls input[type=range] { width: 150px; accent-color: #2b6cb0; }
+ .readout {
+ background: #fff;
+ border: 1px solid #bae6fd;
+ border-radius: 8px;
+ padding: 0.55rem 0.85rem;
+ margin: 0.45rem auto 0;
+ font-size: 0.93rem;
+ text-align: left;
+ line-height: 1.6;
+ }
+ canvas, svg {
+ max-width: 100%;
+ height: auto;
+ display: block;
+ margin: 0 auto;
+ }
+ svg text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+ footer {
+ text-align: center;
+ color: var(--muted);
+ font-size: 0.9rem;
+ padding: 1.5rem 1rem;
+ border-top: 1px solid var(--border);
+ margin-top: 2rem;
+ }
+ @media print {
+ body { background: #fff; }
+ section, figure, .callout { break-inside: avoid; box-shadow: none; }
+ .controls { display: none; }
+ }
+ @media (max-width: 680px) {
+ nav.toc ul { columns: 1; }
+ section { padding: 1.2rem 1.1rem; }
+ h1 { font-size: 1.55rem; }
+ }
+ </style>
+</head>
+<body class="tex2jax_process">
+
+<header>
+ <div class="container">
+ <span class="badge">PHẦN IV: QUANG HỌC &amp; VẬT LÝ HIỆN ĐẠI • CHƯƠNG 26</span>
+ <h1>Chương 26: Quang hình học — Sự truyền thẳng, Phản xạ &amp; Khúc xạ ánh sáng</h1>
+ <p class="subtitle">Bản chất quang hình học và nguyên lý Fermat; định luật phản xạ, định luật khúc xạ Snell–Descartes, phản xạ toàn phần và sợi quang học; sự tạo ảnh qua gương cầu, lưỡng chất cầu và thấu kính mỏng cùng các dụng cụ quang học cơ bản.</p>
+ </div>
+</header>
+
+<div class="container">
+
+ <nav class="toc">
+ <h2>Mục lục nội dung Chương 26</h2>
+ <ul>
+ <li><a href="#sec1">1. Bản Chất Ánh Sáng &amp; Nguyên Lý Thời Gian Cực Tiểu Fermat</a></li>
+ <li><a href="#sec2">2. Định Luật Phản Xạ, Khúc Xạ Snell &amp; Phản Xạ Toàn Phần</a></li>
+ <li><a href="#sec3">3. Tán Sắc Ánh Sáng &amp; Lăng Kính</a></li>
+ <li><a href="#sec4">4. Sự Tạo Ảnh Qua Gương Phẳng &amp; Gương Cầu</a></li>
+ <li><a href="#sec5">5. Khúc Xạ Qua Mặt Cầu &amp; Công Thức Thấu Kính Mỏng</a></li>
+ <li><a href="#sec6">6. Hệ Thấu Kính &amp; Các Dụng Cụ Quang Học Cơ Bản</a></li>
+ </ul>
+ </nav>
+
+ <!-- MỤC 1 -->
+ <section id="sec1">
+ <h2>1. Bản Chất Ánh Sáng &amp; Nguyên Lý Thời Gian Cực Tiểu Fermat</h2>
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: vì sao tia sáng luôn chọn đường đi "nhanh nhất" chứ không nhất thiết là ngắn nhất?</span>
+ <p>Khi đi qua các môi trường có chiết suất khác nhau, ánh sáng giảm tốc độ theo $v = c/n$; tối ưu hóa thời gian truyền (quang lộ $\mathcal{L} = \int n\,ds$) dẫn trực tiếp tới định luật phản xạ và khúc xạ.</p>
+ </div>
+ <p><strong>Quang hình học (geometric optics)</strong> nghiên cứu sự lan truyền của ánh sáng bằng mô hình <strong>tia sáng (light ray)</strong> — đường thẳng chỉ phương truyền năng lượng của sóng điện từ. Phép gần đúng quang hình học hoàn toàn chính xác khi kích thước vật cản, khe hở hoặc thấu kính lớn hơn rất nhiều so với bước sóng ánh sáng ($d \gg \lambda$).</p>
+
+ <p><strong>Chiết suất tuyệt đối $n$</strong> của một môi trường đồng tính là tỉ số giữa tốc độ ánh sáng trong chân không $c$ và tốc độ pha của ánh sáng $v$ trong môi trường đó:</p>
+
+ <div class="formula-block">
+ $$n = \frac{c}{v} \ge 1, \qquad \lambda_n = \frac{\lambda_0}{n}, \qquad f_n = f_0$$
+ </div>
+
+ <p>Khi ánh sáng truyền từ môi trường này sang môi trường khác, <strong>tần số $f$ luôn không đổi</strong> (do điều kiện liên tục của trường điện từ tại mặt phân cách), trong khi tốc độ và bước sóng giảm đi $n$ lần. <strong>Quang lộ (optical path length — $\mathcal{L}$)</strong> giữa hai điểm $A$ và $B$ được định nghĩa là $\mathcal{L} = \int_A^B n(s)\,ds$.</p>
+
+ <div class="callout callout-info">
+ <span class="callout-title">Nguyên lý Fermat (Nguyên lý thời gian cực tiểu)</span>
+ Trong số tất cả các đường đi khả dĩ nối hai điểm $A$ và $B$, tia sáng thực tế luôn truyền theo quỹ đạo sao cho thời gian truyền ánh sáng $t = \frac{1}{c}\int_A^B n(s)\,ds$ (tức quang lộ $\mathcal{L}$) đạt giá trị cực trị (thường là cực tiểu). Từ nguyên lý biến phân $\delta \mathcal{L} = 0$, ta suy ra trực tiếp định luật truyền thẳng, định luật phản xạ và định luật khúc xạ Snell.
+ </div>
+ </section>
+
+ <!-- MỤC 2 -->
+ <section id="sec2">
+ <h2>2. Định Luật Phản Xạ, Khúc Xạ Snell &amp; Phản Xạ Toàn Phần</h2>
+ <p>Khi một tia sáng tới mặt phân cách phẳng giữa hai môi trường trong suốt có chiết suất $n_1$ và $n_2$, một phần năng lượng bị phản xạ trở lại môi trường $1$ và phần còn lại khúc xạ đi vào môi trường $2$. Tất cả các góc ($\theta_1, \theta_1', \theta_2$) đều được đo so với <strong>pháp tuyến</strong> của mặt phân cách tại điểm tới.</p>
+
+ <figure>
+ <svg viewBox="0 0 620 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ định luật phản xạ, định luật khúc xạ Snell và góc tới hạn phản xạ toàn phần">
+ <rect x="20" y="20" width="280" height="90" fill="#f8fafc"/>
+ <rect x="20" y="110" width="280" height="90" fill="#e0f2fe"/>
+ <line x1="20" y1="110" x2="300" y2="110" stroke="#1e293b" stroke-width="2"/>
+ <line x1="160" y1="25" x2="160" y2="195" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5,4"/>
+ <line x1="80" y1="35" x2="160" y2="110" stroke="#dd6b20" stroke-width="2.5"/>
+ <polygon points="124,76 114,72 120,66" fill="#dd6b20"/>
+ <line x1="160" y1="110" x2="240" y2="35" stroke="#dd6b20" stroke-width="2" stroke-dasharray="4,2"/>
+ <polygon points="204,69 194,73 200,79" fill="#dd6b20"/>
+ <line x1="160" y1="110" x2="210" y2="190" stroke="#2b6cb0" stroke-width="2.5"/>
+ <polygon points="188,155 180,149 187,145" fill="#2b6cb0"/>
+
+ <text x="30" y="42" font-size="11.5" font-weight="bold" fill="#334155">Môi trường 1 (n₁)</text>
+ <text x="30" y="188" font-size="11.5" font-weight="bold" fill="#1e3a8a">Môi trường 2 (n₂ &gt; n₁)</text>
+ <text x="132" y="75" font-size="11" fill="#9c4221">θ₁</text>
+ <text x="175" y="75" font-size="11" fill="#9c4221">θ₁'</text>
+ <text x="167" y="158" font-size="11" fill="#1e3a8a">θ₂</text>
+ <text x="160" y="214" text-anchor="middle" font-size="11" font-weight="bold" fill="#1a365d">(a) Phản xạ &amp; Khúc xạ Snell</text>
+
+ <rect x="325" y="20" width="275" height="90" fill="#f8fafc"/>
+ <rect x="325" y="110" width="275" height="90" fill="#e0f2fe"/>
+ <line x1="325" y1="110" x2="600" y2="110" stroke="#1e293b" stroke-width="2"/>
+ <line x1="462" y1="25" x2="462" y2="195" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5,4"/>
+ <line x1="375" y1="185" x2="462" y2="110" stroke="#c53030" stroke-width="2.5"/>
+ <polygon points="424,143 414,146 419,152" fill="#c53030"/>
+ <line x1="462" y1="110" x2="549" y2="185" stroke="#c53030" stroke-width="2.5"/>
+ <polygon points="510,151 505,142 500,148" fill="#c53030"/>
+
+ <text x="335" y="42" font-size="11.5" font-weight="bold" fill="#334155">Môi trường chiết quang kém (n₂)</text>
+ <text x="335" y="188" font-size="11.5" font-weight="bold" fill="#1e3a8a">Chiết quang mạnh (n₁ &gt; n₂)</text>
+ <text x="415" y="166" font-size="11" font-weight="bold" fill="#9b2c2c">θ₁ &gt; θ_c</text>
+ <text x="462" y="214" text-anchor="middle" font-size="11" font-weight="bold" fill="#1a365d">(b) Phản xạ toàn phần (θ₁ &gt; θ_c)</text>
+ </svg>
+ <figcaption><strong>Hình 26.1:</strong> (a) Tia tới, tia phản xạ và tia khúc xạ đồng phẳng với pháp tuyến; khi $n_2 > n_1$, tia khúc xạ lệch gần pháp tuyến hơn ($\theta_2 < \theta_1$). (b) Khi ánh sáng đi từ môi trường chiết quang mạnh sang môi trường chiết quang kém ($n_1 > n_2$) với góc tới $\theta_1 > \theta_c$, toàn bộ chùm sáng bị phản xạ trở lại môi trường $1$. <em>Đang thấy gì:</em> góc khúc xạ bị giới hạn bởi $\theta_2 \le 90^\circ$. <em>Hãy thử:</em> tăng $\theta_1$ vượt quá $\theta_c$. <em>Rút ra điều gì:</em> tia khúc xạ biến mất và xảy ra phản xạ toàn phần.</figcaption>
+ </figure>
+
+ <div class="formula-block">
+ $$\theta_1' = \theta_1 \quad (\text{Định luật phản xạ}), \qquad n_1 \sin\theta_1 = n_2 \sin\theta_2 \quad (\text{Định luật Snell–Descartes})$$
+ </div>
+
+ <p><strong>Phản xạ toàn phần (Total Internal Reflection — TIR):</strong> Chỉ xảy ra khi $n_1 > n_2$ và góc tới $\theta_1$ vượt quá <strong>góc tới hạn $\theta_c$</strong> (ứng với $\theta_2 = 90^\circ$):</p>
+
+ <div class="formula-block">
+ $$\sin\theta_c = \frac{n_2}{n_1} \quad (n_1 > n_2)$$
+ </div>
+ <p>Phản xạ toàn phần là cơ chế truyền tín hiệu suy hao cực thấp trong <strong>cáp sợi quang (optical fibers)</strong> (lõi chiết suất $n_{\text{lõi}} > n_{\text{vỏ}}$) và lăng kính phản xạ toàn phần trong ống nhòm, kính tiềm vọng.</p>
+
+ <div class="callout callout-example">
+ <span class="callout-title">Ví dụ minh họa: góc tới hạn của sợi quang thủy tinh – lớp phủ</span>
+ <p><strong>Giả thiết:</strong> Lõi sợi quang có $n_1 = 1.48$, lớp phủ có $n_2 = 1.42$. Góc tới hạn là $\theta_c = \arcsin(1.42/1.48) \approx 73.6^\circ$.</p>
+ </div>
+ </section>
+
+ <!-- MỤC 3 -->
+ <section id="sec3">
+ <h2>3. Tán Sắc Ánh Sáng &amp; Lăng Kính</h2>
+ <p>Trong mọi môi trường vật chất (trừ chân không), chiết suất $n(\lambda)$ phụ thuộc vào bước sóng ánh sáng — hiện tượng gọi là <strong>tán sắc ánh sáng (chromatic dispersion)</strong>. Đối với thủy tinh thông thường, chiết suất tăng khi bước sóng giảm ($n_{\text{tím}} > n_{\text{đỏ}}$), nên tia tím bị khúc xạ lệch về phía đáy lăng kính nhiều hơn tia đỏ.</p>
+
+ <figure>
+ <svg viewBox="0 0 600 165" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tán sắc ánh sáng trắng qua lăng kính thành tia đỏ và tia tím">
+ <polygon points="245,32 175,136 315,136" fill="#e0f2fe" stroke="#1e3a8a" stroke-width="2.2"/>
+ <line x1="65" y1="88" x2="210" y2="88" stroke="#1e293b" stroke-width="2.6"/>
+ <text x="115" y="76" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1e293b">Ánh sáng trắng</text>
+ <line x1="281" y1="85" x2="430" y2="108" stroke="#c53030" stroke-width="2.4"/>
+ <line x1="281" y1="85" x2="430" y2="130" stroke="#553c9a" stroke-width="2.4"/>
+ <text x="440" y="112" font-size="11.5" font-weight="bold" fill="#9b2c2c">Đỏ (n nhỏ, lệch ít)</text>
+ <text x="440" y="134" font-size="11.5" font-weight="bold" fill="#553c9a">Tím (n lớn, lệch nhiều)</text>
+ <text x="245" y="154" text-anchor="middle" font-size="11" fill="#475569">Đáy lăng kính (góc A)</text>
+ </svg>
+ <figcaption><strong>Hình 26.2:</strong> Tán sắc ánh sáng trắng qua lăng kính do sự phụ thuộc $n(\lambda)$. <em>Đang thấy gì:</em> tia tím lệch về phía đáy nhiều hơn tia đỏ. <em>Hãy thử:</em> dùng lăng kính có góc chiết quang $A$ lớn hơn. <em>Rút ra điều gì:</em> độ phân tách góc giữa các màu tăng lên.</figcaption>
+ </figure>
+
+ <p>Đối với một lăng kính có góc chiết quang $A$ và chiết suất $n$ đặt trong không khí ($n_0 \approx 1$), góc lệch $D$ giữa tia ló và tia tới thỏa mãn hệ phương trình:</p>
+
+ <div class="formula-block">
+ $$\sin i_1 = n \sin r_1, \qquad \sin i_2 = n \sin r_2, \qquad r_1 + r_2 = A, \qquad D = i_1 + i_2 - A$$
+ </div>
+ <p>Khi tia sáng truyền đối xứng qua lăng kính ($i_1 = i_2 = i_{\min}$ và $r_1 = r_2 = A/2$), góc lệch đạt giá trị <strong>góc lệch cực tiểu $D_{\min}$</strong>, cho phép đo chính xác chiết suất chất làm lăng kính:</p>
+ <div class="formula-block">
+ $$n = \frac{\sin\left(\dfrac{A + D_{\min}}{2}\right)}{\sin\left(\dfrac{A}{2}\right)}$$
+ </div>
+ </section>
+
+ <!-- MỤC 4 -->
+ <section id="sec4">
+ <h2>4. Sự Tạo Ảnh Qua Gương Phẳng &amp; Gương Cầu</h2>
+ <p>Xét hệ thống quang học đồng trục trong <strong>phép gần đúng tia cận trục (paraxial approximation)</strong> (các tia sáng hợp với trục chính một góc nhỏ). Quy ước dấu chuẩn hóa được áp dụng thống nhất cho cả gương cầu và thấu kính mỏng:</p>
+
+ <table>
+ <thead>
+ <tr>
+ <th>Đại lượng</th>
+ <th>Dấu dương ($+$)</th>
+ <th>Dấu âm ($-$)</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td>Khoảng cách vật $s$</td>
+ <td>Vật thật (nằm trước mặt phản xạ/khúc xạ)</td>
+ <td>Vật ảo (chùm tia tới hội tụ sau quang cụ)</td>
+ </tr>
+ <tr>
+ <td>Khoảng cách ảnh $s'$</td>
+ <td>Ảnh thật (nằm phía tia phản xạ/tia ló thực sự hội tụ)</td>
+ <td>Ảnh ảo (nằm phía sau gương / phía trước thấu kính)</td>
+ </tr>
+ <tr>
+ <td>Tiêu cự $f$ &amp; Bán kính $R$</td>
+ <td>Gương cầu lõm / Thấu kính hội tụ ($f > 0$)</td>
+ <td>Gương cầu lồi / Thấu kính phân kỳ ($f < 0$)</td>
+ </tr>
+ <tr>
+ <td>Độ phóng đại ngang $m$</td>
+ <td>Ảnh cùng chiều với vật ($m > 0$)</td>
+ <td>Ảnh ngược chiều với vật ($m < 0$)</td>
+ </tr>
+ </tbody>
+ </table>
+
+ <div class="formula-block">
+ $$f = \frac{R}{2}, \qquad \frac{1}{s} + \frac{1}{s'} = \frac{1}{f} = \frac{2}{R}, \qquad m = \frac{h'}{h} = -\frac{s'}{s}$$
+ </div>
+ <p><em>Trường hợp riêng gương phẳng ($R \to \infty \implies f \to \infty$):</em> $s' = -s$ và $m = +1$ (gương phẳng luôn cho ảnh ảo đối xứng với vật thật qua mặt phẳng gương, cùng chiều và bằng vật).</p>
+ </section>
+
+ <!-- MỤC 5 -->
+ <section id="sec5">
+ <h2>5. Khúc Xạ Qua Mặt Cầu &amp; Công Thức Thấu Kính Mỏng</h2>
+ <p>Khi chùm tia cận trục từ một điểm vật ở khoảng cách $s$ trong môi trường chiết suất $n_1$ khúc xạ qua một mặt cầu bán kính cong $R$ sang môi trường chiết suất $n_2$, vị trí ảnh $s'$ thỏa mãn <strong>phương trình lưỡng chất cầu</strong>:</p>
+
+ <div class="formula-block">
+ $$\frac{n_1}{s} + \frac{n_2}{s'} = \frac{n_2 - n_1}{R}, \qquad m = -\frac{n_1 s'}{n_2 s}$$
+ </div>
+
+ <p>Áp dụng liên tiếp phương trình lưỡng chất cầu cho hai mặt cầu của một <strong>thấu kính mỏng (thin lens)</strong> có chiết suất $n_{\text{tk}}$ đặt trong môi trường chiết suất $n_{\text{mt}}$ (với hai bán kính cong $R_1, R_2$ theo quy ước: $R > 0$ nếu tâm cong nằm phía tia ló, $R < 0$ nếu tâm cong nằm phía tia tới), ta thu được <strong>công thức nhà làm thấu kính (Lensmaker's equation)</strong> và <strong>phương trình thấu kính mỏng</strong>:</p>
+
+ <div class="formula-block">
+ $$\frac{1}{f} = \left(\frac{n_{\text{tk}}}{n_{\text{mt}}} - 1\right)\left(\frac{1}{R_1} - \frac{1}{R_2}\right), \qquad \frac{1}{s} + \frac{1}{s'} = \frac{1}{f}, \qquad m = \frac{h'}{h} = -\frac{s'}{s}$$
+ </div>
+
+ <p><strong>Độ tụ (optical power) $P$</strong> của thấu kính trong không khí được đo bằng điốp ($\text{D} = \text{m}^{-1}$): $P = \frac{1}{f\ (\text{m})}$.</p>
+
+ <div class="callout callout-proof">
+ <span class="callout-title">Chứng minh: Công thức thấu kính mỏng từ lưỡng chất cầu</span>
+ Gọi $s_1'$ là ảnh qua mặt thứ nhất: $\frac{n_{\text{mt}}}{s} + \frac{n_{\text{tk}}}{s_1'} = \frac{n_{\text{tk}} - n_{\text{mt}}}{R_1}$. Với mặt thứ hai (vật ở $s_2 = -s_1'$): $\frac{n_{\text{tk}}}{-s_1'} + \frac{n_{\text{mt}}}{s'} = \frac{n_{\text{mt}} - n_{\text{tk}}}{R_2}$. Cộng hai phương trình khử $s_1'$, chia cho $n_{\text{mt}}$ thu được $\frac{1}{s} + \frac{1}{s'} = \left(\frac{n_{\text{tk}}}{n_{\text{mt}}} - 1\right)\left(\frac{1}{R_1} - \frac{1}{R_2}\right) = \frac{1}{f}$.
+ </div>
+
+ <figure class="widget" id="w26-lens">
+ <div class="controls">
+ <label>Tiêu cự $f$ (cm) = <output id="fO">20</output> <input type="range" id="fS" min="-40" max="40" step="2" value="20"></label>
+ <label>Khoảng cách vật $s$ (cm) = <output id="sO">45</output> <input type="range" id="sS" min="10" max="80" step="2" value="45"></label>
+ </div>
+ <canvas id="lensCanvas" width="660" height="170" aria-label="Mô phỏng tương tác sự tạo ảnh qua thấu kính mỏng"></canvas>
+ <div class="readout" id="lensOut"></div>
+ <figcaption><strong>Hình 26.3 (tương tác):</strong> Công thức thấu kính mỏng $\frac{1}{s} + \frac{1}{s'} = \frac{1}{f}$ và độ phóng đại $m = -s'/s$. <em>Đang thấy gì:</em> với $f > 0$ và $s > f$, ảnh thật ngược chiều xuất hiện phía sau thấu kính. <em>Hãy thử:</em> đưa $s$ nhỏ hơn $f$ (khi $f > 0$) hoặc chuyển $f < 0$. <em>Rút ra điều gì:</em> ảnh chuyển sang ảnh ảo cùng chiều ($s' < 0$, $m > 0$).</figcaption>
+ </figure>
+ </section>
+
+ <!-- MỤC 6 -->
+ <section id="sec6">
+ <h2>6. Hệ Thấu Kính &amp; Các Dụng Cụ Quang Học Cơ Bản</h2>
+ <p>Đối với một <strong>hệ gồm hai thấu kính mỏng đồng trục</strong> có tiêu cự $f_1, f_2$ đặt cách nhau một khoảng $d$, ảnh $I_1$ tạo bởi thấu kính thứ nhất đóng vai trò là vật cho thấu kính thứ hai với khoảng cách vật $s_2 = d - s_1'$ (nếu $s_2 > 0$ thì $I_1$ là vật thật đối với thấu kính $2$; nếu $s_2 < 0$ thì $I_1$ là vật ảo). Độ phóng đại ngang toàn phần của hệ bằng tích các độ phóng đại thành phần: $m_{\text{hệ}} = m_1 m_2$.</p>
+
+ <figure>
+ <svg viewBox="0 0 620 205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ tạo ảnh của kính hiển vi ghép và kính thiên văn khúc xạ">
+ <line x1="25" y1="105" x2="295" y2="105" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,3"/>
+ <ellipse cx="105" cy="105" rx="5" ry="38" fill="#bfdbfe" stroke="#2b6cb0" stroke-width="1.8"/>
+ <text x="105" y="58" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1e3a8a">Vật kính (f_o)</text>
+ <ellipse cx="235" cy="105" rx="6" ry="50" fill="#bfdbfe" stroke="#2b6cb0" stroke-width="1.8"/>
+ <text x="235" y="46" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1e3a8a">Thị kính (f_e)</text>
+ <line x1="65" y1="105" x2="65" y2="85" stroke="#c53030" stroke-width="2.2"/>
+ <polygon points="65,85 61,92 69,92" fill="#c53030"/>
+ <text x="65" y="122" text-anchor="middle" font-size="10" fill="#9b2c2c">Vật</text>
+ <line x1="195" y1="105" x2="195" y2="142" stroke="#dd6b20" stroke-width="2.2"/>
+ <polygon points="195,142 191,135 199,135" fill="#dd6b20"/>
+ <text x="180" y="156" text-anchor="middle" font-size="10" fill="#9c4221">Ảnh trung gian I₁</text>
+ <line x1="65" y1="85" x2="105" y2="85" stroke="#2b6cb0" stroke-width="1.3"/>
+ <line x1="105" y1="85" x2="195" y2="142" stroke="#2b6cb0" stroke-width="1.3"/>
+ <line x1="65" y1="85" x2="195" y2="142" stroke="#2b6cb0" stroke-width="1.3"/>
+ <text x="160" y="192" text-anchor="middle" font-size="11" font-weight="bold" fill="#1a365d">(a) Kính hiển vi ghép: M ≈ −(L / f_o)(25 cm / f_e)</text>
+
+ <line x1="325" y1="105" x2="595" y2="105" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,3"/>
+ <ellipse cx="385" cy="105" rx="6" ry="52" fill="#bfdbfe" stroke="#2b6cb0" stroke-width="1.8"/>
+ <text x="385" y="44" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1e3a8a">Vật kính (f_o lớn)</text>
+ <ellipse cx="535" cy="105" rx="5" ry="34" fill="#bfdbfe" stroke="#2b6cb0" stroke-width="1.8"/>
+ <text x="535" y="62" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1e3a8a">Thị kính (f_e nhỏ)</text>
+ <line x1="330" y1="68" x2="385" y2="78" stroke="#dd6b20" stroke-width="1.4"/>
+ <line x1="330" y1="95" x2="385" y2="105" stroke="#dd6b20" stroke-width="1.4"/>
+ <line x1="330" y1="122" x2="385" y2="132" stroke="#dd6b20" stroke-width="1.4"/>
+ <line x1="385" y1="78" x2="495" y2="128" stroke="#2b6cb0" stroke-width="1.4"/>
+ <line x1="385" y1="105" x2="495" y2="128" stroke="#2b6cb0" stroke-width="1.4"/>
+ <line x1="385" y1="132" x2="495" y2="128" stroke="#2b6cb0" stroke-width="1.4"/>
+ <line x1="495" y1="128" x2="535" y2="136" stroke="#2b6cb0" stroke-width="1.4"/>
+ <line x1="535" y1="136" x2="590" y2="112" stroke="#2b6cb0" stroke-width="1.4"/>
+ <line x1="495" y1="128" x2="535" y2="105" stroke="#2b6cb0" stroke-width="1.4"/>
+ <line x1="535" y1="105" x2="590" y2="81" stroke="#2b6cb0" stroke-width="1.4"/>
+ <circle cx="495" cy="105" r="2.5" fill="#c53030"/>
+ <text x="495" y="96" text-anchor="middle" font-size="10" font-weight="bold" fill="#9b2c2c">F_o ≡ F_e</text>
+ <text x="460" y="192" text-anchor="middle" font-size="11" font-weight="bold" fill="#1a365d">(b) Kính thiên văn ngắm vô cực: M = −f_o / f_e</text>
+ </svg>
+ <figcaption><strong>Hình 26.4:</strong> Sơ đồ quang học hai dụng cụ bổ trợ mắt tiêu biểu: (a) Kính hiển vi ghép dùng vật kính tiêu cự ngắn tạo ảnh thật trung gian phóng đại lớn cho thị kính quan sát; (b) Kính thiên văn khúc xạ ngắm chừng ở vô cực với chiều dài ống quang học $L = f_o + f_e$. <em>Đang thấy gì:</em> ảnh qua hệ hai thấu kính đảo chiều so với vật. <em>Hãy thử:</em> tăng $f_o$ của kính thiên văn. <em>Rút ra điều gì:</em> số bội giác góc $|M| = f_o/f_e$ tăng lên.</figcaption>
+ </figure>
+
+ <table>
+ <thead>
+ <tr>
+ <th>Dụng cụ quang học</th>
+ <th>Cấu tạo &amp; Điều kiện ngắm chừng</th>
+ <th>Số bội giác góc $M = \theta / \theta_0$ (với $N = 25\text{ cm}$)</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td><strong>Kính lúp đơn giản</strong></td>
+ <td>$1$ thấu kính hội tụ tiêu cự ngắn $f$: ngắm ở vô cực ($s = f$) hoặc ngắm ở cực cận ($s' = -N$)</td>
+ <td>$M_{\infty} = \frac{N}{f}$; $\quad M_{\text{cận}} = 1 + \frac{N}{f}$</td>
+ </tr>
+ <tr>
+ <td><strong>Kính hiển vi ghép</strong></td>
+ <td>Vật kính $f_o$ ngắn + Thị kính $f_e$ ngắn, độ dài quang học $L$ ($s_1' \approx L$)</td>
+ <td>$M = m_o M_e \approx -\left(\frac{L}{f_o}\right)\left(\frac{N}{f_e}\right)$</td>
+ </tr>
+ <tr>
+ <td><strong>Kính thiên văn khúc xạ</strong></td>
+ <td>Vật kính $f_o$ rất lớn + Thị kính $f_e$ ngắn, ngắm ở vô cực ($L = f_o + f_e$)</td>
+ <td>$M = -\frac{f_o}{f_e}$</td>
+ </tr>
+ </tbody>
+ </table>
+
+ <h3>6.1. Nguyên lý hoạt động của một số ứng dụng</h3>
+ <div class="callout callout-deep">
+ <span class="callout-title">(1) Thông tin sợi quang &amp; nội soi y khoa</span>
+ <p>Ánh sáng được đưa vào lõi sợi quang có chiết suất $n_1$ cao hơn lớp vỏ $n_2$; khi góc tới thỏa mãn $\theta_1 > \theta_c = \arcsin(n_2/n_1)$, phản xạ toàn phần giữ chùm sáng truyền đi dọc theo sợi cong mà không thoát ra ngoài. Trong nội soi y khoa, bó sợi quang dẫn sáng chiếu vùng khảo sát và truyền ảnh ngược về bộ cảm biến.</p>
+ </div>
+ <div class="callout callout-deep">
+ <span class="callout-title">(2) Máy ảnh, kính hiển vi &amp; quang phổ kế lăng kính</span>
+ <p>Máy ảnh dùng hệ thấu kính hội tụ điều chỉnh khoảng cách đến cảm biến để thu ảnh thật sắc nét. Kính hiển vi ghép kết hợp hai giai đoạn phóng đại ($m_o$ và $M_e$) để quan sát cấu trúc vi mô, còn quang phổ kế dùng lăng kính tán sắc tách chùm sáng đa sắc theo $n(\lambda)$ để phân tích thành phần bước sóng.</p>
+ </div>
+ </section>
+
+</div>
+
+<footer>
+ Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Phần IV, Chương 26 • Tài liệu học tập &amp; tra cứu chuẩn hóa
+</footer>
+
+<script>
+(function () {
+ const c = document.getElementById('lensCanvas');
+ if (!c) return;
+ const ctx = c.getContext('2d');
+ const sf = document.getElementById('fS'), ss = document.getElementById('sS');
+ const of_ = document.getElementById('fO'), os_ = document.getElementById('sO');
+ const out = document.getElementById('lensOut');
+ function draw() {
+ let f = parseFloat(sf.value);
+ if (f === 0) f = 2;
+ const s = parseFloat(ss.value);
+ of_.textContent = f.toFixed(0); os_.textContent = s.toFixed(0);
+ const denom = s - f;
+ const sp = Math.abs(denom) < 0.5 ? Infinity : (f * s) / denom;
+ const m = Number.isFinite(sp) ? -sp / s : NaN;
+ ctx.clearRect(0, 0, c.width, c.height);
+ const cx = 330, cy = 88, scale = 4.2;
+ ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.4; ctx.setLineDash([4,3]);
+ ctx.beginPath(); ctx.moveTo(30, cy); ctx.lineTo(630, cy); ctx.stroke(); ctx.setLineDash([]);
+ ctx.strokeStyle = '#2b6cb0'; ctx.lineWidth = 2.6;
+ ctx.beginPath(); ctx.moveTo(cx, 24); ctx.lineTo(cx, 152); ctx.stroke();
+ const objX = cx - s * scale, objH = 34;
+ ctx.strokeStyle = '#c53030'; ctx.lineWidth = 2.5;
+ ctx.beginPath(); ctx.moveTo(objX, cy); ctx.lineTo(objX, cy - objH); ctx.stroke();
+ if (Number.isFinite(sp)) {
+ const imgX = cx + sp * scale;
+ const imgH = Math.max(-62, Math.min(62, m * objH));
+ ctx.strokeStyle = '#dd6b20'; ctx.lineWidth = 2.5;
+ ctx.beginPath(); ctx.moveTo(imgX, cy); ctx.lineTo(imgX, cy - imgH); ctx.stroke();
+ ctx.strokeStyle = 'rgba(43,108,176,0.65)'; ctx.lineWidth = 1.4;
+ ctx.beginPath(); ctx.moveTo(objX, cy - objH); ctx.lineTo(cx, cy - objH); ctx.lineTo(imgX, cy - imgH); ctx.stroke();
+ const loai = sp > 0 ? 'Ảnh thật (ngược chiều)' : 'Ảnh ảo (cùng chiều)';
+ out.innerHTML = `s' = <b>${sp.toFixed(1)} cm</b> &nbsp;|&nbsp; m = <b>${m.toFixed(2)}</b> &nbsp;|&nbsp; <b>${loai}</b>`;
+ } else {
+ out.innerHTML = `s' = <b>∞</b> &nbsp;|&nbsp; Chùm tia ló song song`;
+ }
+ }
+ sf.addEventListener('input', draw); ss.addEventListener('input', draw);
+ draw();
+})();
+</script>
+
+</body>
+</html>

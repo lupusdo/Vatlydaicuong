@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Chuyên Đề M9: Vật Lý Sinh Học, Màng Tế Bào &amp; Cơ Học Chất Lưu Trong Cơ Thể</title>
+ <script>
+ window.MathJax = {
+ tex: {
+ inlineMath: [['$', '$'], ['\\(', '\\)']],
+ displayMath: [['$$', '$$'], ['\\[', '\\]']],
+ processEscapes: true
+ },
+ options: {
+ skipHtmlClass: 'tex2jax_ignore',
+ processHtmlClass: 'tex2jax_process'
+ }
+ };
+ </script>
+ <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+ <style>
+ :root {
+ --primary: #0f294a;
+ --secondary: #1d4ed8;
+ --accent: #d97706;
+ --emerald: #047857;
+ --bg: #f1f5f9;
+ --card-bg: #ffffff;
+ --text: #1e293b;
+ --muted: #475569;
+ --border: #cbd5e1;
+ --hook-bg: #eff6ff;
+ --proof-bg: #f0fdf4;
+ --proof-border: #16a34a;
+ --sim-bg: #f8fafc;
+ --app-bg: #fffbeb;
+ --code-bg: #0f172a;
+ --code-text: #e2e8f0;
+ --box-deep: #faf5ff;
+ --box-example: #fffbeb;
+ --box-discover: #ecfeff;
+ }
+ * { box-sizing: border-box; }
+ body {
+ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+ line-height: 1.75;
+ color: var(--text);
+ background-color: var(--bg);
+ margin: 0;
+ padding: 0;
+ }
+ header {
+ background: linear-gradient(135deg, #064e3b, #047857 55%, #0e7490);
+ color: #fff;
+ padding: 2.5rem 1.5rem;
+ border-bottom: 5px solid var(--accent);
+ }
+ .container {
+ max-width: 960px;
+ margin: 0 auto;
+ padding: 1.2rem 1.2rem 3.5rem;
+ }
+ header .container { padding: 0; }
+ .badge {
+ display: inline-block;
+ background: rgba(255,255,255,0.16);
+ border: 1px solid rgba(255,255,255,0.28);
+ padding: 0.28rem 0.85rem;
+ border-radius: 999px;
+ font-size: 0.84rem;
+ font-weight: 600;
+ letter-spacing: 0.03em;
+ margin-bottom: 0.7rem;
+ }
+ h1 {
+ margin: 0.2rem 0 0.7rem;
+ font-size: 1.94rem;
+ line-height: 1.28;
+ }
+ .subtitle {
+ margin: 0;
+ font-size: 1.04rem;
+ opacity: 0.94;
+ max-width: 860px;
+ }
+ nav.toc {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 12px;
+ padding: 1.2rem 1.5rem;
+ margin: 1.5rem 0 2rem;
+ box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+ }
+ nav.toc h2 {
+ margin: 0 0 0.65rem;
+ font-size: 1.08rem;
+ color: var(--primary);
+ border: none;
+ padding: 0;
+ }
+ nav.toc ul {
+ margin: 0;
+ padding-left: 1.2rem;
+ columns: 2;
+ column-gap: 2rem;
+ }
+ nav.toc li { margin-bottom: 0.4rem; }
+ nav.toc a {
+ color: var(--secondary);
+ text-decoration: none;
+ font-weight: 500;
+ }
+ nav.toc a:hover { text-decoration: underline; }
+ section {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 14px;
+ padding: 1.85rem 2rem;
+ margin-bottom: 1.85rem;
+ box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+ }
+ h2 {
+ color: var(--primary);
+ font-size: 1.48rem;
+ margin-top: 0;
+ padding-bottom: 0.5rem;
+ border-bottom: 2px solid #e2e8f0;
+ }
+ .hook-box {
+ background: var(--hook-bg);
+ border-left: 5px solid var(--secondary);
+ border-radius: 0 10px 10px 0;
+ padding: 1.05rem 1.25rem;
+ margin: 1rem 0 1.3rem;
+ }
+ .hook-title {
+ font-weight: 700;
+ color: #1e3a8a;
+ font-size: 0.96rem;
+ text-transform: uppercase;
+ letter-spacing: 0.03em;
+ margin-bottom: 0.35rem;
+ }
+ .derivation-box {
+ background: var(--proof-bg);
+ border: 1px solid #bbf7d0;
+ border-left: 5px solid var(--proof-border);
+ border-radius: 0 10px 10px 0;
+ padding: 1.1rem 1.3rem;
+ margin: 1.2rem 0;
+ }
+ .derivation-title {
+ font-weight: 700;
+ color: #166534;
+ margin-bottom: 0.5rem;
+ font-size: 1.02rem;
+ }
+ .callout {
+ padding: 0.95rem 1.15rem;
+ border-radius: 8px;
+ margin: 1rem 0;
+ border-left: 4px solid;
+ }
+ .callout-deep { background: var(--box-deep); border-color: #805ad5; }
+ .callout-example { background: var(--box-example); border-color: #d69e0e; }
+ .callout-discover { background: var(--box-discover); border-color: #0891b2; }
+ .callout-title {
+ font-weight: 700;
+ margin-bottom: 0.35rem;
+ display: block;
+ color: var(--primary);
+ }
+ .callout-deep .callout-title { color: #553c9a; }
+ .callout-example .callout-title { color: #744210; }
+ .callout-discover .callout-title { color: #0e7490; }
+ .step-list {
+ margin: 0.4rem 0 0;
+ padding-left: 1.25rem;
+ }
+ .step-list li { margin-bottom: 0.55rem; }
+ .figure-card {
+ background: #f8fafc;
+ border: 1px solid #cbd5e1;
+ border-radius: 12px;
+ padding: 1rem 1.2rem;
+ margin: 1.25rem 0;
+ }
+ .sim-lab {
+ background: var(--sim-bg);
+ border: 1px solid #94a3b8;
+ border-radius: 12px;
+ padding: 1.25rem 1.35rem;
+ margin: 1.4rem 0;
+ }
+ .sim-header {
+ display: flex;
+ flex-wrap: wrap;
+ justify-content: space-between;
+ align-items: center;
+ gap: 0.5rem;
+ margin-bottom: 0.8rem;
+ padding-bottom: 0.5rem;
+ border-bottom: 1px solid #cbd5e1;
+ }
+ .sim-title {
+ font-weight: 700;
+ color: var(--primary);
+ font-size: 1.05rem;
+ }
+ .sim-badge {
+ background: #047857;
+ color: #fff;
+ font-size: 0.78rem;
+ font-weight: 700;
+ padding: 0.2rem 0.65rem;
+ border-radius: 999px;
+ }
+ .controls-grid {
+ display: grid;
+ grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+ gap: 0.9rem;
+ margin-bottom: 0.9rem;
+ }
+ .control-item {
+ background: #fff;
+ border: 1px solid #cbd5e1;
+ border-radius: 8px;
+ padding: 0.65rem 0.85rem;
+ }
+ .control-item label {
+ display: flex;
+ justify-content: space-between;
+ font-size: 0.88rem;
+ font-weight: 600;
+ color: var(--primary);
+ margin-bottom: 0.35rem;
+ }
+ .control-item input[type="range"] {
+ width: 100%;
+ accent-color: var(--emerald);
+ cursor: pointer;
+ }
+ .btn-row {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 0.5rem;
+ margin-bottom: 0.85rem;
+ }
+ .sim-btn {
+ background: #047857;
+ color: #ffffff;
+ border: none;
+ border-radius: 6px;
+ padding: 0.42rem 0.85rem;
+ font-size: 0.84rem;
+ font-weight: 600;
+ cursor: pointer;
+ }
+ .sim-btn:hover { background: #065f46; }
+ .sim-btn.secondary-btn {
+ background: #e2e8f0;
+ color: #1e293b;
+ border: 1px solid #cbd5e1;
+ }
+ .sim-btn.secondary-btn:hover { background: #cbd5e1; }
+ .sim-readout {
+ background: #fff;
+ border: 1px solid #cbd5e1;
+ border-radius: 8px;
+ padding: 0.75rem 1rem;
+ margin-top: 0.85rem;
+ font-size: 0.92rem;
+ }
+ .app-anatomy {
+ background: var(--app-bg);
+ border: 1px solid #fde68a;
+ border-left: 5px solid var(--accent);
+ border-radius: 0 10px 10px 0;
+ padding: 1.1rem 1.3rem;
+ margin: 1.25rem 0;
+ }
+ .app-title {
+ font-weight: 700;
+ color: #92400e;
+ margin-bottom: 0.45rem;
+ font-size: 1.02rem;
+ }
+ pre {
+ background: var(--code-bg);
+ color: var(--code-text);
+ padding: 1rem 1.2rem;
+ border-radius: 10px;
+ overflow-x: auto;
+ font-size: 0.88rem;
+ line-height: 1.55;
+ }
+ code { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; }
+ table {
+ width: 100%;
+ border-collapse: collapse;
+ margin: 1rem 0;
+ font-size: 0.93rem;
+ }
+ th, td {
+ border: 1px solid var(--border);
+ padding: 0.62rem 0.78rem;
+ text-align: left;
+ vertical-align: top;
+ }
+ th {
+ background: #e2e8f0;
+ color: var(--primary);
+ font-weight: 700;
+ }
+ canvas {
+ max-width: 100%;
+ height: auto;
+ display: block;
+ margin: 0 auto;
+ }
+ figcaption {
+ margin-top: 0.65rem;
+ font-size: 0.9rem;
+ color: var(--muted);
+ text-align: left;
+ }
+ footer {
+ text-align: center;
+ color: var(--muted);
+ font-size: 0.9rem;
+ padding: 1.6rem 1rem;
+ border-top: 1px solid var(--border);
+ margin-top: 2rem;
+ }
+ @media print {
+ body { background: #fff; }
+ section, .sim-lab, .callout, .derivation-box, .figure-card { break-inside: avoid; box-shadow: none; }
+ .controls-grid, .btn-row { display: none; }
+ }
+ @media (max-width: 680px) {
+ nav.toc ul { columns: 1; }
+ section { padding: 1.3rem 1.1rem; }
+ h1 { font-size: 1.56rem; }
+ }
+ </style>
+</head>
+<body class="tex2jax_process">
+
+<header>
+ <div class="container">
+ <span class="badge">CHUYÊN ĐỀ MỞ RỘNG • M9: VẬT LÝ SINH HỌC, MÀNG TẾ BÀO &amp; HUYẾT ĐỘNG HỌC</span>
+ <h1>Chuyên Đề M9: Vật Lý Sinh Học, Màng Tế Bào &amp; Cơ Học Chất Lưu Trong Cơ Thể</h1>
+ <p class="subtitle">Khi các định luật nhiệt động lực học, điện tĩnh và cơ học chất lưu vận hành trong cơ thể sống: thế nghỉ màng tế bào (Nernst), định luật Poiseuille trong mạch máu, khuếch tán Fick và phòng thí nghiệm huyết động học tương tác.</p>
+ </div>
+</header>
+
+<div class="container">
+
+ <nav class="toc">
+ <h2>Mục lục Chuyên đề M9</h2>
+ <ul>
+ <li><a href="#sec1">1. Màng Tế Bào, Thế Nernst &amp; Điện Thế Nghỉ</a></li>
+ <li><a href="#sec2">2. Định Luật Poiseuille &amp; Sức Cản Mạch Máu</a></li>
+ <li><a href="#sec3">3. Phòng Thí Nghiệm Tương Tác M9.1: Ảnh Hưởng Của Hẹp Mạch Tới Lưu Lượng Máu</a></li>
+ <li><a href="#sec4">4. Khuếch Tán Fick, Áp Suất Thẩm Thấu &amp; Ứng Dụng Y Sinh</a></li>
+ <li><a href="#sec5">5. Liên Kết 36 Chương &amp; Mã Python Tính Thế Nernst &amp; Lưu Lượng Mạch</a></li>
+ </ul>
+ </nav>
+
+ <!-- ==================== MỤC 1 ==================== -->
+ <section id="sec1">
+ <h2>1. Màng Tế Bào, Thế Nernst &amp; Điện Thế Nghỉ</h2>
+
+ <div class="hook-box">
+ <div class="hook-title">Câu hỏi dẫn nhập</div>
+ <p>Mỗi tế bào thần kinh hay tế bào cơ hoạt động như một tụ điện sinh học siêu nhỏ: lớp kép phospholipid dày khoảng $5\text{ nm}$ cách ly các ion $\text{Na}^+, \text{K}^+, \text{Cl}^-$ giữa bên trong và bên ngoài màng. Khi lực điện trường cân bằng với xu hướng khuếch tán nhiệt, ta thu được <strong>điện thế Nernst</strong>.</p>
+ </div>
+
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: vì sao màng tế bào mỏng $5\text{ nm}$ lại tạo ra điện trường cỡ $10^7\text{ V/m}$?</span>
+ <p>Hiệu điện thế nghỉ khoảng $-70\text{ mV}$ đặt trên bề dày lớp kép lipid chỉ cỡ $5\text{ nm}$ tương ứng độ lớn điện trường $|E| \approx V/d \approx 0.07 / (5 \times 10^{-9}) = 1.4 \times 10^7\text{ V/m}$ — đủ mạnh để điều khiển các kênh ion phụ thuộc điện thế mở hoặc đóng trong tích tắc.</p>
+ </div>
+
+ <div class="derivation-box">
+ <div class="derivation-title">Phương trình Nernst cho một loại ion hóa trị $z$ ở nhiệt độ tuyệt đối $T$</div>
+ <p>Cân bằng thế điện hóa $\mu_i = \mu_i^0 + k_B T \ln C_i + z e V$ giữa trong (in) và ngoài (out) màng tế bào cho ta:</p>
+ $$V_{\text{Nernst}} = V_{\text{in}} - V_{\text{out}} = \frac{k_B T}{z e} \ln\!\left(\frac{C_{\text{out}}}{C_{\text{in}}}\right) = \frac{RT}{z F} \ln\!\left(\frac{C_{\text{out}}}{C_{\text{in}}}\right)$$
+ <p>Tại nhiệt độ cơ thể $T = 310\text{ K}$ ($37^\circ\text{C}$), với ion $\text{K}^+$ ($z = +1$, $C_{\text{in}} \approx 140\text{ mM}$, $C_{\text{out}} \approx 4\text{ mM}$), ta có $V_K \approx -95\text{ mV}$, rất gần điện thế nghỉ thực tế của tế bào thần kinh ($\approx -70\text{ mV}$).</p>
+ </div>
+ </section>
+
+ <!-- ==================== MỤC 2 ==================== -->
+ <section id="sec2">
+ <h2>2. Định Luật Poiseuille &amp; Sức Cản Mạch Máu</h2>
+
+ <div class="figure-card">
+ <svg viewBox="0 0 720 245" role="img" aria-label="Sơ đồ lớp kép màng tế bào, gradien ion và quan hệ lũy thừa bốn của bán kính mạch máu">
+ <defs>
+ <linearGradient id="vesselGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+ <stop offset="0%" stop-color="#047857"/>
+ <stop offset="55%" stop-color="#0e7490"/>
+ <stop offset="100%" stop-color="#d97706"/>
+ </linearGradient>
+ </defs>
+
+ <rect x="0" y="0" width="720" height="245" rx="10" fill="#ffffff"/>
+
+ <!-- Left panel: Membrane & Nernst gradient -->
+ <rect x="24" y="24" width="320" height="196" rx="10" fill="#f0fdf4" stroke="#86efac"/>
+ <text x="40" y="48" fill="#14532d" font-size="12.5" font-weight="700">Màng tế bào &amp; cân bằng Nernst</text>
+
+ <text x="40" y="72" fill="#0f766e" font-size="10.5" font-weight="600">Ngoài màng (C_out)</text>
+ <text x="235" y="72" fill="#1e3a8a" font-size="10.5" font-weight="600">Trong màng (C_in)</text>
+
+ <!-- Lipid bilayer -->
+ <rect x="150" y="84" width="20" height="86" rx="4" fill="#047857" opacity="0.22" stroke="#047857"/>
+ <line x1="150" y1="84" x2="150" y2="170" stroke="#047857" stroke-width="2.5"/>
+ <line x1="170" y1="84" x2="170" y2="170" stroke="#047857" stroke-width="2.5"/>
+ <text x="160" y="186" text-anchor="middle" fill="#166534" font-size="9.5" font-weight="600">~5 nm</text>
+
+ <!-- Diffusion vs electric force arrows -->
+ <line x1="255" y1="112" x2="112" y2="112" stroke="#0284c7" stroke-width="2"/>
+ <polygon points="112,112 120,108 120,116" fill="#0284c7"/>
+ <text x="184" y="105" text-anchor="middle" fill="#0369a1" font-size="9.5">Khuếch tán K⁺</text>
+
+ <line x1="112" y1="145" x2="255" y2="145" stroke="#d97706" stroke-width="2"/>
+ <polygon points="255,145 247,141 247,149" fill="#d97706"/>
+ <text x="184" y="161" text-anchor="middle" fill="#b45309" font-size="9.5">Lực điện trường</text>
+
+ <text x="40" y="208" fill="#1e293b" font-size="10">V_Nernst = (RT / zF) ln(C_out / C_in)</text>
+
+ <!-- Right panel: Poiseuille R^4 sensitivity -->
+ <rect x="368" y="24" width="328" height="196" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+ <text x="384" y="48" fill="#0f294a" font-size="12.5" font-weight="700">Độ nhạy lưu lượng Poiseuille (Q/Q₀ = (R/R₀)⁴)</text>
+
+ <!-- Bars -->
+ <rect x="405" y="76" width="54" height="106" rx="4" fill="#047857"/>
+ <text x="432" y="70" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="700">100%</text>
+ <text x="432" y="198" text-anchor="middle" fill="#334155" font-size="9.5">R/R₀ = 1.0</text>
+
+ <rect x="488" y="138" width="54" height="44" rx="4" fill="#0e7490"/>
+ <text x="515" y="132" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="700">41.0%</text>
+ <text x="515" y="198" text-anchor="middle" fill="#334155" font-size="9.5">R/R₀ = 0.8</text>
+
+ <rect x="571" y="175" width="54" height="7" rx="3" fill="#dc2626"/>
+ <text x="598" y="169" text-anchor="middle" fill="#dc2626" font-size="10" font-weight="700">6.25%</text>
+ <text x="598" y="198" text-anchor="middle" fill="#334155" font-size="9.5">R/R₀ = 0.5</text>
+
+ <line x1="388" y1="182" x2="674" y2="182" stroke="#64748b" stroke-width="1.5"/>
+ <text x="532" y="213" text-anchor="middle" fill="#475569" font-size="9.5">Hẹp mạch 50% → lưu lượng còn 1/16, sức cản ×16</text>
+ </svg>
+ <figcaption><strong>Hình M9.0 (minh họa):</strong> Cân bằng khuếch tán–điện trường qua lớp kép lipid (~5 nm) quyết định thế Nernst (trái) và độ nhạy lũy thừa bốn $Q/Q_0 = (R/R_0)^4$ của lưu lượng máu khi mạch bị hẹp (phải).</figcaption>
+ </div>
+
+ <p>Trong mô hình xấp xỉ dòng chảy tầng ổn định của chất lỏng nhớt (độ nhớt $\eta$) qua ống trụ bán kính $R$ và chiều dài $L$ dưới độ chênh áp $\Delta P$, lưu lượng thể tích $Q$ tuân theo <strong>định luật Hagen–Poiseuille</strong>:</p>
+ $$Q = \frac{\pi R^4 \Delta P}{8 \eta L} = \frac{\Delta P}{R_{\text{mạch}}}, \qquad R_{\text{mạch}} = \frac{8\eta L}{\pi R^4}$$
+
+ <p>Điểm quan trọng nhất trong sinh lý học là sự phụ thuộc vào <strong>lũy thừa bốn của bán kính ($R^4$)</strong>: chỉ cần bán kính mạch giảm còn một nửa (do co mạch hoặc mảng xơ vữa), sức cản thủy động tăng lên $16$ lần và lưu lượng máu (ở cùng $\Delta P$) giảm xuống còn $1/16$.</p>
+
+ <div class="callout callout-example">
+ <span class="callout-title">Ví dụ minh họa: Hẹp mạch $20\%$ ($R/R_0 = 0.8$)</span>
+ <p><strong>Giả thiết:</strong> Giữ nguyên độ chênh áp $\Delta P$, độ nhớt $\eta$ và chiều dài đoạn mạch $L$. Khi bán kính giảm còn $0.8 R_0$, lưu lượng tương đối là $Q/Q_0 = (0.8)^4 = 0.4096$ (giảm khoảng $59\%$), còn sức cản thủy động tăng lên $1 / 0.4096 \approx 2.44\text{ lần}$.</p>
+ </div>
+ </section>
+
+ <!-- ==================== MỤC 3 ==================== -->
+ <section id="sec3">
+ <h2>3. Phòng Thí Nghiệm Tương Tác M9.1: Ảnh Hưởng Của Hẹp Mạch Tới Lưu Lượng Máu</h2>
+
+ <div class="sim-lab">
+ <div class="sim-header">
+ <span class="sim-title">Mô phỏng trực tiếp: Lưu lượng tương đối $Q/Q_0 = (R/R_0)^4$ theo mức độ co/hẹp mạch</span>
+ <span class="sim-badge">Tương tác trực tiếp</span>
+ </div>
+ <p style="font-size:0.9rem; margin-top:0;">Kéo thanh trượt tỉ số bán kính <strong>$R / R_0$</strong> để thấy sự sụt giảm cực nhanh của lưu lượng máu khi mạch bị hẹp lại (hoặc tăng vọt khi giãn mạch).</p>
+
+ <div class="btn-row">
+ <button class="sim-btn" onclick="setVesselPreset(1.0)">Mạch bình thường (R/R₀ = 1.0)</button>
+ <button class="sim-btn secondary-btn" onclick="setVesselPreset(0.8)">Hẹp nhẹ (R/R₀ = 0.8)</button>
+ <button class="sim-btn secondary-btn" onclick="setVesselPreset(0.5)">Hẹp 50% (R/R₀ = 0.5)</button>
+ <button class="sim-btn secondary-btn" onclick="setVesselPreset(1.2)">Giãn mạch (R/R₀ = 1.2)</button>
+ </div>
+
+ <div class="controls-grid">
+ <div class="control-item">
+ <label><span>Tỉ số bán kính $R / R_0$:</span> <span id="lbl-rr0">1.00</span></label>
+ <input type="range" id="sl-rr0" min="0.30" max="1.40" step="0.02" value="1.00" oninput="runPoiseuilleLab()">
+ </div>
+ </div>
+
+ <canvas id="vessel-canvas" width="760" height="230" style="background:#ffffff; border:1px solid #cbd5e1; border-radius:8px;"></canvas>
+ <div class="sim-readout" id="vessel-output">Đang tính toán lưu lượng Poiseuille...</div>
+ <figcaption><strong>Hình M9.1 (tương tác):</strong> Mặt cắt đoạn mạch hiện tại (nét liền) so với bán kính chuẩn $R_0$ (nét đứt) và quy luật $Q/Q_0 = (R/R_0)^4$. <em>Đang thấy gì:</em> khi bán kính thu hẹp xuống dưới $0.7 R_0$, viền mạch chuyển đỏ cảnh báo sức cản tăng mạnh. <em>Hãy thử:</em> chuyển từ <em>Mạch bình thường ($1.0$)</em> sang <em>Hẹp 50% ($0.5$)</em> rồi <em>Giãn mạch ($1.2$)</em>. <em>Rút ra điều gì:</em> điều hòa bán kính mạch là cơ chế kiểm soát tưới máu nhạy nhất của hệ tuần hoàn.</figcaption>
+ </div>
+ </section>
+
+ <!-- ==================== MỤC 4 ==================== -->
+ <section id="sec4">
+ <h2>4. Khuếch Tán Fick, Áp Suất Thẩm Thấu &amp; Ứng Dụng Y Sinh</h2>
+
+ <div class="app-anatomy">
+ <div class="app-title">Các quy luật vật lý nền tảng trong sinh học &amp; y học</div>
+ <ul>
+ <li><strong>Định luật khuếch tán Fick:</strong> Mật độ dòng chất tan $J = -D \frac{dC}{dx}$ giải thích sự trao đổi khí $\text{O}_2/\text{CO}_2$ qua màng phế nang–mao mạch cực mỏng.</li>
+ <li><strong>Áp suất thẩm thấu (van ’t Hoff):</strong> $\Pi = i C R T$ điều hòa sự vận chuyển nước qua màng bán thấm tế bào và cân bằng dịch nội–ngoại bào.</li>
+ <li><strong>Định luật Laplace cho phế nang &amp; tim:</strong> $P = \frac{2\gamma}{r}$ giải thích vai trò của chất hoạt diện (surfactant) giúp phế nang nhỏ không bị xẹp.</li>
+ </ul>
+ </div>
+
+ <div class="callout callout-deep">
+ <span class="callout-title">Tại sao dung dịch truyền tĩnh mạch phải đẳng trương?</span>
+ <p>Nếu nồng độ chất tan ngoại bào thấp hơn dịch nội bào (nhược trương), áp suất thẩm thấu đẩy nước tràn vào tế bào gây trương phồng hoặc vỡ hồng cầu; ngược lại, dịch ưu trương làm tế bào mất nước và co rút.</p>
+ </div>
+ </section>
+
+ <!-- ==================== MỤC 5 ==================== -->
+ <section id="sec5">
+ <h2>5. Liên Kết 36 Chương &amp; Mã Python Tính Thế Nernst &amp; Lưu Lượng Mạch</h2>
+
+ <p>Chuyên đề M9 nối trực tiếp <em>Nhiệt động lực học &amp; Vật lý thống kê</em>, <em>Điện tĩnh học (tụ điện, điện thế)</em> và <em>Cơ học chất lưu (định luật Poiseuille, Laplace)</em> với các hệ sinh học thực tế.</p>
+
+ <pre><code>import numpy as np
+
+R_gas = 8.31446
+F = 96485.33
+
+def nernst_mV(C_out, C_in, z=1, T=310.15):
+ return (R_gas * T) / (z * F) * np.log(C_out / C_in) * 1000.0
+
+print(f"V_K+ (37°C) = {nernst_mV(4.0, 140.0, z=1):.1f} mV")
+print(f"V_Na+ (37°C) = {nernst_mV(145.0, 12.0, z=1):.1f} mV")
+for r_ratio in [1.0, 0.8, 0.5]:
+ print(f"R/R0 = {r_ratio:.2f} -> Q/Q0 = {r_ratio**4:.4f} (sức cản gấp {1/r_ratio**4:.2f} lần)")</code></pre>
+ </section>
+
+</div>
+
+<footer>
+ Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Chuyên đề mở rộng M9 (Vật lý sinh học, màng tế bào &amp; huyết động học)
+</footer>
+
+<script>
+ function setVesselPreset(val) {
+ document.getElementById('sl-rr0').value = val;
+ runPoiseuilleLab();
+ }
+
+ function runPoiseuilleLab() {
+ const r = parseFloat(document.getElementById('sl-rr0').value);
+ document.getElementById('lbl-rr0').textContent = r.toFixed(2);
+ const qRatio = Math.pow(r, 4);
+ const resRatio = 1.0 / qRatio;
+
+ const canvas = document.getElementById('vessel-canvas');
+ const ctx = canvas.getContext('2d');
+ ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+ const midY = 115;
+ const baseHalf = 52;
+ const currHalf = baseHalf * r;
+
+ // Draw reference R0
+ ctx.strokeStyle = '#94a3b8';
+ ctx.setLineDash([5, 5]);
+ ctx.strokeRect(100, midY - baseHalf, 560, baseHalf * 2);
+ ctx.setLineDash([]);
+
+ // Draw current vessel
+ ctx.fillStyle = r < 0.7 ? 'rgba(220, 38, 38, 0.16)' : 'rgba(4, 120, 87, 0.15)';
+ ctx.fillRect(100, midY - currHalf, 560, currHalf * 2);
+ ctx.strokeStyle = r < 0.7 ? '#dc2626' : '#047857';
+ ctx.lineWidth = 3;
+ ctx.beginPath();
+ ctx.moveTo(100, midY - currHalf); ctx.lineTo(660, midY - currHalf);
+ ctx.moveTo(100, midY + currHalf); ctx.lineTo(660, midY + currHalf);
+ ctx.stroke();
+
+ ctx.fillStyle = '#0f172a';
+ ctx.font = '12px sans-serif';
+ ctx.fillText('Đường nét đứt: Bán kính chuẩn R₀', 108, 32);
+ ctx.fillText(`R/R₀ = ${r.toFixed(2)} | Q/Q₀ = ${qRatio.toFixed(3)}`, 510, 32);
+
+ document.getElementById('vessel-output').innerHTML =
+ `<strong>Với bán kính R/R<sub>0</sub> = ${r.toFixed(2)}:</strong> ` +
+ `Lưu lượng tương đối <strong>Q/Q<sub>0</sub> = <span style="color:#047857">${(qRatio * 100).toFixed(1)}%</span></strong> &nbsp;|&nbsp; ` +
+ `Sức cản mạch gấp <strong>${resRatio.toFixed(2)} lần</strong> so với bình thường (cùng độ chênh áp ΔP).`;
+ }
+
+ window.addEventListener('DOMContentLoaded', runPoiseuilleLab);
+</script>
+
+</body>
+</html>

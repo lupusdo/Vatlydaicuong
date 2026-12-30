@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Chương 28: Quang học sóng — Nhiễu xạ &amp; Phân cực Ánh sáng | Giáo trình Vật lý Đại cương 36 Chương</title>
+ <script>
+ window.MathJax = {
+ tex: {
+ inlineMath: [['$', '$'], ['\\(', '\\)']],
+ displayMath: [['$$', '$$'], ['\\[', '\\]']],
+ processEscapes: true
+ },
+ options: {
+ skipHtmlClass: 'tex2jax_ignore',
+ processHtmlClass: 'tex2jax_process'
+ }
+ };
+ </script>
+ <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+ <style>
+ :root {
+ --primary: #1a365d;
+ --secondary: #2b6cb0;
+ --accent: #dd6b20;
+ --bg: #f8fafc;
+ --card-bg: #ffffff;
+ --text: #1e293b;
+ --muted: #475569;
+ --border: #cbd5e1;
+ --box-info: #ebf8ff;
+ --box-warn: #fffaf0;
+ --box-proof: #f0fdf4;
+ --box-deep: #faf5ff;
+ --box-example: #fffbeb;
+ --box-discover: #ecfeff;
+ }
+ * { box-sizing: border-box; }
+ body {
+ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+ line-height: 1.72;
+ color: var(--text);
+ background-color: var(--bg);
+ margin: 0;
+ padding: 0;
+ }
+ header {
+ background: linear-gradient(135deg, #1e3a8a, #2b6cb0);
+ color: #fff;
+ padding: 2.2rem 1.5rem;
+ border-bottom: 4px solid var(--accent);
+ }
+ .container {
+ max-width: 920px;
+ margin: 0 auto;
+ padding: 1.2rem 1.2rem 3rem;
+ }
+ header .container { padding: 0; }
+ .badge {
+ display: inline-block;
+ background: rgba(255,255,255,0.18);
+ padding: 0.25rem 0.75rem;
+ border-radius: 999px;
+ font-size: 0.85rem;
+ font-weight: 600;
+ letter-spacing: 0.03em;
+ margin-bottom: 0.6rem;
+ }
+ h1 {
+ margin: 0.2rem 0 0.6rem;
+ font-size: 1.92rem;
+ line-height: 1.3;
+ }
+ .subtitle {
+ margin: 0;
+ font-size: 1.02rem;
+ opacity: 0.92;
+ }
+ nav.toc {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 10px;
+ padding: 1.1rem 1.4rem;
+ margin: 1.4rem 0 2rem;
+ box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+ }
+ nav.toc h2 {
+ margin: 0 0 0.6rem;
+ font-size: 1.08rem;
+ color: var(--primary);
+ border: none;
+ padding: 0;
+ }
+ nav.toc ul {
+ margin: 0;
+ padding-left: 1.2rem;
+ columns: 2;
+ column-gap: 2rem;
+ }
+ nav.toc li { margin-bottom: 0.35rem; }
+ nav.toc a {
+ color: var(--secondary);
+ text-decoration: none;
+ font-weight: 500;
+ }
+ nav.toc a:hover { text-decoration: underline; }
+ section {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 12px;
+ padding: 1.6rem 1.8rem;
+ margin-bottom: 1.6rem;
+ box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+ }
+ h2 {
+ color: var(--primary);
+ font-size: 1.42rem;
+ margin-top: 0;
+ padding-bottom: 0.45rem;
+ border-bottom: 2px solid #e2e8f0;
+ }
+ h3 {
+ color: var(--secondary);
+ font-size: 1.15rem;
+ margin-top: 1.35rem;
+ margin-bottom: 0.5rem;
+ }
+ .formula-block {
+ background: #f1f5f9;
+ border-left: 4px solid var(--secondary);
+ padding: 0.85rem 1.1rem;
+ margin: 1rem 0;
+ border-radius: 0 8px 8px 0;
+ overflow-x: auto;
+ }
+ .callout {
+ padding: 0.95rem 1.15rem;
+ border-radius: 8px;
+ margin: 1rem 0;
+ border-left: 4px solid;
+ }
+ .callout-info { background: var(--box-info); border-color: #3182ce; }
+ .callout-warn { background: var(--box-warn); border-color: var(--accent); }
+ .callout-proof { background: var(--box-proof); border-color: #2f855a; }
+ .callout-deep { background: var(--box-deep); border-color: #805ad5; }
+ .callout-example { background: var(--box-example); border-color: #d69e0e; }
+ .callout-discover { background: var(--box-discover); border-color: #0891b2; }
+ .callout-title {
+ font-weight: 700;
+ margin-bottom: 0.35rem;
+ display: block;
+ color: var(--primary);
+ }
+ .callout-proof .callout-title { color: #22543d; }
+ .callout-deep .callout-title { color: #553c9a; }
+ .callout-example .callout-title { color: #744210; }
+ .callout-discover .callout-title { color: #0e7490; }
+ .callout ol, .callout ul { margin: 0.4rem 0; padding-left: 1.3rem; }
+ .callout li { margin-bottom: 0.35rem; }
+ .callout p { margin: 0.5rem 0; }
+ .callout .formula-block { background: rgba(255,255,255,0.75); }
+ table {
+ width: 100%;
+ border-collapse: collapse;
+ margin: 1rem 0;
+ font-size: 0.94rem;
+ }
+ th, td {
+ border: 1px solid var(--border);
+ padding: 0.6rem 0.75rem;
+ text-align: left;
+ }
+ th {
+ background: #edf2f7;
+ color: var(--primary);
+ font-weight: 700;
+ }
+ figure {
+ margin: 1.4rem 0;
+ padding: 1rem;
+ background: #f8fafc;
+ border: 1px solid var(--border);
+ border-radius: 10px;
+ text-align: center;
+ }
+ figure.widget {
+ background: #f0f9ff;
+ border-color: #7dd3fc;
+ }
+ figcaption {
+ margin-top: 0.7rem;
+ font-size: 0.92rem;
+ color: var(--muted);
+ text-align: left;
+ }
+ .controls {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 0.6rem 1.3rem;
+ justify-content: center;
+ align-items: center;
+ margin: 0.8rem 0 0.4rem;
+ font-size: 0.92rem;
+ }
+ .controls label {
+ display: flex;
+ align-items: center;
+ gap: 0.4rem;
+ font-weight: 600;
+ color: var(--primary);
+ }
+ .controls input[type=range] { width: 150px; accent-color: #2b6cb0; }
+ .readout {
+ background: #fff;
+ border: 1px solid #bae6fd;
+ border-radius: 8px;
+ padding: 0.55rem 0.85rem;
+ margin: 0.45rem auto 0;
+ font-size: 0.93rem;
+ text-align: left;
+ line-height: 1.6;
+ }
+ canvas, svg {
+ max-width: 100%;
+ height: auto;
+ display: block;
+ margin: 0 auto;
+ }
+ svg text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+ footer {
+ text-align: center;
+ color: var(--muted);
+ font-size: 0.9rem;
+ padding: 1.5rem 1rem;
+ border-top: 1px solid var(--border);
+ margin-top: 2rem;
+ }
+ @media print {
+ body { background: #fff; }
+ section, figure, .callout { break-inside: avoid; box-shadow: none; }
+ .controls { display: none; }
+ }
+ @media (max-width: 680px) {
+ nav.toc ul { columns: 1; }
+ section { padding: 1.2rem 1.1rem; }
+ h1 { font-size: 1.55rem; }
+ }
+ </style>
+</head>
+<body class="tex2jax_process">
+
+<header>
+ <div class="container">
+ <span class="badge">PHẦN IV: QUANG HỌC &amp; VẬT LÝ HIỆN ĐẠI • CHƯƠNG 28</span>
+ <h1>Chương 28: Quang học sóng — Nhiễu xạ &amp; Phân cực Ánh sáng</h1>
+ <p class="subtitle">Nguyên lý Huygens–Fresnel và nhiễu xạ Fraunhofer qua một khe hẹp; nhiễu xạ qua lỗ tròn và tiêu chuẩn phân giải Rayleigh; cách tử nhiễu xạ và năng suất phân giải phổ; nhiễu xạ tia X Bragg; phân cực ánh sáng, định luật Malus, góc Brewster và lưỡng chiết.</p>
+ </div>
+</header>
+
+<div class="container">
+
+ <nav class="toc">
+ <h2>Mục lục nội dung Chương 28</h2>
+ <ul>
+ <li><a href="#sec1">1. Nguyên Lý Huygens–Fresnel &amp; Nhiễu Xạ Một Khe Hẹp</a></li>
+ <li><a href="#sec2">2. Nhiễu Xạ Qua Lỗ Tròn &amp; Tiêu Chuẩn Phân Giải Rayleigh</a></li>
+ <li><a href="#sec3">3. Cách Tử Nhiễu Xạ &amp; Nhiễu Xạ Tia X Bragg</a></li>
+ <li><a href="#sec4">4. Phân Cực Ánh Sáng &amp; Định Luật Malus</a></li>
+ <li><a href="#sec5">5. Phân Cực Do Phản Xạ (Góc Brewster) &amp; Lưỡng Chiết</a></li>
+ </ul>
+ </nav>
+
+ <!-- MỤC 1 -->
+ <section id="sec1">
+ <h2>1. Nguyên Lý Huygens–Fresnel &amp; Nhiễu Xạ Một Khe Hẹp</h2>
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: vì sao ánh sáng đi qua khe càng hẹp thì vệt sáng trung tâm trên màn càng rộng?</span>
+ <p>Mỗi điểm trong khe $a$ phát sóng cầu thứ cấp kết hợp; khi $a$ giảm, cần góc lệch $\theta$ lớn hơn để hiệu đường đi giữa các nửa khe đạt $\lambda/2$ và triệt tiêu nhau.</p>
+ </div>
+ <p><strong>Nhiễu xạ ánh sáng (diffraction)</strong> là hiện tượng sóng ánh sáng bị uốn cong và lan truyền vào vùng bóng tối hình học khi đi qua khe hẹp, lỗ nhỏ hoặc mép vật cản có kích thước so sánh được với bước sóng $\lambda$. Theo <strong>nguyên lý Huygens–Fresnel</strong>, mỗi điểm trên mặt đầu sóng sơ cấp đóng vai trò như một nguồn sóng cầu thứ cấp kết hợp; biên độ sóng tổng hợp tại một điểm bất kỳ phía sau vật cản bằng chồng chất giao thoa của tất cả các sóng thứ cấp đó.</p>
+
+ <p>Xét <strong>nhiễu xạ Fraunhofer (nhiễu xạ trường xa)</strong> của một chùm sáng đơn sắc song song bước sóng $\lambda$ chiếu vuông góc qua một khe hẹp thẳng đứng có bề rộng $a$. Chia khe thành các dải nguồn thứ cấp vô cùng hẹp, hiệu pha giữa tia phát từ mép trên và mép dưới khe theo phương lệch góc $\theta$ là $\Delta\varphi = \frac{2\pi}{\lambda} a\sin\theta$. Tích phân đóng góp biên độ trên toàn chiều rộng khe $a$ cho hàm phân bố cường độ sáng:</p>
+
+ <div class="formula-block">
+ $$I(\theta) = I_{\max}\left(\frac{\sin\beta}{\beta}\right)^2, \qquad \text{với } \beta = \frac{\pi a \sin\theta}{\lambda}$$
+ </div>
+
+ <figure>
+ <svg viewBox="0 0 640 215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ nhiễu xạ Fraunhofer qua một khe hẹp bề rộng a và phân bố cường độ sáng">
+ <line x1="115" y1="20" x2="115" y2="85" stroke="#1e293b" stroke-width="4.5"/>
+ <line x1="115" y1="135" x2="115" y2="195" stroke="#1e293b" stroke-width="4.5"/>
+ <line x1="100" y1="85" x2="100" y2="135" stroke="#dd6b20" stroke-width="1.5"/>
+ <line x1="95" y1="85" x2="105" y2="85" stroke="#dd6b20" stroke-width="1.2"/>
+ <line x1="95" y1="135" x2="105" y2="135" stroke="#dd6b20" stroke-width="1.2"/>
+ <text x="89" y="114" text-anchor="end" font-size="11.5" font-weight="bold" fill="#c05621">a</text>
+ <line x1="35" y1="92" x2="110" y2="92" stroke="#2b6cb0" stroke-width="1.5"/>
+ <polygon points="110,92 103,89 103,95" fill="#2b6cb0"/>
+ <line x1="35" y1="110" x2="110" y2="110" stroke="#2b6cb0" stroke-width="1.5"/>
+ <polygon points="110,110 103,107 103,113" fill="#2b6cb0"/>
+ <line x1="35" y1="128" x2="110" y2="128" stroke="#2b6cb0" stroke-width="1.5"/>
+ <polygon points="110,128 103,125 103,131" fill="#2b6cb0"/>
+ <line x1="115" y1="110" x2="430" y2="110" stroke="#64748b" stroke-width="1.2" stroke-dasharray="5,4"/>
+ <line x1="115" y1="85" x2="430" y2="52" stroke="#2f855a" stroke-width="1.4"/>
+ <line x1="115" y1="110" x2="430" y2="52" stroke="#2f855a" stroke-width="1.4" stroke-dasharray="3,2"/>
+ <line x1="115" y1="135" x2="430" y2="52" stroke="#2f855a" stroke-width="1.4"/>
+ <text x="200" y="93" font-size="10.5" font-weight="bold" fill="#22543d">θ</text>
+ <line x1="430" y1="20" x2="430" y2="195" stroke="#0f172a" stroke-width="3"/>
+ <text x="438" y="114" font-size="10.5" font-weight="bold" fill="#334155">O</text>
+ <line x1="465" y1="20" x2="465" y2="195" stroke="#64748b" stroke-width="1"/>
+ <path d="M 465,190 Q 478,184 465,178 Q 486,168 465,156 C 535,142 615,124 615,110 C 615,96 535,78 465,64 Q 486,52 465,42 Q 478,36 465,30" fill="none" stroke="#2b6cb0" stroke-width="2.2"/>
+ <text x="552" y="34" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1e3a8a">I(θ) = Iₘₐₓ (sin β / β)²</text>
+ <text x="548" y="175" text-anchor="middle" font-size="10" font-weight="bold" fill="#c05621">Cực tiểu: a sin θ = mλ</text>
+ </svg>
+ <figcaption><strong>Hình 28.1:</strong> Nhiễu xạ Fraunhofer qua một khe hẹp bề rộng $a$: cực đại trung tâm ($\theta = 0$) tập trung phần lớn năng lượng và có bề rộng góc gấp đôi các cực đại phụ hai bên. <em>Đang thấy gì:</em> các vân tối đầu tiên nằm tại $\sin\theta = \pm \lambda/a$. <em>Hãy thử:</em> thu hẹp bề rộng khe $a$. <em>Rút ra điều gì:</em> cực đại trung tâm loe rộng ra.</figcaption>
+ </figure>
+
+ <div class="formula-block">
+ $$\text{Điều kiện cực tiểu nhiễu xạ (vân tối):} \quad a\sin\theta = m\lambda \quad (m = \pm 1, \pm 2, \pm 3, \dots)$$
+ </div>
+
+ <p><strong>Bề rộng cực đại trung tâm:</strong> Hai cực tiểu bậc $1$ ($m = \pm 1$) nằm ở $\sin\theta_1 = \pm \frac{\lambda}{a}$. Khi màn đặt cách khe một khoảng $L \gg a$ ($\sin\theta_1 \approx \tan\theta_1 = \frac{y_1}{L}$), bề rộng tuyến tính của cực đại trung tâm trên màn là $\Delta y_{\text{tt}} = 2y_1 = \frac{2\lambda L}{a}$ (tỉ lệ nghịch với bề rộng khe $a$).</p>
+
+ <div class="callout callout-proof">
+ <span class="callout-title">Chứng minh: Cực tiểu nhiễu xạ $a\sin\theta = m\lambda$</span>
+ Trong phân bố $I(\theta) = I_{\max}(\sin\beta/\beta)^2$ với $\beta = \pi a\sin\theta/\lambda$, cường độ triệt tiêu khi $\sin\beta = 0$ và $\beta \ne 0$, tức $\beta = m\pi$ ($m = \pm 1, \pm 2, \dots$), suy ra $a\sin\theta = m\lambda$.
+ </div>
+
+ <figure class="widget" id="w28-slit">
+ <div class="controls">
+ <label>Bề rộng khe $a$ ($\mu$m) = <output id="aO">40</output> <input type="range" id="aS" min="15" max="100" step="5" value="40"></label>
+ <label>Bước sóng $\lambda$ (nm) = <output id="lamO">550</output> <input type="range" id="lamS" min="400" max="700" step="10" value="550"></label>
+ </div>
+ <canvas id="slitCanvas" width="660" height="145" aria-label="Mô phỏng tương tác phân bố cường độ nhiễu xạ qua một khe hẹp"></canvas>
+ <div class="readout" id="slitOut"></div>
+ <figcaption><strong>Hình 28.2 (tương tác):</strong> Đồ thị $I(\theta)/I_{\max} = (\sin\beta/\beta)^2$ qua một khe hẹp (góc hiển thị từ $-4^\circ$ đến $+4^\circ$). <em>Đang thấy gì:</em> cực đại trung tâm cao và rộng gấp đôi các cực đại phụ. <em>Hãy thử:</em> giảm $a$ hoặc tăng $\lambda$. <em>Rút ra điều gì:</em> góc cực tiểu thứ nhất $\theta_1 \approx \lambda/a$ tăng lên.</figcaption>
+ </figure>
+ </section>
+
+ <!-- MỤC 2 -->
+ <section id="sec2">
+ <h2>2. Nhiễu Xạ Qua Lỗ Tròn &amp; Tiêu Chuẩn Phân Giải Rayleigh</h2>
+ <p>Khi sóng ánh sáng đơn sắc bước sóng $\lambda$ truyền qua một <strong>lỗ tròn (circular aperture)</strong> đường kính $D$ (như vật kính của kính hiển vi, kính thiên văn hoặc con ngươi mắt người), hình ảnh nhiễu xạ thu được trên màn ở xa gồm một đĩa sáng tròn ở tâm gọi là <strong>đĩa Airy (Airy disk)</strong> bao quanh bởi các vòng sáng tối đồng tâm. Cực tiểu tối thứ nhất bao quanh đĩa Airy xuất hiện tại góc nhiễu xạ $\theta_1$ thỏa mãn:</p>
+
+ <div class="formula-block">
+ $$\sin\theta_1 = 1.22\,\frac{\lambda}{D} \qquad \left(\text{với góc nhỏ: } \theta_1 \approx 1.22\,\frac{\lambda}{D}\text{ rad}\right)$$
+ </div>
+
+ <p><strong>Tiêu chuẩn phân giải Rayleigh (Rayleigh's criterion):</strong> Hai nguồn sáng điểm ở xa được coi là <strong>vừa đủ phân giải (just resolved)</strong> qua một hệ quang học có khẩu độ tròn đường kính $D$ khi tâm của đĩa Airy thứ nhất trùng đúng lên vòng tối cực tiểu bậc một của đĩa Airy thứ hai. Khi đó, góc phân giải giới hạn $\theta_{\min}$ của hệ quang học là:</p>
+
+ <div class="formula-block">
+ $$\theta_{\min} = 1.22\,\frac{\lambda}{D} \quad (\text{rad})$$
+ </div>
+
+ <figure>
+ <svg viewBox="0 0 640 175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Đĩa Airy và tiêu chuẩn phân giải Rayleigh">
+ <!-- Left: Single Airy disk -->
+ <circle cx="135" cy="88" r="56" fill="#e2e8f0" stroke="#64748b" stroke-width="1.2"/>
+ <circle cx="135" cy="88" r="38" fill="#93c5fd" stroke="#2b6cb0" stroke-width="1.4"/>
+ <circle cx="135" cy="88" r="18" fill="#1e3a8a"/>
+ <line x1="135" y1="88" x2="173" y2="88" stroke="#dd6b20" stroke-width="1.6"/>
+ <text x="154" y="82" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#c05621">θ₁ = 1.22 λ/D</text>
+ <text x="135" y="160" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1a365d">Đĩa Airy (lỗ tròn D)</text>
+
+ <!-- Right: Rayleigh just-resolved profile -->
+ <line x1="270" y1="138" x2="610" y2="138" stroke="#94a3b8" stroke-width="1.2"/>
+ <path d="M 290,138 C 335,138 360,36 405,36 C 445,36 465,112 490,112 C 515,112 535,36 575,36 C 595,36 605,138 610,138" fill="none" stroke="#2b6cb0" stroke-width="2.2"/>
+ <path d="M 290,138 C 335,138 360,36 405,36 C 450,36 470,138 490,138" fill="rgba(43,108,176,0.12)"/>
+ <path d="M 490,138 C 510,138 530,36 575,36 C 595,36 605,138 610,138" fill="rgba(221,107,32,0.12)"/>
+ <line x1="490" y1="30" x2="490" y2="144" stroke="#dd6b20" stroke-width="1.4" stroke-dasharray="4,3"/>
+ <text x="490" y="24" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#c05621">Vừa đủ phân giải (Rayleigh)</text>
+ <text x="440" y="160" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1a365d">Đỉnh 1 trùng cực tiểu 2 (θ_min = 1.22 λ/D)</text>
+ </svg>
+ <figcaption><strong>Hình 28.3:</strong> Đĩa Airy qua khẩu độ tròn đường kính $D$ (trái) và giới hạn phân giải Rayleigh giữa hai nguồn điểm (phải). <em>Đang thấy gì:</em> vòng sáng trung tâm bao quanh bởi các vân tròn đồng tâm. <em>Hãy thử:</em> tăng đường kính $D$ hoặc giảm $\lambda$. <em>Rút ra điều gì:</em> góc phân giải $\theta_{\min}$ nhỏ hơn, ảnh sắc nét hơn.</figcaption>
+ </figure>
+
+ <div class="callout callout-example">
+ <span class="callout-title">Ví dụ minh họa: góc phân giải giới hạn của đồng tử mắt</span>
+ <p><strong>Giả thiết:</strong> Đồng tử mắt có đường kính $D = 4.0\text{ mm}$, ánh sáng $\lambda = 550\text{ nm}$. Theo tiêu chuẩn Rayleigh, $\theta_{\min} = 1.22\frac{550\times 10^{-9}}{4.0\times 10^{-3}} \approx 1.68\times 10^{-4}\text{ rad}$.</p>
+ </div>
+ </section>
+
+ <!-- MỤC 3 -->
+ <section id="sec3">
+ <h2>3. Cách Tử Nhiễu Xạ &amp; Nhiễu Xạ Tia X Bragg</h2>
+ <p><strong>Cách tử nhiễu xạ (diffraction grating)</strong> gồm một tập hợp rất lớn $N$ khe hẹp song song, cách đều nhau một khoảng $d$ gọi là <strong>chu kỳ cách tử (grating spacing)</strong> ($d = 1/n_{\text{vạch}}$, với $n_{\text{vạch}}$ là mật độ vạch trên đơn vị chiều dài). Tại các góc $\theta$ mà hiệu đường đi giữa hai khe liên tiếp bằng một số nguyên lần bước sóng, sóng từ tất cả $N$ khe đều giao thoa tăng cường cực đại đồng pha, tạo nên các <strong>cực đại chính (principal maxima)</strong> rất sắc nét và sáng mạnh:</p>
+
+ <div class="formula-block">
+ $$\text{Phương trình cách tử:} \quad d\sin\theta = m\lambda \quad (m = 0, \pm 1, \pm 2, \dots)$$
+ </div>
+
+ <figure>
+ <svg viewBox="0 0 640 165" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cách tử nhiễu xạ và phản xạ Bragg trên mặt phẳng tinh thể">
+ <!-- Left: Diffraction grating -->
+ <line x1="90" y1="22" x2="90" y2="38" stroke="#1e293b" stroke-width="4"/>
+ <line x1="90" y1="54" x2="90" y2="70" stroke="#1e293b" stroke-width="4"/>
+ <line x1="90" y1="86" x2="90" y2="102" stroke="#1e293b" stroke-width="4"/>
+ <line x1="90" y1="118" x2="90" y2="134" stroke="#1e293b" stroke-width="4"/>
+ <line x1="76" y1="46" x2="76" y2="78" stroke="#dd6b20" stroke-width="1.4"/>
+ <text x="68" y="66" text-anchor="end" font-size="10.5" font-weight="bold" fill="#c05621">d</text>
+ <line x1="90" y1="46" x2="255" y2="24" stroke="#2b6cb0" stroke-width="1.6"/>
+ <line x1="90" y1="78" x2="255" y2="56" stroke="#2b6cb0" stroke-width="1.6"/>
+ <line x1="90" y1="110" x2="255" y2="88" stroke="#2b6cb0" stroke-width="1.6"/>
+ <text x="175" y="152" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1a365d">Cách tử: d sin θ = mλ</text>
+
+ <!-- Right: Bragg reflection -->
+ <line x1="340" y1="68" x2="600" y2="68" stroke="#1e293b" stroke-width="2.2"/>
+ <line x1="340" y1="112" x2="600" y2="112" stroke="#1e293b" stroke-width="2.2"/>
+ <line x1="470" y1="68" x2="470" y2="112" stroke="#2f855a" stroke-width="1.5" stroke-dasharray="3,2"/>
+ <text x="480" y="94" font-size="10.5" font-weight="bold" fill="#22543d">d</text>
+ <polyline points="365,24 445,68 555,24" fill="none" stroke="#dd6b20" stroke-width="1.8"/>
+ <polyline points="365,68 470,112 580,68" fill="none" stroke="#2b6cb0" stroke-width="1.8"/>
+ <text x="425" y="54" font-size="10" font-weight="bold" fill="#c05621">θ</text>
+ <text x="470" y="152" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1a365d">Bragg: 2d sin θ = mλ</text>
+ </svg>
+ <figcaption><strong>Hình 28.4:</strong> So sánh cách tử nhiễu xạ truyền qua (trái) và nhiễu xạ tia X theo định luật Bragg trên các mặt phẳng tinh thể cách nhau $d$ (phải).</figcaption>
+ </figure>
+
+ <ul>
+ <li><strong>Năng suất phân giải phổ (chromatic resolving power) $R$:</strong> Khả năng tách riêng hai vạch phổ có bước sóng rất gần nhau $\lambda$ và $\lambda + \Delta\lambda$ ở bậc nhiễu xạ $m$ trên cách tử có tổng số $N$ khe được chiếu sáng được xác định theo tiêu chuẩn Rayleigh bởi $R \equiv \frac{\lambda}{\Delta\lambda_{\min}} = m N$.</li>
+ <li><strong>Nhiễu xạ tia X trên tinh thể — Định luật Bragg (1913):</strong> Các mặt phẳng nguyên tử song song trong mạng tinh thể cách nhau một khoảng $d$ đóng vai trò như một cách tử nhiễu xạ ba chiều đối với tia X ($\lambda \sim 0.01\text{–}1\text{ nm}$). Gọi $\theta$ là <strong>góc trượt (glancing angle)</strong> hợp bởi chùm tia X tới và mặt phẳng nguyên tử, điều kiện phản xạ Bragg tăng cường cực đại là:
+ $$2d\sin\theta = m\lambda \quad (m = 1, 2, 3, \dots)$$</li>
+ </ul>
+ </section>
+
+ <!-- MỤC 4 -->
+ <section id="sec4">
+ <h2>4. Phân Cực Ánh Sáng &amp; Định Luật Malus</h2>
+ <p>Vì ánh sáng là sóng điện từ ngang ($\mathbf{E} \perp \mathbf{B} \perp \mathbf{v}$), hướng dao động của vectơ điện trường $\mathbf{E}$ luôn nằm trong mặt phẳng vuông góc với phương truyền tia sáng:</p>
+
+ <ul>
+ <li><strong>Ánh sáng tự nhiên (unpolarized light):</strong> Vectơ $\mathbf{E}$ dao động theo mọi phương vuông góc với tia sáng với xác suất như nhau. Khi truyền qua một <strong>kính phân cực lý tưởng (ideal polarizer)</strong>, chỉ thành phần điện trường song song với <strong>trục truyền qua (transmission axis)</strong> được truyền đi, làm cường độ ánh sáng giảm đúng một nửa: $I_1 = \frac{1}{2}I_0$.</li>
+ <li><strong>Ánh sáng phân cực thẳng (linearly polarized light):</strong> Vectơ $\mathbf{E}$ chỉ dao động dọc theo một phương cố định. Khi chùm sáng phân cực thẳng cường độ $I_1$ chiếu tới một kính phân tích (analyzer) có trục truyền qua hợp với phương phân cực của chùm tới một góc $\theta$, cường độ chùm ló tuân theo <strong>định luật Malus</strong>:</li>
+ </ul>
+
+ <figure>
+ <svg viewBox="0 0 640 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Định luật Malus qua kính phân cực và kính phân tích">
+ <line x1="40" y1="70" x2="180" y2="70" stroke="#475569" stroke-width="2"/>
+ <line x1="110" y1="35" x2="110" y2="105" stroke="#475569" stroke-width="1.5"/>
+ <line x1="82" y1="52" x2="138" y2="88" stroke="#475569" stroke-width="1.5"/>
+ <line x1="82" y1="88" x2="138" y2="52" stroke="#475569" stroke-width="1.5"/>
+ <rect x="190" y="25" width="16" height="90" rx="3" fill="#bae6fd" stroke="#1e3a8a" stroke-width="1.8"/>
+ <line x1="198" y1="32" x2="198" y2="108" stroke="#1e3a8a" stroke-width="2.5"/>
+ <line x1="206" y1="70" x2="380" y2="70" stroke="#2b6cb0" stroke-width="2.2"/>
+ <line x1="295" y1="34" x2="295" y2="106" stroke="#2b6cb0" stroke-width="2.6"/>
+ <rect x="390" y="25" width="16" height="90" rx="3" fill="#fed7aa" stroke="#c05621" stroke-width="1.8"/>
+ <line x1="398" y1="38" x2="398" y2="102" stroke="#c05621" stroke-width="2.2" transform="rotate(28 398 70)"/>
+ <line x1="406" y1="70" x2="590" y2="70" stroke="#dd6b20" stroke-width="2.2"/>
+ <text x="110" y="128" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#334155">I₀ (tự nhiên)</text>
+ <text x="295" y="128" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1e3a8a">I₁ = I₀/2</text>
+ <text x="500" y="128" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#c05621">I = I₁ cos² θ</text>
+ </svg>
+ <figcaption><strong>Hình 28.5:</strong> Ánh sáng tự nhiên qua kính phân cực cho chùm phân cực thẳng $I_1 = I_0/2$; qua kính phân tích lệch góc $\theta$, cường độ giảm theo $I = I_1\cos^2\theta$.</figcaption>
+ </figure>
+
+ <div class="formula-block">
+ $$I = I_1 \cos^2\theta$$
+ </div>
+ <div class="callout callout-deep">
+ <span class="callout-title">Giải thích sâu: cấu trúc vectơ điện trường &amp; các cơ chế tạo phân cực</span>
+ <p><strong>1. Phân cực thẳng, tròn và elip:</strong> Xét sóng phẳng truyền dọc trục $z$ với hai thành phần điện trường vuông góc $E_x(z,t) = E_{0x}\cos(kz - \omega t)$ và $E_y(z,t) = E_{0y}\cos(kz - \omega t + \Delta\varphi)$. Khi $\Delta\varphi = m\pi$, đầu mút vectơ $\mathbf{E}$ dao động trên một đoạn thẳng (<strong>phân cực thẳng</strong>). Khi $\Delta\varphi = \pm\frac{\pi}{2}$ và $E_{0x} = E_{0y}$, đầu mút quay đều trên đường tròn (<strong>phân cực tròn</strong>); với biên độ hoặc pha tổng quát hơn, quỹ đạo là <strong>phân cực elip</strong>.</p>
+ <p><strong>2. Cơ chế vi mô tại góc Brewster:</strong> Điện trường của tia tới làm các electron trong môi trường điện môi dao động. Khi tia phản xạ và tia khúc xạ vuông góc nhau ($\theta_B + \theta_r = 90^\circ$), phương dao động của các lưỡng cực nằm trong mặt phẳng tới trùng đúng với phương truyền của tia phản xạ. Vì lưỡng cực điện không bức xạ dọc theo trục dao động của chính nó, thành phần song song mặt phẳng tới bị triệt tiêu trong chùm phản xạ, chỉ còn thành phần vuông góc mặt phẳng tới.</p>
+ <p><strong>3. Phân cực do tán xạ Rayleigh &amp; hấp thụ chọn lọc:</strong> Trong khí quyển, ánh sáng mặt trời tán xạ trên các phân tử nhỏ hơn bước sóng bị phân cực mạnh nhất ở góc $90^\circ$ so với phương tới (giải thích ánh sáng bầu trời xanh có độ phân cực phụ thuộc hướng nhìn). Trong tấm phim Polaroid (hấp thụ chọn lọc / lưỡng sắc), chuỗi phân tử định hướng hấp thụ mạnh thành phần điện trường song song với chúng và truyền qua thành phần vuông góc.</p>
+ </div>
+ </section>
+
+ <!-- MỤC 5 -->
+ <section id="sec5">
+ <h2>5. Phân Cực Do Phản Xạ (Góc Brewster) &amp; Lưỡng Chiết</h2>
+ <p><strong>Phân cực do phản xạ &amp; Định luật Brewster:</strong> Khi chiếu một chùm ánh sáng tự nhiên từ môi trường chiết suất $n_1$ tới mặt phẳng phân cách với môi trường điện môi trong suốt chiết suất $n_2$ dưới một góc tới đặc biệt gọi là <strong>góc Brewster (góc phân cực) $\theta_B$</strong>, tia phản xạ và tia khúc xạ vuông góc với nhau ($\theta_B + \theta_r = 90^\circ$). Khi đó, tia phản xạ bị <strong>phân cực thẳng hoàn toàn</strong> theo phương vuông góc với mặt phẳng tới (song song với mặt phân cách):</p>
+
+ <div class="formula-block">
+ $$\tan\theta_B = \frac{n_2}{n_1}$$
+ </div>
+
+ <figure>
+ <svg viewBox="0 0 640 165" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Phân cực do phản xạ tại góc Brewster">
+ <rect x="40" y="88" width="560" height="62" fill="#e0f2fe"/>
+ <line x1="40" y1="88" x2="600" y2="88" stroke="#0f172a" stroke-width="2.2"/>
+ <line x1="320" y1="16" x2="320" y2="152" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,4"/>
+ <line x1="150" y1="22" x2="320" y2="88" stroke="#2b6cb0" stroke-width="2.2"/>
+ <line x1="320" y1="88" x2="495" y2="22" stroke="#dd6b20" stroke-width="2.2"/>
+ <circle cx="435" cy="45" r="5" fill="#fff" stroke="#dd6b20" stroke-width="1.8"/>
+ <circle cx="435" cy="45" r="1.8" fill="#dd6b20"/>
+ <line x1="320" y1="88" x2="455" y2="144" stroke="#2f855a" stroke-width="2"/>
+ <text x="235" y="46" font-size="10.5" font-weight="bold" fill="#1e3a8a">θ_B (tự nhiên)</text>
+ <text x="452" y="48" font-size="10.5" font-weight="bold" fill="#c05621">Phản xạ phân cực thẳng</text>
+ <text x="462" y="132" font-size="10.5" font-weight="bold" fill="#22543d">Khúc xạ (n₂)</text>
+ </svg>
+ <figcaption><strong>Hình 28.6:</strong> Tại góc Brewster ($\tan\theta_B = n_2/n_1$), tia phản xạ và tia khúc xạ vuông góc nhau nên tia phản xạ phân cực thẳng hoàn toàn.</figcaption>
+ </figure>
+
+ <p><strong>Hiện tượng lưỡng chiết (birefringence) &amp; Bản sóng:</strong> Trong các tinh thể bất đẳng hướng quang học (như canxit $\text{CaCO}_3$ hay thạch anh $\text{SiO}_2$), tốc độ truyền sáng phụ thuộc vào phương phân cực tương đối so với <strong>quang trục (optic axis)</strong>, tạo ra hai chiết suất chính $n_o$ (tia thường) và $n_e$ (tia bất thường). Một bản tinh thể mỏng có quang trục song song với bề mặt và bề dày $t$ tạo ra hiệu pha $\Delta\varphi = \frac{2\pi}{\lambda_0}|n_e - n_o|t$ giữa hai thành phần phân cực vuông góc:</p>
+
+ <table>
+ <thead>
+ <tr>
+ <th>Loại bản sóng (Wave Plate)</th>
+ <th>Điều kiện hiệu quang lộ $\Delta\mathcal{L} = |n_e - n_o|t$</th>
+ <th>Tác dụng biến đổi trạng thái phân cực</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td><strong>Bản phần tư sóng ($\lambda/4$)</strong></td>
+ <td>$|n_e - n_o|t = \left(m + \dfrac{1}{4}\right)\lambda_0$</td>
+ <td>Biến ánh sáng phân cực thẳng (hợp góc $45^\circ$ với quang trục) thành <strong>phân cực tròn</strong> (và ngược lại)</td>
+ </tr>
+ <tr>
+ <td><strong>Bản nửa sóng ($\lambda/2$)</strong></td>
+ <td>$|n_e - n_o|t = \left(m + \dfrac{1}{2}\right)\lambda_0$</td>
+ <td>Quay mặt phẳng phân cực của ánh sáng phân cực thẳng đi một góc $2\alpha$ (với $\alpha$ là góc tới quang trục)</td>
+ </tr>
+ </tbody>
+ </table>
+
+ <h3>5.1. Nguyên lý hoạt động của một số ứng dụng</h3>
+ <div class="callout callout-deep">
+ <span class="callout-title">(1) Quang phổ kế cách tử &amp; nhiễu xạ tia X tinh thể</span>
+ <p>Cách tử nhiễu xạ tách ánh sáng đa sắc theo góc $\sin\theta = m\lambda/d$ với năng suất phân giải $R = mN$ để phân tích thành phần hóa học; nhiễu xạ tia X Bragg ($2d\sin\theta = m\lambda$) xác định khoảng cách mặt phẳng nguyên tử trong vật liệu rắn.</p>
+ </div>
+ <div class="callout callout-deep">
+ <span class="callout-title">(2) Kính râm phân cực &amp; màn hình LCD</span>
+ <p>Kính phân cực loại bỏ ánh sáng phản xạ chói (gần góc Brewster) từ mặt đường hoặc mặt nước; màn hình LCD dùng lớp tinh thể lỏng để xoay phương phân cực giữa hai kính phân cực chéo nhau, điều khiển độ sáng từng điểm ảnh theo định luật Malus.</p>
+ </div>
+ </section>
+
+</div>
+
+<footer>
+ Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Phần IV, Chương 28 • Tài liệu học tập &amp; tra cứu chuẩn hóa
+</footer>
+
+<script>
+(function () {
+ const c = document.getElementById('slitCanvas');
+ if (!c) return;
+ const ctx = c.getContext('2d');
+ const sA = document.getElementById('aS'), sLam = document.getElementById('lamS');
+ const oA = document.getElementById('aO'), oLam = document.getElementById('lamO');
+ const out = document.getElementById('slitOut');
+ function draw() {
+ const aUm = parseFloat(sA.value);
+ const lamNm = parseFloat(sLam.value);
+ oA.textContent = aUm.toFixed(0);
+ oLam.textContent = lamNm.toFixed(0);
+ const theta1Deg = (lamNm * 1e-3 / aUm) * (180 / Math.PI);
+ ctx.clearRect(0, 0, c.width, c.height);
+ const w = c.width, padX = 28, padY = 18, baseY = c.height - 20;
+ ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.2;
+ ctx.beginPath(); ctx.moveTo(padX, baseY); ctx.lineTo(w - padX, baseY); ctx.stroke();
+ ctx.strokeStyle = '#2b6cb0'; ctx.lineWidth = 2.4;
+ ctx.beginPath();
+ for (let x = padX; x <= w - padX; x++) {
+ const u = ((x - padX) / (w - 2 * padX) - 0.5) * 8; // -4..+4 deg
+ const rad = u * Math.PI / 180;
+ const beta = Math.PI * (aUm * 1e-6) * Math.sin(rad) / (lamNm * 1e-9);
+ const inten = Math.abs(beta) < 1e-5 ? 1 : Math.pow(Math.sin(beta) / beta, 2);
+ const py = baseY - inten * (baseY - padY);
+ if (x === padX) ctx.moveTo(x, py); else ctx.lineTo(x, py);
+ }
+ ctx.stroke();
+ out.innerHTML = `Góc cực tiểu bậc 1: θ₁ ≈ <b>${theta1Deg.toFixed(2)}°</b> &nbsp;|&nbsp; Bề rộng góc cực đại trung tâm: <b>${(2 * theta1Deg).toFixed(2)}°</b>`;
+ }
+ sA.addEventListener('input', draw); sLam.addEventListener('input', draw);
+ draw();
+})();
+</script>
+
+</body>
+</html>

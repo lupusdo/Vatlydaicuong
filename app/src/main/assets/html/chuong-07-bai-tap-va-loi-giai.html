@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chương 07 (Phần 2): Bài tập &amp; Lời giải Chi tiết — Mômen Động lượng &amp; Định luật Hấp dẫn</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlClass: 'tex2jax_ignore',
+        processHtmlClass: 'tex2jax_process'
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --primary: #1a365d;
+      --secondary: #2b6cb0;
+      --accent: #dd6b20;
+      --green: #2f855a;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --sol-bg: #f0fdf4;
+      --sol-border: #38a169;
+      --concept-bg: #ebf8ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.72;
+      color: var(--text);
+      background-color: var(--bg);
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2b6cb0);
+      color: #fff;
+      padding: 2.1rem 1.5rem;
+      border-bottom: 4px solid var(--accent);
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 1.2rem 1.2rem 3rem;
+    }
+    header .container { padding: 0; }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.6rem;
+    }
+    h1 {
+      margin: 0.2rem 0 0.6rem;
+      font-size: 1.9rem;
+      line-height: 1.3;
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 1.02rem;
+      opacity: 0.92;
+    }
+    nav.toc {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.4rem;
+      margin: 1.4rem 0 2rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    nav.toc h2 {
+      margin: 0 0 0.6rem;
+      font-size: 1.08rem;
+      color: var(--primary);
+      border: none;
+      padding: 0;
+    }
+    nav.toc ul {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+    nav.toc li { margin-bottom: 0.35rem; }
+    nav.toc a {
+      color: var(--secondary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav.toc a:hover { text-decoration: underline; }
+    section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.6rem 1.8rem;
+      margin-bottom: 1.6rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    h2 {
+      color: var(--primary);
+      font-size: 1.4rem;
+      margin-top: 0;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    .problem-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 1.25rem 1.4rem;
+      margin: 1.3rem 0;
+      background: #ffffff;
+    }
+    .problem-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.7rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+    .problem-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--primary);
+    }
+    .tag {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      background: var(--concept-bg);
+      color: var(--secondary);
+    }
+    .tag-adv {
+      background: #fffaf0;
+      color: #c05621;
+    }
+    details.solution {
+      margin-top: 0.9rem;
+      background: var(--sol-bg);
+      border-left: 4px solid var(--sol-border);
+      border-radius: 0 8px 8px 0;
+      padding: 0.85rem 1.15rem;
+    }
+    details.solution summary {
+      font-weight: 700;
+      color: #22543d;
+      cursor: pointer;
+      user-select: none;
+      padding: 0.2rem 0;
+    }
+    details.solution[open] summary {
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid #bbf7d0;
+    }
+    .formula-inline-box {
+      background: #ffffff;
+      border: 1px solid #bbf7d0;
+      border-radius: 6px;
+      padding: 0.65rem 0.95rem;
+      margin: 0.7rem 0;
+      overflow-x: auto;
+    }
+    figure {
+      margin: 1.2rem 0;
+      padding: 0.9rem;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-align: center;
+    }
+    figcaption {
+      margin-top: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: left;
+    }
+    svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 1.5rem 1rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+    @media (max-width: 680px) {
+      section { padding: 1.2rem 1.1rem; }
+      .problem-card { padding: 1rem 1.05rem; }
+      h1 { font-size: 1.52rem; }
+    }
+  </style>
+</head>
+<body class="tex2jax_process">
+
+<header>
+  <div class="container">
+    <span class="badge">PHẦN I: CƠ HỌC CỔ ĐIỂN &amp; VẬT RẮN • CHƯƠNG 07 (BÀI TẬP &amp; LỜI GIẢI)</span>
+    <h1>Bài tập &amp; Lời giải Chi tiết: Mômen Động lượng &amp; Định luật Hấp dẫn</h1>
+    <p class="subtitle">Hệ thống câu hỏi định tính và 6 bài toán phân hóa từ cơ bản đến nâng cao về bảo toàn mômen động lượng, va chạm quay, trường hấp dẫn, vệ tinh địa tĩnh, vận tốc vũ trụ và định luật Kepler.</p>
+  </div>
+</header>
+
+<div class="container">
+
+  <nav class="toc">
+    <h2>Mục lục Hệ thống Bài tập Chương 07</h2>
+    <ul>
+      <li><a href="#phan-a">Phần A: Câu hỏi Định tính &amp; Kiểm tra Bản chất Vật lý (4 câu)</a></li>
+      <li><a href="#phan-b">Phần B: Bài tập Cơ bản &amp; Trung bình (Bài 7.1 – 7.4)</a></li>
+      <li><a href="#phan-c">Phần C: Bài tập Nâng cao &amp; Tích hợp Quỹ đạo (Bài 7.5 – 7.6)</a></li>
+    </ul>
+  </nav>
+
+  <!-- PHẦN A -->
+  <section id="phan-a">
+    <h2>Phần A: Câu hỏi Định tính &amp; Kiểm tra Bản chất Vật lý</h2>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 7.1: Diễn viên Ba-lê Thu tay &amp; Biến thiên Động năng Quay</span>
+        <span class="tag">Bảo toàn $L_z$</span>
+      </div>
+      <p>Một diễn viên trượt băng nghệ thuật đang xoay tròn tại chỗ với hai tay dang rộng. Khi cô thu hai tay áp sát vào thân mình, mômen quán tính giảm đi một nửa ($I_2 = \frac{1}{2}I_1$). Bỏ qua ma sát với mặt băng và không khí, tốc độ góc $\omega$ và động năng quay $K_{\text{rot}}$ của cô thay đổi như thế nào? Nguồn năng lượng làm thay đổi $K_{\text{rot}}$ đến từ đâu?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <ul>
+          <li><strong>Tốc độ góc tăng gấp đôi ($\omega_2 = 2\omega_1$):</strong> Vì tổng ngoại mômen lực thẳng đứng bằng không, mômen động lượng được bảo toàn: $I_1\omega_1 = I_2\omega_2 \implies \omega_2 = \frac{I_1}{I_2}\omega_1 = 2\omega_1$.</li>
+          <li><strong>Động năng quay tăng gấp đôi ($K_{\text{rot},2} = 2K_{\text{rot},1}$):</strong> Vì $K_{\text{rot}} = \frac{1}{2}I\omega^2 = \frac{L_z^2}{2I}$, nên $K_{\text{rot},2} = \frac{1}{2}\left(\frac{1}{2}I_1\right)(2\omega_1)^2 = 2\left(\frac{1}{2}I_1\omega_1^2\right) = 2K_{\text{rot},1}$.</li>
+          <li><strong>Nguồn năng lượng:</strong> Phần động năng tăng thêm này do <strong>công cơ học dương của nội lực cơ bắp</strong> thực hiện khi cô kéo hai tay đi vào ngược chiều lực ly tâm quán tính.</li>
+        </ul>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 7.2: Bắn Đạn Mềm vào Thanh Gắn Bản lề</span>
+        <span class="tag">Va chạm Quay</span>
+      </div>
+      <p>Một viên đạn nhỏ bay ngang vuông góc với một thanh thẳng đứng đang treo tự do tại bản lề cố định ở đầu trên và cắm chặt vào đầu dưới của thanh ngay sau va chạm. Trong quá trình va chạm rất ngắn này, đại lượng nào trong ba đại lượng sau được bảo toàn: (1) động lượng tuyến tính $\vec{p}$, (2) mômen động lượng đối với bản lề $L_O$, (3) cơ năng $E$?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Chỉ có (2) mômen động lượng đối với bản lề $L_O$ được bảo toàn.</strong></p>
+        <ul>
+          <li><strong>Động lượng $\vec{p}$ không bảo toàn:</strong> Khi đạn đập vào thanh, trục bản lề cố định ở đầu trên tác dụng ngay một xung ngoại lực ngang lớn $\vec{F}_{\text{bản lề}}$ lên thanh làm thay đổi tổng động lượng của hệ.</li>
+          <li><strong>Mômen động lượng $L_O$ bảo toàn:</strong> Xung ngoại lực của bản lề đi qua ngay tâm quay $O$ (cánh tay đòn $d_\perp = 0$) và trọng lực trong khoảng thời gian va chạm cực ngắn $\Delta t \to 0$ có xung mômen không đáng kể, nên $\sum \tau_{\text{ext}, O} = 0$.</li>
+          <li><strong>Cơ năng $E$ không bảo toàn:</strong> Đây là va chạm hoàn toàn mềm, một phần động năng ban đầu chuyển hóa thành nhiệt và biến dạng tại vị trí đạn cắm vào thanh.</li>
+        </ul>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 7.3: Trạng thái "Không trọng lượng" trên Trạm Vũ trụ Quốc tế (ISS)</span>
+        <span class="tag">Trường Hấp dẫn</span>
+      </div>
+      <p>Trạm Vũ trụ Quốc tế (ISS) bay quanh Trái Đất ở độ cao khoảng $h \approx 400\text{ km}$ (so với bán kính Trái Đất $R_E \approx 6370\text{ km}$). Các phi hành gia bên trong trạm lơ lửng như "không trọng lượng". Có phải lực hấp dẫn của Trái Đất ở độ cao $400\text{ km}$ đã triệt tiêu hay không?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Không hề triệt tiêu!</strong> Ở độ cao $h = 400\text{ km}$, gia tốc trường hấp dẫn của Trái Đất vẫn bằng:</p>
+        <p>$$g(h) = g_0\left(\frac{R_E}{R_E + h}\right)^2 = 9.80 \times \left(\frac{6370}{6770}\right)^2 \approx 8.68\text{ m/s}^2 \quad (\text{bằng khoảng } 88.5\%\text{ trên mặt đất})$$</p>
+        <p>Sở dĩ phi hành gia cảm thấy không trọng lượng là vì cả trạm ISS và phi hành gia đều đang ở trạng thái <strong>rơi tự do liên tục quanh Trái Đất</strong> dưới tác dụng duy nhất của lực hấp dẫn (cùng gia tốc hướng tâm $a_c = g(h)$), khiến phản lực (trọng lượng biểu kiến) giữa sàn trạm và phi hành gia bằng không.</p>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 7.4: Cận điểm (Perihelion) &amp; Viễn điểm (Aphelion) trên Quỹ đạo Elip</span>
+        <span class="tag">Định luật Kepler</span>
+      </div>
+      <p>Một sao chổi chuyển động quanh Mặt Trời theo quỹ đạo elip dẹt. Tại vị trí gần Mặt Trời nhất (cận điểm, khoảng cách $r_p$) và xa Mặt Trời nhất (viễn điểm, khoảng cách $r_a$), hãy so sánh độ lớn của: (a) mômen động lượng $L$, (b) tốc độ quỹ đạo $v$, và (c) cơ năng toàn phần $E$.</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <ul>
+          <li><strong>Mômen động lượng $L$: Bằng nhau ($L_p = L_a$).</strong> Lực hấp dẫn của Mặt Trời luôn hướng xuyên tâm nên mômen lực bằng không ($\vec{\tau} = \vec{0} \implies L = \text{const}$).</li>
+          <li><strong>Tốc độ quỹ đạo $v$: Tại cận điểm lớn hơn ($v_p > v_a$).</strong> Tại cả hai đỉnh trục lớn, vectơ vận tốc vuông góc với bán kính vectơ ($\varphi = 90^\circ$), nên $L = m r_p v_p = m r_a v_a \implies \frac{v_p}{v_a} = \frac{r_a}{r_p} > 1$.</li>
+          <li><strong>Cơ năng toàn phần $E$: Bằng nhau ($E_p = E_a = -\frac{GM_\odot m}{2a}$).</strong> Vì trường hấp dẫn là trường lực thế và bỏ qua lực cản, cơ năng $E = K + U$ được bảo toàn trên toàn bộ quỹ đạo elip.</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <!-- PHẦN B -->
+  <section id="phan-b">
+    <h2>Phần B: Bài tập Cơ bản &amp; Trung bình</h2>
+
+    <!-- BÀI 7.1 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 7.1: Thả Đĩa Rơi Đồng trục Lên Bàn Xoay (Bảo toàn Mômen Động lượng)</span>
+        <span class="tag">Bảo toàn $L_z$</span>
+      </div>
+      <p>Một bàn xoay hình trụ đặc đồng chất có mômen quán tính $I_1 = 0.040\text{ kg}\cdot\text{m}^2$ đang quay không ma sát quanh trục thẳng đứng qua tâm với tốc độ góc $\omega_1 = 12.0\text{ rad/s}$. Người ta thả nhẹ (không vận tốc góc ban đầu) một đĩa tròn đồng chất thứ hai có mômen quán tính $I_2 = 0.020\text{ kg}\cdot\text{m}^2$ rơi đồng trục lên mặt bàn xoay. Sau một khoảng thời gian trượt ngắn, hai đĩa dính chặt vào nhau và cùng quay đều.</p>
+      <ol>
+        <li>Tính tốc độ góc chung $\omega_f$ của hệ hai đĩa sau khi hết trượt.</li>
+        <li>Tính phần động năng quay đã chuyển hóa thành nhiệt năng do ma sát giữa hai mặt đĩa.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 7.1</summary>
+        <p><strong>1. Tốc độ góc chung $\omega_f$:</strong></p>
+        <p>Ma sát giữa hai mặt đĩa là nội lực của hệ hai đĩa nên tổng mômen động lượng quanh trục quay thẳng đứng được bảo toàn:</p>
+        <div class="formula-inline-box">
+          $$L_{\text{đầu}} = L_{\text{cuối}} \iff I_1\omega_1 + 0 = (I_1 + I_2)\omega_f$$
+          $$\omega_f = \frac{I_1\omega_1}{I_1 + I_2} = \frac{0.040 \times 12.0}{0.040 + 0.020} = 8.0\text{ rad/s}$$
+        </div>
+        <p><strong>2. Phần động năng chuyển hóa thành nhiệt năng:</strong></p>
+        <ul>
+          <li>Động năng ban đầu: $K_i = \frac{1}{2}I_1\omega_1^2 = \frac{1}{2}(0.040)(12.0)^2 = 2.88\text{ J}$.</li>
+          <li>Động năng lúc sau: $K_f = \frac{1}{2}(I_1 + I_2)\omega_f^2 = \frac{1}{2}(0.060)(8.0)^2 = 1.92\text{ J}$.</li>
+          <li>Nhiệt năng tỏa ra: $Q = |\Delta K| = K_i - K_f = 2.88 - 1.92 = 0.96\text{ J}$ (chiếm $1/3$ động năng ban đầu).</li>
+        </ul>
+      </details>
+    </div>
+
+    <!-- BÀI 7.2 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 7.2: Va chạm Mềm giữa Viên đạn và Thanh Treo Bản lề</span>
+        <span class="tag">Va chạm Quay</span>
+      </div>
+      <p>Một thanh thẳng đồng chất chiều dài $L = 1.00\text{ m}$, khối lượng $M = 1.50\text{ kg}$ được treo thẳng đứng tại bản lề cố định không ma sát ở đầu trên $O$ ($I_{\text{thanh}} = \frac{1}{3}ML^2$). Một viên đạn nhỏ khối lượng $m = 0.050\text{ kg}$ bay theo phương ngang với tốc độ $v_0 = 80.0\text{ m/s}$ đập vuông góc vào đầu dưới của thanh và cắm chặt vào đó (như Hình 7.2, lấy $g = 9.80\text{ m/s}^2$).</p>
+
+      <figure>
+        <svg viewBox="0 0 620 215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Viên đạn bay ngang đập vào đầu dưới thanh treo tại bản lề O và làm thanh lệch góc cực đại theta_max">
+          <defs>
+            <marker id="pend-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#dd6b20"/>
+            </marker>
+          </defs>
+          <!-- Ceiling -->
+          <rect x="210" y="18" width="120" height="10" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+          <!-- Pivot O at (270, 28) -->
+          <circle cx="270" cy="28" r="5.5" fill="#1e3a8a"/>
+          <text x="250" y="42" font-size="13" font-weight="bold" fill="#1a365d">O</text>
+
+          <!-- Vertical Rod from (270, 28) to (270, 178), L=150px -->
+          <rect x="266" y="28" width="8" height="150" fill="#93c5fd" stroke="#1e3a8a" stroke-width="1.8"/>
+          <text x="242" y="105" font-size="13" font-weight="bold" fill="#1a365d">M, L</text>
+
+          <!-- Bullet m moving horizontally towards bottom end (270, 174) -->
+          <circle cx="170" cy="174" r="5" fill="#dd6b20"/>
+          <line x1="178" y1="174" x2="245" y2="174" stroke="#dd6b20" stroke-width="2.2" marker-end="url(#pend-arr)"/>
+          <text x="155" y="160" font-size="13" font-weight="bold" fill="#c05621">m, v₀</text>
+
+          <!-- Swung Rod at angle theta = 32 deg -->
+          <!-- End point: x = 270 + 150*sin(32) = 349.5, y = 28 + 150*cos(32) = 155.2 -->
+          <line x1="270" y1="28" x2="349.5" y2="155.2" stroke="#2b6cb0" stroke-width="5" stroke-dasharray="5,4" opacity="0.75"/>
+          <circle cx="349.5" cy="155.2" r="5.5" fill="#dd6b20"/>
+          <!-- Angle arc -->
+          <path d="M 270 78 A 50 50 0 0 0 296.5 70.4" fill="none" stroke="#2f855a" stroke-width="1.6"/>
+          <text x="282" y="92" font-size="12.5" font-weight="bold" fill="#22543d">θ_max</text>
+        </svg>
+        <figcaption><strong>Hình 7.2:</strong> Viên đạn khối lượng $m$ bay ngang với tốc độ $v_0$ cắm vào đầu dưới thanh treo tại bản lề $O$, truyền cho hệ vận tốc góc $\omega$ ngay sau va chạm và làm thanh văng lên góc lệch cực đại $\theta_{\max}$.</figcaption>
+      </figure>
+
+      <ol>
+        <li>Tính tốc độ góc $\omega$ của hệ (thanh + đạn) ngay sau khi va chạm kết thúc.</li>
+        <li>Sau va chạm, hệ văng lên đến góc lệch cực đại $\theta_{\max}$ so với phương thẳng đứng. Tính góc $\theta_{\max}$ này.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 7.2</summary>
+        <p><strong>1. Tốc độ góc $\omega$ ngay sau va chạm:</strong></p>
+        <p>Bảo toàn mômen động lượng của hệ (thanh + đạn) đối với trục quay đi qua bản lề $O$:</p>
+        <div class="formula-inline-box">
+          $$L_{\text{đầu}} = L_{\text{sau}} \iff m v_0 L = I_{\text{hệ}}\,\omega = \left(\frac{1}{3}ML^2 + mL^2\right)\omega$$
+          $$I_{\text{hệ}} = \frac{1}{3}(1.50)(1.00)^2 + (0.050)(1.00)^2 = 0.500 + 0.050 = 0.550\text{ kg}\cdot\text{m}^2$$
+          $$\omega = \frac{0.050 \times 80.0 \times 1.00}{0.550} = \frac{4.00}{0.550} \approx 7.27\text{ rad/s}$$
+        </div>
+        <p><strong>2. Góc lệch cực đại $\theta_{\max}$:</strong></p>
+        <p>Sau va chạm, bản lề không ma sát nên cơ năng của hệ bảo toàn. Chọn mốc thế năng tại vị trí cân bằng thẳng đứng ($\theta = 0$). Khi hệ quay lên góc $\theta_{\max}$, khối tâm thanh (cách $O$ đoạn $L/2$) nâng cao thêm $\frac{L}{2}(1 - \cos\theta_{\max})$, còn viên đạn (cách $O$ đoạn $L$) nâng cao thêm $L(1 - \cos\theta_{\max})$:</p>
+        <div class="formula-inline-box">
+          $$\frac{1}{2}I_{\text{hệ}}\omega^2 = \left(Mg\frac{L}{2} + mgL\right)(1 - \cos\theta_{\max})$$
+          $$\frac{1}{2}(0.550)(7.273)^2 = \left(1.50 \times 9.80 \times 0.50 + 0.050 \times 9.80 \times 1.00\right)(1 - \cos\theta_{\max})$$
+          $$14.545 = (7.35 + 0.49)(1 - \cos\theta_{\max}) = 7.84(1 - \cos\theta_{\max})$$
+        </div>
+        <p>Lý thú thay, $1 - \cos\theta_{\max} = \frac{14.545}{7.84} \approx 1.855$ (lớn hơn $1$, nghĩa là hệ quay vượt qua cả vị trí thẳng đứng phía trên đầu bản lề!). Cụ thể, ở đỉnh cao nhất ($\theta = 180^\circ$), độ tăng thế năng cần thiết chỉ là $2 \times 7.84 = 15.68\text{ J}$? Chú ý: $14.545\text{ J} < 15.68\text{ J}$ nên hệ không qua đỉnh $180^\circ$, mà đạt góc cực đại ở phần tư trên với:</p>
+        <p>$$\cos\theta_{\max} = 1 - 1.855 = -0.855 \implies \theta_{\max} = \arccos(-0.855) \approx 148.8^\circ$$</p>
+      </details>
+    </div>
+
+    <!-- BÀI 7.3 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 7.3: Vệ tinh Địa tĩnh (Geostationary Satellite) Quanh Trái Đất</span>
+        <span class="tag">Định luật III Kepler</span>
+      </div>
+      <p>Một vệ tinh viễn thông địa tĩnh chuyển động trên quỹ đạo tròn nằm trong mặt phẳng xích đạo của Trái Đất với chu kỳ đúng bằng chu kỳ tự quay của Trái Đất quanh trục của nó: $T = 23\text{ giờ } 56\text{ phút } 4\text{ giây} = 86164\text{ s}$ (ngày thiên văn). Biết khối lượng Trái Đất $M_E = 5.97 \times 10^{24}\text{ kg}$, bán kính Trái Đất $R_E = 6.37 \times 10^6\text{ m}$ và $G = 6.674 \times 10^{-11}\text{ N}\cdot\text{m}^2/\text{kg}^2$.</p>
+      <ol>
+        <li>Tính bán kính quỹ đạo địa tĩnh $r$ và độ cao $h = r - R_E$ của vệ tinh so với mặt đất.</li>
+        <li>Tính tốc độ quỹ đạo $v$ của vệ tinh địa tĩnh.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 7.3</summary>
+        <p><strong>1. Bán kính quỹ đạo $r$ và độ cao $h$:</strong></p>
+        <p>Từ Định luật III Kepler cho quỹ đạo tròn $T^2 = \frac{4\pi^2}{GM_E}r^3$, ta rút ra:</p>
+        <div class="formula-inline-box">
+          $$r = \left(\frac{GM_E T^2}{4\pi^2}\right)^{1/3} = \left(\frac{6.674 \times 10^{-11} \times 5.97 \times 10^{24} \times (86164)^2}{4\pi^2}\right)^{1/3}$$
+          $$r = (7.492 \times 10^{22})^{1/3} \approx 4.216 \times 10^7\text{ m} = 42\,160\text{ km}$$
+          $$h = r - R_E = 42\,160 - 6\,370 = 35\,790\text{ km}$$
+        </div>
+        <p><strong>2. Tốc độ quỹ đạo $v$:</strong></p>
+        <p>$$v = \frac{2\pi r}{T} = \frac{2\pi (4.216 \times 10^7)}{86164} \approx 3074\text{ m/s} \approx 3.07\text{ km/s}$$</p>
+      </details>
+    </div>
+
+    <!-- BÀI 7.4 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 7.4: Cân bằng Lực Hấp dẫn giữa Trái Đất và Mặt Trăng</span>
+        <span class="tag">Lực Hấp dẫn</span>
+      </div>
+      <p>Khối lượng Trái Đất lớn gấp $81$ lần khối lượng Mặt Trăng ($M_E = 81 M_M$), và khoảng cách trung bình giữa tâm Trái Đất và tâm Mặt Trăng là $D = 3.84 \times 10^8\text{ m}$. Tìm vị trí điểm $P$ nằm trên đoạn thẳng nối tâm hai thiên thể sao cho tổng lực hấp dẫn của Trái Đất và Mặt Trăng tác dụng lên một tàu vũ trụ đặt tại $P$ bằng không.</p>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 7.4</summary>
+        <p>Gọi $x$ là khoảng cách từ tâm Trái Đất đến điểm $P$, thì khoảng cách từ tâm Mặt Trăng đến $P$ là $D - x$ (với $0 < x < D$). Tại $P$, lực hút của Trái Đất và Mặt Trăng ngược chiều nhau và cân bằng độ lớn:</p>
+        <div class="formula-inline-box">
+          $$G\frac{M_E m}{x^2} = G\frac{M_M m}{(D - x)^2}$$
+        </div>
+        <p>Thay $M_E = 81 M_M$ và lấy căn bậc hai hai vế (với $x > 0$ và $D - x > 0$):</p>
+        <div class="formula-inline-box">
+          $$\frac{81}{x^2} = \frac{1}{(D - x)^2} \implies \frac{9}{x} = \frac{1}{D - x} \implies 9(D - x) = x \implies x = \frac{9}{10}D = 0.90\,D$$
+        </div>
+        <p>Thay số: $x = 0.90 \times (3.84 \times 10^8\text{ m}) = 3.456 \times 10^8\text{ m} = 345\,600\text{ km}$ tính từ tâm Trái Đất (cách tâm Mặt Trăng $38\,400\text{ km}$).</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- PHẦN C -->
+  <section id="phan-c">
+    <h2>Phần C: Bài tập Nâng cao &amp; Tích hợp Quỹ đạo</h2>
+
+    <!-- BÀI 7.5 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 7.5: Năng lượng Cần Thiết để Phóng Vệ tinh Lên Quỹ đạo Tròn</span>
+        <span class="tag tag-adv">Nâng cao • Thế năng Hấp dẫn &amp; Cơ năng</span>
+      </div>
+      <p>Một vệ tinh viễn thám khối lượng $m = 800\text{ kg}$ được phóng từ bề mặt Trái Đất (bỏ qua chuyển động tự quay của Trái Đất và lực cản khí quyển) để đưa vào quỹ đạo tròn ở độ cao $h = R_E$ phía trên mặt đất (tức bán kính quỹ đạo $r = 2R_E$). Biết $R_E = 6.37 \times 10^6\text{ m}$ và gia tốc rơi tự do tại mặt đất là $g_0 = \frac{GM_E}{R_E^2} = 9.80\text{ m/s}^2$.</p>
+      <ol>
+        <li>Tính động năng $K$, thế năng hấp dẫn $U$ và cơ năng toàn phần $E$ của vệ tinh khi đang bay trên quỹ đạo tròn $r = 2R_E$.</li>
+        <li>Tính năng lượng tối thiểu $\Delta E_{\min}$ mà động cơ tên lửa phải cung cấp cho vệ tinh để đưa nó từ trạng thái đứng yên trên mặt đất lên quỹ đạo trên.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 7.5</summary>
+        <p>Sử dụng hệ thức $GM_E = g_0 R_E^2$ để tính toán gọn và chính xác:</p>
+        <p><strong>1. Động năng, thế năng và cơ năng trên quỹ đạo $r = 2R_E$:</strong></p>
+        <div class="formula-inline-box">
+          $$K = \frac{GM_E m}{2r} = \frac{g_0 R_E^2 m}{2(2R_E)} = \frac{1}{4}m g_0 R_E = \frac{1}{4}(800)(9.80)(6.37 \times 10^6) \approx 1.249 \times 10^{10}\text{ J} = 12.49\text{ GJ}$$
+          $$U = -\frac{GM_E m}{r} = -\frac{1}{2}m g_0 R_E = -2K \approx -2.497 \times 10^{10}\text{ J} = -24.97\text{ GJ}$$
+          $$E = K + U = -\frac{GM_E m}{2r} = -\frac{1}{4}m g_0 R_E \approx -1.249 \times 10^{10}\text{ J} = -12.49\text{ GJ}$$
+        </div>
+        <p><strong>2. Năng lượng tối thiểu cần cung cấp $\Delta E_{\min}$:</strong></p>
+        <p>Tại mặt đất ($r_i = R_E, K_i = 0$), cơ năng ban đầu của vệ tinh là $E_i = U_i = -\frac{GM_E m}{R_E} = -m g_0 R_E \approx -49.94\text{ GJ}$. Vậy năng lượng tối thiểu cần cung cấp là:</p>
+        <div class="formula-inline-box">
+          $$\Delta E_{\min} = E_f - E_i = -\frac{1}{4}m g_0 R_E - (-m g_0 R_E) = \frac{3}{4}m g_0 R_E \approx 3.746 \times 10^{10}\text{ J} = 37.46\text{ GJ}$$
+        </div>
+      </details>
+    </div>
+
+    <!-- BÀI 7.6 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 7.6: Quỹ đạo Chuyển tiếp Hohmann giữa Hai Quỹ đạo Tròn</span>
+        <span class="tag tag-adv">Nâng cao • Quỹ đạo Elip &amp; Bảo toàn $L, E$</span>
+      </div>
+      <p>Một tàu vũ trụ khối lượng $m$ đang chuyển động trên quỹ đạo tròn thấp quanh Trái Đất bán kính $r_1 = 7.00 \times 10^6\text{ m}$. Để chuyển sang quỹ đạo tròn cao hơn có bán kính $r_2 = 2.80 \times 10^7\text{ m}$ ($r_2 = 4r_1$), tàu thực hiện cú đốt động cơ tức thời tại cận điểm $P$ (bán kính $r_1$) để đi vào quỹ đạo elip chuyển tiếp Hohmann có cận điểm $r_1$ và viễn điểm $r_2$ (bán trục lớn $a = \frac{r_1 + r_2}{2}$). Biết $GM_E = 3.986 \times 10^{14}\text{ m}^3/\text{s}^2$.</p>
+      <ol>
+        <li>Tính tốc độ quỹ đạo tròn ban đầu $v_{c1}$ tại $r_1$.</li>
+        <li>Tính tốc độ $v_p$ ngay sau cú đốt động cơ tại cận điểm $P$ của elip chuyển tiếp (dùng công thức cơ năng quỹ đạo elip $E = -\frac{GM_E m}{2a} = \frac{1}{2}mv_p^2 - \frac{GM_E m}{r_1}$) và độ tăng vận tốc $\Delta v_1 = v_p - v_{c1}$ cần thiết.</li>
+        <li>Dùng định luật bảo toàn mômen động lượng trên quỹ đạo elip để tính tốc độ $v_a$ của tàu khi tới viễn điểm $A$ (bán kính $r_2$).</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 7.6</summary>
+        <p><strong>1. Tốc độ quỹ đạo tròn ban đầu $v_{c1}$:</strong></p>
+        <div class="formula-inline-box">
+          $$v_{c1} = \sqrt{\frac{GM_E}{r_1}} = \sqrt{\frac{3.986 \times 10^{14}}{7.00 \times 10^6}} = \sqrt{5.694 \times 10^7} \approx 7546\text{ m/s}$$
+        </div>
+        <p><strong>2. Tốc độ $v_p$ tại cận điểm elip và độ tăng vận tốc $\Delta v_1$:</strong></p>
+        <p>Bán trục lớn của quỹ đạo elip chuyển tiếp là $a = \frac{r_1 + r_2}{2} = \frac{r_1 + 4r_1}{2} = 2.5\,r_1 = 1.75 \times 10^7\text{ m}$. Từ bảo toàn cơ năng trên quỹ đạo elip (phương trình vis-viva):</p>
+        <div class="formula-inline-box">
+          $$v_p^2 = GM_E\left(\frac{2}{r_1} - \frac{1}{a}\right) = GM_E\left(\frac{2}{r_1} - \frac{1}{2.5\,r_1}\right) = 1.6\,\frac{GM_E}{r_1} = 1.6\,v_{c1}^2$$
+          $$v_p = \sqrt{1.6}\,v_{c1} \approx 1.2649 \times 7546 \approx 9545\text{ m/s}$$
+          $$\Delta v_1 = v_p - v_{c1} = 9545 - 7546 = 1999\text{ m/s} \approx 2.00\text{ km/s}$$
+        </div>
+        <p><strong>3. Tốc độ $v_a$ tại viễn điểm $A$ ($r_2 = 4r_1$):</strong></p>
+        <p>Áp dụng bảo toàn mômen động lượng giữa cận điểm và viễn điểm ($m r_1 v_p = m r_2 v_a$):</p>
+        <div class="formula-inline-box">
+          $$v_a = v_p\left(\frac{r_1}{r_2}\right) = \frac{9545}{4} \approx 2386\text{ m/s}$$
+        </div>
+        <p>(Tại viễn điểm này, để nhập vào quỹ đạo tròn cao $r_2$ có tốc độ $v_{c2} = \sqrt{GM_E/r_2} = v_{c1}/2 \approx 3773\text{ m/s}$, tàu sẽ thực hiện cú đốt thứ hai tăng thêm $\Delta v_2 = 3773 - 2386 = 1387\text{ m/s}$).</p>
+      </details>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Phần I, Chương 07 (Bài tập &amp; Lời giải)
+</footer>
+
+</body>
+</html>

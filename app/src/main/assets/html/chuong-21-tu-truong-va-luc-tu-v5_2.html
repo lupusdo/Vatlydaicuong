@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Chương 21: Từ trường &amp; Lực từ | Giáo trình Vật lý Đại cương 36 Chương</title>
+ <script>
+ window.MathJax = {
+ tex: {
+ inlineMath: [['$', '$'], ['\\(', '\\)']],
+ displayMath: [['$$', '$$'], ['\\[', '\\]']],
+ processEscapes: true
+ },
+ options: {
+ skipHtmlClass: 'tex2jax_ignore',
+ processHtmlClass: 'tex2jax_process'
+ }
+ };
+ </script>
+ <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+ <style>
+ :root {
+ --primary: #1a365d;
+ --secondary: #2b6cb0;
+ --accent: #dd6b20;
+ --bg: #f8fafc;
+ --card-bg: #ffffff;
+ --text: #1e293b;
+ --muted: #475569;
+ --border: #cbd5e1;
+ --box-info: #ebf8ff;
+ --box-warn: #fffaf0;
+ --box-proof: #f0fdf4;
+ --box-deep: #faf5ff;
+ --box-example: #fffbeb;
+ --box-discover: #ecfeff;
+ }
+ * { box-sizing: border-box; }
+ body {
+ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+ line-height: 1.72;
+ color: var(--text);
+ background-color: var(--bg);
+ margin: 0;
+ padding: 0;
+ }
+ header {
+ background: linear-gradient(135deg, #1e3a8a, #2b6cb0);
+ color: #fff;
+ padding: 2.2rem 1.5rem;
+ border-bottom: 4px solid var(--accent);
+ }
+ .container {
+ max-width: 920px;
+ margin: 0 auto;
+ padding: 1.2rem 1.2rem 3rem;
+ }
+ header .container { padding: 0; }
+ .badge {
+ display: inline-block;
+ background: rgba(255,255,255,0.18);
+ padding: 0.25rem 0.75rem;
+ border-radius: 999px;
+ font-size: 0.85rem;
+ font-weight: 600;
+ letter-spacing: 0.03em;
+ margin-bottom: 0.6rem;
+ }
+ h1 {
+ margin: 0.2rem 0 0.6rem;
+ font-size: 1.92rem;
+ line-height: 1.3;
+ }
+ .subtitle {
+ margin: 0;
+ font-size: 1.02rem;
+ opacity: 0.92;
+ }
+ nav.toc {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 10px;
+ padding: 1.1rem 1.4rem;
+ margin: 1.4rem 0 2rem;
+ box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+ }
+ nav.toc h2 {
+ margin: 0 0 0.6rem;
+ font-size: 1.08rem;
+ color: var(--primary);
+ border: none;
+ padding: 0;
+ }
+ nav.toc ul {
+ margin: 0;
+ padding-left: 1.2rem;
+ columns: 2;
+ column-gap: 2rem;
+ }
+ nav.toc li { margin-bottom: 0.35rem; }
+ nav.toc a {
+ color: var(--secondary);
+ text-decoration: none;
+ font-weight: 500;
+ }
+ nav.toc a:hover { text-decoration: underline; }
+ section {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 12px;
+ padding: 1.6rem 1.8rem;
+ margin-bottom: 1.6rem;
+ box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+ }
+ h2 {
+ color: var(--primary);
+ font-size: 1.42rem;
+ margin-top: 0;
+ padding-bottom: 0.45rem;
+ border-bottom: 2px solid #e2e8f0;
+ }
+ h3 {
+ color: var(--secondary);
+ font-size: 1.16rem;
+ margin-top: 1.4rem;
+ margin-bottom: 0.5rem;
+ }
+ .formula-block {
+ background: #f1f5f9;
+ border-left: 4px solid var(--secondary);
+ padding: 0.85rem 1.1rem;
+ margin: 1rem 0;
+ border-radius: 0 8px 8px 0;
+ overflow-x: auto;
+ }
+ .callout {
+ padding: 1rem 1.2rem;
+ border-radius: 8px;
+ margin: 1.1rem 0;
+ border-left: 4px solid;
+ }
+ .callout-info { background: var(--box-info); border-color: #3182ce; }
+ .callout-warn { background: var(--box-warn); border-color: var(--accent); }
+ .callout-proof { background: var(--box-proof); border-color: #2f855a; }
+ .callout-deep { background: var(--box-deep); border-color: #805ad5; }
+ .callout-example { background: var(--box-example); border-color: #d69e0e; }
+ .callout-discover { background: var(--box-discover); border-color: #0891b2; }
+ .callout-title {
+ font-weight: 700;
+ margin-bottom: 0.35rem;
+ display: block;
+ color: var(--primary);
+ }
+ .callout-proof .callout-title { color: #22543d; }
+ .callout-deep .callout-title { color: #553c9a; }
+ .callout-example .callout-title { color: #744210; }
+ .callout-discover .callout-title { color: #0e7490; }
+ .callout ol, .callout ul { margin: 0.4rem 0; padding-left: 1.3rem; }
+ .callout li { margin-bottom: 0.35rem; }
+ .callout p { margin: 0.5rem 0; }
+ .callout .formula-block { background: rgba(255,255,255,0.75); }
+ figure {
+ margin: 1.4rem 0;
+ padding: 1rem;
+ background: #f8fafc;
+ border: 1px solid var(--border);
+ border-radius: 10px;
+ text-align: center;
+ }
+ figure.widget {
+ background: #f0f9ff;
+ border-color: #7dd3fc;
+ }
+ figcaption {
+ margin-top: 0.7rem;
+ font-size: 0.92rem;
+ color: var(--muted);
+ text-align: left;
+ }
+ .controls {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 0.6rem 1.3rem;
+ justify-content: center;
+ align-items: center;
+ margin: 0.8rem 0 0.4rem;
+ font-size: 0.92rem;
+ }
+ .controls label {
+ display: flex;
+ align-items: center;
+ gap: 0.4rem;
+ font-weight: 600;
+ color: var(--primary);
+ }
+ .controls input[type=range] { width: 150px; accent-color: #2b6cb0; }
+ .readout {
+ background: #fff;
+ border: 1px solid #bae6fd;
+ border-radius: 8px;
+ padding: 0.55rem 0.85rem;
+ margin: 0.45rem auto 0;
+ font-size: 0.93rem;
+ text-align: left;
+ line-height: 1.6;
+ }
+ canvas, svg {
+ max-width: 100%;
+ height: auto;
+ display: block;
+ margin: 0 auto;
+ }
+ svg text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+ footer {
+ text-align: center;
+ color: var(--muted);
+ font-size: 0.9rem;
+ padding: 1.5rem 1rem;
+ border-top: 1px solid var(--border);
+ margin-top: 2rem;
+ }
+ @media print {
+ body { background: #fff; }
+ section, figure, .callout { break-inside: avoid; box-shadow: none; }
+ .controls { display: none; }
+ }
+ @media (max-width: 680px) {
+ nav.toc ul { columns: 1; }
+ section { padding: 1.2rem 1.1rem; }
+ h1 { font-size: 1.55rem; }
+ }
+ </style>
+</head>
+<body class="tex2jax_process">
+
+<header>
+ <div class="container">
+ <span class="badge">PHẦN III: ĐIỆN HỌC &amp; TỪ HỌC • CHƯƠNG 21</span>
+ <h1>Chương 21: Từ trường &amp; Lực từ</h1>
+ <p class="subtitle">Cảm ứng từ ($\vec{B}$), quy tắc bàn tay phải và lực Lorentz tác dụng lên hạt mang điện chuyển động; chuyển động tròn đều, quỹ đạo xoắn ốc và hiệu ứng Hall; lực từ Laplace lên đoạn dây dẫn mang dòng điện; mômen ngẫu lực từ ($\vec{\tau}$) và thế năng định hướng của khung dây.</p>
+ </div>
+</header>
+
+<div class="container">
+
+ <nav class="toc">
+ <h2>Mục lục nội dung Chương 21</h2>
+ <ul>
+ <li><a href="#sec1">1. Cảm ứng Từ ($\vec{B}$) &amp; Lực Lorentz</a></li>
+ <li><a href="#sec2">2. Chuyển động Trong Từ trường Đều &amp; Hiệu ứng Hall</a></li>
+ <li><a href="#sec3">3. Lực Từ Tác dụng lên Dòng Điện (Lực Laplace)</a></li>
+ <li><a href="#sec4">4. Mômen Ngẫu Lực Từ &amp; Thế năng Định hướng</a></li>
+ </ul>
+ </nav>
+
+ <!-- MỤC 1 -->
+ <section id="sec1">
+ <h2>1. Cảm ứng Từ ($\vec{B}$) &amp; Lực Lorentz</h2>
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: vì sao nam châm hút sắt nhưng không hút hạt điện tích đứng yên?</span>
+ <p>Lực từ tỉ lệ với tích có hướng $\vec{v} \times \vec{B}$: hạt đứng yên có $\vec{v} = \vec{0}$ nên không chịu lực từ, chỉ hạt mang điện chuyển động mới tương tác với từ trường.</p>
+ </div>
+ <p>Khác với điện trường tác dụng lực lên mọi điện tích đứng yên lẫn chuyển động, <strong>từ trường</strong> được nhận biết thông qua lực từ tác dụng lên <strong>điện tích chuyển động</strong>. <strong>Cảm ứng từ (magnetic field — $\vec{B}$, đơn vị $\text{SI}$ là tesla — $\text{T} = \frac{\text{N}}{\text{A}\cdot\text{m}} = \frac{\text{Wb}}{\text{m}^2}$, ngoài ra còn dùng gauss với $1\text{ G} = 10^{-4}\text{ T}$)</strong> được xác định qua <strong>lực từ Lorentz</strong> tác dụng lên hạt có điện tích $q$ chuyển động với vận tốc $\vec{v}$:</p>
+
+ <div class="formula-block">
+ $$\vec{F}_B = q\,(\vec{v} \times \vec{B}), \qquad F_B = |q| v B \sin\theta$$
+ </div>
+ <p>trong đó $\theta$ là góc giữa $\vec{v}$ và $\vec{B}$. Chiều của $\vec{F}_B$ tuân theo <strong>quy tắc bàn tay phải</strong> (với $q > 0$, quay ngón tay từ $\vec{v}$ sang $\vec{B}$ thì ngón cái chỉ chiều $\vec{F}_B$; nếu $q < 0$, lực từ ngược chiều). Khi có đồng thời điện trường $\vec{E}$ và từ trường $\vec{B}$, tổng <strong>lực Lorentz toàn phần</strong> là $\vec{F} = q(\vec{E} + \vec{v} \times \vec{B})$.</p>
+
+ <figure>
+ <svg viewBox="0 0 600 175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Quy tắc bàn tay phải xác định chiều lực từ Lorentz F_B = q(v x B)">
+ <line x1="95" y1="125" x2="255" y2="125" stroke="#2b6cb0" stroke-width="2.6"/>
+ <polygon points="255,125 244,119 244,131" fill="#2b6cb0"/>
+ <text x="264" y="130" font-size="13" font-weight="bold" fill="#1e3a8a">v⃗</text>
+
+ <line x1="95" y1="125" x2="95" y2="36" stroke="#0891b2" stroke-width="2.6"/>
+ <polygon points="95,36 89,47 101,47" fill="#0891b2"/>
+ <text x="106" y="42" font-size="13" font-weight="bold" fill="#0e7490">B⃗</text>
+
+ <circle cx="95" cy="125" r="14" fill="#fffaf0" stroke="#dd6b20" stroke-width="2.2"/>
+ <circle cx="95" cy="125" r="4" fill="#dd6b20"/>
+ <text x="118" y="156" font-size="12.5" font-weight="bold" fill="#c05621">F⃗_B (q &gt; 0, ⊙)</text>
+
+ <path d="M 145,125 A 50,50 0 0,0 95,75" fill="none" stroke="#2f855a" stroke-width="1.8" stroke-dasharray="4,3"/>
+ <text x="148" y="96" font-size="12" font-weight="bold" fill="#22543d">θ = 90°</text>
+
+ <rect x="330" y="34" width="235" height="106" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+ <text x="346" y="60" font-size="12.5" font-weight="bold" fill="#1a365d">Quy tắc bàn tay phải:</text>
+ <text x="346" y="85" font-size="12" fill="#1e293b">• Quay v⃗ → B⃗ theo góc nhỏ nhất</text>
+ <text x="346" y="108" font-size="12" fill="#1e293b">• Ngón cái chỉ F⃗_B (nếu q &gt; 0)</text>
+ <text x="346" y="130" font-size="12" fill="#9b2c2c">• Nếu q &lt; 0: đảo ngược F⃗_B</text>
+ </svg>
+ <figcaption><strong>Hình 21.1:</strong> Minh họa quy tắc bàn tay phải cho lực Lorentz $\vec{F}_B = q(\vec{v}\times\vec{B})$. <em>Đang thấy gì:</em> $\vec{v}$ nằm ngang, $\vec{B}$ thẳng đứng lên trên nên với $q &gt; 0$, $\vec{F}_B$ hướng ra khỏi mặt phẳng ($\odot$). <em>Hãy thử:</em> đổi dấu điện tích $q$. <em>Rút ra điều gì:</em> lực từ luôn vuông góc với cả $\vec{v}$ và $\vec{B}$.</figcaption>
+ </figure>
+
+ <div class="callout callout-example">
+ <span class="callout-title">Ví dụ minh họa: bộ chọn vận tốc trong ống tia điện tử</span>
+ <p><strong>Giả thiết:</strong> Hạt mang điện đi thẳng qua vùng có $\vec{E} \perp \vec{B}$ khi lực điện cân bằng lực từ: $qE = |q|vB \implies v = \dfrac{E}{B}$. Với $E = 6.0\times 10^4\text{ V/m}$ và $B = 0.20\text{ T}$, vận tốc được chọn là $v = 3.0\times 10^5\text{ m/s}$ (độc lập với dấu và độ lớn của $q$).</p>
+ </div>
+ </section>
+
+ <!-- MỤC 2 -->
+ <section id="sec2">
+ <h2>2. Chuyển động Trong Từ trường Đều &amp; Hiệu ứng Hall</h2>
+ <p>Vì lực từ $\vec{F}_B$ luôn vuông góc với vận tốc $\vec{v}$, từ trường <strong>không sinh công</strong> ($\vec{F}_B \cdot d\vec{r} = 0$) và không làm thay đổi độ lớn vận tốc (động năng) của hạt. Khi hạt điện tích $q$, khối lượng $m$ bay vuông góc vào từ trường đều $\vec{B}$ với tốc độ $v$, lực từ đóng vai trò lực hướng tâm làm hạt chuyển động tròn đều với <strong>bán kính quỹ đạo (cyclotron radius)</strong> và <strong>tần số góc cyclotron</strong>:</p>
+
+ <div class="formula-block">
+ $$\frac{m v^2}{r} = |q| v B \implies r = \frac{m v}{|q| B}, \qquad \omega_c = \frac{v}{r} = \frac{|q| B}{m}, \qquad T_c = \frac{2\pi m}{|q| B}$$
+ </div>
+ <p>Nếu $\vec{v}$ có cả thành phần song song ($v_\parallel = v\cos\theta$) và vuông góc ($v_\perp = v\sin\theta$) với $\vec{B}$, hạt chuyển động theo <strong>đường xoắn ốc (helical path)</strong> với bán kính $r = \frac{m v_\perp}{|q| B}$ và bước xoắn $p = v_\parallel T_c$. Trong một thanh dẫn đặt trong từ trường vuông góc dòng điện, sự lệch hạt tải điện tạo ra <strong>hiệu ứng Hall</strong> với hiệu điện thế Hall $\Delta V_H = \frac{I B}{n |q| t_{\text{dày}}}$, cho phép xác định dấu và mật độ hạt tải điện $n$.</p>
+
+ <figure>
+ <svg viewBox="0 0 600 165" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Quỹ đạo xoắn ốc của hạt mang điện trong từ trường đều B">
+ <line x1="45" y1="84" x2="365" y2="84" stroke="#0891b2" stroke-width="1.8" stroke-dasharray="6,4"/>
+ <polygon points="365,84 355,79 355,89" fill="#0891b2"/>
+ <text x="372" y="89" font-size="12.5" font-weight="bold" fill="#0e7490">B⃗ (trục z)</text>
+
+ <path d="M 65,84 C 65,24 115,24 115,84 C 115,144 165,144 165,84 C 165,24 215,24 215,84 C 215,144 265,144 265,84 C 265,24 315,24 315,84" fill="none" stroke="#2b6cb0" stroke-width="2.5"/>
+ <line x1="115" y1="145" x2="215" y2="145" stroke="#dd6b20" stroke-width="1.8"/>
+ <line x1="115" y1="139" x2="115" y2="151" stroke="#dd6b20" stroke-width="1.8"/>
+ <line x1="215" y1="139" x2="215" y2="151" stroke="#dd6b20" stroke-width="1.8"/>
+ <text x="165" y="160" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#c05621">Bước xoắn p = v∥ T_c</text>
+
+ <rect x="405" y="38" width="165" height="92" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+ <text x="418" y="64" font-size="12" font-weight="bold" fill="#1a365d">Thành phần vận tốc:</text>
+ <text x="418" y="88" font-size="11.5" fill="#1e293b">• v⊥ → r = mv⊥/(|q|B)</text>
+ <text x="418" y="112" font-size="11.5" fill="#1e293b">• v∥ → trôi đều dọc B⃗</text>
+ </svg>
+ <figcaption><strong>Hình 21.2:</strong> Quỹ đạo xoắn ốc khi vận tốc có cả thành phần vuông góc và song song với $\vec{B}$. <em>Đang thấy gì:</em> vòng xoắn lặp lại theo chu kỳ $T_c$ với bước xoắn $p$. <em>Hãy thử:</em> đặt $v_\parallel = 0$. <em>Rút ra điều gì:</em> quỹ đạo thu gọn thành đường tròn đều trong mặt phẳng vuông góc $\vec{B}$.</figcaption>
+ </figure>
+
+ <div class="callout callout-proof">
+ <span class="callout-title">Chứng minh: Không sinh công, quỹ đạo cyclotron và hiệu điện thế Hall</span>
+ <ol>
+ <li><strong>Không sinh công:</strong> Vì $\vec{F}_B = q(\vec{v} \times \vec{B}) \perp \vec{v}$ nên $dW_B = \vec{F}_B \cdot d\vec{r} = (\vec{F}_B \cdot \vec{v})\,dt = 0 \implies \Delta K = 0$, tốc độ $v$ không đổi.</li>
+ <li><strong>Bán kính và chu kỳ cyclotron:</strong> Khi $\vec{v} \perp \vec{B}$, gia tốc hướng tâm có độ lớn $a_n = \frac{v^2}{r} = \frac{|q|vB}{m} \implies r = \frac{mv}{|q|B}$, $\omega_c = \frac{v}{r} = \frac{|q|B}{m}$, $T_c = \frac{2\pi}{\omega_c} = \frac{2\pi m}{|q|B}$.</li>
+ <li><strong>Hiệu ứng Hall:</strong> Ở trạng thái dừng, lực Hall cân bằng lực từ: $|q|E_H = |q|v_d B$. Với $E_H = \frac{\Delta V_H}{t_{\text{dày}}}$ và $I = n|q|v_d A = n|q|v_d (w\,t_{\text{dày}})$, ta có $\Delta V_H = v_d B t_{\text{dày}} = \frac{IB}{n|q|w}$ (trong công thức chuẩn hóa bề rộng bản $w$ đóng vai trò bề dày hiệu dụng theo phương $\vec{E}_H$).</li>
+ </ol>
+ </div>
+
+ <figure class="widget" id="w21-cyc">
+ <div class="controls">
+ <label>Cảm ứng từ $B$ (T) = <output id="bO">0.4</output> <input type="range" id="bS" min="0.1" max="1.0" step="0.1" value="0.4"></label>
+ <label>Tỉ số $m/|q|$ (đv) = <output id="mqO">1.0</output> <input type="range" id="mqS" min="0.5" max="2.5" step="0.5" value="1.0"></label>
+ </div>
+ <canvas id="cycCanvas" width="660" height="190" aria-label="Mô phỏng tương tác quỹ đạo tròn của hạt mang điện trong từ trường đều"></canvas>
+ <div class="readout" id="cycOut"></div>
+ <figcaption><strong>Hình 21.3 (tương tác):</strong> Quỹ đạo tròn đều của hạt mang điện trong từ trường đều $\vec{B}$ vuông góc mặt phẳng (vận tốc chuẩn hóa $v = 1$). <em>Đang thấy gì:</em> tăng $B$ hoặc giảm $m/|q|$ làm bán kính quỹ đạo $r$ thu nhỏ lại. <em>Hãy thử:</em> tăng $B$ từ $0.2\text{ T}$ lên $0.8\text{ T}$. <em>Rút ra điều gì:</em> đo $r$ cho phép phân tách hạt theo tỉ số khối lượng trên điện tích.</figcaption>
+ </figure>
+ </section>
+
+ <!-- MỤC 3 -->
+ <section id="sec3">
+ <h2>3. Lực Từ Tác dụng lên Dòng Điện (Lực Laplace)</h2>
+ <p>Xét một đoạn dây dẫn thẳng chiều dài $\ell$ mang dòng điện không đổi cường độ $I$ đặt trong từ trường đều $\vec{B}$. Gọi vectơ chiều dài $\vec{L}$ có độ lớn $\ell$ và hướng theo chiều dòng điện quy ước; tổng lực từ tác dụng lên các hạt tải điện trong đoạn dây (còn gọi là <strong>lực Laplace</strong>) là:</p>
+
+ <div class="formula-block">
+ $$\vec{F}_B = I\,(\vec{L} \times \vec{B}), \qquad d\vec{F}_B = I\,(d\vec{\ell} \times \vec{B})$$
+ </div>
+ <p>Độ lớn lực từ là $F_B = I \ell B \sin\theta$, với $\theta$ là góc giữa $\vec{L}$ và $\vec{B}$ ($\theta = 90^\circ$ cho lực cực đại $F_{B,\text{max}} = I \ell B$; nếu dây đặt song song với $\vec{B}$, lực từ bằng $0$).</p>
+
+ <figure>
+ <svg viewBox="0 0 600 155" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lực từ Laplace F_B = I(L x B) tác dụng lên đoạn dây dẫn mang dòng điện">
+ <line x1="65" y1="115" x2="295" y2="52" stroke="#2b6cb0" stroke-width="4"/>
+ <polygon points="295,52 281,50 285,63" fill="#2b6cb0"/>
+ <text x="304" y="54" font-size="13" font-weight="bold" fill="#1e3a8a">L⃗ (dòng I)</text>
+
+ <line x1="65" y1="115" x2="265" y2="115" stroke="#0891b2" stroke-width="2" stroke-dasharray="6,4"/>
+ <polygon points="265,115 254,110 254,120" fill="#0891b2"/>
+ <text x="272" y="120" font-size="12.5" font-weight="bold" fill="#0e7490">B⃗</text>
+
+ <line x1="180" y1="84" x2="180" y2="26" stroke="#dd6b20" stroke-width="2.6"/>
+ <polygon points="180,26 174,38 186,38" fill="#dd6b20"/>
+ <text x="190" y="34" font-size="12.5" font-weight="bold" fill="#c05621">F⃗_B = I(L⃗ × B⃗)</text>
+
+ <path d="M 125,115 A 60,60 0 0,0 123,99" fill="none" stroke="#9b2c2c" stroke-width="1.8"/>
+ <text x="134" y="109" font-size="12" font-weight="bold" fill="#9b2c2c">θ</text>
+ </svg>
+ <figcaption><strong>Hình 21.4:</strong> Lực từ Laplace $\vec{F}_B = I(\vec{L}\times\vec{B})$ tác dụng lên đoạn dây thẳng mang dòng $I$ lệch góc $\theta$ so với $\vec{B}$. <em>Đang thấy gì:</em> $\vec{F}_B$ vuông góc với mặt phẳng chứa $\vec{L}$ và $\vec{B}$. <em>Hãy thử:</em> đặt dây song song $\vec{B}$ ($\theta = 0$). <em>Rút ra điều gì:</em> lực từ triệt tiêu khi $\sin\theta = 0$.</figcaption>
+ </figure>
+
+ <div class="callout callout-proof">
+ <span class="callout-title">Chứng minh: Công thức lực từ Laplace</span>
+ Trong đoạn dây chiều dài $\ell$, tiết diện $A$, có $N = n A \ell$ hạt tải điện; mỗi hạt chịu lực $\vec{F}_1 = q(\vec{v}_d \times \vec{B})$. Tổng lực từ là $\vec{F}_B = N\vec{F}_1 = (n|q|v_d A)\,\ell\,(\hat{L} \times \vec{B}) = I\,(\vec{L} \times \vec{B})$.
+ </div>
+ </section>
+
+ <!-- MỤC 4 -->
+ <section id="sec4">
+ <h2>4. Mômen Ngẫu Lực Từ &amp; Thế năng Định hướng</h2>
+ <p>Một khung dây phẳng kín diện tích $A$ gồm $N$ vòng dây mang dòng điện $I$ có <strong>mômen lưỡng cực từ (magnetic dipole moment — $\vec{\mu}$, đơn vị $\text{A}\cdot\text{m}^2$ hoặc $\text{J/T}$)</strong> vuông góc với mặt phẳng khung theo quy tắc nắm tay phải:</p>
+
+ <div class="formula-block">
+ $$\mu = N I A \qquad (\vec{\mu} = N I \vec{A})$$
+ </div>
+
+ <figure>
+ <svg viewBox="0 0 600 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Khung dây mang dòng điện trong từ trường đều B với mômen lưỡng cực từ mu lệch góc theta">
+ <line x1="55" y1="45" x2="265" y2="45" stroke="#3182ce" stroke-width="1.8" stroke-dasharray="6,4"/>
+ <polygon points="265,45 256,40 256,50" fill="#3182ce"/>
+ <line x1="55" y1="95" x2="265" y2="95" stroke="#3182ce" stroke-width="1.8" stroke-dasharray="6,4"/>
+ <polygon points="265,95 256,90 256,100" fill="#3182ce"/>
+ <line x1="55" y1="145" x2="265" y2="145" stroke="#3182ce" stroke-width="1.8" stroke-dasharray="6,4"/>
+ <polygon points="265,145 256,140 256,150" fill="#3182ce"/>
+ <text x="273" y="50" font-size="12.5" font-weight="bold" fill="#2b6cb0">B⃗ (đều)</text>
+
+ <line x1="135" y1="138" x2="195" y2="52" stroke="#c05621" stroke-width="3.5"/>
+ <circle cx="135" cy="138" r="4" fill="#c05621"/>
+ <circle cx="195" cy="52" r="4" fill="#c05621"/>
+ <text x="198" y="142" font-size="11" fill="#475569">Mặt khung dây</text>
+
+ <line x1="165" y1="95" x2="218" y2="124" stroke="#2f855a" stroke-width="2.6"/>
+ <polygon points="218,124 207,124 213,115" fill="#2f855a"/>
+ <text x="225" y="130" font-size="12.5" font-weight="bold" fill="#2f855a">μ⃗</text>
+
+ <path d="M 205,95 A 40,40 0 0,1 200,114" fill="none" stroke="#9b2c2c" stroke-width="1.8"/>
+ <text x="212" y="110" font-size="12" font-weight="bold" fill="#9b2c2c">θ</text>
+
+ <rect x="332" y="46" width="236" height="96" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+ <text x="346" y="72" font-size="12" font-weight="bold" fill="#1a365d">Mômen &amp; Thế năng từ:</text>
+ <text x="346" y="98" font-size="12" fill="#1e293b">• τ⃗ = μ⃗ × B⃗ &nbsp;(τ = μB sin θ)</text>
+ <text x="346" y="124" font-size="12" fill="#1e293b">• U_B = −μ⃗ · B⃗ = −μB cos θ</text>
+ </svg>
+ <figcaption><strong>Hình 21.5:</strong> Khung dây mang dòng điện có mômen từ $\vec{\mu}$ đặt trong từ trường đều $\vec{B}$: mômen lực $\vec{\tau} = \vec{\mu} \times \vec{B}$ có xu hướng xoay $\vec{\mu}$ thẳng hàng với $\vec{B}$ để cực tiểu hóa thế năng $U_B = -\vec{\mu}\cdot\vec{B}$. <em>Đang thấy gì:</em> góc $\theta$ giữa $\vec{\mu}$ và $\vec{B}$ quyết định độ lớn mômen quay. <em>Hãy thử:</em> so sánh $\theta = 0$ và $\theta = \pi/2$. <em>Rút ra điều gì:</em> mômen cực đại ở $\theta = \pi/2$, cân bằng bền ở $\theta = 0$.</figcaption>
+ </figure>
+
+ <p>Khi đặt khung dây trong từ trường đều $\vec{B}$, lực từ trên các cạnh tạo nên <strong>mômen ngẫu lực từ $\vec{\tau}$</strong> có xu hướng xoay $\vec{\mu}$ về cùng hướng với $\vec{B}$, đồng thời <strong>thế năng định hướng $U_B$</strong> của lưỡng cực từ trong từ trường là:</p>
+
+ <div class="formula-block">
+ $$\vec{\tau} = \vec{\mu} \times \vec{B}, \qquad \tau = N I A B \sin\theta, \qquad U_B = -\vec{\mu} \cdot \vec{B} = -\mu B \cos\theta$$
+ </div>
+ <p>Trạng thái cân bằng bền xảy ra khi $\vec{\mu}$ cùng chiều $\vec{B}$ ($\theta = 0$, $U_{B,\min} = -\mu B$), còn vị trí $\vec{\mu}$ ngược chiều $\vec{B}$ ($\theta = \pi$, $U_{B,\max} = +\mu B$) là cân bằng không bền.</p>
+
+ <div class="callout callout-proof">
+ <span class="callout-title">Chứng minh: Mômen ngẫu lực từ và thế năng định hướng</span>
+ Với khung chữ nhật cạnh $a, b$ mang dòng $I$, các lực trên hai cạnh song song $\vec{B}$ triệt tiêu nhau, còn lực trên hai cạnh vuông góc tạo ngẫu lực có mômen $\tau = F_B (a\sin\theta) = (IbB)(a\sin\theta) = IAB\sin\theta$ (tổng quát $N$ vòng: $\vec{\tau} = \vec{\mu} \times \vec{B}$). Công của ngẫu lực khi xoay từ $\theta$ đến $\theta_0$ là $W = \int_\theta^{\theta_0} \tau\,d\theta' = \mu B(\cos\theta - \cos\theta_0) = U_B(\theta) - U_B(\theta_0)$, nên $U_B = -\vec{\mu}\cdot\vec{B}$.
+ </div>
+
+ <h3>4.1. Nguyên lý hoạt động của một số ứng dụng</h3>
+ <div class="callout callout-deep">
+ <span class="callout-title">(1) Khối phổ kế &amp; máy gia tốc cyclotron</span>
+ Kết hợp bộ chọn vận tốc và từ trường đều để phân tách đồng vị hoặc tăng tốc hạt theo chu kỳ.
+ </div>
+ <div class="callout callout-deep">
+ <span class="callout-title">(2) Động cơ điện một chiều &amp; cảm biến Hall</span>
+ Mômen $\vec{\tau} = \vec{\mu} \times \vec{B}$ duy trì chuyển động quay của rôto; điện áp Hall đo từ trường và tốc độ quay không tiếp xúc.
+ </div>
+ </section>
+
+</div>
+
+<footer>
+ Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Phần III, Chương 21 • Tài liệu học tập &amp; tra cứu chuẩn hóa
+</footer>
+
+<script>
+(function () {
+ const c = document.getElementById('cycCanvas');
+ if (!c) return;
+ const ctx = c.getContext('2d');
+ const sb = document.getElementById('bS'), smq = document.getElementById('mqS');
+ const ob = document.getElementById('bO'), omq = document.getElementById('mqO');
+ const out = document.getElementById('cycOut');
+ function draw() {
+ const B = parseFloat(sb.value), mq = parseFloat(smq.value);
+ ob.textContent = B.toFixed(1); omq.textContent = mq.toFixed(1);
+ ctx.clearRect(0, 0, c.width, c.height);
+ const rNorm = mq / B;
+ const rad = Math.min(72, Math.max(14, rNorm * 24));
+ const cx = 220, cy = 98;
+ ctx.fillStyle = '#e2e8f0'; ctx.font = '11px sans-serif';
+ for (let x = 50; x < 410; x += 48) {
+ for (let y = 26; y < 175; y += 36) {
+ ctx.beginPath(); ctx.arc(x, y, 2, 0, Math.PI * 2); ctx.fill();
+ }
+ }
+ ctx.strokeStyle = '#2b6cb0'; ctx.lineWidth = 2.6;
+ ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI * 2); ctx.stroke();
+ ctx.fillStyle = '#dd6b20';
+ ctx.beginPath(); ctx.arc(cx + rad, cy, 5.5, 0, Math.PI * 2); ctx.fill();
+ ctx.fillStyle = '#1a365d'; ctx.font = 'bold 12px sans-serif';
+ ctx.fillText('B ⊙ (ra khỏi trang)', 440, 62);
+ ctx.fillText(`r ∝ (m/|q|)/B = ${rNorm.toFixed(2)}`, 440, 92);
+ ctx.fillText(`ω_c ∝ B/(m/|q|) = ${(B / mq).toFixed(2)}`, 440, 118);
+ out.innerHTML = `B = <b>${B.toFixed(1)} T</b> &nbsp;|&nbsp; m/|q| = <b>${mq.toFixed(1)}</b> &nbsp;|&nbsp; r (chuẩn hóa) = <b>${rNorm.toFixed(2)}</b> &nbsp;|&nbsp; ω_c (chuẩn hóa) = <b>${(B / mq).toFixed(2)}</b>`;
+ }
+ sb.addEventListener('input', draw); smq.addEventListener('input', draw);
+ draw();
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Chương 24: Dao động Điện từ &amp; Dòng điện Xoay chiều | Giáo trình Vật lý Đại cương 36 Chương</title>
+ <script>
+ window.MathJax = {
+ tex: {
+ inlineMath: [['$', '$'], ['\\(', '\\)']],
+ displayMath: [['$$', '$$'], ['\\[', '\\]']],
+ processEscapes: true
+ },
+ options: {
+ skipHtmlClass: 'tex2jax_ignore',
+ processHtmlClass: 'tex2jax_process'
+ }
+ };
+ </script>
+ <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+ <style>
+ :root {
+ --primary: #1a365d;
+ --secondary: #2b6cb0;
+ --accent: #dd6b20;
+ --bg: #f8fafc;
+ --card-bg: #ffffff;
+ --text: #1e293b;
+ --muted: #475569;
+ --border: #cbd5e1;
+ --box-info: #ebf8ff;
+ --box-warn: #fffaf0;
+ --box-proof: #f0fdf4;
+ --box-deep: #faf5ff;
+ --box-example: #fffbeb;
+ --box-discover: #ecfeff;
+ }
+ * { box-sizing: border-box; }
+ body {
+ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+ line-height: 1.72;
+ color: var(--text);
+ background-color: var(--bg);
+ margin: 0;
+ padding: 0;
+ }
+ header {
+ background: linear-gradient(135deg, #1e3a8a, #2b6cb0);
+ color: #fff;
+ padding: 2.2rem 1.5rem;
+ border-bottom: 4px solid var(--accent);
+ }
+ .container {
+ max-width: 920px;
+ margin: 0 auto;
+ padding: 1.2rem 1.2rem 3rem;
+ }
+ header .container { padding: 0; }
+ .badge {
+ display: inline-block;
+ background: rgba(255,255,255,0.18);
+ padding: 0.25rem 0.75rem;
+ border-radius: 999px;
+ font-size: 0.85rem;
+ font-weight: 600;
+ letter-spacing: 0.03em;
+ margin-bottom: 0.6rem;
+ }
+ h1 {
+ margin: 0.2rem 0 0.6rem;
+ font-size: 1.92rem;
+ line-height: 1.3;
+ }
+ .subtitle {
+ margin: 0;
+ font-size: 1.02rem;
+ opacity: 0.92;
+ }
+ nav.toc {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 10px;
+ padding: 1.1rem 1.4rem;
+ margin: 1.4rem 0 2rem;
+ box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+ }
+ nav.toc h2 {
+ margin: 0 0 0.6rem;
+ font-size: 1.08rem;
+ color: var(--primary);
+ border: none;
+ padding: 0;
+ }
+ nav.toc ul {
+ margin: 0;
+ padding-left: 1.2rem;
+ columns: 2;
+ column-gap: 2rem;
+ }
+ nav.toc li { margin-bottom: 0.35rem; }
+ nav.toc a {
+ color: var(--secondary);
+ text-decoration: none;
+ font-weight: 500;
+ }
+ nav.toc a:hover { text-decoration: underline; }
+ section {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 12px;
+ padding: 1.6rem 1.8rem;
+ margin-bottom: 1.6rem;
+ box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+ }
+ h2 {
+ color: var(--primary);
+ font-size: 1.42rem;
+ margin-top: 0;
+ padding-bottom: 0.45rem;
+ border-bottom: 2px solid #e2e8f0;
+ }
+ h3 {
+ color: var(--secondary);
+ font-size: 1.16rem;
+ margin-top: 1.4rem;
+ margin-bottom: 0.5rem;
+ }
+ .formula-block {
+ background: #f1f5f9;
+ border-left: 4px solid var(--secondary);
+ padding: 0.85rem 1.1rem;
+ margin: 1rem 0;
+ border-radius: 0 8px 8px 0;
+ overflow-x: auto;
+ }
+ .callout {
+ padding: 1rem 1.2rem;
+ border-radius: 8px;
+ margin: 1.1rem 0;
+ border-left: 4px solid;
+ }
+ .callout-info { background: var(--box-info); border-color: #3182ce; }
+ .callout-warn { background: var(--box-warn); border-color: var(--accent); }
+ .callout-proof { background: var(--box-proof); border-color: #2f855a; }
+ .callout-deep { background: var(--box-deep); border-color: #805ad5; }
+ .callout-example { background: var(--box-example); border-color: #d69e0e; }
+ .callout-discover { background: var(--box-discover); border-color: #0891b2; }
+ .callout-title {
+ font-weight: 700;
+ margin-bottom: 0.35rem;
+ display: block;
+ color: var(--primary);
+ }
+ .callout-proof .callout-title { color: #22543d; }
+ .callout-deep .callout-title { color: #553c9a; }
+ .callout-example .callout-title { color: #744210; }
+ .callout-discover .callout-title { color: #0e7490; }
+ .callout ol, .callout ul { margin: 0.4rem 0; padding-left: 1.3rem; }
+ .callout li { margin-bottom: 0.35rem; }
+ .callout p { margin: 0.5rem 0; }
+ .callout .formula-block { background: rgba(255,255,255,0.75); }
+ table {
+ width: 100%;
+ border-collapse: collapse;
+ margin: 1rem 0;
+ font-size: 0.95rem;
+ }
+ th, td {
+ border: 1px solid var(--border);
+ padding: 0.6rem 0.8rem;
+ text-align: left;
+ }
+ th {
+ background: #edf2f7;
+ color: var(--primary);
+ font-weight: 700;
+ }
+ figure {
+ margin: 1.4rem 0;
+ padding: 1rem;
+ background: #f8fafc;
+ border: 1px solid var(--border);
+ border-radius: 10px;
+ text-align: center;
+ }
+ figure.widget {
+ background: #f0f9ff;
+ border-color: #7dd3fc;
+ }
+ figcaption {
+ margin-top: 0.7rem;
+ font-size: 0.92rem;
+ color: var(--muted);
+ text-align: left;
+ }
+ .controls {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 0.6rem 1.3rem;
+ justify-content: center;
+ align-items: center;
+ margin: 0.8rem 0 0.4rem;
+ font-size: 0.92rem;
+ }
+ .controls label {
+ display: flex;
+ align-items: center;
+ gap: 0.4rem;
+ font-weight: 600;
+ color: var(--primary);
+ }
+ .controls input[type=range] { width: 150px; accent-color: #2b6cb0; }
+ .readout {
+ background: #fff;
+ border: 1px solid #bae6fd;
+ border-radius: 8px;
+ padding: 0.55rem 0.85rem;
+ margin: 0.45rem auto 0;
+ font-size: 0.93rem;
+ text-align: left;
+ line-height: 1.6;
+ }
+ canvas, svg {
+ max-width: 100%;
+ height: auto;
+ display: block;
+ margin: 0 auto;
+ }
+ svg text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+ footer {
+ text-align: center;
+ color: var(--muted);
+ font-size: 0.9rem;
+ padding: 1.5rem 1rem;
+ border-top: 1px solid var(--border);
+ margin-top: 2rem;
+ }
+ @media print {
+ body { background: #fff; }
+ section, figure, .callout { break-inside: avoid; box-shadow: none; }
+ .controls { display: none; }
+ }
+ @media (max-width: 680px) {
+ nav.toc ul { columns: 1; }
+ section { padding: 1.2rem 1.1rem; }
+ h1 { font-size: 1.55rem; }
+ }
+ </style>
+</head>
+<body class="tex2jax_process">
+
+<header>
+ <div class="container">
+ <span class="badge">PHẦN III: ĐIỆN HỌC &amp; TỪ HỌC • CHƯƠNG 24</span>
+ <h1>Chương 24: Dao động Điện từ &amp; Dòng điện Xoay chiều</h1>
+ <p class="subtitle">Dao động điện từ tự do trong mạch $LC$ lý tưởng; phần tử mạch xoay chiều cơ bản ($R$, $L$, $C$); mạch nối tiếp $RLC$, tổng trở và hiện tượng cộng hưởng điện; công suất xoay chiều, hệ số công suất $\cos\varphi$ và máy biến áp.</p>
+ </div>
+</header>
+
+<div class="container">
+
+ <nav class="toc">
+ <h2>Mục lục nội dung Chương 24</h2>
+ <ul>
+ <li><a href="#sec1">1. Dao động Điện từ Tự do Trong Mạch $LC$</a></li>
+ <li><a href="#sec2">2. Phần Tử Cơ Bản Trong Mạch Xoay Chiều ($R$, $L$, $C$)</a></li>
+ <li><a href="#sec3">3. Mạch Nối Tiếp $RLC$, Tổng Trở &amp; Cộng Hưởng</a></li>
+ <li><a href="#sec4">4. Công Suất Xoay Chiều &amp; Máy Biến Áp</a></li>
+ </ul>
+ </nav>
+
+ <!-- MỤC 1 -->
+ <section id="sec1">
+ <h2>1. Dao động Điện từ Tự do Trong Mạch $LC$</h2>
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: vì sao mạch $LC$ có thể dao động điện từ giống hệt con lắc lò xo cơ học?</span>
+ <p>Năng lượng điện trường $\frac{q^2}{2C}$ trong tụ điện đóng vai trò tương tự thế năng đàn hồi, còn năng lượng từ trường $\frac{1}{2}Li^2$ trong cuộn cảm đóng vai trò tương tự động năng; chúng chuyển hóa qua lại không ngừng khi bỏ qua điện trở.</p>
+ </div>
+ <p>Trong một mạch kín gồm tụ điện điện dung $C$ và cuộn cảm thuần độ tự cảm $L$ (bỏ qua điện trở thuần và bức xạ), năng lượng điện trường $U_E = \frac{q^2}{2C}$ và năng lượng từ trường $U_B = \frac{1}{2}Li^2$ chuyển hóa tuần hoàn cho nhau theo phương trình vi phân bậc hai của dao động điều hòa với $i = \frac{dq}{dt}$:</p>
+
+ <div class="formula-block">
+ $$L\frac{d^2 q}{dt^2} + \frac{q}{C} = 0 \implies \omega_0 = \frac{1}{\sqrt{LC}}, \qquad f_0 = \frac{\omega_0}{2\pi} = \frac{1}{2\pi\sqrt{LC}}, \qquad T_0 = 2\pi\sqrt{LC}$$
+ </div>
+
+ <p>Nghiệm tổng quát của điện tích và dòng điện tức thời có dạng điều hòa:</p>
+ <div class="formula-block">
+ $$q(t) = Q_{\max}\cos(\omega_0 t + \phi), \qquad i(t) = \frac{dq}{dt} = -I_{\max}\sin(\omega_0 t + \phi), \qquad I_{\max} = \omega_0 Q_{\max}$$
+ </div>
+ <p>Tổng năng lượng điện từ được bảo toàn: $U = U_E + U_B = \frac{Q_{\max}^2}{2C} = \frac{1}{2}LI_{\max}^2 = \text{hằng số}$.</p>
+
+ <figure>
+ <svg viewBox="0 0 600 165" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Chuyển hóa năng lượng điện trường và từ trường trong mạch dao động LC">
+ <line x1="65" y1="138" x2="565" y2="138" stroke="#1e293b" stroke-width="1.8"/>
+ <line x1="65" y1="138" x2="65" y2="22" stroke="#1e293b" stroke-width="1.8"/>
+ <line x1="65" y1="36" x2="560" y2="36" stroke="#64748b" stroke-width="1.4" stroke-dasharray="5,4"/>
+ <text x="560" y="30" text-anchor="end" font-size="11" font-weight="bold" fill="#334155">U = U_E + U_B (const)</text>
+
+ <path d="M 65,36 Q 190,36 315,138 Q 440,36 565,36" fill="none" stroke="#2b6cb0" stroke-width="2.5"/>
+ <path d="M 65,138 Q 190,138 315,36 Q 440,138 565,138" fill="none" stroke="#dd6b20" stroke-width="2.5"/>
+
+ <text x="135" y="56" font-size="11.5" font-weight="bold" fill="#1e3a8a">U_E (tụ điện)</text>
+ <text x="275" y="64" font-size="11.5" font-weight="bold" fill="#c05621">U_B (cuộn cảm)</text>
+ <text x="315" y="156" text-anchor="middle" font-size="11" fill="#475569">T/2</text>
+ <text x="555" y="156" text-anchor="middle" font-size="11" fill="#475569">T</text>
+ </svg>
+ <figcaption><strong>Hình 24.1:</strong> Sự chuyển hóa tuần hoàn giữa năng lượng điện trường $U_E$ và năng lượng từ trường $U_B$ trong mạch $LC$ lý tưởng. <em>Đang thấy gì:</em> khi $U_E$ cực đại thì $U_B = 0$ và ngược lại. <em>Hãy thử:</em> so sánh tổng $U_E + U_B$ tại $t = 0$ và $t = T/4$. <em>Rút ra điều gì:</em> tổng năng lượng điện từ được bảo toàn.</figcaption>
+ </figure>
+
+ <div class="callout callout-proof">
+ <span class="callout-title">Chứng minh: Phương trình dao động tự do và bảo toàn năng lượng trong mạch $LC$</span>
+ Theo quy tắc mạch vòng Kirchhoff: $-\frac{q}{C} - L\frac{di}{dt} = 0$. Thay $i = \frac{dq}{dt}$ được $L\frac{d^2q}{dt^2} + \frac{q}{C} = 0$, đồng nhất với $\frac{d^2q}{dt^2} + \omega_0^2 q = 0$ ($\omega_0 = 1/\sqrt{LC}$). Nhân hai vế với $i = \frac{dq}{dt}$ và tích phân theo thời gian thu được $\frac{d}{dt}\left(\frac{1}{2}Li^2 + \frac{q^2}{2C}\right) = 0$.
+ </div>
+ </section>
+
+ <!-- MỤC 2 -->
+ <section id="sec2">
+ <h2>2. Phần Tử Cơ Bản Trong Mạch Xoay Chiều ($R$, $L$, $C$)</h2>
+ <p>Khi đặt hiệu điện thế xoay chiều hình sin $v(t) = V_0 \sin(\omega t)$ (với giá trị hiệu dụng $V_{\text{rms}} = \frac{V_0}{\sqrt{2}}$ và $I_{\text{rms}} = \frac{I_0}{\sqrt{2}}$) lên từng phần tử lý tưởng riêng rẽ, ta thu được quan hệ pha và kháng trở đặc trưng:</p>
+
+ <table>
+ <thead>
+ <tr>
+ <th>Phần tử lý tưởng</th>
+ <th>Trở kháng / Kháng trở ($\Omega$)</th>
+ <th>Quan hệ pha giữa $i(t)$ và $v(t)$</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td>Điện trở thuần $R$</td>
+ <td>$R$ (không phụ thuộc tần số $\omega$)</td>
+ <td>$i(t)$ <strong>cùng pha</strong> với $v(t)$ ($\varphi = 0$)</td>
+ </tr>
+ <tr>
+ <td>Cuộn cảm thuần $L$</td>
+ <td>Cảm kháng: $X_L = \omega L = 2\pi f L$</td>
+ <td>$i(t)$ <strong>trễ pha</strong> $\frac{\pi}{2}$ so với $v(t)$</td>
+ </tr>
+ <tr>
+ <td>Tụ điện thuần $C$</td>
+ <td>Dung kháng: $X_C = \frac{1}{\omega C} = \frac{1}{2\pi f C}$</td>
+ <td>$i(t)$ <strong>sớm pha</strong> $\frac{\pi}{2}$ so với $v(t)$</td>
+ </tr>
+ </tbody>
+ </table>
+
+ <figure>
+ <svg viewBox="0 0 600 155" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="So sánh quan hệ pha giữa điện áp và dòng điện trên R, L, C">
+ <rect x="25" y="24" width="172" height="108" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+ <text x="111" y="45" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a365d">Điện trở R (φ = 0)</text>
+ <path d="M 40,86 Q 76,50 111,86 T 182,86" fill="none" stroke="#2b6cb0" stroke-width="2.2"/>
+ <path d="M 40,86 Q 76,50 111,86 T 182,86" fill="none" stroke="#dd6b20" stroke-width="2" stroke-dasharray="4,3"/>
+ <text x="111" y="122" text-anchor="middle" font-size="10.5" fill="#475569">v và i cùng pha</text>
+
+ <rect x="214" y="24" width="172" height="108" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+ <text x="300" y="45" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a365d">Cuộn cảm L (i trễ π/2)</text>
+ <path d="M 229,86 Q 265,50 300,86 T 371,86" fill="none" stroke="#2b6cb0" stroke-width="2.2"/>
+ <path d="M 252,86 Q 288,50 323,86 T 394,86" fill="none" stroke="#dd6b20" stroke-width="2" stroke-dasharray="4,3" transform="translate(-23,0)"/>
+ <text x="300" y="122" text-anchor="middle" font-size="10.5" fill="#475569">X_L = ωL tăng theo f</text>
+
+ <rect x="403" y="24" width="172" height="108" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+ <text x="489" y="45" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a365d">Tụ điện C (i sớm π/2)</text>
+ <path d="M 418,86 Q 454,50 489,86 T 560,86" fill="none" stroke="#2b6cb0" stroke-width="2.2"/>
+ <path d="M 418,86 Q 454,122 489,86 T 560,86" fill="none" stroke="#dd6b20" stroke-width="2" stroke-dasharray="4,3"/>
+ <text x="489" y="122" text-anchor="middle" font-size="10.5" fill="#475569">X_C = 1/(ωC) giảm theo f</text>
+ </svg>
+ <figcaption><strong>Hình 24.2:</strong> Quan hệ pha đặc trưng giữa hiệu điện thế (xanh) và dòng điện (cam đứt nét) trên từng phần tử lý tưởng. <em>Đang thấy gì:</em> $L$ làm dòng điện trễ pha còn $C$ làm dòng điện sớm pha. <em>Hãy thử:</em> tăng tần số $f$ lên rất cao. <em>Rút ra điều gì:</em> cuộn cảm cản dòng mạnh hơn còn tụ điện dẫn dòng dễ hơn.</figcaption>
+ </figure>
+
+ <div class="callout callout-example">
+ <span class="callout-title">Ví dụ minh họa: cảm kháng và dung kháng ở tần số lưới $50\text{ Hz}$</span>
+ <p><strong>Giả thiết:</strong> Tần số $f = 50\text{ Hz}$ ($\omega = 2\pi f \approx 314.2\text{ rad/s}$), cuộn cảm $L = 0.20\text{ H}$, tụ điện $C = 50\ \mu\text{F}$. Ta có $X_L = \omega L \approx 62.8\ \Omega$ và $X_C = \frac{1}{\omega C} \approx 63.7\ \Omega$.</p>
+ </div>
+ </section>
+
+ <!-- MỤC 3 -->
+ <section id="sec3">
+ <h2>3. Mạch Nối Tiếp $RLC$, Tổng Trở &amp; Cộng Hưởng</h2>
+ <p>Với mạch xoay chiều nối tiếp gồm điện trở $R$, cuộn cảm thuần $L$ và tụ điện $C$, sử dụng giản đồ vectơ quay (phasor) cho hiệu điện thế hiệu dụng $V_R = I_{\text{rms}} R$, $V_L = I_{\text{rms}} X_L$ (sớm pha $\frac{\pi}{2}$ so với dòng điện) và $V_C = I_{\text{rms}} X_C$ (trễ pha $\frac{\pi}{2}$ so với dòng điện), ta có <strong>tổng trở $Z$</strong>, độ lệch pha $\varphi$ giữa điện áp nguồn và dòng điện, và cường độ hiệu dụng:</p>
+
+ <div class="formula-block">
+ $$Z = \sqrt{R^2 + (X_L - X_C)^2}, \qquad \tan\varphi = \frac{X_L - X_C}{R}, \qquad I_{\text{rms}} = \frac{V_{\text{rms}}}{Z}$$
+ </div>
+
+ <figure>
+ <svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Giản đồ vectơ quay pha cho mạch xoay chiều nối tiếp RLC">
+ <line x1="90" y1="95" x2="310" y2="95" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,3"/>
+ <line x1="170" y1="22" x2="170" y2="165" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+ <line x1="170" y1="95" x2="255" y2="95" stroke="#2b6cb0" stroke-width="3"/>
+ <polygon points="255,95 246,90 246,100" fill="#2b6cb0"/>
+ <text x="242" y="113" font-size="11.5" font-weight="bold" fill="#1e3a8a">V_R (cùng pha I)</text>
+
+ <line x1="170" y1="95" x2="170" y2="38" stroke="#2f855a" stroke-width="3"/>
+ <polygon points="170,38 165,47 175,47" fill="#2f855a"/>
+ <text x="178" y="45" font-size="11.5" font-weight="bold" fill="#22543d">V_L - V_C</text>
+
+ <line x1="170" y1="95" x2="255" y2="38" stroke="#dd6b20" stroke-width="3"/>
+ <polygon points="255,38 244,40 250,48" fill="#dd6b20"/>
+ <text x="260" y="36" font-size="12" font-weight="bold" fill="#c05621">V (lệch góc φ)</text>
+
+ <path d="M 205,95 A 35,35 0 0,0 199,76" fill="none" stroke="#dd6b20" stroke-width="1.8"/>
+ <text x="210" y="84" font-size="11.5" font-weight="bold" fill="#c05621">φ</text>
+
+ <text x="335" y="65" font-size="12" font-weight="bold" fill="#1a365d">Cộng hưởng nối tiếp (X_L = X_C):</text>
+ <text x="335" y="90" font-size="11.5" fill="#22543d">• Tần số cộng hưởng: f_r = 1 / (2π√(LC))</text>
+ <text x="335" y="113" font-size="11.5" fill="#334155">• Tổng trở cực tiểu: Z_min = R</text>
+ <text x="335" y="136" font-size="11.5" fill="#9b2c2c">• Dòng điện cực đại: I_max = V_rms / R</text>
+ </svg>
+ <figcaption><strong>Hình 24.3:</strong> Giản đồ vectơ quay pha của hiệu điện thế trong mạch $RLC$ nối tiếp: $V = \sqrt{V_R^2 + (V_L - V_C)^2}$ và điều kiện cộng hưởng $X_L = X_C$. <em>Đang thấy gì:</em> $\vec{V}_L$ và $\vec{V}_C$ ngược pha nhau nên triệt tiêu một phần. <em>Hãy thử:</em> tăng tần số đến khi $X_L = X_C$. <em>Rút ra điều gì:</em> $\varphi \to 0$ và dòng điện đạt cực đại.</figcaption>
+ </figure>
+
+ <p>Khi tần số nguồn bằng <strong>tần số cộng hưởng</strong> $\omega_r = \frac{1}{\sqrt{LC}}$ (tức $X_L = X_C$), mạch thuần trở ($Z = R$, $\varphi = 0$), dòng điện hiệu dụng đạt giá trị cực đại $I_{\max} = \frac{V_{\text{rms}}}{R}$.</p>
+
+ <div class="callout callout-proof">
+ <span class="callout-title">Chứng minh: Tổng trở và điều kiện cộng hưởng nối tiếp</span>
+ Từ $\vec{V} = \vec{V}_R + \vec{V}_L + \vec{V}_C$ với $\vec{V}_L$ và $\vec{V}_C$ ngược pha trên trục vuông góc $\vec{V}_R$, độ lớn hiệu dụng là $V_{\text{rms}} = I_{\text{rms}}\sqrt{R^2 + (X_L - X_C)^2}$. Khi $\omega_r L = \frac{1}{\omega_r C} \implies \omega_r = \frac{1}{\sqrt{LC}}$, $Z$ đạt cực tiểu $R$.
+ </div>
+
+ <figure class="widget" id="w24-res">
+ <div class="controls">
+ <label>Điện trở $R$ ($\Omega$) = <output id="rO">20</output> <input type="range" id="rS" min="10" max="80" step="5" value="20"></label>
+ <label>Tần số nguồn $f$ (Hz) = <output id="fO">50</output> <input type="range" id="fS" min="20" max="100" step="2" value="50"></label>
+ </div>
+ <canvas id="resCanvas" width="660" height="185" aria-label="Mô phỏng tương tác đường cong cộng hưởng dòng điện mạch RLC nối tiếp"></canvas>
+ <div class="readout" id="resOut"></div>
+ <figcaption><strong>Hình 24.4 (tương tác):</strong> Đường cong cộng hưởng $I_{\text{rms}}(f)$ của mạch $RLC$ nối tiếp ($V_{\text{rms}} = 100\text{ V}$, $L = 0.20\text{ H}$, $C = 50\ \mu\text{F}$, $f_r \approx 50.3\text{ Hz}$). <em>Đang thấy gì:</em> đỉnh cộng hưởng nằm gần $f_r$. <em>Hãy thử:</em> giảm $R$ từ $60\ \Omega$ xuống $15\ \Omega$. <em>Rút ra điều gì:</em> điện trở nhỏ làm đỉnh cộng hưởng cao và nhọn hơn.</figcaption>
+ </figure>
+ </section>
+
+ <!-- MỤC 4 -->
+ <section id="sec4">
+ <h2>4. Công Suất Xoay Chiều &amp; Máy Biến Áp</h2>
+ <p>Công suất tiêu thụ trung bình trong mạch xoay chiều (chỉ tiêu tán trên điện trở thuần $R$) được xác định qua <strong>hệ số công suất (power factor)</strong> $\cos\varphi = \frac{R}{Z}$:</p>
+
+ <div class="formula-block">
+ $$\mathcal{P}_{\text{tb}} = V_{\text{rms}} I_{\text{rms}} \cos\varphi = I_{\text{rms}}^2 R$$
+ </div>
+
+ <p><strong>Máy biến áp lý tưởng</strong> hoạt động dựa trên cảm ứng điện từ giữa cuộn sơ cấp ($N_1$ vòng) và cuộn thứ cấp ($N_2$ vòng) quấn trên cùng lõi sắt từ kín:</p>
+
+ <div class="formula-block">
+ $$\frac{V_2}{V_1} = \frac{N_2}{N_1}, \qquad V_1 I_1 = V_2 I_2 \implies \frac{I_2}{I_1} = \frac{N_1}{N_2}$$
+ </div>
+ <p>Nếu $\frac{N_2}{N_1} > 1$, điện áp được <em>tăng áp</em> (và dòng điện giảm tương ứng); nếu $\frac{N_2}{N_1} < 1$, điện áp được <em>hạ áp</em> (và dòng điện tăng tương ứng).</p>
+
+ <figure>
+ <svg viewBox="0 0 600 155" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ máy biến áp lý tưởng nối cuộn sơ cấp N1 và cuộn thứ cấp N2 qua lõi sắt từ kín">
+ <rect x="155" y="32" width="170" height="92" rx="6" fill="none" stroke="#475569" stroke-width="14"/>
+ <path d="M 135,48 Q 168,48 168,62 T 135,76 T 168,90 T 135,104" fill="none" stroke="#2b6cb0" stroke-width="3"/>
+ <path d="M 345,48 Q 312,48 312,62 T 345,76 T 312,90 T 345,104" fill="none" stroke="#dd6b20" stroke-width="3"/>
+ <text x="90" y="72" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1e3a8a">V₁, I₁ (N₁)</text>
+ <text x="398" y="72" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#c05621">V₂, I₂ (N₂)</text>
+ <rect x="448" y="36" width="132" height="84" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+ <text x="462" y="64" font-size="11.5" font-weight="bold" fill="#1a365d">V₂/V₁ = N₂/N₁</text>
+ <text x="462" y="88" font-size="11" fill="#1e293b">I₂/I₁ = N₁/N₂</text>
+ <text x="462" y="108" font-size="11" fill="#22543d">ΔP = I² R_dây</text>
+ </svg>
+ <figcaption><strong>Hình 24.5:</strong> Máy biến áp lý tưởng liên kết từ thông qua lõi kín. <em>Đang thấy gì:</em> tăng áp làm $V_2 > V_1$ đồng thời giảm dòng $I_2 < I_1$. <em>Hãy thử:</em> tăng tỉ số $N_2/N_1$ trên đường dây tải điện. <em>Rút ra điều gì:</em> hao phí nhiệt $\Delta P = I^2 R_{\text{dây}}$ giảm theo bình phương tỉ số tăng áp.</figcaption>
+ </figure>
+
+ <div class="callout callout-proof">
+ <span class="callout-title">Chứng minh: Công suất trung bình qua hệ số công suất $\cos\varphi$</span>
+ Với $v(t) = V_0\cos(\omega t + \varphi)$ và $i(t) = I_0\cos(\omega t)$, trung bình trên một chu kỳ của $\cos^2(\omega t)$ là $\frac{1}{2}$ và của $\cos(\omega t)\sin(\omega t)$ là $0$. Do đó $\mathcal{P}_{\text{tb}} = \frac{1}{2}V_0 I_0 \cos\varphi = V_{\text{rms}}I_{\text{rms}}\cos\varphi = \left(\frac{V_{\text{rms}}}{Z}\right)V_{\text{rms}}\frac{R}{Z} = I_{\text{rms}}^2 R$.
+ </div>
+
+ <h3>4.1. Nguyên lý hoạt động của một số ứng dụng</h3>
+ <div class="callout callout-deep">
+ <span class="callout-title">(1) Mạch lọc tần số &amp; bộ thu vô tuyến</span>
+ Chọn lọc dải tần mong muốn nhờ cộng hưởng $RLC$ và điều chỉnh $L$ hoặc $C$.
+ </div>
+ <div class="callout callout-deep">
+ <span class="callout-title">(2) Truyền tải điện năng đường dài &amp; bù hệ số công suất</span>
+ Tăng áp bằng máy biến áp để giảm hao phí $\Delta P = I^2 R_{\text{dây}}$ và dùng tụ điện bù $\cos\varphi$ gần $1$.
+ </div>
+ </section>
+
+</div>
+
+<footer>
+ Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Phần III, Chương 24 • Tài liệu học tập &amp; tra cứu chuẩn hóa
+</footer>
+
+<script>
+(function () {
+ const c = document.getElementById('resCanvas');
+ if (!c) return;
+ const ctx = c.getContext('2d');
+ const sr = document.getElementById('rS'), sf = document.getElementById('fS');
+ const or_ = document.getElementById('rO'), of_ = document.getElementById('fO');
+ const out = document.getElementById('resOut');
+ const Vrms = 100, L = 0.20, C = 50e-6;
+ const fr = 1 / (2 * Math.PI * Math.sqrt(L * C));
+ function draw() {
+ const R = parseFloat(sr.value), f = parseFloat(sf.value);
+ or_.textContent = R.toFixed(0); of_.textContent = f.toFixed(0);
+ ctx.clearRect(0, 0, c.width, c.height);
+ const x0 = 65, y0 = 152, w = 540, h = 116;
+ ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1.8;
+ ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x0 + w, y0); ctx.moveTo(x0, y0); ctx.lineTo(x0, y0 - h); ctx.stroke();
+ const fMin = 20, fMax = 100;
+ ctx.strokeStyle = '#2b6cb0'; ctx.lineWidth = 2.5;
+ ctx.beginPath();
+ for (let px = 0; px <= w; px += 3) {
+ const fk = fMin + (px / w) * (fMax - fMin);
+ const wk = 2 * Math.PI * fk;
+ const Zk = Math.sqrt(R*R + Math.pow(wk*L - 1/(wk*C), 2));
+ const Ik = Vrms / Zk;
+ const py = y0 - Math.min(1, Ik / 10) * h;
+ if (px === 0) ctx.moveTo(x0 + px, py); else ctx.lineTo(x0 + px, py);
+ }
+ ctx.stroke();
+ const w0 = 2 * Math.PI * f;
+ const Z = Math.sqrt(R*R + Math.pow(w0*L - 1/(w0*C), 2));
+ const I = Vrms / Z;
+ const cosPhi = R / Z;
+ const xCur = x0 + ((f - fMin) / (fMax - fMin)) * w;
+ const yCur = y0 - Math.min(1, I / 10) * h;
+ ctx.fillStyle = '#dd6b20';
+ ctx.beginPath(); ctx.arc(xCur, yCur, 5, 0, Math.PI * 2); ctx.fill();
+ out.innerHTML = `f<sub>r</sub> = <b>${fr.toFixed(1)} Hz</b> &nbsp;|&nbsp; Z = <b>${Z.toFixed(1)} Ω</b> &nbsp;|&nbsp; I<sub>rms</sub> = <b>${I.toFixed(2)} A</b> &nbsp;|&nbsp; cos φ = <b>${cosPhi.toFixed(2)}</b>`;
+ }
+ sr.addEventListener('input', draw); sf.addEventListener('input', draw);
+ draw();
+})();
+</script>
+
+</body>
+</html>

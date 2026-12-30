@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chương 27 (Phần 2): Bài tập &amp; Lời giải Chi tiết — Giao thoa Ánh sáng</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlClass: 'tex2jax_ignore',
+        processHtmlClass: 'tex2jax_process'
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --primary: #1a365d;
+      --secondary: #2b6cb0;
+      --accent: #dd6b20;
+      --green: #2f855a;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --sol-bg: #f0fdf4;
+      --sol-border: #38a169;
+      --concept-bg: #ebf8ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.72;
+      color: var(--text);
+      background-color: var(--bg);
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2b6cb0);
+      color: #fff;
+      padding: 2.1rem 1.5rem;
+      border-bottom: 4px solid var(--accent);
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 1.2rem 1.2rem 3rem;
+    }
+    header .container { padding: 0; }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.6rem;
+    }
+    h1 {
+      margin: 0.2rem 0 0.6rem;
+      font-size: 1.9rem;
+      line-height: 1.3;
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 1.02rem;
+      opacity: 0.92;
+    }
+    nav.toc {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.4rem;
+      margin: 1.4rem 0 2rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    nav.toc h2 {
+      margin: 0 0 0.6rem;
+      font-size: 1.08rem;
+      color: var(--primary);
+      border: none;
+      padding: 0;
+    }
+    nav.toc ul {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+    nav.toc li { margin-bottom: 0.35rem; }
+    nav.toc a {
+      color: var(--secondary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav.toc a:hover { text-decoration: underline; }
+    section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.6rem 1.8rem;
+      margin-bottom: 1.6rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    h2 {
+      color: var(--primary);
+      font-size: 1.4rem;
+      margin-top: 0;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    .problem-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 1.25rem 1.4rem;
+      margin: 1.3rem 0;
+      background: #ffffff;
+    }
+    .problem-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.7rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+    .problem-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--primary);
+    }
+    .tag {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      background: var(--concept-bg);
+      color: var(--secondary);
+    }
+    .tag-adv {
+      background: #fffaf0;
+      color: #c05621;
+    }
+    details.solution {
+      margin-top: 0.9rem;
+      background: var(--sol-bg);
+      border-left: 4px solid var(--sol-border);
+      border-radius: 0 8px 8px 0;
+      padding: 0.85rem 1.15rem;
+    }
+    details.solution summary {
+      font-weight: 700;
+      color: #22543d;
+      cursor: pointer;
+      user-select: none;
+      padding: 0.2rem 0;
+    }
+    details.solution[open] summary {
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid #bbf7d0;
+    }
+    .formula-inline-box {
+      background: #ffffff;
+      border: 1px solid #bbf7d0;
+      border-radius: 6px;
+      padding: 0.65rem 0.95rem;
+      margin: 0.7rem 0;
+      overflow-x: auto;
+    }
+    figure {
+      margin: 1.2rem 0;
+      padding: 0.9rem;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-align: center;
+    }
+    figcaption {
+      margin-top: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: left;
+    }
+    svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 1.5rem 1rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+    @media (max-width: 680px) {
+      section { padding: 1.2rem 1.1rem; }
+      .problem-card { padding: 1rem 1.05rem; }
+      h1 { font-size: 1.52rem; }
+    }
+  </style>
+</head>
+<body class="tex2jax_process">
+
+<header>
+  <div class="container">
+    <span class="badge">PHẦN IV: QUANG HỌC &amp; VẬT LÝ HIỆN ĐẠI • CHƯƠNG 27 (BÀI TẬP &amp; LỜI GIẢI)</span>
+    <h1>Bài tập &amp; Lời giải Chi tiết: Giao thoa Ánh sáng</h1>
+    <p class="subtitle">Hệ thống câu hỏi định tính và 6 bài toán phân hóa từ cơ bản đến nâng cao về giao thoa khe đôi Young và dịch chuyển hệ vân khi đặt bản mỏng, giao thoa màng mỏng chống phản xạ, nêm không khí kiểm tra độ phẳng, vân tròn Newton và giao thoa kế Michelson đo chiết suất chất khí.</p>
+  </div>
+</header>
+
+<div class="container">
+
+  <nav class="toc">
+    <h2>Mục lục Hệ thống Bài tập Chương 27</h2>
+    <ul>
+      <li><a href="#phan-a">Phần A: Câu hỏi Định tính &amp; Kiểm tra Bản chất Giao thoa (4 câu)</a></li>
+      <li><a href="#phan-b">Phần B: Bài tập Cơ bản &amp; Trung bình (Bài 27.1 – 27.4)</a></li>
+      <li><a href="#phan-c">Phần C: Bài tập Nâng cao &amp; Đo lường Quang học Chính xác (Bài 27.5 – 27.6)</a></li>
+    </ul>
+  </nav>
+
+  <!-- PHẦN A -->
+  <section id="phan-a">
+    <h2>Phần A: Câu hỏi Định tính &amp; Kiểm tra Bản chất Giao thoa</h2>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 27.1: Tại Sao Hai Bóng Đèn Độc Lập Không Tạo Ra Vân Giao Thoa Quan Sát Được?</span>
+        <span class="tag">Tính kết hợp</span>
+      </div>
+      <p>Đặt hai bóng đèn LED giống hệt nhau phát ánh sáng đơn sắc màu đỏ cạnh nhau trước một màn chắn. Tại sao trên màn chắn ta chỉ thấy một vùng sáng đỏ đồng đều mà không quan sát được hệ vân sáng – tối xen kẽ như trong thí nghiệm khe đôi Young?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Đáp án: Hai bóng đèn độc lập không phải là hai nguồn kết hợp (hiệu pha ban đầu $\Delta\varphi_0(t)$ biến thiên ngẫu nhiên cực nhanh theo thời gian).</strong></p>
+        <p><strong>Giải thích:</strong> Các nguyên tử phát xạ ánh sáng trong mỗi nguồn phát ra các đoàn sóng ngắn độc lập kéo dài cỡ $10^{-8}\text{ s}$ với pha ngẫu nhiên. Do đó, hiệu pha $\Delta\varphi_0(t)$ giữa hai đèn thay đổi hỗn loạn hàng trăm triệu lần mỗi giây, làm vị trí vân sáng và vân tối dịch chuyển ngẫu nhiên liên tục. Mắt người và các đầu thu thông thường chỉ ghi nhận cường độ trung bình theo thời gian $I_{\text{tb}} = I_1 + I_2 = 2I_0$ đồng đều trên toàn màn.</p>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 27.2: Định Luật Bảo Toàn Năng Lượng Trong Giao Thoa Ánh Sáng</span>
+        <span class="tag">Bảo toàn Năng lượng</span>
+      </div>
+      <p>Trong thí nghiệm khe đôi Young với hai khe giống hệt nhau, cường độ sáng của mỗi khe riêng lẻ trên màn là $I_0$. Khi mở cả hai khe, tại các vân tối cường độ sáng bằng $0$, còn tại các vân sáng cực đại cường độ sáng đạt $I_{\max} = 4I_0$ (lớn gấp đôi tổng $I_0 + I_0 = 2I_0$). Hiện tượng này có vi phạm định luật bảo toàn năng lượng không?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Đáp án: Hoàn toàn không vi phạm — giao thoa chỉ tái phân bố lại năng lượng trong không gian mà không sinh thêm hay làm mất đi tổng năng lượng.</strong></p>
+        <p><strong>Giải thích:</strong> Hàm phân bố cường độ trên màn là $I(\Delta\varphi) = 4I_0 \cos^2(\Delta\varphi/2) = 2I_0(1 + \cos\Delta\varphi)$. Khi lấy giá trị trung bình không gian trên một khoảng vân (từ $\Delta\varphi = 0$ đến $2\pi$), giá trị trung bình của $\cos\Delta\varphi$ bằng $0$, do đó cường độ trung bình trên toàn màn đúng bằng $I_{\text{tb}} = 2I_0 = I_1 + I_2$. Năng lượng thiếu hụt ở các vân tối ($I = 0$) được chuyển dồn sang các vân sáng ($I = 4I_0$).</p>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 27.3: Màng Xà Phòng Cực Mỏng Trông Có Màu Gì Dưới Ánh Sáng Phản Xạ?</span>
+        <span class="tag">Lật pha &amp; Màng mỏng</span>
+      </div>
+      <p>Khi giữ thẳng đứng một khung dây có căng màng xà phòng ($n = 1.33$) trong không khí ($n_0 = 1.00$), trọng lực kéo nước tụt xuống dưới khiến phần mép trên cùng của màng trở nên cực mỏng ($t \ll \lambda$). Khi quan sát bằng ánh sáng phản xạ, vùng mép trên cùng này trông sáng trắng hay tối đen?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Đáp án: Vùng mép trên cùng cực mỏng trông tối đen ($I \approx 0$) đối với mọi bước sóng ánh sáng khả kiến.</strong></p>
+        <p><strong>Giải thích:</strong> Tia phản xạ ở mặt trước màng ($n_0 = 1.00 \to n = 1.33$) bị đổi pha $\pi$, trong khi tia phản xạ ở mặt sau màng ($n = 1.33 \to n_0 = 1.00$) không bị đổi pha ($N_{\text{lật}} = 1$). Khi độ dày màng $t \to 0$, hiệu quang lộ hình học $2nt \to 0$, chỉ còn lại hiệu pha $\pi$ do lật pha ở mặt trước khiến hai tia phản xạ luôn ngược pha và triệt tiêu lẫn nhau hoàn toàn ở mọi bước sóng.</p>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 27.4: Sự Thay Đổi Vân Tròn Newton Khi Đổ Nước Vào Khe Giữa Thấu Kính và Bản Phẳng</span>
+        <span class="tag">Vân tròn Newton</span>
+      </div>
+      <p>Trong thí nghiệm vân tròn Newton, nếu nhỏ một giọt nước ($n = 1.33$) lấp đầy khoảng khe giữa thấu kính phẳng – lồi ($n_{\text{tk}} = 1.52$) và bản thủy tinh phẳng ($n_{\text{bản}} = 1.52$), bán kính các vân tối tròn đồng tâm sẽ tăng lên hay giảm đi bao nhiêu lần?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Đáp án: Bán kính các vân tối giảm đi $\sqrt{n} = \sqrt{1.33} \approx 1.15$ lần (vân co lại gần tâm hơn), và tâm tiếp xúc vẫn là vân tối.</strong></p>
+        <p><strong>Giải thích:</strong> Vì $n_{\text{tk}} = 1.52 > n_{\text{nước}} = 1.33$ và $n_{\text{bản}} = 1.52 > n_{\text{nước}} = 1.33$, quy tắc lật pha tại hai mặt giới hạn lớp nước vẫn giữ nguyên như trong không khí (tâm vẫn tối). Tuy nhiên bước sóng ánh sáng trong nước giảm đi $n$ lần ($\lambda_n = \lambda_0/n$), nên bán kính vân tối thứ $m$ trở thành $r_m' = \sqrt{m\lambda_n R} = \frac{r_m}{\sqrt{n}}$.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- PHẦN B -->
+  <section id="phan-b">
+    <h2>Phần B: Bài tập Cơ bản &amp; Trung bình</h2>
+
+    <!-- BÀI 27.1 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 27.1: Giao Thoa Khe Đôi Young &amp; Giao Thoa Hai Bước Sóng Đồng Thời</span>
+        <span class="tag">Khe đôi Young</span>
+      </div>
+      <p>Trong một thí nghiệm giao thoa khe đôi Young đặt trong không khí ($n = 1$), khoảng cách giữa hai khe hẹp là $d = 0.400\text{ mm}$ ($4.00 \times 10^{-4}\text{ m}$) và màn quan sát đặt cách mặt phẳng hai khe một khoảng $L = 2.00\text{ m}$.</p>
+      <ol>
+        <li>Chiếu đồng thời vào hai khe một chùm ánh sáng đơn sắc bước sóng $\lambda_1 = 600\text{ nm}$ ($6.00 \times 10^{-7}\text{ m}$). Tính khoảng vân $i_1$ và khoảng cách từ vân sáng trung tâm đến vân sáng bậc $4$ và vân tối thứ $3$.</li>
+        <li>Nếu chiếu đồng thời hai bức xạ đơn sắc $\lambda_1 = 600\text{ nm}$ và $\lambda_2 = 450\text{ nm}$, tìm khoảng cách ngắn nhất tính từ vân sáng trung tâm đến vị trí trên màn mà tại đó có hai vân sáng của hai bức xạ trùng nhau.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 27.1</summary>
+        <p><strong>1. Khoảng vân $i_1$, vị trí vân sáng bậc $4$ và vân tối thứ $3$:</strong></p>
+        <div class="formula-inline-box">
+          $$i_1 = \frac{\lambda_1 L}{d} = \frac{(6.00 \times 10^{-7}\text{ m})(2.00\text{ m})}{4.00 \times 10^{-4}\text{ m}} = 3.00 \times 10^{-3}\text{ m} = 3.00\text{ mm}$$
+          $$y_{4,\text{sáng}} = 4 i_1 = 4(3.00\text{ mm}) = 12.0\text{ mm}$$
+          $$y_{3,\text{tối}} = \left(2 + \frac{1}{2}\right)i_1 = 2.5(3.00\text{ mm}) = 7.50\text{ mm} \quad (\text{vân tối thứ } 3\text{ ứng với } m = 2)$$
+        </div>
+        <p><strong>2. Vị trí trùng nhau gần vân trung tâm nhất của hai hệ vân:</strong></p>
+        <p>Điều kiện hai vân sáng bậc $m_1$ và $m_2$ trùng nhau là $m_1 \lambda_1 = m_2 \lambda_2 \implies \frac{m_1}{m_2} = \frac{\lambda_2}{\lambda_1} = \frac{450}{600} = \frac{3}{4}$. Cặp số nguyên dương nhỏ nhất là $m_1 = 3$ và $m_2 = 4$:</p>
+        <div class="formula-inline-box">
+          $$y_{\text{trùng},\min} = 3 i_1 = 3(3.00\text{ mm}) = 9.00\text{ mm}$$
+        </div>
+      </details>
+    </div>
+
+    <!-- BÀI 27.2 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 27.2: Thiết Kế Lớp Phủ Màng Mỏng Chống Phản Xạ Trên Thấu Kính</span>
+        <span class="tag">Màng mỏng</span>
+      </div>
+      <p>Để giảm tổn thất ánh sáng do phản xạ trên bề mặt một thấu kính thủy tinh crown có chiết suất $n_3 = 1.52$, người ta phủ lên bề mặt thấu kính (trong không khí $n_1 = 1.00$) một lớp màng mỏng trong suốt bằng magie florua ($\text{MgF}_2$) có chiết suất $n_2 = 1.38$.</p>
+      <ol>
+        <li>Tính độ dày tối thiểu $t_{\min}$ của lớp phủ $\text{MgF}_2$ để triệt tiêu hoàn toàn ánh sáng phản xạ có bước sóng trong chân không $\lambda_0 = 552\text{ nm}$ (vùng nhạy nhất của mắt người) khi chiếu gần vuông góc.</li>
+        <li>Với độ dày $t_{\min}$ vừa tìm được, hãy kiểm tra xem bước sóng nào trong vùng tử ngoại hoặc khả kiến sẽ được phản xạ tăng cường mạnh nhất.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 27.2</summary>
+        <p><strong>1. Độ dày tối thiểu $t_{\min}$ để triệt tiêu phản xạ ở $\lambda_0 = 552\text{ nm}$:</strong></p>
+        <p>Vì $n_1 = 1.00 < n_2 = 1.38 < n_3 = 1.52$, cả tia phản xạ ở mặt trước ($1.00 \to 1.38$) và mặt sau ($1.38 \to 1.52$) đều bị đổi pha $\pi$, nên hiệu lật pha tương đối bằng không ($N_{\text{lật}} = 0$). Điều kiện giao thoa triệt tiêu là $2 n_2 t = \left(m + \frac{1}{2}\right)\lambda_0$. Chọn $m = 0$ để được độ dày tối thiểu:</p>
+        <div class="formula-inline-box">
+          $$t_{\min} = \frac{\lambda_0}{4 n_2} = \frac{552\text{ nm}}{4(1.38)} = 100\text{ nm}$$
+        </div>
+        <p><strong>2. Bước sóng phản xạ tăng cường mạnh nhất với $t = 100\text{ nm}$:</strong></p>
+        <p>Điều kiện phản xạ tăng cường ($N_{\text{lật}} = 0$) là $2 n_2 t = m\lambda_0' \implies \lambda_0' = \frac{2(1.38)(100\text{ nm})}{m} = \frac{276\text{ nm}}{m}$. Với $m = 1$, ta được $\lambda_0' = 276\text{ nm}$ (nằm trong vùng tử ngoại UV, không ảnh hưởng tới ánh sáng khả kiến).</p>
+      </details>
+    </div>
+
+    <!-- BÀI 27.3 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 27.3: Nêm Không Khí &amp; Đo Đường Kính Sợi Tóc Bằng Giao Thoa</span>
+        <span class="tag">Nêm không khí</span>
+      </div>
+      <p>Hai bản thủy tinh phẳng hoàn hảo dài $L = 10.0\text{ cm}$ tiếp xúc nhau tại một đầu và được tách ra ở đầu kia bởi một sợi tóc mảnh có đường kính $D$, tạo thành một nêm không khí góc nhỏ. Chiếu vuông góc ánh sáng đơn sắc bước sóng $\lambda_0 = 589\text{ nm}$ từ trên xuống, người ta đếm được tổng cộng $120$ khoảng vân tối liên tiếp dọc theo toàn bộ chiều dài $L = 10.0\text{ cm}$ của nêm (tính từ vân tối bậc $0$ tại đường tiếp xúc đến vân tối thứ $120$ ở vị trí sợi tóc).</p>
+      <ol>
+        <li>Tính khoảng vân trung bình $\Delta x$ dọc theo bản thủy tinh và góc nghiêng $\alpha$ (theo đơn vị radian) của nêm không khí.</li>
+        <li>Tính đường kính $D$ của sợi tóc (theo đơn vị $\mu\text{m}$).</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 27.3</summary>
+        <p><strong>1. Khoảng vân $\Delta x$ và góc nghiêng $\alpha$:</strong></p>
+        <div class="formula-inline-box">
+          $$\Delta x = \frac{L}{120} = \frac{10.0\text{ cm}}{120} = \frac{1}{12}\text{ cm} \approx 8.33 \times 10^{-4}\text{ m} = 0.833\text{ mm}$$
+          $$\alpha \approx \tan\alpha = \frac{\lambda_0}{2\Delta x} = \frac{589 \times 10^{-9}\text{ m}}{2(8.333 \times 10^{-4}\text{ m})} \approx 3.53 \times 10^{-4}\text{ rad}$$
+        </div>
+        <p><strong>2. Đường kính $D$ của sợi tóc:</strong></p>
+        <p>Tại vị trí sợi tóc ứng với vân tối bậc $m = 120$, bề dày lớp không khí đúng bằng đường kính sợi tóc $D$: $2D = m\lambda_0$:</p>
+        <div class="formula-inline-box">
+          $$D = \frac{120 \lambda_0}{2} = 60(589\text{ nm}) = 35\,340\text{ nm} = 35.3\ \mu\text{m}$$
+        </div>
+      </details>
+    </div>
+
+    <!-- BÀI 27.4 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 27.4: Vân Tròn Newton &amp; Xác Định Bán Kính Cong Mặt Cầu Thấu Kính</span>
+        <span class="tag">Vân tròn Newton</span>
+      </div>
+      <p>Trong thí nghiệm quan sát vân tròn Newton bằng ánh sáng phản xạ vuông góc có bước sóng $\lambda_0 = 600\text{ nm}$ trong không khí, người ta đo được đường kính của vân tối thứ $5$ (không kể vân tối trung tâm) là $d_5 = 6.00\text{ mm}$ và đường kính của vân tối thứ $15$ là $d_{15} = 10.39\text{ mm}$.</p>
+      <ol>
+        <li>Tính bán kính cong $R$ của mặt lồi thấu kính từ dữ liệu vân tối thứ $5$.</li>
+        <li>Kiểm tra lại kết quả $R$ bằng hiệu bình phương bán kính giữa vân tối thứ $15$ và vân tối thứ $5$ (phương pháp khử sai số biến dạng tiếp xúc tại tâm).</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 27.4</summary>
+        <p><strong>1. Bán kính cong $R$ tính trực tiếp từ vân tối thứ $5$ ($r_5 = d_5/2 = 3.00\text{ mm} = 3.00 \times 10^{-3}\text{ m}$):</strong></p>
+        <div class="formula-inline-box">
+          $$r_5^2 = 5 \lambda_0 R \implies R = \frac{r_5^2}{5 \lambda_0} = \frac{(3.00 \times 10^{-3}\text{ m})^2}{5(6.00 \times 10^{-7}\text{ m})} = \frac{9.00 \times 10^{-6}}{3.00 \times 10^{-6}} = 3.00\text{ m}$$
+        </div>
+        <p><strong>2. Kiểm tra qua hiệu $r_{15}^2 - r_5^2$ ($r_{15} = 5.195\text{ mm} = 5.195 \times 10^{-3}\text{ m}$):</strong></p>
+        <div class="formula-inline-box">
+          $$r_{15}^2 - r_5^2 = (15 - 5)\lambda_0 R = 10\lambda_0 R \implies R = \frac{(5.195 \times 10^{-3})^2 - (3.00 \times 10^{-3})^2}{10(6.00 \times 10^{-7})} = \frac{1.799 \times 10^{-5}}{6.00 \times 10^{-6}} \approx 3.00\text{ m}$$
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- PHẦN C -->
+  <section id="phan-c">
+    <h2>Phần C: Bài tập Nâng cao &amp; Đo lường Quang học Chính xác</h2>
+
+    <!-- BÀI 27.5 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 27.5: Dịch Chuyển Hệ Vân Giao Thoa Young Khi Đặt Bản Mỏng Trong Suốt Che Một Khe</span>
+        <span class="tag tag-adv">Nâng cao • Hiệu Quang lộ &amp; Dịch chuyển Vân</span>
+      </div>
+      <p>Trong thí nghiệm giao thoa khe đôi Young đặt trong không khí ($n_0 = 1.00$), hai khe $S_1, S_2$ cách nhau $d = 0.500\text{ mm}$, màn quan sát cách hai khe $L = 1.50\text{ m}$, ánh sáng chiếu tới có bước sóng $\lambda_0 = 500\text{ nm}$. Người ta đặt ngay phía sau khe $S_1$ một bản mỏng thủy tinh phẳng song song trong suốt có bề dày $t = 12.0\ \mu\text{m}$ ($1.20 \times 10^{-5}\text{ m}$) và chiết suất $n = 1.50$.</p>
+
+      <figure>
+        <svg viewBox="0 0 560 175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ dịch chuyển hệ vân giao thoa Young khi đặt bản mỏng chiết suất n bề dày t che khe S1">
+          <!-- Slit plane -->
+          <line x1="90" y1="20" x2="90" y2="55" stroke="#1e293b" stroke-width="3.5"/>
+          <line x1="90" y1="70" x2="90" y2="105" stroke="#1e293b" stroke-width="3.5"/>
+          <line x1="90" y1="120" x2="90" y2="155" stroke="#1e293b" stroke-width="3.5"/>
+          <text x="76" y="66" text-anchor="end" font-size="11" font-weight="bold" fill="#1e3a8a">S₁</text>
+          <text x="76" y="116" text-anchor="end" font-size="11" font-weight="bold" fill="#1e3a8a">S₂</text>
+
+          <!-- Thin glass plate behind S1 -->
+          <rect x="102" y="48" width="14" height="30" fill="#bae6fd" stroke="#0284c7" stroke-width="1.8"/>
+          <text x="112" y="40" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0369a1">Bản mỏng (n, t)</text>
+
+          <!-- Central axis -->
+          <line x1="90" y1="88" x2="430" y2="88" stroke="#64748b" stroke-width="1.2" stroke-dasharray="5,4"/>
+
+          <!-- Screen -->
+          <line x1="430" y1="20" x2="430" y2="155" stroke="#0f172a" stroke-width="3"/>
+          <text x="438" y="92" font-size="10.5" fill="#475569">O (tâm màn)</text>
+
+          <!-- Shifted central bright fringe O' -->
+          <circle cx="430" cy="48" r="3.5" fill="#c53030"/>
+          <line x1="116" y1="62" x2="430" y2="48" stroke="#2b6cb0" stroke-width="1.6"/>
+          <line x1="90" y1="112" x2="430" y2="48" stroke="#dd6b20" stroke-width="1.6"/>
+          <text x="438" y="51" font-size="10.5" font-weight="bold" fill="#9b2c2c">O' (vân trung tâm mới)</text>
+
+          <!-- Shift arrow -->
+          <line x1="418" y1="88" x2="418" y2="51" stroke="#2f855a" stroke-width="2"/>
+          <polygon points="418,51 414,59 422,59" fill="#2f855a"/>
+          <text x="355" y="72" font-size="10.5" font-weight="bold" fill="#22543d">Δy = (n − 1)t L / d</text>
+        </svg>
+        <figcaption><strong>Hình 27.5:</strong> Khi đặt bản mỏng chiết suất $n$, bề dày $t$ che khe $S_1$, tia qua $S_1$ bị trễ quang lộ một lượng $(n - 1)t$, khiến vân sáng trung tâm $O'$ (nơi hiệu quang lộ tổng cộng bằng $0$) dịch chuyển về phía khe bị che một đoạn $\Delta y = \frac{(n - 1)t L}{d}$.</figcaption>
+      </figure>
+
+      <ol>
+        <li>Thiết lập biểu thức độ tăng quang lộ của tia sáng đi qua bản mỏng so với khi truyền trong không khí, từ đó suy ra chiều và độ lớn dịch chuyển $\Delta y$ của vân sáng trung tâm trên màn.</li>
+        <li>Tính giá trị số của độ dịch chuyển $\Delta y$ (theo $\text{mm}$) và số vân sáng $\Delta m$ đã dịch chuyển qua tâm màn $O$.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 27.5</summary>
+        <p><strong>1. Thiết lập công thức dịch chuyển hệ vân $\Delta y$:</strong></p>
+        <p>Trên đoạn hình học $t$, quang lộ khi có bản mỏng là $n t$ thay vì $1\cdot t$ trong không khí, nên quang lộ nhánh $S_1$ tăng thêm $\Delta\mathcal{L}_{\text{bản}} = (n - 1)t$. Tại điểm $M$ có tọa độ $y$ trên màn, hiệu quang lộ tổng cộng giữa hai tia từ $S_2$ và $S_1$ là:
+        $$\Delta\mathcal{L}_{\text{tổng}} = r_2 - \big[r_1 + (n - 1)t\big] = \frac{d y}{L} - (n - 1)t$$
+        Vân sáng trung tâm mới $O'$ ứng với $\Delta\mathcal{L}_{\text{tổng}} = 0$, do đó dịch chuyển lên trên (về phía khe $S_1$) một đoạn:</p>
+        <div class="formula-inline-box">
+          $$\Delta y = \frac{(n - 1)t L}{d}$$
+        </div>
+        <p><strong>2. Tính giá trị số $\Delta y$ và số vân dịch chuyển $\Delta m$:</strong></p>
+        <p>Khoảng vân là $i = \frac{\lambda_0 L}{d} = \frac{(5.00 \times 10^{-7})(1.50)}{5.00 \times 10^{-4}} = 1.50 \times 10^{-3}\text{ m} = 1.50\text{ mm}$:</p>
+        <div class="formula-inline-box">
+          $$\Delta m = \frac{(n - 1)t}{\lambda_0} = \frac{(1.50 - 1)(1.20 \times 10^{-5}\text{ m})}{5.00 \times 10^{-7}\text{ m}} = 12.0\text{ vân}$$
+          $$\Delta y = \Delta m \cdot i = 12.0 \times 1.50\text{ mm} = 18.0\text{ mm}$$
+        </div>
+      </details>
+    </div>
+
+    <!-- BÀI 27.6 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 27.6: Đo Chiết Suất Chất Khí Bằng Giao Thoa Kế Michelson</span>
+        <span class="tag tag-adv">Nâng cao • Giao thoa kế Michelson</span>
+      </div>
+      <p>Để đo chiết suất $n$ của một chất khí ở áp suất khí quyển và nhiệt độ phòng, người ta đặt một buồng chân không hình trụ bằng thủy tinh có chiều dài bên trong $L_{\text{buồng}} = 5.00\text{ cm}$ ($0.0500\text{ m}$) vào một nhánh của giao thoa kế Michelson sử dụng nguồn laser $\text{He–Ne}$ có bước sóng trong chân không $\lambda_0 = 632.8\text{ nm}$ ($6.328 \times 10^{-7}\text{ m}$). Ban đầu buồng được hút chân không hoàn toàn ($n_0 = 1$), sau đó cho chất khí từ từ nạp đầy buồng đến áp suất tiêu chuẩn, người ta đếm được $N = 45$ vân sáng dịch chuyển qua tâm detector.</p>
+      <ol>
+        <li>Thiết lập hệ thức liên hệ giữa số vân dịch chuyển $N$, chiều dài buồng khí $L_{\text{buồng}}$, bước sóng $\lambda_0$ và chiết suất $n$ của chất khí.</li>
+        <li>Tính chiết suất $n$ của chất khí ở điều kiện đo (lấy đến $6$ chữ số sau dấu phẩy).</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 27.6</summary>
+        <p><strong>1. Hệ thức liên hệ giữa $N$ và $n$:</strong></p>
+        <p>Chùm tia laser đi qua buồng khí hai lượt (lượt đi và lượt phản xạ về), nên quãng đường hình học trong khí là $2 L_{\text{buồng}}$. Khi chuyển từ chân không ($n_0 = 1$) sang chất khí chiết suất $n$, quang lộ của nhánh này tăng thêm $\Delta\mathcal{L} = 2(n - 1)L_{\text{buồng}}$. Mỗi vân sáng dịch chuyển ứng với $\Delta\mathcal{L}$ tăng thêm $\lambda_0$:</p>
+        <div class="formula-inline-box">
+          $$2(n - 1)L_{\text{buồng}} = N\lambda_0 \implies n = 1 + \frac{N\lambda_0}{2 L_{\text{buồng}}}$$
+        </div>
+        <p><strong>2. Tính giá trị số của chiết suất $n$:</strong></p>
+        <div class="formula-inline-box">
+          $$n = 1 + \frac{45(6.328 \times 10^{-7}\text{ m})}{2(0.0500\text{ m})} = 1 + 2.8476 \times 10^{-4} \approx 1.000285$$
+        </div>
+      </details>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Phần IV, Chương 27 (Bài tập &amp; Lời giải)
+</footer>
+
+</body>
+</html>

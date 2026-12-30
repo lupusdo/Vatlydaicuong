@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chương 04: Thế năng &amp; Định luật Bảo toàn Cơ năng | Giáo trình Vật lý Đại cương 36 Chương</title>
+  <meta name="claude:search" content="Chương 4 của giáo trình Vật lý đại cương bằng tiếng Việt: thế năng trọng trường và đàn hồi, mốc thế năng, quan hệ lực với gradient thế năng, bảo toàn cơ năng, lực không bảo toàn, giản đồ thế năng và cân bằng bền, không bền. Có mục lục, nhiều hình minh họa SVG, năm mô phỏng tương tác kéo thanh trượt hoặc chạy hoạt họa, ví dụ có lời giải và nguyên lý hoạt động của tàu lượn, thủy điện tích năng, giảm xóc. Giao diện sáng kiểu sách giáo khoa, công thức bằng MathJax.">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlClass: 'tex2jax_ignore',
+        processHtmlClass: 'tex2jax_process'
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --primary: #1a365d;
+      --secondary: #2b6cb0;
+      --accent: #dd6b20;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --box-info: #ebf8ff;
+      --box-warn: #fffaf0;
+      --box-proof: #f0fdf4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.72;
+      color: var(--text);
+      background-color: var(--bg);
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2b6cb0);
+      color: #fff;
+      padding: 2.2rem 1.5rem;
+      border-bottom: 4px solid var(--accent);
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 1.2rem 1.2rem 3rem;
+    }
+    header .container { padding: 0; }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.6rem;
+    }
+    h1 {
+      margin: 0.2rem 0 0.6rem;
+      font-size: 1.92rem;
+      line-height: 1.3;
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 1.02rem;
+      opacity: 0.92;
+    }
+    nav.toc {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.4rem;
+      margin: 1.4rem 0 2rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    nav.toc h2 {
+      margin: 0 0 0.6rem;
+      font-size: 1.08rem;
+      color: var(--primary);
+      border: none;
+      padding: 0;
+    }
+    nav.toc ul {
+      margin: 0;
+      padding-left: 1.2rem;
+      columns: 2;
+      column-gap: 2rem;
+    }
+    nav.toc li { margin-bottom: 0.35rem; }
+    nav.toc a {
+      color: var(--secondary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav.toc a:hover { text-decoration: underline; }
+    section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.6rem 1.8rem;
+      margin-bottom: 1.6rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    h2 {
+      color: var(--primary);
+      font-size: 1.42rem;
+      margin-top: 0;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    h3 {
+      color: var(--secondary);
+      font-size: 1.16rem;
+      margin-top: 1.4rem;
+      margin-bottom: 0.5rem;
+    }
+    .formula-block {
+      background: #f1f5f9;
+      border-left: 4px solid var(--secondary);
+      padding: 0.85rem 1.1rem;
+      margin: 1rem 0;
+      border-radius: 0 8px 8px 0;
+      overflow-x: auto;
+    }
+    .callout {
+      padding: 1rem 1.2rem;
+      border-radius: 8px;
+      margin: 1.1rem 0;
+      border-left: 4px solid;
+    }
+    .callout-info {
+      background: var(--box-info);
+      border-color: #3182ce;
+    }
+    .callout-warn {
+      background: var(--box-warn);
+      border-color: var(--accent);
+    }
+    .callout-proof {
+      background: var(--box-proof);
+      border-color: #2f855a;
+    }
+    .callout-title {
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      display: block;
+      color: var(--primary);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.1rem 0;
+      font-size: 0.95rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.65rem 0.8rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #edf2f7;
+      color: var(--primary);
+      font-weight: 700;
+    }
+    tr:nth-child(even) td { background: #f8fafc; }
+    figure {
+      margin: 1.4rem 0;
+      padding: 1rem;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-align: center;
+    }
+    figcaption {
+      margin-top: 0.7rem;
+      font-size: 0.92rem;
+      color: var(--muted);
+      text-align: left;
+    }
+    svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 1.5rem 1rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+    @media (max-width: 680px) {
+      nav.toc ul { columns: 1; }
+      section { padding: 1.2rem 1.1rem; }
+      h1 { font-size: 1.55rem; }
+    }
+  
+    :root { --box-deep: #faf5ff; --box-example: #fffbeb; --box-discover: #ecfeff; }
+    .callout-deep { background: var(--box-deep); border-color: #805ad5; }
+    .callout-example { background: var(--box-example); border-color: #d69e0e; }
+    .callout-discover { background: var(--box-discover); border-color: #0891b2; }
+    .callout-deep .callout-title { color: #553c9a; }
+    .callout-example .callout-title { color: #744210; }
+    .callout-discover .callout-title { color: #0e7490; }
+    .callout ol, .callout ul { margin: 0.4rem 0 0.4rem; padding-left: 1.3rem; }
+    .callout li { margin-bottom: 0.3rem; }
+    .callout p { margin: 0.5rem 0; }
+    .callout .formula-block { background: rgba(255,255,255,0.7); }
+    svg text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+    .sr-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+    figure { margin: 1.4rem 0; padding: 1rem; background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; text-align: center; }
+    figcaption { margin-top: 0.7rem; font-size: 0.92rem; color: var(--muted); text-align: left; }
+    svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+    figure.widget { background: #f0f9ff; border-color: #7dd3fc; }
+    .controls { display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; justify-content: center; align-items: center; margin: 0.8rem 0 0.4rem; font-size: 0.92rem; }
+    .controls label { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; justify-content: center; }
+    .controls input[type=range] { width: 170px; accent-color: #2b6cb0; }
+    .controls select { padding: 0.2rem 0.3rem; border: 1px solid var(--border); border-radius: 6px; }
+    .btn { padding: 0.35rem 0.9rem; border: 1px solid #2b6cb0; background: #2b6cb0; color: #fff; border-radius: 6px; cursor: pointer; font-size: 0.92rem; }
+    .btn:hover { background: #1e4e8c; }
+    .readout { background: #fff; border: 1px solid #bae6fd; border-radius: 8px; padding: 0.55rem 0.8rem; margin: 0.4rem auto; font-size: 0.93rem; text-align: left; line-height: 1.6; }
+    @media print { body { background: #fff; } section, figure, .callout, table { break-inside: avoid; box-shadow: none; } .controls { display: none; } }
+  </style>
+</head>
+<body class="tex2jax_process">
+
+<!-- Mũi tên dùng chung cho các hình SVG mới -->
+<svg class="sr-defs" aria-hidden="true" focusable="false">
+  <defs>
+    <marker id="m-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2b6cb0"/></marker>
+    <marker id="m-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2f855a"/></marker>
+    <marker id="m-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#dd6b20"/></marker>
+    <marker id="m-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/></marker>
+    <marker id="m-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#6b46c1"/></marker>
+    <marker id="m-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/></marker>
+    <marker id="m-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1a365d"/></marker>
+  </defs>
+</svg>
+
+<header>
+  <div class="container">
+    <span class="badge">PHẦN I: CƠ HỌC CỔ ĐIỂN &amp; VẬT RẮN • CHƯƠNG 04</span>
+    <h1>Chương 04: Thế năng &amp; Định luật Bảo toàn Cơ năng</h1>
+    <p class="subtitle">Thế năng trọng trường, thế năng đàn hồi lò xo, quan hệ giữa lực bảo toàn và gradient thế năng, định luật bảo toàn cơ năng, giản đồ thế năng và cân bằng cơ học.</p>
+  </div>
+</header>
+
+<div class="container">
+
+  <nav class="toc">
+    <h2>Mục lục nội dung Chương 04</h2>
+    <ul>
+      <li><a href="#sec1">1. Khái niệm Thế năng &amp; Mốc Thế năng</a></li>
+      <li><a href="#sec2">2. Thế năng Trọng trường &amp; Thế năng Đàn hồi</a></li>
+      <li><a href="#sec3">3. Quan hệ giữa Lực Bảo toàn &amp; Thế năng</a></li>
+      <li><a href="#sec4">4. Cơ năng, Bảo toàn Cơ năng &amp; Lực Không bảo toàn</a></li>
+      <li><a href="#sec5">5. Giản đồ Thế năng &amp; Trạng thái Cân bằng</a></li>
+      <li><a href="#sec6">6. Bối cảnh Lịch sử &amp; Ứng dụng Kỹ thuật</a></li>
+    </ul>
+  </nav>
+
+  <!-- MỤC 1 -->
+  <section id="sec1">
+    <h2>1. Khái niệm Thế năng &amp; Mốc Thế năng</h2>
+    <div class="callout callout-discover">
+      <span class="callout-title">Khám phá: công bạn bỏ ra khi nâng quả táo đã "đi đâu"?</span>
+      <p>Nâng chậm một quả táo $0.2\text{ kg}$ lên cao $1.5\text{ m}$. Tay thực hiện công $+mgh=0.2\times9.8\times1.5=2.94\text{ J}$, trọng lực thực hiện công $-2.94\text{ J}$, và vì nâng chậm nên $\Delta K\approx0$ (tổng công bằng $0$, đúng định lý làm việc – động năng của Chương 03). Táo không nhanh hơn, vậy $2.94\text{ J}$ công của tay có biến mất không?</p>
+      <p>Hãy buông tay. Táo rơi, và ngay trước khi chạm đất nó có $K=\tfrac12mv^2=2.94\text{ J}$ (tốc độ $\approx5.4\text{ m/s}$): <em>đúng bằng</em> công đã bỏ ra. Như thể công được "gửi vào ngân hàng" lúc nâng và "rút ra" lúc rơi. Số dư của tài khoản đó gắn với <em>vị trí</em> của táo, và ta gọi nó là <strong>thế năng</strong>.</p>
+      <p><em>Câu hỏi để suy nghĩ:</em> điều gì khiến chuyện "gửi – rút" này làm được? Gợi ý: nhớ lại Chương 03, công của trọng lực chỉ phụ thuộc điểm đầu và điểm cuối. Nếu công phụ thuộc lộ trình (như ma sát), số dư sẽ phụ thuộc đường đi và không thể ghi bằng một con số gắn với vị trí. Vì vậy chỉ <strong>lực bảo toàn</strong> mới có thế năng.</p>
+    </div>
+    <p>Ở Chương 03, ta đã biết công của một <strong>lực bảo toàn</strong> $\vec{F}_c$ chỉ phụ thuộc vào vị trí đầu $A$ và vị trí cuối $B$, không phụ thuộc đường đi. Nhờ vậy, ta có thể gắn cho mỗi cấu hình (vị trí) của hệ một đại lượng vô hướng gọi là <strong>thế năng ($U$)</strong>, gắn liền với tương tác bảo toàn bên trong hệ.</p>
+
+    <div class="callout callout-info">
+      <span class="callout-title">Định nghĩa Độ biến thiên Thế năng</span>
+      Độ biến thiên thế năng $\Delta U = U_B - U_A$ ứng với một lực bảo toàn $\vec{F}_c$ khi hệ chuyển từ trạng thái $A$ sang trạng thái $B$ được định nghĩa bằng <strong>số đối của công</strong> thực hiện bởi lực bảo toàn đó:
+      $$\Delta U = U_B - U_A = -W_{c,\,A\to B} = -\int_{A}^{B} \vec{F}_c \cdot d\vec{r}$$
+    </div>
+
+    <p><strong>Mốc thế năng (Reference Configuration):</strong> Chỉ <em>hiệu thế năng</em> $\Delta U$ mới có ý nghĩa vật lý trực tiếp; giá trị tuyệt đối của $U$ phụ thuộc vào việc ta chọn mốc $U = 0$ tại đâu. Khi chọn một mốc chuẩn cố định (ví dụ $U = 0$ tại mặt đất hoặc khi lò xo không biến dạng $x = 0$), thế năng tại vị trí bất kỳ được xác định duy nhất theo mốc đó.</p>
+
+    <figure>
+      <svg viewBox="0 0 680 262" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Nâng quả táo: công của tay được dự trữ thành thế năng rồi trả lại thành động năng khi rơi">
+        <g stroke="#cbd5e1" stroke-dasharray="4,4"><line x1="226" y1="28" x2="226" y2="250"/><line x1="453" y1="28" x2="453" y2="250"/></g>
+        <text x="12" y="20" font-size="13" font-weight="bold" fill="#1a365d">A. Nâng chậm lên độ cao h</text>
+        <text x="240" y="20" font-size="13" font-weight="bold" fill="#1a365d">B. Giữ ở độ cao h</text>
+        <text x="466" y="20" font-size="13" font-weight="bold" fill="#1a365d">C. Buông tay cho rơi</text>
+        <line x1="20" y1="232" x2="214" y2="232" stroke="#64748b" stroke-width="2"/><line x1="246" y1="232" x2="440" y2="232" stroke="#64748b" stroke-width="2"/><line x1="472" y1="232" x2="666" y2="232" stroke="#64748b" stroke-width="2"/>
+        <!-- A -->
+        <circle cx="90" cy="220" r="10" fill="none" stroke="#fb923c" stroke-width="2" stroke-dasharray="3,3"/>
+        <circle cx="90" cy="80" r="10" fill="#fb923c" stroke="#9a3412" stroke-width="2"/>
+        <line x1="76" y1="204" x2="76" y2="104" stroke="#dd6b20" stroke-width="3.4" marker-end="url(#m-orange)"/>
+        <text x="18" y="150" font-size="12" font-weight="bold" fill="#c05621">W tay</text><text x="12" y="166" font-size="12" font-weight="bold" fill="#c05621">= +mgh</text>
+        <line x1="108" y1="96" x2="108" y2="140" stroke="#2b6cb0" stroke-width="3.4" marker-end="url(#m-blue)"/>
+        <text x="116" y="128" font-size="12" font-weight="bold" fill="#2b6cb0">W trọng lực</text><text x="116" y="144" font-size="12" font-weight="bold" fill="#2b6cb0">= −mgh</text>
+        <text x="20" y="62" font-size="12" fill="#1e293b">Tổng công = 0 ⇒ ΔK = 0</text>
+        <text x="20" y="252" font-size="11" fill="#475569">m = 0.2 kg, h = 1.5 m: mgh = 2.94 J</text>
+        <!-- B -->
+        <circle cx="330" cy="80" r="10" fill="#fb923c" stroke="#9a3412" stroke-width="2"/>
+        <line x1="296" y1="80" x2="296" y2="232" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <text x="260" y="160" font-size="13" font-weight="bold" fill="#1a365d">h</text>
+        <rect x="366" y="80" width="40" height="152" fill="#f1f5f9" stroke="#cbd5e1"/>
+        <rect x="366" y="80" width="40" height="152" fill="#2b6cb0" fill-opacity="0.75"/>
+        <text x="370" y="160" font-size="13" font-weight="bold" fill="#ffffff">U</text>
+        <text x="246" y="252" font-size="11" fill="#475569">U = mgh = 2.94 J được "dự trữ"</text>
+        <!-- C -->
+        <circle cx="556" cy="80" r="10" fill="none" stroke="#fb923c" stroke-width="2" stroke-dasharray="3,3"/>
+        <circle cx="556" cy="214" r="10" fill="#fb923c" stroke="#9a3412" stroke-width="2"/>
+        <line x1="556" y1="96" x2="556" y2="196" stroke="#2b6cb0" stroke-width="3.4" stroke-dasharray="6,3" marker-end="url(#m-blue)"/>
+        <rect x="596" y="80" width="40" height="152" fill="#f1f5f9" stroke="#cbd5e1"/>
+        <rect x="596" y="80" width="40" height="152" fill="#2f855a" fill-opacity="0.75"/>
+        <text x="600" y="160" font-size="13" font-weight="bold" fill="#ffffff">K</text>
+        <text x="466" y="252" font-size="11" fill="#475569">Trước va chạm: K = mgh ⇒ v = √(2gh) ≈ 5.4 m/s</text>
+      </svg>
+      <figcaption><strong>Hình 4.1:</strong> Công bạn bỏ ra khi nâng chậm vật không biến mất mà được dự trữ thành thế năng $U=mgh$; khi buông tay, toàn bộ lượng đó được trả lại dưới dạng động năng. Cơ chế "gửi – rút" này chỉ thực hiện được vì công của trọng lực không phụ thuộc đường đi.</figcaption>
+    </figure>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">Phân tích sâu: vì sao định nghĩa có dấu trừ $\Delta U=-W_c$?</span>
+      <ol>
+        <li>Theo định lý làm việc – động năng, tổng công bằng $\Delta K$. Nếu chỉ lực bảo toàn sinh công thì $W_c=\Delta K$.</li>
+        <li>Ta muốn tìm một đại lượng "cùng với $K$ tạo thành tổng không đổi". Đặt $\Delta U:=-W_c$. Khi đó $\Delta K+\Delta U=W_c-W_c=0$: $K+U$ không đổi.</li>
+        <li><strong>Đọc dấu:</strong> khi lực bảo toàn sinh công dương (vật rơi xuống) thì $\Delta U<0$: thế năng "tụt" để động năng "tăng". Khi ta nâng vật ngược chiều lực bảo toàn, công của lực đó âm nên $\Delta U>0$: ta "gửi" năng lượng vào hệ.</li>
+        <li><strong>Thế năng thuộc về hệ</strong> chứ không riêng vật. $U=mgy$ là năng lượng của hệ "vật + Trái Đất" (tương tác hấp dẫn); $U=\tfrac12kx^2$ là của hệ "vật + lò xo". Nói "thế năng của quả táo" chỉ là cách nói tắt.</li>
+      </ol>
+    </div>
+
+    <figure class="widget" id="b1">
+      <svg viewBox="0 0 680 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Chọn mốc thế năng khác nhau cho cùng một vật ở ba độ cao">
+        <line x1="20" y1="230" x2="660" y2="230" stroke="#64748b" stroke-width="3"/>
+        <rect x="40" y="90" width="130" height="8" fill="#a16207"/><line x1="60" y1="98" x2="60" y2="230" stroke="#a16207" stroke-width="5"/><line x1="150" y1="98" x2="150" y2="230" stroke="#a16207" stroke-width="5"/>
+        <rect x="220" y="174" width="120" height="8" fill="#a16207"/><line x1="236" y1="182" x2="236" y2="230" stroke="#a16207" stroke-width="5"/><line x1="324" y1="182" x2="324" y2="230" stroke="#a16207" stroke-width="5"/>
+        <circle cx="105" cy="78" r="11" fill="#fb923c" stroke="#9a3412" stroke-width="2"/>
+        <path d="M 118 84 Q 190 100 256 160" fill="none" stroke="#2b6cb0" stroke-width="2.6" stroke-dasharray="5,4" marker-end="url(#m-blue)"/>
+        <text x="40" y="82" font-size="11" fill="#475569" text-anchor="end"></text>
+        <text x="22" y="84" font-size="12" fill="#475569">2.0 m</text><text x="224" y="168" font-size="12" fill="#475569">0.8 m</text>
+        <line id="b1zero" x1="20" y1="230" x2="660" y2="230" stroke="#b91c1c" stroke-width="1.8" stroke-dasharray="8,4"/>
+        <text id="b1zt" x="540" y="224" font-size="12" font-weight="bold" fill="#b91c1c">mốc U = 0</text>
+        <text id="b1t2" x="360" y="94" font-size="14" font-weight="bold" fill="#1e293b"></text>
+        <text id="b1t1" x="360" y="178" font-size="14" font-weight="bold" fill="#1e293b"></text>
+        <text id="b1t0" x="360" y="214" font-size="14" font-weight="bold" fill="#1e293b"></text>
+        <text x="360" y="64" font-size="13" font-weight="bold" fill="#1a365d">Quả cầu 0.5 kg ở giá (2.0 m), bàn (0.8 m), sàn (0 m)</text>
+      </svg>
+      <div class="controls">
+        <label>Chọn mốc U = 0 tại: <select id="b1ref"><option value="0">mặt sàn</option><option value="0.8">mặt bàn (0.8 m)</option><option value="2">mặt giá (2.0 m)</option></select></label>
+      </div>
+      <div class="readout" id="b1out"></div>
+      <figcaption><strong>Hình 4.2 (tương tác):</strong> Đổi mốc thế năng và quan sát: giá trị $U$ của từng vị trí thay đổi, nhưng hiệu $\Delta U$ giữa hai vị trí và động năng thu được khi rơi thì <em>không</em> đổi. Chỉ hiệu thế năng mới có ý nghĩa vật lý.</figcaption>
+    </figure>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">Phân tích sâu: vì sao chọn mốc nào cũng được?</span>
+      <ul>
+        <li>Đổi mốc nghĩa là cộng thêm một hằng số: $U'=U+C$. Mọi kết quả đo được chỉ đến từ $\Delta U$ (không đổi vì $C$ triệt tiêu), từ lực $F=-\dfrac{dU}{dx}$ (đạo hàm của hằng số bằng 0, xem mục 3) và từ động năng. Cơ năng $E'=E+C$ cũng bảo toàn, chỉ khác giá trị.</li>
+        <li><strong>Chọn mốc sao cho tiện:</strong> mặt đất hay mặt sàn cho trọng trường gần mặt đất, vị trí lò xo tự nhiên cho thế năng đàn hồi. Với lực hấp dẫn giữa hai thiên thể, mốc tự nhiên là khoảng cách vô hạn, nên thế năng luôn <em>âm</em> (hệ liên kết).</li>
+        <li><strong>Quy tắc duy nhất:</strong> trong một bài toán phải dùng <em>cùng một mốc</em> cho tất cả các trạng thái, vì ta chỉ được trừ những thế năng đo từ cùng một gốc.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- MỤC 2 -->
+  <section id="sec2">
+    <h2>2. Thế năng Trọng trường &amp; Thế năng Đàn hồi</h2>
+
+    <h3>2.1. Thế năng trọng trường đều gần bề mặt Trái Đất</h3>
+    <div class="callout callout-discover">
+      <span class="callout-title">Khám phá: dạng của thế năng trọng trường đến từ đâu?</span>
+      Ta không cần học thuộc $mgy$. Từ định nghĩa, $\Delta U$ là công ta phải bỏ ra (nâng chậm) để thắng lực bảo toàn. Muốn nâng vật lên chậm cần lực nâng đúng bằng trọng lượng $mg$, trên quãng đường $\Delta y$, nên công là $mg\,\Delta y$. Vậy $\Delta U=mg\,\Delta y$: nâng gấp đôi độ cao hoặc gấp đôi khối lượng thì "số dư" tăng gấp đôi, và chọn $U=0$ tại $y=0$ thì $U=mgy$. Dưới đây là cách làm chặt chẽ hơn bằng tích phân.
+    </div>
+    <p>Chọn trục $Oy$ thẳng đứng hướng lên và mốc thế năng trọng trường $U_g = 0$ tại độ cao $y = 0$. Trọng lực là $\vec{P} = -mg\,\hat{j}$. Khi vật đi từ độ cao $y_A$ đến $y_B$, công của trọng lực là $W_g = \int_{y_A}^{y_B} (-mg)\,dy = -mg(y_B - y_A)$. Do đó:</p>
+    <div class="formula-block">
+      $$U_g(y) = mgy \qquad (\text{với } U_g(0) = 0)$$
+    </div>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">Phân tích sâu: $mgy$ chính xác đến mức nào?</span>
+      <p>Công thức $U=mgy$ chỉ là <em>xấp xỉ</em> của thế năng hấp dẫn đúng $U(r)=-\dfrac{GMm}{r}$ khi độ cao nhỏ so với bán kính Trái Đất $R$. Hiệu thế năng giữa độ cao $h$ và mặt đất là:</p>
+      <div class="formula-block">$$\Delta U=GMm\left(\frac1R-\frac1{R+h}\right)=\frac{GMm\,h}{R(R+h)}=\frac{mgh}{1+h/R}\qquad\left(g=\frac{GM}{R^2}\right)$$</div>
+      <p>Khi $h\ll R$ thì mẫu số xấp xỉ $1$ và ta thu lại $mgh$. Ví dụ độ cao $100\text{ m}$ có $h/R\approx1.6\times10^{-5}$ nên sai số không đáng kể; nhưng ở độ cao trạm vũ trụ $h=400\text{ km}$ ($h/R\approx6.3\%$) thì $mgh$ lớn hơn giá trị đúng khoảng $6\%$ (Hình 4.3). Ngoài ra, ta bỏ qua sự thay đổi của $g$ theo độ cao.</p>
+    </div>
+
+    <figure>
+      <svg viewBox="0 0 680 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Thế năng hấp dẫn đúng và xấp xỉ mgh theo độ cao">
+      <line x1="70" y1="215" x2="640" y2="215" stroke="#1e293b" stroke-width="1.6" marker-end="url(#m-dark)"/><line x1="70" y1="215" x2="70" y2="20" stroke="#1e293b" stroke-width="1.6" marker-end="url(#m-dark)"/>
+      <text x="560" y="238" font-size="12" fill="#1e293b">h / R</text><text x="14" y="30" font-size="12" fill="#1e293b">U / (mgR)</text>
+      <line x1="70.0" y1="211" x2="70.0" y2="219" stroke="#1e293b"/><text x="70.0" y="233" font-size="11" fill="#475569" text-anchor="middle">0.00</text>
+      <line x1="205.0" y1="211" x2="205.0" y2="219" stroke="#1e293b"/><text x="205.0" y="233" font-size="11" fill="#475569" text-anchor="middle">0.25</text>
+      <line x1="340.0" y1="211" x2="340.0" y2="219" stroke="#1e293b"/><text x="340.0" y="233" font-size="11" fill="#475569" text-anchor="middle">0.50</text>
+      <line x1="475.0" y1="211" x2="475.0" y2="219" stroke="#1e293b"/><text x="475.0" y="233" font-size="11" fill="#475569" text-anchor="middle">0.75</text>
+      <line x1="610.0" y1="211" x2="610.0" y2="219" stroke="#1e293b"/><text x="610.0" y="233" font-size="11" fill="#475569" text-anchor="middle">1.00</text>
+      <line x1="66" y1="122.5" x2="74" y2="122.5" stroke="#1e293b"/><text x="62" y="126.5" font-size="11" fill="#475569" text-anchor="end">0.5</text>
+      <line x1="66" y1="30.0" x2="74" y2="30.0" stroke="#1e293b"/><text x="62" y="34.0" font-size="11" fill="#475569" text-anchor="end">1.0</text>
+      <path d="M70.0 215.0 L80.8 211.3 L91.6 207.6 L102.4 203.9 L113.2 200.2 L124.0 196.5 L134.8 192.8 L145.6 189.1 L156.4 185.4 L167.2 181.7 L178.0 178.0 L188.8 174.3 L199.6 170.6 L210.4 166.9 L221.2 163.2 L232.0 159.5 L242.8 155.8 L253.6 152.1 L264.4 148.4 L275.2 144.7 L286.0 141.0 L296.8 137.3 L307.6 133.6 L318.4 129.9 L329.2 126.2 L340.0 122.5 L350.8 118.8 L361.6 115.1 L372.4 111.4 L383.2 107.7 L394.0 104.0 L404.8 100.3 L415.6 96.6 L426.4 92.9 L437.2 89.2 L448.0 85.5 L458.8 81.8 L469.6 78.1 L480.4 74.4 L491.2 70.7 L502.0 67.0 L512.8 63.3 L523.6 59.6 L534.4 55.9 L545.2 52.2 L556.0 48.5 L566.8 44.8 L577.6 41.1 L588.4 37.4 L599.2 33.7 L610.0 30.0" fill="none" stroke="#dd6b20" stroke-width="3" stroke-dasharray="7,4"/><path d="M70.0 215.0 L80.8 211.4 L91.6 207.9 L102.4 204.5 L113.2 201.3 L124.0 198.2 L134.8 195.2 L145.6 192.3 L156.4 189.5 L167.2 186.8 L178.0 184.2 L188.8 181.6 L199.6 179.2 L210.4 176.8 L221.2 174.5 L232.0 172.3 L242.8 170.2 L253.6 168.1 L264.4 166.0 L275.2 164.1 L286.0 162.1 L296.8 160.3 L307.6 158.5 L318.4 156.7 L329.2 155.0 L340.0 153.3 L350.8 151.7 L361.6 150.1 L372.4 148.6 L383.2 147.1 L394.0 145.6 L404.8 144.2 L415.6 142.8 L426.4 141.4 L437.2 140.1 L448.0 138.8 L458.8 137.6 L469.6 136.3 L480.4 135.1 L491.2 133.9 L502.0 132.8 L512.8 131.6 L523.6 130.5 L534.4 129.5 L545.2 128.4 L556.0 127.4 L566.8 126.4 L577.6 125.4 L588.4 124.4 L599.2 123.4 L610.0 122.5" fill="none" stroke="#2b6cb0" stroke-width="3.2"/>
+      <line x1="610" y1="30" x2="610" y2="122.5" stroke="#b91c1c" stroke-width="1.6" stroke-dasharray="4,3"/>
+      <text x="604" y="76.25" font-size="12" font-weight="bold" fill="#b91c1c" text-anchor="end">h = R: mgh gấp đôi giá trị đúng</text>
+      <text x="130" y="60" font-size="12" font-weight="bold" fill="#c05621">Xấp xỉ: U = mgh (đường cam)</text><text x="130" y="80" font-size="12" font-weight="bold" fill="#1a5276">Đúng: U = mgh/(1 + h/R) (đường xanh)</text>
+      <circle cx="103.9" cy="203.4" r="4.5" fill="#1a365d"/><text x="111.9" y="189.4" font-size="11" fill="#1a365d">h = 400 km (trạm vũ trụ): lệch khoảng 6%</text>
+      </svg>
+      <figcaption><strong>Hình 4.3:</strong> Thế năng đúng $\dfrac{mgh}{1+h/R}$ (xanh) so với xấp xỉ tuyến tính $mgh$ (cam), vẽ theo tỉ lệ $h/R$. Ở độ cao nhỏ hai đường gần như trùng nhau; chúng chỉ tách rõ khi $h$ cỡ bán kính Trái Đất.</figcaption>
+    </figure>
+
+    <h3>2.2. Thế năng đàn hồi của lò xo tuân theo Định luật Hooke</h3>
+    <div class="callout callout-discover">
+      <span class="callout-title">Khám phá: lò xo bị nén có "dự trữ" như quả táo trên cao không?</span>
+      Nén một lò xo rồi thả ra: nó đẩy vật đi, tức đã biến công thành động năng. Ở Chương 03 ta đã tính công của lực đàn hồi từ $x_1$ đến $x_2$ là $\tfrac12kx_1^2-\tfrac12kx_2^2$: chỉ phụ thuộc hai đầu nên lực đàn hồi cũng <em>bảo toàn</em>. Vậy lò xo cũng có "ngân hàng" của riêng nó, thế năng đàn hồi $U_s=\tfrac12kx^2$. Điều đặc biệt là $U_s$ phụ thuộc <em>bình phương</em> độ biến dạng, và dương cho cả nén lẫn dãn.
+    </div>
+    <p>Với lò xo lý tưởng có độ cứng $k$ và độ biến dạng $x$ so với chiều dài tự nhiên ($x = 0$), lực đàn hồi là $F_{\text{đh}}(x) = -kx$. Chọn mốc thế năng đàn hồi $U_s(0) = 0$ tại vị trí tự nhiên $x = 0$, công của lực đàn hồi từ $0$ đến $x$ là $-\frac{1}{2}kx^2$, suy ra:</p>
+    <div class="formula-block">
+      $$U_s(x) = \frac{1}{2}kx^2 \qquad (\text{với } U_s(0) = 0)$$
+    </div>
+    <p>Lưu ý rằng $U_s(x) \ge 0$ với mọi $x$ (cả khi lò xo bị nén $x < 0$ lẫn khi bị dãn $x > 0$).</p>
+
+    <figure class="widget" id="b2">
+      <svg viewBox="0 0 680 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Năng lượng của vật dao động gắn lò xo chuyển đổi giữa thế năng và động năng">
+        <text x="14" y="20" font-size="13" font-weight="bold" fill="#1a365d">A. Vật gắn lò xo trên sàn nhẵn</text>
+        <text x="392" y="20" font-size="13" font-weight="bold" fill="#1a365d">B. Năng lượng theo vị trí</text>
+        <line x1="368" y1="30" x2="368" y2="250" stroke="#cbd5e1" stroke-dasharray="4,4"/>
+        <line x1="30" y1="130" x2="350" y2="130" stroke="#94a3b8" stroke-width="2"/>
+        <line x1="30" y1="60" x2="30" y2="130" stroke="#475569" stroke-width="6"/>
+        <path id="b2spr" d="" fill="none" stroke="#475569" stroke-width="2.4"/>
+        <rect id="b2blk" x="190" y="94" width="40" height="36" fill="#bfdbfe" stroke="#1e3a8a" stroke-width="2"/>
+        <line x1="190" y1="60" x2="190" y2="170" stroke="#94a3b8" stroke-dasharray="4,3"/>
+        <text x="172" y="184" font-size="11" fill="#475569">x = 0</text>
+        <text id="b2txt" x="14" y="216" font-size="12" fill="#1e293b"></text>
+        <text id="b2txt2" x="14" y="236" font-size="12" fill="#1e293b"></text>
+        <line x1="400" y1="226" x2="400" y2="34" stroke="#1e293b" stroke-width="1.6" marker-end="url(#m-dark)"/>
+        <line x1="400" y1="226" x2="650" y2="226" stroke="#1e293b" stroke-width="1.6" marker-end="url(#m-dark)"/>
+        <text x="376" y="40" font-size="11" fill="#475569">U, E (J)</text><text x="630" y="244" font-size="11" fill="#475569">x</text>
+        <path id="b2curve" d="" fill="none" stroke="#2b6cb0" stroke-width="3"/>
+        <line id="b2E" x1="400" y1="100" x2="650" y2="100" stroke="#dd6b20" stroke-width="2" stroke-dasharray="6,4"/>
+        <text x="610" y="94" font-size="12" font-weight="bold" fill="#c05621">E</text>
+        <line id="b2Uv" x1="0" y1="0" x2="0" y2="0" stroke="#2b6cb0" stroke-width="7" opacity="0.75"/>
+        <line id="b2Kv" x1="0" y1="0" x2="0" y2="0" stroke="#2f855a" stroke-width="7" opacity="0.75"/>
+        <circle id="b2pt" r="5.5" fill="#1a365d"/>
+        <text x="540" y="214" font-size="12" font-weight="bold" fill="#2b6cb0">■ U</text><text x="580" y="214" font-size="12" font-weight="bold" fill="#22543d">■ K</text>
+      </svg>
+      <div class="controls">
+        <label>k = <output id="b2ko">200</output> N/m <input type="range" id="b2k" min="50" max="500" step="10" value="200"></label>
+        <label>m = <output id="b2mo">1</output> kg <input type="range" id="b2m" min="0.2" max="5" step="0.1" value="1"></label>
+        <label>Biên độ A = <output id="b2Ao">0.3</output> m <input type="range" id="b2A" min="0.05" max="0.5" step="0.01" value="0.3"></label>
+        <label>Vị trí x = <output id="b2xo">0.18</output> m <input type="range" id="b2xs" min="-100" max="100" step="1" value="60"></label>
+      </div>
+      <div class="readout" id="b2out"></div>
+      <figcaption><strong>Hình 4.4 (tương tác):</strong> Khi kéo vị trí $x$ từ $-A$ đến $+A$, tổng $U+K=E$ luôn không đổi: ở hai biên toàn bộ là thế năng ($K=0$), ở $x=0$ toàn bộ là động năng. <em>Hãy thử:</em> gấp đôi biên độ và xem $E$ tăng mấy lần; đổi $m$ và $k$ để xem tốc độ cực đại thay đổi thế nào còn $E$ không phụ thuộc $m$.</figcaption>
+    </figure>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">Phân tích sâu: vì sao $U_s\propto x^2$ và ý nghĩa của sự trao đổi $U\leftrightarrow K$</span>
+      <ul>
+        <li>Lực kéo tăng đều theo $x$ nên công kéo từ $0$ đến $x$ là diện tích tam giác $\tfrac12\cdot x\cdot kx$ (Chương 03). Do đó nén gấp đôi tốn công gấp bốn.</li>
+        <li><strong>Bảo toàn cơ năng cho vật gắn lò xo</strong> ($m$ trượt không ma sát): $\tfrac12mv^2+\tfrac12kx^2=\tfrac12kA^2$, suy ra $v=\sqrt{\dfrac km\,(A^2-x^2)}$. Tốc độ lớn nhất tại $x=0$: $v_{\max}=A\sqrt{k/m}$.</li>
+        <li><strong>Hai chiều chuyển hóa:</strong> khi vật đi từ biên về vị trí cân bằng, lực đàn hồi sinh công dương nên $U\to K$; khi đi từ cân bằng ra biên, lực đàn hồi sinh công âm nên $K\to U$. Quá trình lặp lại mãi mãi nếu không có ma sát, chu kỳ $T=2\pi\sqrt{m/k}$ (sẽ chứng minh ở chương dao động).</li>
+        <li><strong>Năng lượng chỉ phụ thuộc $k$ và $A$</strong> ($E=\tfrac12kA^2$), không phụ thuộc $m$; khối lượng chỉ quyết định vật chạy nhanh hay chậm.</li>
+      </ul>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Dạng thế năng</th>
+          <th>Biểu thức chuẩn</th>
+          <th>Mốc chuẩn thông dụng ($U = 0$)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Trọng trường đều</strong></td>
+          <td>$U_g = mgy$</td>
+          <td>Mặt sàn / mặt đất chuẩn ($y = 0$)</td>
+        </tr>
+        <tr>
+          <td><strong>Đàn hồi lò xo Hooke</strong></td>
+          <td>$U_s = \frac{1}{2}kx^2$</td>
+          <td>Vị trí lò xo không dãn, không nén ($x = 0$)</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- MỤC 3 -->
+  <section id="sec3">
+    <h2>3. Quan hệ giữa Lực Bảo toàn &amp; Thế năng</h2>
+    <div class="callout callout-discover">
+      <span class="callout-title">Khám phá: đọc lực từ độ dốc của núi</span>
+      <p>Đặt một quả bóng trên sườn đồi. Nó lăn xuống theo hướng dốc, dốc càng đứng thì bóng càng bị "kéo" mạnh; đặt trên đỉnh hay đáy chỗ bằng phẳng thì bóng không bị đẩy. Điều đó gợi ý <em>lực liên hệ với độ dốc của thế năng</em>: hướng của lực là hướng thế năng giảm, độ lớn của lực là độ dốc.</p>
+      <p>Hãy biến ý tưởng này thành công thức. Mỗi bước dịch chuyển nhỏ $dx$, lực sinh công $F_x\,dx$ và công đó bằng $-dU$ (định nghĩa thế năng). Suy ra $F_x\,dx=-dU$, hay $F_x=-\dfrac{dU}{dx}$: <strong>lực là âm của độ dốc thế năng</strong>.</p>
+    </div>
+    <p>Từ định nghĩa vi phân $dU = -\vec{F}_c \cdot d\vec{r}$. Trong bài toán một chiều dọc trục $Ox$, $dU = -F_x\,dx$, nên lực bảo toàn theo phương $x$ là <strong>số đối của đạo hàm</strong> thế năng theo $x$:</p>
+    <div class="formula-block">
+      $$F_x(x) = -\frac{dU}{dx}$$
+    </div>
+    <p>Trong không gian ba chiều, lực bảo toàn là <strong>âm gradient</strong> của hàm thế năng $U(x, y, z)$:</p>
+    <div class="formula-block">
+      $$\vec{F}_c = -\vec{\nabla} U = -\left(\frac{\partial U}{\partial x}\,\hat{i} + \frac{\partial U}{\partial y}\,\hat{j} + \frac{\partial U}{\partial z}\,\hat{k}\right)$$
+    </div>
+    <p>Kiểm tra nhanh: với $U_s(x) = \frac{1}{2}kx^2$, ta có $-\frac{dU_s}{dx} = -kx$, khớp chính xác với Định luật Hooke.</p>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">Phân tích sâu: kiểm tra công thức trên ba thế năng đã biết</span>
+      <table>
+        <thead><tr><th>Thế năng</th><th>$F=-\dfrac{dU}{dx}$</th><th>Đọc ý nghĩa</th></tr></thead>
+        <tbody>
+          <tr><td>$U=mgy$</td><td>$F_y=-mg$</td><td>Độ dốc không đổi $\Rightarrow$ lực không đổi, hướng xuống (phía $U$ giảm)</td></tr>
+          <tr><td>$U=\tfrac12kx^2$</td><td>$F_x=-kx$</td><td>Độ dốc tăng đều theo $x$ $\Rightarrow$ lực tỉ lệ $x$ và luôn kéo về $x=0$ (định luật Hooke)</td></tr>
+          <tr><td>$U=-\dfrac{GMm}{r}$</td><td>$F_r=-\dfrac{GMm}{r^2}$</td><td>Lực hút, giảm theo bình phương khoảng cách (định luật vạn vật hấp dẫn)</td></tr>
+        </tbody>
+      </table>
+      <p>Ba lực rất khác nhau đều suy ra được từ một quy tắc duy nhất: đó là sức mạnh của khái niệm thế năng. Tìm một hàm vô hướng $U$ thường dễ hơn nhiều so với xử lý một lực vectơ.</p>
+    </div>
+
+    <figure>
+      <svg viewBox="0 0 680 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Đường mức thế năng, gradient và lực bảo toàn">
+      <ellipse cx="170" cy="125" rx="45.0" ry="31.8" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
+      <text x="206.4" y="98.1" font-size="10" fill="#64748b">U=0.5</text>
+      <ellipse cx="170" cy="125" rx="63.6" ry="45.0" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
+      <ellipse cx="170" cy="125" rx="90.0" ry="63.6" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
+      <ellipse cx="170" cy="125" rx="110.2" ry="77.9" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
+      <text x="253.4" y="64.9" font-size="10" fill="#64748b">U=3</text>
+      <line x1="299.0" y1="126.2" x2="168.3" y2="33.8" stroke="#64748b" stroke-width="1.4" stroke-dasharray="5,4"/>
+      <line x1="233.6" y1="80.0" x2="269.4" y2="29.4" stroke="#b91c1c" stroke-width="3.4" marker-end="url(#m-red)"/>
+      <line x1="233.6" y1="80.0" x2="197.8" y2="130.6" stroke="#2f855a" stroke-width="3.4" marker-end="url(#m-green)"/>
+      <circle cx="233.6" cy="80.0" r="5" fill="#1a365d"/>
+      <text x="273.4" y="25.4" font-size="12" font-weight="bold" fill="#b91c1c">∇U</text><text x="167.8" y="146.6" font-size="12" font-weight="bold" fill="#22543d">F = −∇U</text>
+      <circle cx="170" cy="125" r="3.5" fill="#1a365d"/><text x="162" y="141" font-size="11" fill="#1a365d">cực tiểu</text>
+      <text x="360" y="44" font-size="13" font-weight="bold" fill="#1a365d">U(x, y) = ½x² + y²</text><text x="360" y="72" font-size="13" fill="#1e293b">∇U = (∂U/∂x, ∂U/∂y) = (x, 2y)</text><text x="360" y="96" font-size="13" fill="#1e293b">F = −∇U = (−x, −2y)</text>
+      <text x="360" y="134" font-size="13" font-weight="bold" fill="#1a365d">Tại P(√2; 1): F = (−1.41; −2.00), |F| ≈ 2.45</text>
+      <text x="360" y="166" font-size="12" fill="#475569">• ∇U vuông góc với đường mức (nét đứt là tiếp tuyến)</text><text x="360" y="186" font-size="12" fill="#475569">• F hướng về phía U giảm nhanh nhất (vào đáy giếng)</text><text x="360" y="206" font-size="12" fill="#475569">• Dọc đường mức, F ⊥ dr nên công bằng 0</text>
+      </svg>
+      <figcaption><strong>Hình 4.5:</strong> Đường mức thế năng $U(x,y)=\tfrac12x^2+y^2$. Vectơ $\vec\nabla U$ (đỏ) hướng về phía $U$ tăng nhanh nhất và vuông góc với đường mức; lực bảo toàn $\vec F=-\vec\nabla U$ (xanh lá) ngược lại, hướng về phía thế năng giảm nhanh nhất (vào "đáy" của giếng).</figcaption>
+    </figure>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">Phân tích sâu: ý nghĩa của gradient trong ba chiều</span>
+      <ul>
+        <li>Gradient là vectơ gom các đạo hàm riêng: $\vec\nabla U=\left(\dfrac{\partial U}{\partial x},\dfrac{\partial U}{\partial y},\dfrac{\partial U}{\partial z}\right)$. Mỗi thành phần cho biết $U$ đổi bao nhiêu khi đi dọc một trục, giữ nguyên các biến còn lại.</li>
+        <li><strong>Hai tính chất hình học:</strong> $\vec\nabla U$ chỉ hướng $U$ tăng nhanh nhất và vuông góc với đường (mặt) mức $U=\text{const}$. Dọc đường mức $U$ không đổi nên lực bảo toàn không sinh công khi vật đi theo đường mức (vì $\vec F\perp d\vec r$).</li>
+        <li><strong>Thế năng ở hình trên:</strong> $\vec\nabla U=(x,\,2y)$, nên $\vec F=(-x,\,-2y)$. Tại điểm $(\sqrt2;\,1)$: $\vec F=(-1.41;\,-2.00)$ có độ lớn $\approx2.45$, mạnh hơn theo phương $y$ vì $U$ dốc hơn theo $y$ (đường mức bị nén lại theo phương $y$).</li>
+        <li><em>Ghi chú nâng cao:</em> không phải lực nào cũng có thế năng. Trong mặt phẳng, điều kiện cần là $\dfrac{\partial F_x}{\partial y}=\dfrac{\partial F_y}{\partial x}$ (vì đạo hàm riêng hỗn hợp của $U$ phải bằng nhau). Lực ma sát không thỏa mãn điều kiện công không phụ thuộc đường nên không có thế năng.</li>
+      </ul>
+    </div>
+
+    <figure class="widget" id="b4">
+      <svg viewBox="0 0 680 272" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Đọc lực từ độ dốc của đường cong thế năng giếng đôi">
+        <line x1="70" y1="224" x2="620" y2="224" stroke="#1e293b" stroke-width="1.6" marker-end="url(#m-dark)"/>
+        <line x1="340" y1="236" x2="340" y2="14" stroke="#1e293b" stroke-width="1.6" marker-end="url(#m-dark)"/>
+        <text x="624" y="240" font-size="12" fill="#1e293b">x (m)</text><text x="346" y="18" font-size="12" fill="#1e293b">U (J)</text>
+        <path id="b4curve" d="" fill="none" stroke="#1d4ed8" stroke-width="3.2"/>
+        <line id="b4El" x1="70" y1="100" x2="620" y2="100" stroke="#dd6b20" stroke-width="2" stroke-dasharray="6,4"/>
+        <text x="590" y="94" font-size="12" font-weight="bold" fill="#c05621">E</text>
+        <line id="b4tan" x1="0" y1="0" x2="0" y2="0" stroke="#b91c1c" stroke-width="2.2"/>
+        <circle id="b4t1" r="4.5" fill="#dd6b20"/><circle id="b4t2" r="4.5" fill="#dd6b20"/><circle id="b4t3" r="4.5" fill="#dd6b20"/><circle id="b4t4" r="4.5" fill="#dd6b20"/>
+        <circle id="b4pt" r="7" fill="#2f855a" stroke="#1a365d" stroke-width="2"/>
+        <line id="b4F" x1="340" y1="256" x2="340" y2="256" stroke="#2f855a" stroke-width="4" marker-end="url(#m-green)"/>
+        <text x="70" y="262" font-size="11" fill="#475569">Lực F = −dU/dx (mũi tên xanh lá, vẽ dưới trục)</text>
+        <text x="70" y="46" font-size="11" fill="#475569">Đường đỏ: tiếp tuyến (độ dốc = dU/dx)</text>
+        <text x="70" y="62" font-size="11" fill="#475569">Chấm cam: điểm quay đầu (U = E)</text>
+      </svg>
+      <div class="controls">
+        <label>Vị trí x = <output id="b4xo">1.2</output> m <input type="range" id="b4x" min="-3" max="3" step="0.05" value="1.2"></label>
+        <label>Cơ năng E = <output id="b4Eo">2.5</output> J <input type="range" id="b4E" min="0" max="8" step="0.1" value="2.5"></label>
+      </div>
+      <div class="readout" id="b4out"></div>
+      <figcaption><strong>Hình 4.6 (tương tác):</strong> Thế năng $U(x)=\tfrac14(x^2-4)^2$ (giếng đôi). <em>Hãy thử:</em> (a) kéo $x$ về $\pm2$ và $0$ để thấy tiếp tuyến nằm ngang, $F=0$; (b) ở sườn bên phải, kiểm tra $F<0$ (đẩy về trái); (c) hạ $E$ xuống dưới đỉnh $U(0)=4\text{ J}$ và thử đưa $x$ ra khỏi vùng cho phép (chấm đổi màu đỏ vì $K<0$).</figcaption>
+    </figure>
+  </section>
+
+  <!-- MỤC 4 -->
+  <section id="sec4">
+    <h2>4. Cơ năng, Bảo toàn Cơ năng &amp; Lực Không bảo toàn</h2>
+
+    <h3>4.1. Cơ năng toàn phần và Định luật Bảo toàn Cơ năng</h3>
+    <div class="callout callout-discover">
+      <span class="callout-title">Khám phá: tốc độ ở chân cầu trượt cong là bao nhiêu?</span>
+      <p>Một em bé trượt không ma sát từ đỉnh cầu trượt cao $3\text{ m}$ xuống chân cầu. Bằng động học (Chương 01, 02) ta phải biết hình dạng cầu để tính gia tốc ở từng điểm (gia tốc đổi liên tục theo độ dốc), rồi tích phân: rất khó. Nhưng bằng năng lượng: phản lực $\vec N$ luôn vuông góc với hướng chuyển động nên <em>không sinh công</em>; chỉ có trọng lực sinh công, và công đó chỉ phụ thuộc độ chênh cao. Do đó $\tfrac12mv^2=mgh$, tức $v=\sqrt{2gh}=\sqrt{2\times9.8\times3}\approx7.7\text{ m/s}$, <strong>bất kể cầu trượt cong thế nào</strong>.</p>
+      <p>Hình dạng cầu chỉ quyết định thời gian trượt, không quyết định tốc độ ở độ cao cho trước. Đó là sức mạnh của phương pháp năng lượng: bỏ qua mọi chi tiết giữa chừng, chỉ cần so sánh hai trạng thái đầu và cuối.</p>
+    </div>
+    <p><strong>Cơ năng toàn phần (Mechanical Energy, $E$)</strong> của hệ là tổng động năng $K$ và thế năng $U$ của hệ:</p>
+    <div class="formula-block">
+      $$E = K + U$$
+    </div>
+    <p>Theo Định lý Làm việc – Động năng ở Chương 03, tổng công của mọi lực bằng $\Delta K$. Tách riêng công của các lực bảo toàn ($W_c = -\Delta U$) và công của các lực không bảo toàn ($W_{nc}$), ta có:</p>
+    <div class="formula-block">
+      $$W_c + W_{nc} = \Delta K \implies W_{nc} = \Delta K + \Delta U = \Delta E = E_2 - E_1$$
+    </div>
+
+    <div class="callout callout-info">
+      <span class="callout-title">Định luật Bảo toàn Cơ năng</span>
+      Nếu chỉ có các <strong>lực bảo toàn</strong> sinh công (tức công của các lực không bảo toàn bằng không: $W_{nc} = 0$), thì cơ năng toàn phần của hệ được <strong>bảo toàn</strong>:
+      $$E_1 = E_2 \iff K_1 + U_1 = K_2 + U_2$$
+    </div>
+
+    <div class="callout callout-warn">
+      <span class="callout-title">Lưu ý khi có lực ma sát trượt hoặc lực cản ($W_{nc} \ne 0$)</span>
+      Khi có lực không bảo toàn sinh công (ví dụ lực ma sát trượt $W_f = -f_k s < 0$), cơ năng <em>không</em> bảo toàn mà biến thiên đúng bằng công của các lực không bảo toàn: $E_2 - E_1 = W_{nc}$ (phần cơ năng giảm đi đã chuyển hóa thành nhiệt năng/nội năng của môi trường và bề mặt tiếp xúc).
+    </div>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">Phân tích sâu: khi nào cơ năng bảo toàn, và phần mất đi nằm ở đâu?</span>
+      <ol>
+        <li><strong>Từ định lý làm việc – động năng:</strong> $W_c+W_{nc}=\Delta K$. Thay $W_c=-\Delta U$ ta được $W_{nc}=\Delta K+\Delta U=\Delta E$. Đây là phương trình tổng quát; bảo toàn cơ năng là trường hợp $W_{nc}=0$.</li>
+        <li><strong>Lực liên kết không sinh công:</strong> phản lực pháp tuyến của mặt trượt nhẵn, lực căng của dây con lắc luôn vuông góc với chuyển động nên $W=0$. Chúng không phá vỡ sự bảo toàn cơ năng, dù có mặt trong bài toán.</li>
+        <li><strong>Lực không bảo toàn lấy đi cơ năng:</strong> ma sát và lực cản có $W_{nc}<0$ nên $E$ giảm. Phần giảm đó không biến mất mà trở thành nội năng (nhiệt) của vật và môi trường; tổng năng lượng (kể cả nhiệt) của một hệ cô lập vẫn không đổi, đó là định luật bảo toàn năng lượng tổng quát.</li>
+        <li><strong>Lực ngoài chủ động:</strong> nếu người hay động cơ sinh công dương thì $W_{nc}>0$, cơ năng tăng (đây là cách ta "gửi" năng lượng vào hệ).</li>
+      </ol>
+    </div>
+
+    <figure class="widget" id="b3">
+      <svg viewBox="0 0 680 262" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tàu lượn trên đường ray: cơ năng bảo toàn hoặc giảm dần khi có lực cản">
+        <text x="14" y="20" font-size="13" font-weight="bold" fill="#1a365d">A. Vật 2 kg trượt từ đỉnh (nghỉ) trên đường ray</text>
+        <text x="448" y="20" font-size="13" font-weight="bold" fill="#1a365d">B. Phân bố năng lượng</text>
+        <line x1="436" y1="30" x2="436" y2="250" stroke="#cbd5e1" stroke-dasharray="4,4"/>
+        <line x1="30" y1="230" x2="430" y2="230" stroke="#94a3b8" stroke-width="1.5"/>
+        <line id="b3E0" x1="30" y1="46" x2="430" y2="46" stroke="#dd6b20" stroke-width="1.4" stroke-dasharray="6,4"/>
+        <text x="300" y="40" font-size="11" fill="#c05621">mức năng lượng ban đầu (không có lực cản)</text>
+        <path id="b3path" d="" fill="none" stroke="#1d4ed8" stroke-width="3.2"/>
+        <circle id="b3ball" r="8" fill="#fb923c" stroke="#9a3412" stroke-width="2"/>
+        <line x1="456" y1="230" x2="664" y2="230" stroke="#1e293b" stroke-width="1.6"/>
+        <rect id="b3bK" x="470" y="230" width="38" height="0" fill="#2f855a"/>
+        <rect id="b3bU" x="530" y="230" width="38" height="0" fill="#2b6cb0"/>
+        <rect id="b3bE" x="590" y="230" width="38" height="0" fill="#dd6b20" fill-opacity="0.85"/>
+        <g font-size="12" font-weight="bold" text-anchor="middle"><text x="489" y="246" fill="#22543d">K</text><text x="549" y="246" fill="#2b6cb0">U</text><text x="609" y="246" fill="#c05621">E = K + U</text></g>
+        <text id="b3st" x="448" y="46" font-size="12" font-weight="bold" fill="#1e293b"></text>
+      </svg>
+      <div class="controls">
+        <label>Vị trí x = <output id="b3xo">6</output> m <input type="range" id="b3x" min="0" max="24" step="0.1" value="6"></label>
+        <label>Lực cản không đổi f = <output id="b3fo">0</output> N <input type="range" id="b3f" min="0" max="3" step="0.1" value="0"></label>
+      </div>
+      <div class="readout" id="b3out"></div>
+      <figcaption><strong>Hình 4.7 (tương tác):</strong> Kéo vị trí để thấy $K$ và $U$ đổi chỗ cho nhau trong khi $E$ không đổi khi $f=0$. Khi có lực cản (cam), $E=E_0-f\cdot s$ giảm dần theo độ dài đường đi $s$, và vật không còn tới được đỉnh thứ hai. <em>Hãy thử:</em> với $f=0$, vật vừa tới $x=24\text{ m}$ (cùng độ cao) thì dừng; chọn $f=0.5\text{ N}$ và tìm vị trí cuối cùng vật tới được.</figcaption>
+    </figure>
+
+    <figure>
+      <svg viewBox="0 0 680 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Con lắc đơn thả từ góc 60 độ: bảo toàn cơ năng cho tốc độ và lực căng ở đáy">
+        <line x1="150" y1="26" x2="250" y2="26" stroke="#64748b" stroke-width="5"/>
+        <line x1="200" y1="30" x2="53" y2="115" stroke="#6b46c1" stroke-width="2.2"/>
+        <line x1="200" y1="30" x2="200" y2="200" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,4"/>
+        <path d="M 53 115 A 170 170 0 0 0 347 115" fill="none" stroke="#cbd5e1" stroke-width="1.6" stroke-dasharray="5,4"/>
+        <path d="M 200 70 A 40 40 0 0 0 180.5 64.7" fill="none" stroke="#1a365d" stroke-width="1.5"/>
+        <text x="170" y="86" font-size="12" font-weight="bold" fill="#1a365d">θ₀</text>
+        <circle cx="53" cy="115" r="11" fill="#fb923c" stroke="#9a3412" stroke-width="2"/>
+        <circle cx="200" cy="200" r="11" fill="#fb923c" stroke="#9a3412" stroke-width="2"/>
+        <line x1="20" y1="200" x2="380" y2="200" stroke="#cbd5e1" stroke-width="1.5"/>
+        <line x1="28" y1="115" x2="28" y2="200" stroke="#1e293b" stroke-width="1.6" marker-start="url(#m-dark)" marker-end="url(#m-dark)"/>
+        <text x="8" y="162" font-size="12" font-weight="bold" fill="#1a365d">h</text>
+        <line x1="200" y1="190" x2="200" y2="140" stroke="#6b46c1" stroke-width="3.4" marker-end="url(#m-purple)"/>
+        <text x="208" y="150" font-size="12" font-weight="bold" fill="#6b46c1">T</text>
+        <line x1="212" y1="208" x2="212" y2="240" stroke="#2b6cb0" stroke-width="3.4" marker-end="url(#m-blue)"/>
+        <text x="220" y="232" font-size="12" font-weight="bold" fill="#2b6cb0">mg</text>
+        <line x1="214" y1="200" x2="268" y2="200" stroke="#2f855a" stroke-width="3.2" marker-end="url(#m-green)"/>
+        <text x="246" y="192" font-size="12" font-weight="bold" fill="#22543d">v</text>
+        <text x="400" y="52" font-size="13" font-weight="bold" fill="#1a365d">Con lắc L = 1.0 m, thả từ θ₀ = 60° (m = 1 kg)</text>
+        <text x="400" y="82" font-size="13" fill="#1e293b">Độ cao: h = L(1 − cosθ₀) = 0.50 m</text>
+        <text x="400" y="106" font-size="13" fill="#1e293b">Bảo toàn cơ năng: ½mv² = mgh</text>
+        <text x="400" y="130" font-size="13" fill="#1e293b">v = √(2gL(1 − cosθ₀)) = √9.8 ≈ 3.13 m/s</text>
+        <text x="400" y="162" font-size="13" font-weight="bold" fill="#1a365d">Lực căng ở đáy (định luật II, hướng tâm):</text>
+        <text x="400" y="186" font-size="13" fill="#1e293b">T − mg = mv²/L ⇒ T = mg(3 − 2cosθ₀)</text>
+        <text x="400" y="210" font-size="13" font-weight="bold" fill="#22543d">θ₀ = 60° ⇒ T = 2mg = 19.6 N</text>
+      </svg>
+      <figcaption><strong>Hình 4.8:</strong> Con lắc đơn kết hợp hai công cụ: bảo toàn cơ năng cho tốc độ ở đáy (lực căng không sinh công vì vuông góc chuyển động), rồi định luật II Newton theo phương hướng tâm cho lực căng (Chương 02). Kết quả $v$ không phụ thuộc khối lượng.</figcaption>
+    </figure>
+
+    <div class="callout callout-example">
+      <span class="callout-title">Ví dụ 4.1: Trượt xuống dốc có ma sát</span>
+      Vật $2\text{ kg}$ trượt từ độ cao $3\text{ m}$ xuống chân dốc nghiêng $30^\circ$ với $\mu_k=0.2$. Chiều dài dốc $\ell=\dfrac{3}{\sin30^\circ}=6\text{ m}$, ma sát $f=\mu_kmg\cos30^\circ\approx3.39\text{ N}$ nên $W_f=-f\ell\approx-20.4\text{ J}$. Cơ năng đầu $E_1=mgh=58.8\text{ J}$, nên $E_2=E_1+W_f\approx38.4\text{ J}$ và $v=\sqrt{2E_2/m}\approx6.2\text{ m/s}$ (so với $7.7\text{ m/s}$ nếu không ma sát). Ma sát đã biến $20.4\text{ J}$ thành nhiệt.
+    </div>
+
+    <div class="callout callout-example">
+      <span class="callout-title">Ví dụ 4.2: Súng lò xo bắn thẳng đứng</span>
+      Lò xo $k=500\text{ N/m}$ nén $0.10\text{ m}$ bắn viên bi $0.10\text{ kg}$ thẳng lên. Chọn mốc $U_g=0$ tại vị trí nén: $E_1=\tfrac12kx^2=2.5\text{ J}$. Tại điểm cao nhất $K=0$ nên $E_2=mgH$, suy ra $H=\dfrac{2.5}{0.1\times9.8}\approx2.55\text{ m}$ tính từ vị trí lò xo đang nén. Ở đây hai dạng thế năng (đàn hồi và trọng trường) cùng tham gia và cơ năng toàn phần là tổng của cả hai.
+    </div>
+  </section>
+
+  <!-- MỤC 5 -->
+  <section id="sec5">
+    <h2>5. Giản đồ Thế năng &amp; Trạng thái Cân bằng</h2>
+    <div class="callout callout-discover">
+      <span class="callout-title">Khám phá: quả bóng trong chén và quả bóng trên đỉnh đồi</span>
+      <p>Đặt quả bóng ở đáy một cái chén rồi hơi đẩy nhẹ: nó dao động và quay về. Đặt bóng đúng đỉnh một quả đồi tròn rồi hơi đẩy nhẹ: nó lăn đi mãi, không trở lại. Cả hai chỗ đều là <em>vị trí cân bằng</em> (lực tổng hợp bằng $0$), nhưng khác nhau ở cách hệ phản ứng với một nhiễu loạn nhỏ: một bên <strong>bền</strong>, một bên <strong>không bền</strong>.</p>
+      <p>Giản đồ thế năng cho ta nhìn thấy điều đó trong một hình: cân bằng ở đáy giếng (bền) và đỉnh đồi (không bền). Thêm mức cơ năng $E$ ta còn biết vật bị "giam" ở đâu, đi được tới đâu. Hãy tự thử với mô phỏng ở dưới.</p>
+    </div>
+    <p>Đồ thị biểu diễn hàm thế năng $U(x)$ theo tọa độ $x$ gọi là <strong>giản đồ thế năng</strong>. Với một mức cơ năng xác định $E = K + U(x)$, ta luôn có $K(x) = E - U(x) \ge 0$, nghĩa là chất điểm chỉ có thể chuyển động trong các vùng mà $U(x) \le E$. Tại các điểm giao nhau giữa đường mức $E$ và đường cong $U(x)$, ta có $K = 0$ (chất điểm dừng tức thời và đảo chiều — gọi là <strong>điểm quay đầu</strong>).</p>
+
+    <figure>
+      <svg viewBox="0 0 680 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Giản đồ thế năng U(x), mức cơ năng E, điểm cân bằng bền và không bền">
+        <defs>
+          <marker id="u-ax" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+          </marker>
+        </defs>
+
+        <!-- Axes -->
+        <line x1="65" y1="205" x2="625" y2="205" stroke="#1e293b" stroke-width="2" marker-end="url(#u-ax)"/>
+        <line x1="65" y1="222" x2="65" y2="22" stroke="#1e293b" stroke-width="2" marker-end="url(#u-ax)"/>
+        <text x="632" y="210" font-size="14" font-weight="bold" fill="#1e293b">x</text>
+        <text x="22" y="30" font-size="14" font-weight="bold" fill="#1e293b">U(x), E</text>
+
+        <!-- Potential curve U(x) with local min (stable eq) and local max (unstable eq) -->
+        <!-- Let x_eq_stable = 230 (y=168), x_eq_unstable = 410 (y=72) -->
+        <path d="M 95 45 C 145 135, 185 168, 230 168 C 285 168, 355 72, 410 72 C 465 72, 525 145, 595 178" fill="none" stroke="#1d4ed8" stroke-width="2.8"/>
+        <text x="548" y="150" font-size="13" font-weight="bold" fill="#1d4ed8">U(x)</text>
+
+        <!-- Total mechanical energy line E at y=112 -->
+        <line x1="80" y1="112" x2="605" y2="112" stroke="#dd6b20" stroke-width="2" stroke-dasharray="6,4"/>
+        <text x="580" y="104" font-size="13" font-weight="bold" fill="#c05621">E</text>
+
+        <!-- Turning points where U(x) = E at y=112: approx x=142, x=374, x=456 -->
+        <circle cx="142" cy="112" r="5" fill="#dd6b20"/>
+        <circle cx="374" cy="112" r="5" fill="#dd6b20"/>
+        <circle cx="456" cy="112" r="5" fill="#dd6b20"/>
+        <text x="116" y="102" font-size="11.5" font-weight="bold" fill="#c05621">Điểm quay</text>
+
+        <!-- Stable equilibrium at minimum (230, 168) -->
+        <circle cx="230" cy="168" r="5.5" fill="#2f855a"/>
+        <line x1="230" y1="168" x2="230" y2="205" stroke="#2f855a" stroke-width="1.3" stroke-dasharray="3,3"/>
+        <text x="195" y="222" font-size="12" font-weight="bold" fill="#22543d">Cân bằng bền</text>
+
+        <!-- Unstable equilibrium at maximum (410, 72) -->
+        <circle cx="410" cy="72" r="5.5" fill="#b91c1c"/>
+        <line x1="410" y1="72" x2="410" y2="205" stroke="#b91c1c" stroke-width="1.3" stroke-dasharray="3,3"/>
+        <text x="368" y="222" font-size="12" font-weight="bold" fill="#b91c1c">Cân bằng không bền</text>
+      </svg>
+      <figcaption><strong>Hình 4.9:</strong> Giản đồ thế năng $U(x)$ với đường mức cơ năng $E$. Tại các điểm cân bằng ($F_x = -dU/dx = 0$), đáy giếng thế năng tương ứng với <strong>cân bằng bền</strong> ($\frac{d^2U}{dx^2} > 0$), còn đỉnh thế năng tương ứng với <strong>cân bằng không bền</strong> ($\frac{d^2U}{dx^2} < 0$). Khoảng cách thẳng đứng $E - U(x)$ tại mỗi vị trí chính là động năng $K(x)$.</figcaption>
+    </figure>
+
+    <figure class="widget" id="b5">
+      <svg viewBox="0 0 680 262" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Chuyển động của một hạt trong giếng thế năng đôi, có thể có ma sát nhớt">
+        <line x1="70" y1="224" x2="620" y2="224" stroke="#1e293b" stroke-width="1.6" marker-end="url(#m-dark)"/>
+        <line x1="340" y1="236" x2="340" y2="14" stroke="#1e293b" stroke-width="1.6" marker-end="url(#m-dark)"/>
+        <text x="624" y="240" font-size="12" fill="#1e293b">x (m)</text><text x="346" y="18" font-size="12" fill="#1e293b">U, E (J)</text>
+        <path id="b5curve" d="" fill="none" stroke="#1d4ed8" stroke-width="3.2"/>
+        <line id="b5El" x1="70" y1="100" x2="620" y2="100" stroke="#dd6b20" stroke-width="2" stroke-dasharray="6,4"/>
+        <text x="590" y="94" font-size="12" font-weight="bold" fill="#c05621">E(t)</text>
+        <line id="b5Kv" x1="0" y1="0" x2="0" y2="0" stroke="#2f855a" stroke-width="6" opacity="0.7"/>
+        <circle id="b5ball" r="8" fill="#fb923c" stroke="#9a3412" stroke-width="2"/>
+        <text x="70" y="46" font-size="11" fill="#475569">Đoạn xanh lá: động năng K = E − U</text>
+      </svg>
+      <div class="controls">
+        <button type="button" id="b5run" class="btn">Chạy</button>
+        <button type="button" id="b5reset" class="btn">Đặt lại</button>
+        <label>Vị trí xuất phát x₀ = <output id="b5x0o">-2.7</output> m <input type="range" id="b5x0" min="-3" max="3" step="0.1" value="-2.7"></label>
+        <label>Ma sát nhớt γ = <output id="b5go">0</output> s⁻¹ <input type="range" id="b5g" min="0" max="1" step="0.05" value="0"></label>
+      </div>
+      <div class="readout" id="b5out"></div>
+      <figcaption><strong>Hình 4.10 (tương tác):</strong> Hạt $1\text{ kg}$ chuyển động trong thế năng giếng đôi, xuất phát từ nghỉ tại $x_0$. <em>Hãy thử:</em> (a) $\gamma=0$, $x_0=-2.7$: hạt dao động trong giếng trái, bị giam vì $E<4\text{ J}$ (đỉnh rào); (b) $x_0=-3$: $E>4\text{ J}$ nên hạt vượt rào qua lại hai giếng; (c) bật $\gamma>0$ để thấy $E$ giảm dần và hạt dừng ở đáy một giếng (cân bằng bền).</figcaption>
+    </figure>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">Phân tích sâu: tiêu chuẩn bền và vì sao mọi giếng thế năng đều "giống lò xo"</span>
+      <ol>
+        <li><strong>Điều kiện cân bằng:</strong> $F=-\dfrac{dU}{dx}=0$ tại các điểm có $U'(x_0)=0$ (tiếp tuyến nằm ngang).</li>
+        <li><strong>Khai triển Taylor quanh $x_0$:</strong> $U(x)\approx U(x_0)+\tfrac12U''(x_0)(x-x_0)^2$ (số hạng bậc nhất bằng 0). Lực tương ứng là $F\approx-U''(x_0)\,(x-x_0)$, giống hệt lực lò xo với độ cứng hiệu dụng $k_{\text{hd}}=U''(x_0)$.</li>
+        <li><strong>Hệ quả về độ bền:</strong> nếu $U''(x_0)>0$ ($k_{\text{hd}}>0$) lực luôn kéo về $x_0$: <em>cân bằng bền</em>, và hạt dao động nhỏ với tần số $\omega=\sqrt{U''(x_0)/m}$. Nếu $U''(x_0)<0$ lực đẩy ra xa: <em>cân bằng không bền</em>. Nếu $U''(x_0)=0$ phải xét các bậc cao hơn (cân bằng phiếm định khi $U$ không đổi trên một đoạn).</li>
+        <li><strong>Với thế năng ở Hình 4.10:</strong> $U=\tfrac14(x^2-4)^2$ cho $U'=x(x^2-4)$ nên cân bằng tại $x=0,\pm2$; $U''=3x^2-4$ bằng $-4$ tại $x=0$ (không bền) và $+8$ tại $x=\pm2$ (bền). Dao động nhỏ quanh $x=\pm2$ có $\omega=\sqrt8\approx2.83\text{ rad/s}$, chu kỳ $T=\dfrac{2\pi}{\omega}\approx2.2\text{ s}$ (với $m=1\text{ kg}$): bạn có thể kiểm tra bằng mô phỏng với biên độ nhỏ.</li>
+        <li><strong>Đây là lý do dao động điều hòa xuất hiện khắp nơi:</strong> khi biên độ nhỏ, bất kỳ giếng thế năng trơn nào cũng xấp xỉ parabol. Cũng từ đó, "vùng cấm" là nơi $U>E$ (động năng âm là vô lý), và điểm quay đầu là nơi $U=E$.</li>
+        <li><strong>Hạt bị giam hay tự do?</strong> Nếu $E$ thấp hơn mọi rào chắn xung quanh thì hạt bị giam trong một giếng (trạng thái liên kết). Nếu $E$ vượt rào thì hạt có thể đi ra xa (trạng thái tự do).</li>
+      </ol>
+    </div>
+
+    <figure>
+      <svg viewBox="0 0 680 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Thế năng Lennard-Jones giữa hai nguyên tử">
+      <line x1="70" y1="145.6" x2="650" y2="145.6" stroke="#1e293b" stroke-width="1.6" marker-end="url(#m-dark)"/><line x1="70" y1="226" x2="70" y2="18" stroke="#1e293b" stroke-width="1.6" marker-end="url(#m-dark)"/>
+      <text x="630" y="137.6" font-size="12" fill="#1e293b">r / σ</text><text x="76" y="22" font-size="12" fill="#1e293b">U / ε</text>
+      <path d="M70.0 32.3 L73.6 73.8 L77.2 106.5 L80.8 132.0 L84.4 151.8 L88.0 167.0 L91.6 178.6 L95.2 187.2 L98.8 193.5 L102.4 197.9 L106.0 200.8 L109.6 202.5 L113.2 203.3 L116.8 203.4 L120.4 202.9 L124.0 202.0 L127.6 200.8 L131.2 199.3 L134.8 197.6 L138.4 195.9 L142.0 194.0 L145.6 192.2 L149.2 190.3 L152.8 188.4 L156.4 186.5 L160.0 184.7 L163.6 182.9 L167.2 181.2 L170.8 179.5 L174.4 177.9 L178.0 176.4 L181.6 174.9 L185.2 173.5 L188.8 172.2 L192.4 170.9 L196.0 169.7 L199.6 168.5 L203.2 167.4 L206.8 166.3 L210.4 165.3 L214.0 164.4 L217.6 163.5 L221.2 162.6 L224.8 161.8 L228.4 161.0 L232.0 160.3 L235.6 159.6 L239.2 158.9 L242.8 158.3 L246.4 157.7 L250.0 157.2 L253.6 156.6 L257.2 156.1 L260.8 155.6 L264.4 155.2 L268.0 154.8 L271.6 154.3 L275.2 154.0 L278.8 153.6 L282.4 153.2 L286.0 152.9 L289.6 152.6 L293.2 152.3 L296.8 152.0 L300.4 151.7 L304.0 151.5 L307.6 151.2 L311.2 151.0 L314.8 150.8 L318.4 150.5 L322.0 150.3 L325.6 150.1 L329.2 150.0 L332.8 149.8 L336.4 149.6 L340.0 149.5 L343.6 149.3 L347.2 149.2 L350.8 149.0 L354.4 148.9 L358.0 148.8 L361.6 148.6 L365.2 148.5 L368.8 148.4 L372.4 148.3 L376.0 148.2 L379.6 148.1 L383.2 148.0 L386.8 147.9 L390.4 147.8 L394.0 147.8 L397.6 147.7 L401.2 147.6 L404.8 147.5 L408.4 147.5 L412.0 147.4 L415.6 147.3 L419.2 147.3 L422.8 147.2 L426.4 147.2 L430.0 147.1 L433.6 147.1 L437.2 147.0 L440.8 147.0 L444.4 146.9 L448.0 146.9 L451.6 146.8 L455.2 146.8 L458.8 146.8 L462.4 146.7 L466.0 146.7 L469.6 146.6 L473.2 146.6 L476.8 146.6 L480.4 146.6 L484.0 146.5 L487.6 146.5 L491.2 146.5 L494.8 146.4 L498.4 146.4 L502.0 146.4 L505.6 146.4 L509.2 146.3 L512.8 146.3 L516.4 146.3 L520.0 146.3 L523.6 146.3 L527.2 146.2 L530.8 146.2 L534.4 146.2 L538.0 146.2 L541.6 146.2 L545.2 146.2 L548.8 146.1 L552.4 146.1 L556.0 146.1 L559.6 146.1 L563.2 146.1 L566.8 146.1 L570.4 146.1 L574.0 146.0 L577.6 146.0 L581.2 146.0 L584.8 146.0 L588.4 146.0 L592.0 146.0 L595.6 146.0 L599.2 146.0 L602.8 146.0 L606.4 146.0 L610.0 145.9" fill="none" stroke="#1d4ed8" stroke-width="3.2"/>
+      <circle cx="115.4" cy="203.4" r="5.5" fill="#2f855a"/><line x1="115.4" y1="203.4" x2="115.4" y2="145.6" stroke="#2f855a" stroke-dasharray="3,3"/>
+      <text x="109.4" y="221.4" font-size="12" font-weight="bold" fill="#22543d" text-anchor="middle">r₀ = 2^(1/6)σ, U = −ε</text>
+      <line x1="70" y1="174.5" x2="640" y2="174.5" stroke="#dd6b20" stroke-width="2" stroke-dasharray="6,4"/><text x="560" y="168.5" font-size="12" font-weight="bold" fill="#c05621">E = −0.5ε</text>
+      <circle cx="90.2" cy="174.5" r="4.5" fill="#dd6b20"/><circle cx="182.6" cy="174.5" r="4.5" fill="#dd6b20"/>
+      <line x1="83.2" y1="141.6" x2="83.2" y2="149.6" stroke="#1e293b"/>
+      <text x="210" y="60" font-size="12" font-weight="bold" fill="#b91c1c">r &lt; r₀: dốc âm ⇒ lực ĐẨY</text><text x="300" y="196" font-size="12" font-weight="bold" fill="#1a5276">r &gt; r₀: dốc dương ⇒ lực HÚT</text>
+      <text x="330" y="100" font-size="12" fill="#1e293b">E &gt; 0: hai nguyên tử tách ra (tự do)</text><text x="330" y="236" font-size="12" fill="#1e293b">E &lt; 0: bị giam thành phân tử (dao động giữa hai chấm cam)</text>
+      </svg>
+      <figcaption><strong>Hình 4.11:</strong> Thế năng tương tác giữa hai nguyên tử trơ (mô hình Lennard–Jones) $U(r)=4\varepsilon\left[(\sigma/r)^{12}-(\sigma/r)^{6}\right]$. Đáy giếng tại $r_0=2^{1/6}\sigma\approx1.12\sigma$ là khoảng cách cân bằng bền; $r<r_0$ lực đẩy (độ dốc âm), $r>r_0$ lực hút (độ dốc dương). Khi $E<0$ hai nguyên tử bị giam thành một phân tử dao động quanh $r_0$ giữa hai điểm quay đầu; khi $E>0$ chúng tách ra xa.</figcaption>
+    </figure>
+  </section>
+
+  <!-- MỤC 6 -->
+  <section id="sec6">
+    <h2>6. Bối cảnh Lịch sử &amp; Ứng dụng Kỹ thuật</h2>
+    <p>Khái niệm thế năng và nguyên lý bảo toàn cơ năng kết tinh từ công trình của Galileo Galilei (về con lắc và mặt phẳng nghiêng), Christiaan Huygens, Joseph-Louis Lagrange và William Rowan Hamilton trong thế kỷ XVII–XIX, mở đường cho cơ học giải tích hiện đại. Trong kỹ thuật, bảo toàn cơ năng và phân tích giếng thế năng được áp dụng rộng rãi trong thiết kế tàu lượn siêu tốc, thủy điện tích năng, hệ thống giảm xóc lò xo – khối lượng và mô phỏng động lực học phân tử.</p>
+
+    <h3>6.1. Nguyên lý hoạt động của một số ứng dụng</h3>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">(1) Tàu lượn siêu tốc và vòng xoay thẳng đứng</span>
+      <p>Đoàn tàu được kéo lên đỉnh dốc đầu tiên bằng xích rồi thả xuống: toàn bộ cơ năng của chuyến đi chính là thế năng $mgH$ tích lũy ở đỉnh này, và mọi đỉnh sau phải thấp hơn vì ma sát và lực cản không khí luôn lấy bớt cơ năng ($W_{nc}<0$). Tốc độ ở độ cao $y$ bất kỳ là $v=\sqrt{2g(H-y)}$ (nếu bỏ qua mất mát), không phụ thuộc hình dạng đường ray.</p>
+      <p><strong>Thiết kế vòng xoay:</strong> để tàu không rơi khỏi đường ray ở đỉnh vòng bán kính $R$ cần $v_{\text{đỉnh}}^2\ge gR$ (lực hướng tâm tối thiểu bằng trọng lực, Chương 02). Bảo toàn cơ năng từ độ cao xuất phát $H$ (tính từ đáy vòng) đến đỉnh vòng ($2R$) cho $mgH=mg(2R)+\tfrac12mv_{\text{đỉnh}}^2\ge2mgR+\tfrac12mgR$, nên $H\ge2.5R$ (với vật trượt). Ví dụ vòng $R=8\text{ m}$ cần dốc đầu cao tối thiểu $20\text{ m}$; thực tế thường cao hơn để dư tốc độ và bù ma sát.</p>
+    </div>
+
+    <figure>
+      <svg viewBox="0 0 680 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Điều kiện chiều cao tối thiểu để vượt vòng xoay thẳng đứng">
+        <line x1="20" y1="220" x2="660" y2="220" stroke="#94a3b8" stroke-width="2"/>
+        <line x1="40" y1="70" x2="420" y2="70" stroke="#dd6b20" stroke-width="1.6" stroke-dasharray="7,4"/>
+        <text x="46" y="62" font-size="12" font-weight="bold" fill="#c05621">mức xuất phát, độ cao H = 2.5R</text>
+        <path d="M 40 70 C 130 70, 150 220, 270 220" fill="none" stroke="#1d4ed8" stroke-width="3.4"/>
+        <line x1="270" y1="220" x2="330" y2="220" stroke="#1d4ed8" stroke-width="3.4"/>
+        <circle cx="330" cy="160" r="60" fill="none" stroke="#1d4ed8" stroke-width="3.4"/>
+        <line x1="330" y1="220" x2="620" y2="220" stroke="#1d4ed8" stroke-width="3.4"/>
+        <circle cx="52" cy="70" r="9" fill="#fb923c" stroke="#9a3412" stroke-width="2"/>
+        <circle cx="330" cy="100" r="9" fill="#fb923c" stroke="#9a3412" stroke-width="2"/>
+        <line x1="321" y1="100" x2="268" y2="100" stroke="#2f855a" stroke-width="3" marker-end="url(#m-green)"/>
+        <text x="262" y="92" font-size="12" font-weight="bold" fill="#22543d">v_đỉnh ≥ √(gR)</text>
+        <line x1="330" y1="160" x2="330" y2="220" stroke="#6b46c1" stroke-width="1.4" stroke-dasharray="4,3"/>
+        <text x="338" y="196" font-size="12" font-weight="bold" fill="#6b46c1">R</text>
+        <line x1="22" y1="70" x2="22" y2="220" stroke="#1e293b" stroke-width="1.6" marker-start="url(#m-dark)" marker-end="url(#m-dark)"/>
+        <text x="4" y="150" font-size="12" font-weight="bold" fill="#1a365d">H</text>
+        <text x="440" y="60" font-size="13" font-weight="bold" fill="#1a365d">Tại đỉnh vòng (độ cao 2R):</text>
+        <text x="440" y="84" font-size="12" fill="#1e293b">cần v² ≥ gR để vật không rời ray</text>
+        <text x="440" y="116" font-size="13" font-weight="bold" fill="#1a365d">Bảo toàn cơ năng:</text>
+        <text x="440" y="140" font-size="12" fill="#1e293b">mgH = mg(2R) + ½mv² ≥ 2.5mgR</text>
+        <text x="440" y="172" font-size="13" font-weight="bold" fill="#22543d">⇒ H ≥ 2.5R (R = 8 m ⇒ H ≥ 20 m)</text>
+      </svg>
+      <figcaption><strong>Hình 4.12:</strong> Chiều cao tối thiểu của dốc xuất phát để một vật trượt không ma sát đi hết vòng xoay thẳng đứng. Điều kiện về tốc độ ở đỉnh (từ định luật II) kết hợp bảo toàn cơ năng (từ độ cao đến đỉnh).</figcaption>
+    </figure>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">(2) Thủy điện tích năng</span>
+      <p>Lưới điện có lúc dư (ban đêm) lúc thiếu (giờ cao điểm). Nhà máy thủy điện tích năng dùng điện dư để <em>bơm</em> nước từ hồ thấp lên hồ cao, tích trữ năng lượng dưới dạng thế năng hấp dẫn; khi cần, nước được xả xuống qua tuabin, thế năng chuyển thành động năng dòng nước, quay tuabin và máy phát điện. Mỗi $\text{m}^3$ nước ở độ cao chênh $h=300\text{ m}$ chứa $mgh=1000\times9.8\times300=2.94\times10^{6}\text{ J}\approx0.82\text{ kWh}$.</p>
+      <p><strong>Công suất khi phát:</strong> lưu lượng $Q$ ($\text{m}^3\text{/s}$) tương ứng khối lượng $\rho Q$ mỗi giây đi xuống độ cao $h$ nên $P=\eta\,\rho g\,Q\,h$. Với $Q=100\text{ m}^3\text{/s}$, $h=300\text{ m}$, $\eta=0.85$: $P\approx0.85\times1000\times9.8\times100\times300\approx250\text{ MW}$. Do tổn hao khi bơm lẫn khi phát, hiệu suất vòng tích-xả thường khoảng $70$ đến $80\%$; phần mất đi trở thành nhiệt (lực nhớt, ma sát, dòng điện).</p>
+    </div>
+
+    <figure>
+      <svg viewBox="0 0 680 262" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ thủy điện tích năng với hai hồ ở hai độ cao khác nhau">
+        <path d="M 0 250 L 0 90 L 170 60 L 230 130 L 330 200 L 600 210 L 680 190 L 680 262 L 0 262 Z" fill="#e2e8f0" stroke="#94a3b8"/>
+        <path d="M 30 90 L 160 72 L 168 96 L 40 112 Z" fill="#93c5fd" stroke="#2b6cb0" stroke-width="2"/>
+        <text x="50" y="140" font-size="12" font-weight="bold" fill="#1a365d">Hồ trên</text>
+        <path d="M 470 200 L 640 196 L 650 222 L 480 228 Z" fill="#93c5fd" stroke="#2b6cb0" stroke-width="2"/>
+        <text x="520" y="250" font-size="12" font-weight="bold" fill="#1a365d">Hồ dưới</text>
+        <polyline points="170,96 250,150 330,194 400,206 480,210" fill="none" stroke="#475569" stroke-width="6"/>
+        <rect x="360" y="182" width="64" height="36" rx="4" fill="#fde68a" stroke="#92400e" stroke-width="2"/>
+        <text x="364" y="204" font-size="11" font-weight="bold" fill="#78350f">Bơm/Tuabin</text>
+        <line x1="150" y1="96" x2="150" y2="206" stroke="#1e293b" stroke-width="1.6" marker-start="url(#m-dark)" marker-end="url(#m-dark)"/>
+        <text x="114" y="156" font-size="13" font-weight="bold" fill="#1a365d">h</text>
+        <line x1="150" y1="206" x2="470" y2="206" stroke="#94a3b8" stroke-dasharray="4,3"/>
+        <line x1="268" y1="152" x2="226" y2="124" stroke="#2f855a" stroke-width="3.4" marker-end="url(#m-green)"/>
+        <text x="190" y="108" font-size="12" font-weight="bold" fill="#22543d">Đêm: bơm lên (U tăng)</text>
+        <line x1="270" y1="144" x2="312" y2="172" stroke="#dd6b20" stroke-width="3.4" marker-end="url(#m-orange)"/>
+        <text x="270" y="130" font-size="12" font-weight="bold" fill="#c05621">Ngày: xả xuống (U → K → điện)</text>
+        <text x="400" y="40" font-size="13" font-weight="bold" fill="#1a365d">Dự trữ: U = mgh ≈ 2.94 MJ ≈ 0.82 kWh trên mỗi m³ (h = 300 m)</text>
+        <text x="400" y="62" font-size="13" fill="#1e293b">Công suất phát: P = η ρ g Q h</text>
+      </svg>
+      <figcaption><strong>Hình 4.13:</strong> Nguyên lý thủy điện tích năng: điện dư được "gửi" thành thế năng hấp dẫn của nước ở hồ cao và được "rút" ra khi cần. Hai chiều chuyển hóa thế năng – động năng cũng là hai chiều của cơ chế "gửi – rút" ở Hình 4.1.</figcaption>
+    </figure>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">(3) Hệ giảm xóc: lò xo giữ lại, giảm chấn làm tiêu tán</span>
+      Khi bánh xe gặp ổ gà, lò xo bị nén và dự trữ thế năng $\tfrac12kx^2$ rồi trả lại: đây là lực bảo toàn, nên một mình lò xo sẽ khiến thân xe dao động mãi (giống Hình 4.4). Để dập tắt dao động, người ta thêm <em>bộ giảm chấn</em>: pit-tông đẩy dầu qua lỗ nhỏ tạo lực cản nhớt ngược chiều vận tốc ($W_{nc}<0$), biến cơ năng thành nhiệt của dầu. Mô phỏng ở Hình 4.10 với $\gamma>0$ minh họa đúng quá trình này: $E$ giảm dần và hệ dừng ở trạng thái cân bằng bền.
+    </div>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">(4) Nhảy sào: bốn lần chuyển hóa năng lượng</span>
+      Vận động viên chạy đà tích lũy động năng $K=\tfrac12mv^2$; khi cắm sào, sào bị uốn và nhận thế năng đàn hồi; sào duỗi thẳng trả lại năng lượng để nâng người lên, tăng thế năng hấp dẫn; cuối cùng ở đỉnh còn lại động năng ngang nhỏ. Nếu toàn bộ động năng chạy đà chuyển thành độ cao thì $h=\dfrac{v^2}{2g}$: với $v=9.5\text{ m/s}$, $h\approx4.6\text{ m}$ cho độ cao của khối tâm. Kỷ lục thực tế cao hơn vì vận động viên còn tự sinh công bằng cơ bắp khi kéo, đẩy sào ($W_{nc}>0$).
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Phần I, Chương 04 • Tài liệu học tập &amp; tra cứu chuẩn hóa
+</footer>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  function setL(id,x1,y1,x2,y2){var e=$(id);e.setAttribute('x1',x1);e.setAttribute('y1',y1);e.setAttribute('x2',x2);e.setAttribute('y2',y2);}
+  function on(ids,fn){ids.forEach(function(i){$(i).addEventListener('input',fn);});fn();}
+  function d1(x){return (Math.round(x*10)/10).toFixed(1);}
+  function d2(x){return (Math.round(x*100)/100).toFixed(2);}
+  var g=9.8,PI=Math.PI;
+
+  /* B1: chọn mốc thế năng */
+  function b1(){
+    var ref=+$('b1ref').value,m=0.5,H=[2,0.8,0],id=['b1t2','b1t1','b1t0'],nm=['giá','bàn','sàn'];
+    for(var i=0;i<3;i++){$(id[i]).textContent=nm[i]+': U = '+d2(m*g*(H[i]-ref))+' J';}
+    var y=230-ref*70;setL('b1zero',20,y,660,y);
+    var dU=m*g*(0.8-2.0),v=Math.sqrt(2*(-dU)/m);
+    $('b1zt').setAttribute('y',y-6);
+    $('b1out').innerHTML='ΔU (từ giá xuống bàn) = U<sub>bàn</sub> − U<sub>giá</sub> = <b>'+d2(dU)+' J</b> (không đổi dù chọn mốc nào) &nbsp;|&nbsp; Động năng khi tới bàn K = '+d2(-dU)+' J, v = '+d2(v)+' m/s<br>Đổi mốc làm cả ba giá trị U cùng tăng hoặc giảm một lượng như nhau; cơ năng E cũng đổi một hằng số nhưng vẫn bảo toàn.';
+  }
+  $('b1ref').addEventListener('input',b1);$('b1ref').addEventListener('change',b1);b1();
+
+  /* B2: dao động lò xo */
+  function b2(){
+    var k=+$('b2k').value,m=+$('b2m').value,A=+$('b2A').value,xs=+$('b2xs').value,x=A*xs/100;
+    $('b2ko').textContent=k;$('b2mo').textContent=m;$('b2Ao').textContent=A;$('b2xo').textContent=d2(x);
+    var E=0.5*k*A*A,U=0.5*k*x*x,K=Math.max(0,E-U),v=Math.sqrt(2*K/m),ymax=E*1.3;
+    var bx=190+300*x;$('b2blk').setAttribute('x',bx);
+    var x0=30,x1=bx,n=8,seg=(x1-x0-18)/n,p='M '+x0+' 112 H '+(x0+9);
+    for(var i=0;i<n;i++){var xa=x0+9+i*seg;p+=' L '+(xa+seg*0.25).toFixed(1)+' 98 L '+(xa+seg*0.75).toFixed(1)+' 126 L '+(xa+seg).toFixed(1)+' 112';}
+    p+=' H '+x1;$('b2spr').setAttribute('d',p);
+    function X(xx){return 520+240*xx;}function Y(u){return 226-u/ymax*170;}
+    var d='',xm=1.15*A;for(var j=0;j<=60;j++){var xv=-xm+2*xm*j/60;d+=(j?'L':'M')+X(xv).toFixed(1)+' '+Y(0.5*k*xv*xv).toFixed(1)+' ';}
+    $('b2curve').setAttribute('d',d);setL('b2E',400,Y(E),650,Y(E));
+    $('b2pt').setAttribute('cx',X(x));$('b2pt').setAttribute('cy',Y(U));
+    setL('b2Uv',X(x),226,X(x),Y(U));setL('b2Kv',X(x),Y(U),X(x),Y(E));
+    $('b2txt').textContent='x = '+d2(x)+' m: U = '+d2(U)+' J, K = '+d2(K)+' J';
+    $('b2txt2').textContent='E = ½kA² = '+d2(E)+' J (không đổi)';
+    $('b2out').innerHTML='U = ½kx² = <b>'+d2(U)+' J</b>, K = E − U = <b>'+d2(K)+' J</b>, v = √(2K/m) = <b>'+d2(v)+' m/s</b> &nbsp;|&nbsp; v<sub>max</sub> = A√(k/m) = '+d2(A*Math.sqrt(k/m))+' m/s &nbsp;|&nbsp; T = 2π√(m/k) = '+d2(2*PI*Math.sqrt(m/k))+' s';
+  }
+  on(['b2k','b2m','b2A','b2xs'],b2);
+
+  /* B3: tàu lượn với lực cản */
+  var m3=2;
+  function Y3(x){return 3+1.5*Math.cos(PI*x/6)+1.0*Math.cos(PI*x/12);}
+  function dY3(x){return -1.5*(PI/6)*Math.sin(PI*x/6)-1.0*(PI/12)*Math.sin(PI*x/12);}
+  var Ls=[0],N3=1200;for(var i=1;i<=N3;i++){var xm=(i-0.5)*24/N3;Ls.push(Ls[i-1]+Math.sqrt(1+dY3(xm)*dY3(xm))*24/N3);}
+  function L3(x){var t=x/24*N3,i=Math.min(N3-1,Math.floor(t)),f=t-i;return Ls[i]+(Ls[i+1]-Ls[i])*f;}
+  (function(){var d='';for(var i=0;i<=120;i++){var x=24*i/120;d+=(i?'L':'M')+(40+16*x).toFixed(1)+' '+(230-28*Y3(x)).toFixed(1)+' ';}$('b3path').setAttribute('d',d);
+    var y0=230-28*Y3(0);setL('b3E0',30,y0,430,y0);})();
+  function b3(){
+    var x=+$('b3x').value,f=+$('b3f').value;$('b3xo').textContent=x;$('b3fo').textContent=f;
+    var E0=m3*g*Y3(0),sc=170/E0;
+    var U=m3*g*Y3(x),E=E0-f*L3(x),K=E-U,ok=K>=0;
+    $('b3ball').setAttribute('cx',40+16*x);$('b3ball').setAttribute('cy',230-28*Y3(x)-8);
+    $('b3ball').setAttribute('fill',ok?'#fb923c':'#ef4444');
+    function bar(id,val){var h=Math.max(0,val)*sc;$(id).setAttribute('y',230-h);$(id).setAttribute('height',h);}
+    bar('b3bK',ok?K:0);bar('b3bU',U);bar('b3bE',Math.max(E,0));
+    var stop=null;for(var xx=0;xx<=24;xx+=0.05){if(E0-f*L3(xx)-m3*g*Y3(xx)<-1e-9){stop=xx;break;}}
+    $('b3st').textContent=ok?'Vật đang chuyển động':'Vật không tới được vị trí này';
+    $('b3out').innerHTML='U = mgy = <b>'+d1(U)+' J</b>, E = E₀ − f·s = '+d1(E0)+' − '+d2(f)+' × '+d1(L3(x))+' = <b>'+d1(E)+' J</b>, K = E − U = <b>'+(ok?d1(K):'< 0 (không đạt)')+(ok?' J':'')+'</b>'+(ok?' &nbsp;|&nbsp; v = '+d1(Math.sqrt(2*K/m3))+' m/s':'')+(stop!==null?'<br>Vật dừng tức thời (K = 0) lần đầu ở x ≈ '+d1(stop)+' m':(f===0?'<br>Không có lực cản: cơ năng bảo toàn, vật vừa tới đỉnh thứ hai ở x = 24 m với v = 0':'<br>Vật tới được hết đường ray'));
+  }
+  on(['b3x','b3f'],b3);
+
+  /* B4: đọc lực từ độ dốc */
+  function U4(x){return 0.25*(x*x-4)*(x*x-4);}
+  function dU4(x){return x*(x*x-4);}
+  (function(){var d='';for(var i=0;i<=120;i++){var x=-3+6*i/120;d+=(i?'L':'M')+(340+90*x).toFixed(1)+' '+(224-25*U4(x)).toFixed(1)+' ';}$('b4curve').setAttribute('d',d);})();
+  function b4(){
+    var x=+$('b4x').value,E=+$('b4E').value;$('b4xo').textContent=x;$('b4Eo').textContent=E;
+    var px=340+90*x,py=224-25*U4(x),s=dU4(x),F=-s,K=E-U4(x),ok=K>=0;
+    $('b4pt').setAttribute('cx',px);$('b4pt').setAttribute('cy',py);$('b4pt').setAttribute('fill',ok?'#2f855a':'#ef4444');
+    var sl=-25*s/90,L=80;setL('b4tan',px-L,py-sl*L,px+L,py+sl*L);
+    setL('b4F',px,256,px+Math.max(-150,Math.min(150,8*F)),256);
+    setL('b4El',70,224-25*E,620,224-25*E);
+    var xs=[];var a=4+2*Math.sqrt(E),b=4-2*Math.sqrt(E);xs.push(Math.sqrt(a));xs.push(-Math.sqrt(a));if(b>0){xs.push(Math.sqrt(b));xs.push(-Math.sqrt(b));}
+    for(var i=1;i<=4;i++){var el=$('b4t'+i);if(xs[i-1]!==undefined){el.setAttribute('cx',340+90*xs[i-1]);el.setAttribute('cy',224-25*E);el.setAttribute('visibility','visible');}else{el.setAttribute('visibility','hidden');}}
+    var kind=Math.abs(s)<0.05?(x*x<0.5?'Đang ở đỉnh rào x ≈ 0: cân bằng KHÔNG bền (U″ = −4 < 0)':'Đang ở đáy giếng x ≈ ±2: cân bằng BỀN (U″ = 8 > 0)'):(F>0?'Lực hướng về phía +x (U giảm khi sang phải)':'Lực hướng về phía −x (U giảm khi sang trái)');
+    $('b4out').innerHTML='U = '+d2(U4(x))+' J &nbsp;|&nbsp; dU/dx = '+d2(s)+' J/m &nbsp;|&nbsp; F = −dU/dx = <b>'+d2(F)+' N</b> &nbsp;|&nbsp; K = E − U = <b>'+(ok?d2(K)+' J':'< 0: vùng cấm')+'</b><br>'+kind;
+  }
+  on(['b4x','b4E'],b4);
+
+  /* B5: hạt trong giếng thế (hoạt họa) */
+  (function(){var d='';for(var i=0;i<=120;i++){var x=-3+6*i/120;d+=(i?'L':'M')+(340+90*x).toFixed(1)+' '+(224-25*U4(x)).toFixed(1)+' ';}$('b5curve').setAttribute('d',d);})();
+  var sx=0,sv=0,st=0,running=false,last=null;
+  function acc(x,v){var gm=+$('b5g').value;return -dU4(x)-gm*v;}
+  function draw5(){
+    var U=U4(sx),K=0.5*sv*sv,E=U+K;
+    $('b5ball').setAttribute('cx',340+90*sx);$('b5ball').setAttribute('cy',224-25*U-8);
+    setL('b5El',70,224-25*E,620,224-25*E);setL('b5Kv',340+90*sx,224-25*U,340+90*sx,224-25*E);
+    $('b5out').innerHTML='t = '+d2(st)+' s &nbsp;|&nbsp; x = '+d2(sx)+' m, v = '+d2(sv)+' m/s &nbsp;|&nbsp; U = '+d2(U)+' J, K = '+d2(K)+' J, E = <b>'+d2(E)+' J</b> &nbsp;(đỉnh rào = 4.00 J)';
+  }
+  function reset5(){sx=+$('b5x0').value;sv=0;st=0;$('b5x0o').textContent=sx;$('b5go').textContent=$('b5g').value;draw5();}
+  function step(dt){var a0=acc(sx,sv);sx+=sv*dt+0.5*a0*dt*dt;var a1=acc(sx,sv+a0*dt);sv+=0.5*(a0+a1)*dt;st+=dt;}
+  function loop(ts){if(!running)return;if(last===null)last=ts;var el=Math.min(0.05,(ts-last)/1000);last=ts;var n=Math.max(1,Math.round(el/0.002));for(var i=0;i<n;i++)step(el/n);draw5();requestAnimationFrame(loop);}
+  $('b5run').addEventListener('click',function(){running=!running;$('b5run').textContent=running?'Tạm dừng':'Chạy';if(running){last=null;if(typeof requestAnimationFrame==='function')requestAnimationFrame(loop);}});
+  $('b5reset').addEventListener('click',function(){running=false;$('b5run').textContent='Chạy';reset5();});
+  $('b5x0').addEventListener('input',function(){running=false;$('b5run').textContent='Chạy';reset5();});
+  $('b5g').addEventListener('input',function(){$('b5go').textContent=$('b5g').value;});
+  reset5();
+})();
+</script>
+</body>
+</html>

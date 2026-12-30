@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chương 34 (Phần 2): Bài tập &amp; Lời giải Chi tiết — Vật Lý Hạt Nhân &amp; Phóng Xạ</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlClass: 'tex2jax_ignore',
+        processHtmlClass: 'tex2jax_process'
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --primary: #1a365d;
+      --secondary: #2b6cb0;
+      --accent: #dd6b20;
+      --green: #2f855a;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --sol-bg: #f0fdf4;
+      --sol-border: #38a169;
+      --concept-bg: #ebf8ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.72;
+      color: var(--text);
+      background-color: var(--bg);
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2b6cb0);
+      color: #fff;
+      padding: 2.1rem 1.5rem;
+      border-bottom: 4px solid var(--accent);
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 1.2rem 1.2rem 3rem;
+    }
+    header .container { padding: 0; }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.6rem;
+    }
+    h1 {
+      margin: 0.2rem 0 0.6rem;
+      font-size: 1.9rem;
+      line-height: 1.3;
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 1.02rem;
+      opacity: 0.92;
+    }
+    nav.toc {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.4rem;
+      margin: 1.4rem 0 2rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    nav.toc h2 {
+      margin: 0 0 0.6rem;
+      font-size: 1.08rem;
+      color: var(--primary);
+      border: none;
+      padding: 0;
+    }
+    nav.toc ul {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+    nav.toc li { margin-bottom: 0.35rem; }
+    nav.toc a {
+      color: var(--secondary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav.toc a:hover { text-decoration: underline; }
+    section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.6rem 1.8rem;
+      margin-bottom: 1.6rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    h2 {
+      color: var(--primary);
+      font-size: 1.4rem;
+      margin-top: 0;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    .problem-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 1.25rem 1.4rem;
+      margin: 1.3rem 0;
+      background: #ffffff;
+    }
+    .problem-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.7rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+    .problem-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--primary);
+    }
+    .tag {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      background: var(--concept-bg);
+      color: var(--secondary);
+    }
+    .tag-adv {
+      background: #fffaf0;
+      color: #c05621;
+    }
+    details.solution {
+      margin-top: 0.9rem;
+      background: var(--sol-bg);
+      border-left: 4px solid var(--sol-border);
+      border-radius: 0 8px 8px 0;
+      padding: 0.85rem 1.15rem;
+    }
+    details.solution summary {
+      font-weight: 700;
+      color: #22543d;
+      cursor: pointer;
+      user-select: none;
+      padding: 0.2rem 0;
+    }
+    details.solution[open] summary {
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid #bbf7d0;
+    }
+    .formula-inline-box {
+      background: #ffffff;
+      border: 1px solid #bbf7d0;
+      border-radius: 6px;
+      padding: 0.65rem 0.95rem;
+      margin: 0.7rem 0;
+      overflow-x: auto;
+    }
+    figure {
+      margin: 1.2rem 0;
+      padding: 0.9rem;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-align: center;
+    }
+    figcaption {
+      margin-top: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: left;
+    }
+    svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 1.5rem 1rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+    @media (max-width: 680px) {
+      section { padding: 1.2rem 1.1rem; }
+      .problem-card { padding: 1rem 1.05rem; }
+      h1 { font-size: 1.52rem; }
+    }
+  </style>
+</head>
+<body class="tex2jax_process">
+
+<header>
+  <div class="container">
+    <span class="badge">PHẦN IV: QUANG HỌC &amp; VẬT LÝ HIỆN ĐẠI • CHƯƠNG 34 (BÀI TẬP &amp; LỜI GIẢI)</span>
+    <h1>Bài tập &amp; Lời giải Chi tiết: Vật Lý Hạt Nhân &amp; Phóng Xạ</h1>
+    <p class="subtitle">Hệ thống câu hỏi định tính và 6 bài toán phân hóa từ cơ bản đến nâng cao về bán kính hạt nhân, độ hụt khối và năng lượng liên kết riêng, định luật phân rã phóng xạ và định tuổi đồng vị phóng xạ ($^{14}\text{C}$), cân bằng phương trình phân rã $\alpha$, $\beta^-$, $\beta^+$, năng lượng tỏa ra và phân bố động năng sản phẩm trong phân rã $\alpha$, cùng công suất nhiệt hạch và nhiên liệu phân hạch.</p>
+  </div>
+</header>
+
+<div class="container">
+
+  <nav class="toc">
+    <h2>Mục lục Hệ thống Bài tập Chương 34</h2>
+    <ul>
+      <li><a href="#phan-a">Phần A: Câu hỏi Định tính &amp; Kiểm tra Bản chất Vật lý Hạt nhân (4 câu)</a></li>
+      <li><a href="#phan-b">Phần B: Bài tập Cơ bản &amp; Trung bình (Bài 34.1 – 34.4)</a></li>
+      <li><a href="#phan-c">Phần C: Bài tập Nâng cao &amp; Động Học Phân Rã – Năng Lượng Hạt Nhân (Bài 34.5 – 34.6)</a></li>
+    </ul>
+  </nav>
+
+  <!-- PHẦN A -->
+  <section id="phan-a">
+    <h2>Phần A: Câu hỏi Định tính &amp; Kiểm tra Bản chất Vật lý Hạt nhân</h2>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 34.1: Tính Bão Hòa Của Lực Hạt Nhân &amp; Khối Lượng Riêng Hạt Nhân</span>
+        <span class="tag">Lực hạt nhân &amp; Cấu trúc</span>
+      </div>
+      <p>Tại sao bán kính hạt nhân tỉ lệ với $A^{1/3}$ ($R = R_0 A^{1/3}$) thay vì $A^1$, khiến khối lượng riêng của hạt nhân $^{12}\text{C}$ ($A = 12$) gần như bằng hệt khối lượng riêng của hạt nhân $^{238}\text{U}$ ($A = 238$)?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Đáp án: Lực hạt nhân mạnh có tính chất tầm ngắn (chỉ tác dụng hiệu quả trong phạm vi $\sim 1\text{–}2\text{ fm}$) và tính bão hòa — mỗi nucleon chỉ tương tác hút với các nucleon lân cận gần nhất chứ không hút toàn bộ các nucleon khác trong hạt nhân.</strong></p>
+        <p><strong>Giải thích:</strong> Giống như các phân tử trong một giọt chất lỏng không nén được, mỗi nucleon chiếm một thể tích riêng xấp xỉ không đổi ($\frac{4}{3}\pi R_0^3$). Do đó thể tích hạt nhân $V = \frac{4}{3}\pi R^3$ tỉ lệ thuận với số nucleon $A$, suy ra $R \propto A^{1/3}$ và mật độ nucleon $n = A/V \approx \text{hằng số}$ cho mọi hạt nhân từ nhẹ đến nặng.</p>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 34.2: Phổ Năng Lượng Rời Rạc Của Hạt $\alpha$ So Với Phổ Liên Tục Của Hạt $\beta^-$</span>
+        <span class="tag">Phân rã α và β</span>
+      </div>
+      <p>Trong một phân rã $\alpha$ đi từ trạng thái cơ bản hạt nhân mẹ sang trạng thái cơ bản hạt nhân con, tất cả các hạt $\alpha$ bay ra đều có cùng một động năng xác định. Ngược lại, trong phân rã $\beta^-$, các electron bay ra có động năng trải rộng liên tục từ $0$ đến một giá trị cực đại $K_{\max}$. Giải thích sự khác biệt này.</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Đáp án: Phân rã $\alpha$ là bài toán hai vật sau phân rã (hạt nhân con + hạt $\alpha$), nên định luật bảo toàn năng lượng và động lượng ấn định duy nhất động năng cho mỗi hạt; còn phân rã $\beta^-$ là bài toán ba vật (hạt nhân con + electron $e^-$ + phản neutrino $\bar{\nu}_e$), nên năng lượng tỏa ra $Q$ được chia sẻ ngẫu nhiên theo nhiều tỉ lệ giữa electron và phản neutrino.</strong></p>
+        <p><strong>Giải thích:</strong> Khi phản neutrino $\bar{\nu}_e$ mang đi hầu hết năng lượng $Q$, electron bay ra với động năng gần bằng $0$; ngược lại khi $\bar{\nu}_e$ mang năng lượng gần bằng $0$, electron nhận gần trọn năng lượng $Q$ (đạt đỉnh phổ $K_{\max}$). Chính phổ liên tục của tia $\beta$ đã dẫn Wolfgang Pauli giả thuyết sự tồn tại của neutrino vào năm 1930 để cứu vãn định luật bảo toàn năng lượng và mômen động lượng.</p>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 34.3: Vì Sao Neutron Nhiệt Dễ Gây Phân Hạch $^{235}\text{U}$ Hơn Proton Năng Lượng Cao?</span>
+        <span class="tag">Phản ứng hạt nhân</span>
+      </div>
+      <p>Để kích thích phản ứng phân hạch hạt nhân $^{235}\text{U}$, các lò phản ứng hạt nhân dùng neutron chậm (neutron nhiệt có động năng chỉ khoảng $0.025\text{ eV}$), trong khi một proton có động năng tới $1\text{ MeV}$ bắn vào $^{235}\text{U}$ lại hầu như không thể tiếp cận hạt nhân. Giải thích tại sao.</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Đáp án: Neutron trung hòa điện nên không chịu lực đẩy tĩnh điện Coulomb khi tiến vào hạt nhân $^{235}\text{U}$ ($Z = 92$), còn proton mang điện tích $+e$ bị hàng rào thế Coulomb cao khoảng $14\text{ MeV}$ đẩy bật ngược trở lại.</strong></p>
+        <p><strong>Giải thích:</strong> Hơn nữa, neutron chậm có bước sóng de Broglie $\lambda = h/p$ lớn, nên tiết diện hiệu dụng bắt neutron của hạt nhân $^{235}\text{U}$ cực lớn (khoảng $585\text{ barn}$), giúp neutron dễ dàng bị bắt giữ tạo thành hạt nhân hợp phần kích thích $^{236}\text{U}^*$ rồi phân hạch.</p>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 34.4: Nguyên Lý Hoạt Động Của Chuỗi Phản Ứng Nhiệt Hạch Trong Mặt Trời</span>
+        <span class="tag">Nhiệt hạch &amp; Vật lý thiên văn</span>
+      </div>
+      <p>Ở tâm Mặt Trời, nhiệt độ vào khoảng $1.5 \times 10^7\text{ K}$, tương ứng động năng nhiệt trung bình của proton chỉ cỡ $\frac{3}{2}k_B T \approx 1.9\text{ keV}$, thấp hơn hàng trăm lần so với chiều cao hàng rào thế đẩy Coulomb giữa hai proton ($\sim 400\text{ keV}$). Cơ chế vật lý nào cho phép phản ứng tổng hợp hydro vẫn diễn ra ổn định suốt hàng tỉ năm?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Đáp án: Hai yếu tố kết hợp: (1) đuôi năng lượng cao của phân bố tốc độ Maxwell–Boltzmann cung cấp một phần proton có động năng lớn hơn nhiều so với trung bình, và (2) hiệu ứng xuyên hầm lượng tử (quantum tunneling) cho phép các proton xuyên qua hàng rào Coulomb mà không cần vượt qua đỉnh hàng rào.</strong></p>
+        <p><strong>Giải thích:</strong> Xác suất xuyên hầm của hai proton ở tâm Mặt Trời tuy rất nhỏ (khoảng $10^{-20}$ mỗi lần va chạm), nhưng nhờ mật độ proton cực lớn và số lần va chạm khổng lồ mỗi giây, tốc độ phản ứng nhiệt hạch diễn ra từ từ và ổn định suốt $\sim 10$ tỉ năm thay vì bùng nổ tức thời như bom nhiệt hạch.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- PHẦN B -->
+  <section id="phan-b">
+    <h2>Phần B: Bài tập Cơ bản &amp; Trung bình</h2>
+
+    <!-- BÀI 34.1 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 34.1: Độ Hụt Khối, Năng Lượng Liên Kết &amp; Năng Lượng Liên Kết Riêng Của $^{56}_{26}\text{Fe}$</span>
+        <span class="tag">Năng lượng liên kết hạt nhân</span>
+      </div>
+      <p>Hạt nhân sắt bền vững phổ biến nhất là $^{56}_{26}\text{Fe}$ có khối lượng nguyên tử trung hòa $M(^{56}_{26}\text{Fe}) = 55.934936\text{ u}$. Cho khối lượng nguyên tử hydro $^1_1\text{H}$ là $M(^1_1\text{H}) = 1.007825\text{ u}$, khối lượng neutron $m_n = 1.008665\text{ u}$, và $1\text{ u} \leftrightarrow 931.494\text{ MeV}/c^2$.</p>
+      <ol>
+        <li>Tính độ hụt khối $\Delta m$ (theo đơn vị $\text{u}$) của hạt nhân $^{56}_{26}\text{Fe}$ (lưu ý sử dụng khối lượng nguyên tử trung hòa đã triệt tiêu tự động khối lượng $26$ electron).</li>
+        <li>Tính năng lượng liên kết toàn phần $E_b$ (theo $\text{MeV}$) và năng lượng liên kết riêng $E_b/A$ (theo $\text{MeV/nucleon}$) của $^{56}_{26}\text{Fe}$.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 34.1</summary>
+        <p><strong>1. Độ hụt khối $\Delta m$:</strong></p>
+        <p>Hạt nhân $^{56}_{26}\text{Fe}$ gồm $Z = 26$ proton và $N = 56 - 26 = 30$ neutron:</p>
+        <div class="formula-inline-box">
+          $$\Delta m = 26\,M(^1_1\text{H}) + 30\,m_n - M(^{56}_{26}\text{Fe}) = 26(1.007825\text{ u}) + 30(1.008665\text{ u}) - 55.934936\text{ u}$$
+          $$\Delta m = 26.203450 + 30.259950 - 55.934936 = 0.528464\text{ u}$$
+        </div>
+        <p><strong>2. Năng lượng liên kết toàn phần $E_b$ và năng lượng liên kết riêng $E_b/A$:</strong></p>
+        <div class="formula-inline-box">
+          $$E_b = \Delta m \cdot (931.494\text{ MeV/u}) = (0.528464)(931.494\text{ MeV}) \approx 492.26\text{ MeV}$$
+          $$\frac{E_b}{A} = \frac{492.26\text{ MeV}}{56\text{ nucleon}} \approx 8.790\text{ MeV/nucleon}$$
+        </div>
+      </details>
+    </div>
+
+    <!-- BÀI 34.2 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 34.2: Hoàn Thành Phương Trình Phân Rã Phóng Xạ &amp; Phản Ứng Hạt Nhân</span>
+        <span class="tag">Định luật bảo toàn hạt nhân</span>
+      </div>
+      <p>Xác định hạt nhân hoặc hạt cơ bản còn thiếu ký hiệu là $\text{X}$ trong mỗi phương trình biến đổi hạt nhân sau đây:</p>
+      <ol>
+        <li>Phân rã alpha: $^{238}_{92}\text{U} \to \text{X} + {}^4_2\text{He}$</li>
+        <li>Phân rã beta trừ: $^{14}_{6}\text{C} \to \text{X} + e^- + \bar{\nu}_e$</li>
+        <li>Phân rã beta cộng (ứng dụng trong chụp cắt lớp PET): $^{18}_{9}\text{F} \to \text{X} + e^+ + \nu_e$</li>
+        <li>Phản ứng tổng hợp sản xuất đồng vị y học: $^{14}_{7}\text{N} + {}^4_2\text{He} \to {}^{17}_{8}\text{O} + \text{X}$</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 34.2</summary>
+        <p>Áp dụng định luật bảo toàn số khối $A$ (chỉ số trên) và bảo toàn điện tích $Z$ (chỉ số dưới):</p>
+        <ol>
+          <li>$A = 238 - 4 = 234$, $Z = 92 - 2 = 90 \implies \text{X} = {}^{234}_{90}\text{Th}$ (Thori-234).</li>
+          <li>$A = 14 - 0 = 14$, $Z = 6 - (-1) = 7 \implies \text{X} = {}^{14}_{7}\text{N}$ (Nitơ-14).</li>
+          <li>$A = 18 - 0 = 18$, $Z = 9 - (+1) = 8 \implies \text{X} = {}^{18}_{8}\text{O}$ (Oxy-18).</li>
+          <li>$A = 14 + 4 - 17 = 1$, $Z = 7 + 2 - 8 = 1 \implies \text{X} = {}^1_1\text{H}$ (Proton).</li>
+        </ol>
+      </details>
+    </div>
+
+    <!-- BÀI 34.3 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 34.3: Định Luật Phóng Xạ &amp; Định Tuổi Mẫu Cổ Vật Bằng Đồng Vị $^{14}\text{C}$</span>
+        <span class="tag">Định luật phóng xạ</span>
+      </div>
+      <p>Đồng vị phóng xạ carbon-14 ($^{14}\text{C}$) có chu kỳ bán rã $T_{1/2} = 5730\text{ năm}$. Trong sinh vật sống, tỉ lệ $^{14}\text{C}/^{12}\text{C}$ được duy trì ổn định tương ứng với độ phóng xạ riêng $0.255\text{ Bq}$ trên mỗi gam carbon. Một mẫu gỗ cổ vật chứa $20.0\text{ g}$ carbon được đo có độ phóng xạ hiện tại là $A_{\text{px}} = 1.45\text{ Bq}$.</p>
+      <ol>
+        <li>Tính hằng số phân rã $\lambda$ của $^{14}\text{C}$ (theo đơn vị $\text{năm}^{-1}$ và $\text{s}^{-1}$).</li>
+        <li>Xác định tuổi $t$ của mẫu gỗ cổ vật đó (theo năm).</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 34.3</summary>
+        <p><strong>1. Hằng số phân rã $\lambda$:</strong></p>
+        <div class="formula-inline-box">
+          $$\lambda = \frac{\ln 2}{T_{1/2}} = \frac{0.69315}{5730\text{ năm}} = 1.210 \times 10^{-4}\text{ năm}^{-1} = \frac{1.210 \times 10^{-4}}{3.156 \times 10^7\text{ s}} \approx 3.83 \times 10^{-12}\text{ s}^{-1}$$
+        </div>
+        <p><strong>2. Tuổi $t$ của mẫu gỗ cổ vật:</strong></p>
+        <p>Độ phóng xạ ban đầu của $20.0\text{ g}$ carbon khi cây còn sống là $A_0 = (20.0\text{ g})(0.255\text{ Bq/g}) = 5.10\text{ Bq}$:</p>
+        <div class="formula-inline-box">
+          $$A_{\text{px}}(t) = A_0 e^{-\lambda t} \implies t = \frac{1}{\lambda}\ln\!\left(\frac{A_0}{A_{\text{px}}}\right) = \frac{5730\text{ năm}}{\ln 2}\ln\!\left(\frac{5.10}{1.45}\right) = (8266.6\text{ năm})\ln(3.5172) \approx 1.04 \times 10^4\text{ năm}$$
+        </div>
+      </details>
+    </div>
+
+    <!-- BÀI 34.4 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 34.4: Lượng Nhiên Liệu $^{235}\text{U}$ Tiêu Thụ Trong Nhà Máy Điện Hạt Nhân</span>
+        <span class="tag">Phân hạch hạt nhân</span>
+      </div>
+      <p>Một lò phản ứng hạt nhân phát công suất nhiệt $P_{\text{nhiệt}} = 3000\text{ MW}$ ($3.00 \times 10^9\text{ W}$), sử dụng nhiên liệu uranium làm giàu với phản ứng phân hạch $^{235}\text{U}$ giải phóng trung bình $Q = 200\text{ MeV}$ năng lượng nhiệt trên mỗi hạt nhân phân hạch. Cho $1\text{ MeV} = 1.602 \times 10^{-13}\text{ J}$, $N_A = 6.022 \times 10^{23}\text{ mol}^{-1}$ và khối lượng mol của $^{235}\text{U}$ là $235\text{ g/mol}$.</p>
+      <ol>
+        <li>Tính số phản ứng phân hạch xảy ra trong lò mỗi giây.</li>
+        <li>Tính khối lượng $^{235}\text{U}$ nguyên chất bị phân hạch hoàn toàn sau $1\text{ năm}$ ($365\text{ ngày}$) vận hành liên tục ở công suất định mức.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 34.4</summary>
+        <p><strong>1. Số phản ứng phân hạch mỗi giây:</strong></p>
+        <p>Năng lượng mỗi phân hạch là $Q = 200(1.602 \times 10^{-13}\text{ J}) = 3.204 \times 10^{-11}\text{ J}$:</p>
+        <div class="formula-inline-box">
+          $$R = \frac{P_{\text{nhiệt}}}{Q} = \frac{3.00 \times 10^9\text{ J/s}}{3.204 \times 10^{-11}\text{ J/phân hạch}} = 9.363 \times 10^{19}\text{ phân hạch/s}$$
+        </div>
+        <p><strong>2. Khối lượng $^{235}\text{U}$ tiêu thụ trong $1\text{ năm}$ ($t = 365 \times 86400 = 3.1536 \times 10^7\text{ s}$):</strong></p>
+        <div class="formula-inline-box">
+          $$N = R\,t = (9.363 \times 10^{19}\text{ s}^{-1})(3.1536 \times 10^7\text{ s}) = 2.953 \times 10^{27}\text{ hạt nhân}$$
+          $$m = \frac{N}{N_A}M = \frac{2.953 \times 10^{27}}{6.022 \times 10^{23}}(0.235\text{ kg}) \approx 1152\text{ kg} \approx 1.15\text{ tấn}$$
+        </div>
+        <p><em>Nhận xét:</em> Chỉ khoảng $1.15\text{ tấn}$ $^{235}\text{U}$ cung cấp lượng nhiệt tương đương việc đốt cháy hơn $3\text{ triệu tấn}$ than đá.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- PHẦN C -->
+  <section id="phan-c">
+    <h2>Phần C: Bài tập Nâng cao &amp; Động Học Phân Rã – Năng Lượng Hạt Nhân</h2>
+
+    <!-- BÀI 34.5 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 34.5: Phân Bố Động Năng Giữa Hạt $\alpha$ Và Hạt Nhân Con Giật Lùi Trong Phân Rã $^{226}\text{Ra}$</span>
+        <span class="tag tag-adv">Nâng cao • Động học tương đối tính/cổ điển</span>
+      </div>
+      <p>Hạt nhân radi $^{226}_{88}\text{Ra}$ (khối lượng nguyên tử $226.025410\text{ u}$) đứng yên tự phát phân rã $\alpha$ thành hạt nhân radon $^{222}_{86}\text{Rn}$ (khối lượng nguyên tử $222.017578\text{ u}$) và hạt $\alpha$ ($^4_2\text{He}$, khối lượng nguyên tử $4.002603\text{ u}$). Cho $1\text{ u} \leftrightarrow 931.494\text{ MeV}/c^2$.</p>
+
+      <figure>
+        <svg viewBox="0 0 580 155" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ bảo toàn động lượng trong phân rã alpha của hạt nhân Ra-226 đứng yên thành Rn-222 và hạt alpha">
+          <!-- Parent nucleus at rest -->
+          <circle cx="115" cy="78" r="22" fill="#2b6cb0"/>
+          <text x="115" y="75" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#fff">²²⁶Ra</text>
+          <text x="115" y="88" text-anchor="middle" font-size="8" fill="#dbeafe">(đứng yên)</text>
+          <text x="115" y="118" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#334155">Trước phân rã: p = 0</text>
+
+          <!-- Arrow -->
+          <line x1="165" y1="78" x2="235" y2="78" stroke="#475569" stroke-width="2"/>
+          <polygon points="239,78 231,73 231,83" fill="#475569"/>
+          <text x="200" y="68" text-anchor="middle" font-size="9" font-weight="bold" fill="#475569">Q = 4.87 MeV</text>
+
+          <!-- Daughter Rn-222 recoil -->
+          <line x1="340" y1="78" x2="285" y2="78" stroke="#2f855a" stroke-width="2.2"/>
+          <polygon points="281,78 289,73 289,83" fill="#2f855a"/>
+          <circle cx="365" cy="78" r="20" fill="#2f855a"/>
+          <text x="365" y="81" text-anchor="middle" font-size="9" font-weight="bold" fill="#fff">²²²Rn</text>
+          <text x="315" y="64" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#22543d">p_Rn (2% Q)</text>
+
+          <!-- Alpha particle -->
+          <circle cx="435" cy="78" r="9" fill="#dd6b20"/>
+          <text x="435" y="81" text-anchor="middle" font-size="8" font-weight="bold" fill="#fff">α</text>
+          <line x1="448" y1="78" x2="525" y2="78" stroke="#dd6b20" stroke-width="2.2"/>
+          <polygon points="529,78 521,73 521,83" fill="#dd6b20"/>
+          <text x="490" y="64" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#c05621">p_α (98% Q)</text>
+
+          <text x="405" y="118" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1e3a8a">Sau phân rã: p_α = p_Rn  ⇒  K_α / K_Rn = m_Rn / m_α</text>
+        </svg>
+        <figcaption><strong>Hình 34.5:</strong> Bảo toàn động lượng trong phân rã hai vật từ trạng thái đứng yên: hạt nhẹ ($\alpha$) mang đi phần lớn động năng tỏa ra ($K_\alpha = \frac{m_{\text{Rn}}}{m_{\text{Rn}} + m_\alpha}Q \approx 98.2\%\,Q$).</figcaption>
+      </figure>
+
+      <ol>
+        <li>Tính năng lượng tỏa ra $Q$ (theo $\text{MeV}$) của phân rã $\alpha$ này.</li>
+        <li>Áp dụng bảo toàn động lượng và bảo toàn năng lượng, chứng minh công thức $K_\alpha = \frac{m_{\text{Rn}}}{m_{\text{Rn}} + m_\alpha}Q$ và tính giá trị động năng $K_\alpha$ của hạt $\alpha$ cùng động năng giật lùi $K_{\text{Rn}}$ của hạt nhân radon (theo $\text{MeV}$).</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 34.5</summary>
+        <p><strong>1. Năng lượng tỏa ra $Q$:</strong></p>
+        <div class="formula-inline-box">
+          $$\Delta m = M(^{226}\text{Ra}) - M(^{222}\text{Rn}) - M(^4\text{He}) = 226.025410 - 222.017578 - 4.002603 = 0.005229\text{ u}$$
+          $$Q = (0.005229\text{ u})(931.494\text{ MeV/u}) = 4.871\text{ MeV}$$
+        </div>
+        <p><strong>2. Phân bố động năng $K_\alpha$ và $K_{\text{Rn}}$:</strong></p>
+        <p>Vì hạt nhân mẹ đứng yên, hai hạt con bay ngược chiều với độ lớn động lượng bằng nhau $p_\alpha = p_{\text{Rn}} = p$. Do đó tỉ số động năng nghịch đảo với tỉ số khối lượng:</p>
+        <div class="formula-inline-box">
+          $$\frac{K_{\text{Rn}}}{K_\alpha} = \frac{p^2/(2m_{\text{Rn}})}{p^2/(2m_\alpha)} = \frac{m_\alpha}{m_{\text{Rn}}}, \qquad K_\alpha + K_{\text{Rn}} = Q \implies K_\alpha = \frac{m_{\text{Rn}}}{m_{\text{Rn}} + m_\alpha}Q$$
+          $$K_\alpha = \frac{222.018}{222.018 + 4.003}(4.871\text{ MeV}) \approx 4.785\text{ MeV}\ (98.23\%\,Q)$$
+          $$K_{\text{Rn}} = Q - K_\alpha = 4.871 - 4.785 = 0.086\text{ MeV} = 86\text{ keV}\ (1.77\%\,Q)$$
+        </div>
+      </details>
+    </div>
+
+    <!-- BÀI 34.6 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 34.6: Năng Lượng Phản Ứng Nhiệt Hạch Deuteri – Triti (D–T) &amp; Trữ Lượng Nhiên Liệu</span>
+        <span class="tag tag-adv">Nâng cao • Năng lượng nhiệt hạch</span>
+      </div>
+      <p>Phản ứng nhiệt hạch triển vọng nhất cho các lò phản ứng nhiệt hạch tương lai (như ITER) là phản ứng tổng hợp Deuteri ($^2_1\text{H}$, khối lượng nguyên tử $2.014102\text{ u}$) và Triti ($^3_1\text{H}$, khối lượng nguyên tử $3.016049\text{ u}$) tạo thành hạt nhân Heli-4 ($^4_2\text{He}$, khối lượng nguyên tử $4.002603\text{ u}$) và một neutron tự do ($m_n = 1.008665\text{ u}$):
+      $${}^2_1\text{H} + {}^3_1\text{H} \to {}^4_2\text{He} + {}^1_0\text{n}$$
+      Cho $1\text{ u} \leftrightarrow 931.494\text{ MeV}/c^2$, $1\text{ MeV} = 1.602 \times 10^{-13}\text{ J}$ và $N_A = 6.022 \times 10^{23}\text{ mol}^{-1}$.</p>
+      <ol>
+        <li>Tính năng lượng tỏa ra $Q$ (theo $\text{MeV}$) của một phản ứng nhiệt hạch $\text{D–T}$.</li>
+        <li>Tính tổng năng lượng tỏa ra (theo $\text{J}$ và quy đổi ra $\text{kWh}$, với $1\text{ kWh} = 3.60 \times 10^6\text{ J}$) khi tổng hợp hoàn toàn một hỗn hợp nhiên liệu gồm $1.00\text{ kg}$ Deuteri và $1.50\text{ kg}$ Triti (tương ứng $496.5\text{ mol}$ mỗi chất).</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 34.6</summary>
+        <p><strong>1. Năng lượng tỏa ra $Q$ của một phản ứng $\text{D–T}$:</strong></p>
+        <div class="formula-inline-box">
+          $$\Delta m = M(^2_1\text{H}) + M(^3_1\text{H}) - M(^4_2\text{He}) - m_n = (2.014102 + 3.016049) - (4.002603 + 1.008665) = 0.018883\text{ u}$$
+          $$Q = (0.018883\text{ u})(931.494\text{ MeV/u}) = 17.589\text{ MeV} \approx 17.6\text{ MeV}$$
+        </div>
+        <p><strong>2. Tổng năng lượng tỏa ra từ $2.50\text{ kg}$ hỗn hợp nhiên liệu $\text{D–T}$ ($496.5\text{ mol}$):</strong></p>
+        <div class="formula-inline-box">
+          $$N_{\text{phản ứng}} = (496.5\text{ mol})(6.022 \times 10^{23}\text{ mol}^{-1}) = 2.990 \times 10^{26}\text{ phản ứng}$$
+          $$E_{\text{tổng}} = (2.990 \times 10^{26})(17.589\text{ MeV})(1.602 \times 10^{-13}\text{ J/MeV}) = 8.425 \times 10^{14}\text{ J}$$
+          $$E_{\text{tổng}} = \frac{8.425 \times 10^{14}\text{ J}}{3.60 \times 10^6\text{ J/kWh}} \approx 2.34 \times 10^8\text{ kWh}\ (234\text{ triệu kWh})$$
+        </div>
+        <p><em>Nhận xét:</em> Năng lượng tỏa ra trên mỗi đơn vị khối lượng nhiên liệu nhiệt hạch $\text{D–T}$ đạt $\sim 3.37 \times 10^{14}\text{ J/kg}$, gấp khoảng $4$ lần phản ứng phân hạch $^{235}\text{U}$ và gấp hơn $10\text{ triệu}$ lần so với đốt cháy nhiên liệu hóa thạch.</p>
+      </details>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Phần IV, Chương 34 (Bài tập &amp; Lời giải)
+</footer>
+
+</body>
+</html>

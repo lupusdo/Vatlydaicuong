@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chương 03 (Phần 2): Bài tập &amp; Lời giải Chi tiết — Công, Động năng &amp; Định lý Làm việc – Động năng</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlClass: 'tex2jax_ignore',
+        processHtmlClass: 'tex2jax_process'
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --primary: #1a365d;
+      --secondary: #2b6cb0;
+      --accent: #dd6b20;
+      --green: #2f855a;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --sol-bg: #f0fdf4;
+      --sol-border: #38a169;
+      --concept-bg: #ebf8ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.72;
+      color: var(--text);
+      background-color: var(--bg);
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2b6cb0);
+      color: #fff;
+      padding: 2.1rem 1.5rem;
+      border-bottom: 4px solid var(--accent);
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 1.2rem 1.2rem 3rem;
+    }
+    header .container { padding: 0; }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.6rem;
+    }
+    h1 {
+      margin: 0.2rem 0 0.6rem;
+      font-size: 1.9rem;
+      line-height: 1.3;
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 1.02rem;
+      opacity: 0.92;
+    }
+    nav.toc {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.4rem;
+      margin: 1.4rem 0 2rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    nav.toc h2 {
+      margin: 0 0 0.6rem;
+      font-size: 1.08rem;
+      color: var(--primary);
+      border: none;
+      padding: 0;
+    }
+    nav.toc ul {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+    nav.toc li { margin-bottom: 0.35rem; }
+    nav.toc a {
+      color: var(--secondary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav.toc a:hover { text-decoration: underline; }
+    section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.6rem 1.8rem;
+      margin-bottom: 1.6rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    h2 {
+      color: var(--primary);
+      font-size: 1.4rem;
+      margin-top: 0;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    .problem-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 1.25rem 1.4rem;
+      margin: 1.3rem 0;
+      background: #ffffff;
+    }
+    .problem-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.7rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+    .problem-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--primary);
+    }
+    .tag {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      background: var(--concept-bg);
+      color: var(--secondary);
+    }
+    .tag-adv {
+      background: #fffaf0;
+      color: #c05621;
+    }
+    details.solution {
+      margin-top: 0.9rem;
+      background: var(--sol-bg);
+      border-left: 4px solid var(--sol-border);
+      border-radius: 0 8px 8px 0;
+      padding: 0.85rem 1.15rem;
+    }
+    details.solution summary {
+      font-weight: 700;
+      color: #22543d;
+      cursor: pointer;
+      user-select: none;
+      padding: 0.2rem 0;
+    }
+    details.solution[open] summary {
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid #bbf7d0;
+    }
+    .formula-inline-box {
+      background: #ffffff;
+      border: 1px solid #bbf7d0;
+      border-radius: 6px;
+      padding: 0.65rem 0.95rem;
+      margin: 0.7rem 0;
+      overflow-x: auto;
+    }
+    figure {
+      margin: 1.2rem 0;
+      padding: 0.9rem;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-align: center;
+    }
+    figcaption {
+      margin-top: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: left;
+    }
+    svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 1.5rem 1rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+    @media (max-width: 680px) {
+      section { padding: 1.2rem 1.1rem; }
+      .problem-card { padding: 1rem 1.05rem; }
+      h1 { font-size: 1.52rem; }
+    }
+  </style>
+</head>
+<body class="tex2jax_process">
+
+<header>
+  <div class="container">
+    <span class="badge">PHẦN I: CƠ HỌC CỔ ĐIỂN &amp; VẬT RẮN • CHƯƠNG 03 (BÀI TẬP &amp; LỜI GIẢI)</span>
+    <h1>Bài tập &amp; Lời giải Chi tiết: Công, Động năng &amp; Định lý Làm việc – Động năng</h1>
+    <p class="subtitle">Hệ thống câu hỏi định tính và 6 bài toán phân hóa từ cơ bản đến nâng cao về công cơ học, tích phân đường, công suất, hiệu suất, động năng và định lý làm việc – động năng.</p>
+  </div>
+</header>
+
+<div class="container">
+
+  <nav class="toc">
+    <h2>Mục lục Hệ thống Bài tập Chương 03</h2>
+    <ul>
+      <li><a href="#phan-a">Phần A: Câu hỏi Định tính &amp; Kiểm tra Bản chất Năng lượng (4 câu)</a></li>
+      <li><a href="#phan-b">Phần B: Bài tập Cơ bản &amp; Trung bình (Bài 3.1 – 3.4)</a></li>
+      <li><a href="#phan-c">Phần C: Bài tập Nâng cao &amp; Tích hợp Giải tích (Bài 3.5 – 3.6)</a></li>
+    </ul>
+  </nav>
+
+  <!-- PHẦN A -->
+  <section id="phan-a">
+    <h2>Phần A: Câu hỏi Định tính &amp; Kiểm tra Bản chất Năng lượng</h2>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 3.1: Công của lực hướng tâm trong chuyển động tròn đều</span>
+        <span class="tag">Công &amp; Góc lệch</span>
+      </div>
+      <p>Một vệ tinh nhân tạo chuyển động tròn đều quanh Trái Đất dưới tác dụng của lực hấp dẫn hướng vào tâm quỹ đạo. Lực hấp dẫn này có sinh công không? Tại sao tốc độ của vệ tinh không đổi dù luôn có lực hướng vào tâm?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Kết luận: Lực hấp dẫn không sinh công ($W = 0$) trên quỹ đạo tròn đều.</strong></p>
+        <p><strong>Giải thích:</strong> Tại mọi thời điểm trên quỹ đạo tròn, vectơ lực hướng tâm $\vec{F}_n$ luôn vuông góc với vectơ độ dịch chuyển vi phân $d\vec{r}$ ($\phi = 90^\circ$). Do đó $dW = \vec{F}_n \cdot d\vec{r} = F_n\,ds\cos 90^\circ = 0$. Theo Định lý Làm việc – Động năng, công của hợp lực bằng không nên động năng $K = \frac{1}{2}mv^2$ không đổi, dẫn tới tốc độ $v$ giữ nguyên (chỉ hướng của $\vec{v}$ thay đổi).</p>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 3.2: Tỉ lệ động năng khi tăng gấp đôi tốc độ</span>
+        <span class="tag">Động năng $K = \frac{1}{2}mv^2$</span>
+      </div>
+      <p>Nếu một ô tô tăng tốc từ $50\text{ km/h}$ lên $100\text{ km/h}$ trên đường bằng phẳng, động năng của nó tăng lên bao nhiêu lần? Quãng đường phanh tối thiểu (với cùng lực phanh không đổi) tăng lên bao nhiêu lần?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Kết luận: Động năng tăng lên $4$ lần, và quãng đường phanh cũng tăng lên $4$ lần.</strong></p>
+        <p><strong>Giải thích:</strong> Động năng tỉ lệ với <em>bình phương</em> tốc độ: $\frac{K_2}{K_1} = \left(\frac{v_2}{v_1}\right)^2 = \left(\frac{100}{50}\right)^2 = 2^2 = 4$. Khi phanh dừng hẳn ($v_{\text{cuối}} = 0$) với lực cản phanh không đổi độ lớn $F_c$, theo Định lý Làm việc – Động năng: $-F_c s = 0 - \frac{1}{2}mv^2 \implies s = \frac{mv^2}{2F_c}$, nên quãng đường phanh $s$ cũng tăng gấp $4$ lần.</p>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 3.3: Lực bảo toàn và công trên quỹ đạo khép kín</span>
+        <span class="tag">Lực Bảo toàn</span>
+      </div>
+      <p>Một người nâng một chiếc hộp nặng $15\text{ kg}$ từ sàn nhà lên độ cao $1.2\text{ m}$ rồi đặt đúng trở lại vị trí ban đầu trên sàn nhà. Công của trọng lực trên toàn bộ chu trình khép kín này bằng bao nhiêu? Công của người nâng có bằng không không?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>1. Công của trọng lực: Bằng $0$.</strong> Trọng lực là lực bảo toàn nên công của nó trên mọi đường cong kín đều bằng không ($\oint \vec{P}\cdot d\vec{r} = 0$): khi đi lên trọng lực sinh công âm $-mgh$, khi đi xuống trọng lực sinh công dương $+mgh$, tổng cộng bằng $0$.</p>
+        <p><strong>2. Công của người nâng: Không nhất thiết bằng $0$.</strong> Lực nâng của người (cùng các lực cơ học bên trong cơ thể và ma sát) là lực không bảo toàn; khi hạ hộp xuống, người phải ghìm giữ nên không hoàn trả lại toàn bộ công cơ học như một lò xo lý tưởng.</p>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 3.4: Công suất tức thời $P = \vec{F}\cdot\vec{v}$ ở tốc độ cao</span>
+        <span class="tag">Công suất</span>
+      </div>
+      <p>Một xe đạp và một ô tô cùng chịu một lực cản không khí có độ lớn bằng nhau $F_c = 120\text{ N}$, nhưng xe đạp chạy với tốc độ $5.0\text{ m/s}$ còn ô tô chạy với tốc độ $30.0\text{ m/s}$. Công suất cần thiết để thắng lực cản không khí của ô tô lớn hơn xe đạp bao nhiêu lần?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Kết luận: Lớn hơn $6$ lần.</strong></p>
+        <p><strong>Giải thích:</strong> Công suất thắng lực cản ở vận tốc ổn định là $P_c = F_c v$. Với cùng $F_c = 120\text{ N}$: $P_{\text{ô tô}} = 120 \times 30.0 = 3600\text{ W} = 3.6\text{ kW}$, trong khi $P_{\text{xe đạp}} = 120 \times 5.0 = 600\text{ W}$. Tỉ số là $\frac{3600}{600} = 6$ lần.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- PHẦN B -->
+  <section id="phan-b">
+    <h2>Phần B: Bài tập Cơ bản &amp; Trung bình</h2>
+
+    <!-- BÀI 3.1 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 3.1: Công của từng lực &amp; Định lý Làm việc – Động năng trên Mặt ngang</span>
+        <span class="tag">Công &amp; $\Delta K$</span>
+      </div>
+      <p>Một khối hộp khối lượng $m = 8.0\text{ kg}$ ban đầu đứng yên trên sàn ngang có hệ số ma sát trượt $\mu_k = 0.25$. Người ta kéo khối hộp đi thẳng một đoạn $s = 12.0\text{ m}$ bằng một lực kéo không đổi có độ lớn $F = 40.0\text{ N}$, hợp với phương ngang một góc $\theta = 37^\circ$ hướng lên (lấy $\sin 37^\circ = 0.60$, $\cos 37^\circ = 0.80$, $g = 9.80\text{ m/s}^2$).</p>
+      <ol>
+        <li>Tính công của lực kéo $\vec{F}$, công của trọng lực $\vec{P}$ và công của phản lực pháp tuyến $\vec{N}$.</li>
+        <li>Tính độ lớn lực ma sát trượt $f_k$, công của lực ma sát $W_f$ và vận tốc $v$ của khối hộp sau khi đi được $12.0\text{ m}$.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 3.1</summary>
+        <p><strong>1. Công của lực kéo, trọng lực và phản lực:</strong></p>
+        <ul>
+          <li>Công lực kéo: $W_F = F s \cos 37^\circ = 40.0 \times 12.0 \times 0.80 = 384.0\text{ J}$.</li>
+          <li>Trọng lực và phản lực đều vuông góc với độ dịch chuyển nằm ngang ($\phi = 90^\circ$) nên $W_P = 0\text{ J}$ và $W_N = 0\text{ J}$.</li>
+        </ul>
+        <p><strong>2. Lực ma sát, công ma sát và vận tốc cuối $v$:</strong></p>
+        <p>Theo phương thẳng đứng: $N + F\sin 37^\circ - mg = 0 \implies N = mg - F\sin 37^\circ = 8.0 \times 9.80 - 40.0 \times 0.60 = 78.4 - 24.0 = 54.4\text{ N}$.</p>
+        <div class="formula-inline-box">
+          $$f_k = \mu_k N = 0.25 \times 54.4 = 13.6\text{ N}, \qquad W_f = -f_k s = -13.6 \times 12.0 = -163.2\text{ J}$$
+          $$W_{\text{hl}} = W_F + W_f = 384.0 - 163.2 = 220.8\text{ J} = \frac{1}{2}mv^2 - 0 \implies v = \sqrt{\frac{2 \times 220.8}{8.0}} = \sqrt{55.2} \approx 7.43\text{ m/s}$$
+        </div>
+      </details>
+    </div>
+
+    <!-- BÀI 3.2 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 3.2: Công của Lực biến thiên theo Tọa độ $F_x(x)$</span>
+        <span class="tag">Tích phân đường</span>
+      </div>
+      <p>Một chất điểm khối lượng $m = 2.0\text{ kg}$ chuyển động dọc theo trục $Ox$ từ vị trí $x_1 = 0$ đến $x_2 = 6.0\text{ m}$ (với $x$ tính bằng mét) dưới tác dụng của lực dọc trục biến thiên theo quy luật $F_x(x) = 12 - 3x^2$ (đơn vị $\text{N}$). Biết tốc độ của chất điểm tại $x_1 = 0$ là $v_1 = 3.0\text{ m/s}$.</p>
+      <ol>
+        <li>Tính công $W_{1\to 2}$ thực hiện bởi lực $F_x(x)$ trên đoạn từ $x_1 = 0$ đến $x_2 = 6.0\text{ m}$.</li>
+        <li>Tìm động năng $K_2$ và tốc độ $v_2$ của chất điểm tại $x_2 = 6.0\text{ m}$.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 3.2</summary>
+        <p><strong>1. Tính công bằng tích phân:</strong></p>
+        <div class="formula-inline-box">
+          $$W_{1\to 2} = \int_{0}^{6.0} (12 - 3x^2)\,dx = \left[12x - x^3\right]_{0}^{6.0} = (12 \times 6.0 - 6.0^3) - 0 = 72.0 - 216.0 = -144.0\text{ J}$$
+        </div>
+        <p><strong>2. Động năng và tốc độ tại $x_2 = 6.0\text{ m}$:</strong></p>
+        <p>Động năng ban đầu: $K_1 = \frac{1}{2}m v_1^2 = \frac{1}{2} \times 2.0 \times 3.0^2 = 9.0\text{ J}$.</p>
+        <p>Áp dụng Định lý Làm việc – Động năng: $K_2 = K_1 + W_{1\to 2} = 9.0 - 144.0 = -135.0\text{ J} < 0$. Vì động năng không thể âm, điều này cho thấy chất điểm đã <strong>dừng lại tạm thời trước khi tới $x_2 = 6.0\text{ m}$</strong> và đảo chiều chuyển động (thực tế nó dừng tại điểm thỏa mãn $9.0 + 12x - x^3 = 0$).</p>
+      </details>
+    </div>
+
+    <!-- BÀI 3.3 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 3.3: Công suất Động cơ &amp; Hiệu suất Nâng Tải trên Mặt nghiêng</span>
+        <span class="tag">Công suất &amp; Hiệu suất</span>
+      </div>
+      <p>Một tời điện kéo một kiện hàng khối lượng $m = 400\text{ kg}$ trượt đều lên trên một mặt phẳng nghiêng góc $\theta = 30^\circ$ so với phương ngang với tốc độ không đổi $v = 1.50\text{ m/s}$. Hệ số ma sát trượt giữa kiện hàng và mặt nghiêng là $\mu_k = 0.15$. Lấy $g = 9.80\text{ m/s}^2$.</p>
+      <ol>
+        <li>Tính độ lớn lực kéo $F$ của dây tời (coi dây song song mặt nghiêng) và công suất cơ học có ích của lực kéo này.</li>
+        <li>Nếu công suất điện tiêu thụ của động cơ tời là $P_{\text{điện}} = 5.00\text{ kW}$, hãy tính hiệu suất $\eta$ của toàn bộ hệ thống.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 3.3</summary>
+        <p><strong>1. Lực kéo $F$ và công suất cơ học:</strong></p>
+        <p>Vì kiện hàng trượt đều ($\vec{a} = \vec{0}$), cân bằng lực dọc dốc: $F = mg\sin 30^\circ + \mu_k mg\cos 30^\circ$.</p>
+        <ul>
+          <li>$mg\sin 30^\circ = 400 \times 9.80 \times 0.50 = 1960\text{ N}$.</li>
+          <li>$\mu_k mg\cos 30^\circ = 0.15 \times 400 \times 9.80 \times 0.8660 \approx 509.2\text{ N}$.</li>
+          <li>$F = 1960 + 509.2 = 2469.2\text{ N} \approx 2.47\text{ kN}$.</li>
+        </ul>
+        <div class="formula-inline-box">
+          $$P_{\text{cơ}} = F v = 2469.2 \times 1.50 \approx 3703.8\text{ W} \approx 3.70\text{ kW}$$
+        </div>
+        <p><strong>2. Hiệu suất hệ thống $\eta$:</strong></p>
+        <p>$$\eta = \frac{P_{\text{cơ}}}{P_{\text{điện}}} = \frac{3703.8}{5000} \approx 0.741 \quad (74.1\%)$$</p>
+      </details>
+    </div>
+
+    <!-- BÀI 3.4 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 3.4: Nén Lò xo bởi Vật Trượt có Ma sát</span>
+        <span class="tag">Lực Đàn hồi &amp; Ma sát</span>
+      </div>
+      <p>Một khối hộp khối lượng $m = 1.50\text{ kg}$ trượt trên mặt phẳng nằm ngang có hệ số ma sát trượt $\mu_k = 0.20$ với tốc độ $v_0 = 4.00\text{ m/s}$, rồi va vào một lò xo nằm ngang có độ cứng $k = 300\text{ N/m}$ (đầu kia lò xo gắn cố định). Tìm độ nén cực đại $x_{\max}$ của lò xo (lấy $g = 9.80\text{ m/s}^2$).</p>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 3.4</summary>
+        <p>Tại thời điểm lò xo nén cực đại $x_{\max}$, khối hộp dừng lại tức thời ($v = 0$). Tổng công của các lực tác dụng lên khối hộp trong quá trình nén đoạn $x_{\max}$ gồm công của lực ma sát trượt $W_f = -\mu_k mg x_{\max}$ và công của lực đàn hồi lò xo $W_{\text{đh}} = -\frac{1}{2}k x_{\max}^2$.</p>
+        <p>Áp dụng Định lý Làm việc – Động năng: $W_f + W_{\text{đh}} = 0 - \frac{1}{2}mv_0^2$:</p>
+        <div class="formula-inline-box">
+          $$\frac{1}{2}k x_{\max}^2 + \mu_k m g x_{\max} - \frac{1}{2}mv_0^2 = 0$$
+          $$150\,x_{\max}^2 + (0.20 \times 1.50 \times 9.80)\,x_{\max} - \frac{1}{2}(1.50)(4.00)^2 = 0$$
+          $$150\,x_{\max}^2 + 2.94\,x_{\max} - 12.0 = 0$$
+        </div>
+        <p>Giải phương trình bậc hai lấy nghiệm dương: $x_{\max} = \frac{-2.94 + \sqrt{2.94^2 + 4 \times 150 \times 12.0}}{300} = \frac{-2.94 + \sqrt{7208.64}}{300} \approx \frac{81.96}{300} \approx 0.273\text{ m}$ ($27.3\text{ cm}$).</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- PHẦN C -->
+  <section id="phan-c">
+    <h2>Phần C: Bài tập Nâng cao &amp; Tích hợp Giải tích</h2>
+
+    <!-- BÀI 3.5 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 3.5: Tích phân Đường trong Trường Lực 2D $\vec{F}(x,y)$</span>
+        <span class="tag tag-adv">Nâng cao • Trường lực 2D</span>
+      </div>
+      <p>Một chất điểm chịu tác dụng của lực trong mặt phẳng $Oxy$ có biểu thức $\vec{F}(x,y) = (2xy)\,\hat{i} + (x^2 + 3y^2)\,\hat{j}$ (đơn vị $\text{N}$, với $x, y$ tính bằng $\text{m}$).</p>
+      <ol>
+        <li>Tính công thực hiện bởi lực $\vec{F}$ khi chất điểm đi từ $O(0, 0)$ đến $A(2.0, 0)$ dọc theo trục $Ox$, rồi từ $A(2.0, 0)$ đến $B(2.0, 3.0)$ dọc theo đường thẳng song song trục $Oy$.</li>
+        <li>Tính công của $\vec{F}$ đi thẳng từ $O(0, 0)$ đến $B(2.0, 3.0)$ dọc theo đường thẳng $y = 1.5x$. So sánh kết quả hai phần.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 3.5</summary>
+        <p><strong>1. Đường gấp khúc $O \to A \to B$:</strong></p>
+        <ul>
+          <li>Trên đoạn $O(0,0) \to A(2.0,0)$: $y = 0$, $dy = 0 \implies W_{OA} = \int_{0}^{2.0} 2x(0)\,dx = 0\text{ J}$.</li>
+          <li>Trên đoạn $A(2.0,0) \to B(2.0,3.0)$: $x = 2.0$, $dx = 0 \implies W_{AB} = \int_{0}^{3.0} (2.0^2 + 3y^2)\,dy = \left[4y + y^3\right]_{0}^{3.0} = 12 + 27 = 39.0\text{ J}$.</li>
+        </ul>
+        <p>Tổng công: $W_{O\to A\to B} = 0 + 39.0 = 39.0\text{ J}$.</p>
+        <p><strong>2. Đường thẳng $y = 1.5x$ từ $(0,0)$ đến $(2.0, 3.0)$:</strong></p>
+        <p>Ta có $dy = 1.5\,dx$. Thay $y = 1.5x$ vào tích phân $\int \left(F_x\,dx + F_y\,dy\right)$:</p>
+        <div class="formula-inline-box">
+          $$W_{\text{thẳng}} = \int_{0}^{2.0} \left[2x(1.5x) + \left(x^2 + 3(1.5x)^2\right)(1.5)\right]dx = \int_{0}^{2.0} \left[3x^2 + 1.5(x^2 + 6.75x^2)\right]dx$$
+          $$= \int_{0}^{2.0} 14.625\,x^2\,dx = \left[4.875\,x^3\right]_{0}^{2.0} = 4.875 \times 8.0 = 39.0\text{ J}$$
+        </div>
+        <p><strong>Nhận xét:</strong> Hai kết quả bằng nhau ($39.0\text{ J}$) vì trường lực này là lực bảo toàn với hàm thế năng $U(x,y) = -x^2y - y^3$ (kiểm tra: $-\frac{\partial U}{\partial x} = 2xy = F_x$ và $-\frac{\partial U}{\partial y} = x^2 + 3y^2 = F_y$).</p>
+      </details>
+    </div>
+
+    <!-- BÀI 3.6 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 3.6: Chuyển động dưới Lực cản Tỉ lệ với Bình phương Tốc độ</span>
+        <span class="tag tag-adv">Nâng cao • Tích phân theo vận tốc</span>
+      </div>
+      <p>Một tàu ngầm khối lượng $m = 2.0 \times 10^5\text{ kg}$ đang chạy thẳng đều trong nước với tốc độ $v_0 = 8.0\text{ m/s}$ thì tắt động cơ. Lực cản của nước tác dụng lên tàu có độ lớn $F_c = c v^2$ với hệ số $c = 5.0 \times 10^3\text{ kg/m}$.</p>
+      <ol>
+        <li>Dùng Định lý Làm việc – Động năng dạng vi phân ($dK = -F_c\,ds$), thiết lập biểu thức tốc độ $v(s)$ của tàu theo quãng đường $s$ kể từ lúc tắt máy.</li>
+        <li>Tính tốc độ của tàu sau khi đi thêm được quãng đường $s = 50.0\text{ m}$.</li>
+      </ol>
+
+      <figure>
+        <svg viewBox="0 0 640 165" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tàu ngầm giảm tốc dưới lực cản Fc = cv^2 dọc theo quãng đường s">
+          <defs>
+            <marker id="sub-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+            </marker>
+            <marker id="drag-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+            </marker>
+          </defs>
+          <!-- Water background -->
+          <rect x="20" y="20" width="600" height="125" rx="10" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="1.5"/>
+          <text x="36" y="42" font-size="12" font-weight="bold" fill="#0369a1">Môi trường nước (Động cơ tắt)</text>
+
+          <!-- Submarine hull -->
+          <rect x="255" y="72" width="120" height="32" rx="16" fill="#334155" stroke="#0f172a" stroke-width="2"/>
+          <rect x="295" y="58" width="32" height="16" rx="4" fill="#475569" stroke="#0f172a" stroke-width="2"/>
+          <text x="285" y="93" font-size="12" font-weight="bold" fill="#ffffff">Tàu (m)</text>
+
+          <!-- Velocity vector v right -->
+          <line x1="382" y1="88" x2="462" y2="88" stroke="#1d4ed8" stroke-width="2.6" marker-end="url(#sub-arr)"/>
+          <text x="468" y="92" font-size="13" font-weight="bold" fill="#1d4ed8">v(s)</text>
+
+          <!-- Drag force vector Fc left -->
+          <line x1="248" y1="88" x2="168" y2="88" stroke="#b91c1c" stroke-width="2.6" marker-end="url(#drag-arr)"/>
+          <text x="115" y="92" font-size="13" font-weight="bold" fill="#b91c1c">F꜀ = cv²</text>
+
+          <!-- Distance s scale at bottom -->
+          <line x1="90" y1="126" x2="540" y2="126" stroke="#475569" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <text x="90" y="140" font-size="12" fill="#334155">s = 0 (v = v₀)</text>
+          <text x="455" y="140" font-size="12" fill="#334155">s (vận tốc v)</text>
+        </svg>
+        <figcaption><strong>Hình 3.2:</strong> Khi tắt động cơ, lực cản nhớt $\vec{F}_c = -c v^2 \hat{i}$ ngược chiều chuyển động làm giảm dần động năng của tàu ngầm dọc theo quãng đường $s$.</figcaption>
+      </figure>
+
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 3.6</summary>
+        <p><strong>1. Thiết lập hàm $v(s)$:</strong></p>
+        <p>Vì $K = \frac{1}{2}mv^2 \implies dK = mv\,dv$. Theo Định lý Làm việc – Động năng dạng vi phân: $mv\,dv = -c v^2\,ds$. Chia hai vế cho $mv^2$ (với $v > 0$) và lấy tích phân từ $(0, v_0)$ đến $(s, v)$:</p>
+        <div class="formula-inline-box">
+          $$\int_{v_0}^{v} \frac{dv'}{v'} = -\frac{c}{m}\int_{0}^{s} ds' \implies \ln\left(\frac{v}{v_0}\right) = -\frac{c}{m}s \implies v(s) = v_0\,e^{-(c/m)s}$$
+        </div>
+        <p><strong>2. Giá trị tại $s = 50.0\text{ m}$:</strong></p>
+        <p>Tỉ số $\frac{c}{m} = \frac{5.0 \times 10^3}{2.0 \times 10^5} = 0.025\text{ m}^{-1}$. Tại $s = 50.0\text{ m}$:</p>
+        <p>$$v(50.0) = 8.0 \times e^{-0.025 \times 50.0} = 8.0 \times e^{-1.25} \approx 8.0 \times 0.2865 \approx 2.29\text{ m/s}$$</p>
+      </details>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Phần I, Chương 03 (Bài tập &amp; Lời giải)
+</footer>
+
+</body>
+</html>

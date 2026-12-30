@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Chuyên Đề M3: Cơ Học Giải Tích Nhập Môn — Nguyên Lý Hamilton, Lagrange &amp; Đối Xứng</title>
+ <script>
+ window.MathJax = {
+ tex: {
+ inlineMath: [['$', '$'], ['\\(', '\\)']],
+ displayMath: [['$$', '$$'], ['\\[', '\\]']],
+ processEscapes: true
+ },
+ options: {
+ skipHtmlClass: 'tex2jax_ignore',
+ processHtmlClass: 'tex2jax_process'
+ }
+ };
+ </script>
+ <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+ <style>
+ :root {
+ --primary: #0f294a;
+ --secondary: #1d4ed8;
+ --accent: #d97706;
+ --teal: #0f766e;
+ --indigo: #3730a3;
+ --bg: #f1f5f9;
+ --card-bg: #ffffff;
+ --text: #1e293b;
+ --muted: #475569;
+ --border: #cbd5e1;
+ --hook-bg: #eff6ff;
+ --proof-bg: #f0fdf4;
+ --proof-border: #16a34a;
+ --sim-bg: #f8fafc;
+ --app-bg: #fffbeb;
+ --code-bg: #0f172a;
+ --code-text: #e2e8f0;
+ --box-deep: #faf5ff;
+ --box-example: #fffbeb;
+ --box-discover: #ecfeff;
+ }
+ * { box-sizing: border-box; }
+ body {
+ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+ line-height: 1.75;
+ color: var(--text);
+ background-color: var(--bg);
+ margin: 0;
+ padding: 0;
+ }
+ header {
+ background: linear-gradient(135deg, #0f172a, #1e3a8a 55%, #0f766e);
+ color: #fff;
+ padding: 2.5rem 1.5rem;
+ border-bottom: 5px solid var(--accent);
+ }
+ .container {
+ max-width: 960px;
+ margin: 0 auto;
+ padding: 1.2rem 1.2rem 3.5rem;
+ }
+ header .container { padding: 0; }
+ .badge {
+ display: inline-block;
+ background: rgba(255,255,255,0.16);
+ border: 1px solid rgba(255,255,255,0.28);
+ padding: 0.28rem 0.85rem;
+ border-radius: 999px;
+ font-size: 0.84rem;
+ font-weight: 600;
+ letter-spacing: 0.03em;
+ margin-bottom: 0.7rem;
+ }
+ h1 {
+ margin: 0.2rem 0 0.7rem;
+ font-size: 1.94rem;
+ line-height: 1.28;
+ }
+ .subtitle {
+ margin: 0;
+ font-size: 1.04rem;
+ opacity: 0.94;
+ max-width: 860px;
+ }
+ nav.toc {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 12px;
+ padding: 1.2rem 1.5rem;
+ margin: 1.5rem 0 2rem;
+ box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+ }
+ nav.toc h2 {
+ margin: 0 0 0.65rem;
+ font-size: 1.08rem;
+ color: var(--primary);
+ border: none;
+ padding: 0;
+ }
+ nav.toc ul {
+ margin: 0;
+ padding-left: 1.2rem;
+ columns: 2;
+ column-gap: 2rem;
+ }
+ nav.toc li { margin-bottom: 0.4rem; }
+ nav.toc a {
+ color: var(--secondary);
+ text-decoration: none;
+ font-weight: 500;
+ }
+ nav.toc a:hover { text-decoration: underline; }
+ section {
+ background: var(--card-bg);
+ border: 1px solid var(--border);
+ border-radius: 14px;
+ padding: 1.85rem 2rem;
+ margin-bottom: 1.85rem;
+ box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+ }
+ h2 {
+ color: var(--primary);
+ font-size: 1.48rem;
+ margin-top: 0;
+ padding-bottom: 0.5rem;
+ border-bottom: 2px solid #e2e8f0;
+ }
+ h3 {
+ color: var(--secondary);
+ font-size: 1.18rem;
+ margin-top: 1.5rem;
+ margin-bottom: 0.55rem;
+ }
+ .hook-box {
+ background: var(--hook-bg);
+ border-left: 5px solid var(--secondary);
+ border-radius: 0 10px 10px 0;
+ padding: 1.05rem 1.25rem;
+ margin: 1rem 0 1.3rem;
+ }
+ .hook-title {
+ font-weight: 700;
+ color: #1e3a8a;
+ font-size: 0.96rem;
+ text-transform: uppercase;
+ letter-spacing: 0.03em;
+ margin-bottom: 0.35rem;
+ }
+ .derivation-box {
+ background: var(--proof-bg);
+ border: 1px solid #bbf7d0;
+ border-left: 5px solid var(--proof-border);
+ border-radius: 0 10px 10px 0;
+ padding: 1.1rem 1.3rem;
+ margin: 1.2rem 0;
+ }
+ .derivation-title {
+ font-weight: 700;
+ color: #166534;
+ margin-bottom: 0.5rem;
+ font-size: 1.02rem;
+ }
+ .callout {
+ padding: 0.95rem 1.15rem;
+ border-radius: 8px;
+ margin: 1rem 0;
+ border-left: 4px solid;
+ }
+ .callout-deep { background: var(--box-deep); border-color: #805ad5; }
+ .callout-example { background: var(--box-example); border-color: #d69e0e; }
+ .callout-discover { background: var(--box-discover); border-color: #0891b2; }
+ .callout-title {
+ font-weight: 700;
+ margin-bottom: 0.35rem;
+ display: block;
+ color: var(--primary);
+ }
+ .callout-deep .callout-title { color: #553c9a; }
+ .callout-example .callout-title { color: #744210; }
+ .callout-discover .callout-title { color: #0e7490; }
+ .step-list {
+ margin: 0.4rem 0 0;
+ padding-left: 1.25rem;
+ }
+ .step-list li { margin-bottom: 0.55rem; }
+ .figure-card {
+ background: #f8fafc;
+ border: 1px solid #cbd5e1;
+ border-radius: 12px;
+ padding: 1rem 1.2rem;
+ margin: 1.25rem 0;
+ }
+ .figure-card svg {
+ width: 100%;
+ max-width: 720px;
+ height: auto;
+ display: block;
+ margin: 0 auto;
+ }
+ .sim-lab {
+ background: var(--sim-bg);
+ border: 1px solid #94a3b8;
+ border-radius: 12px;
+ padding: 1.25rem 1.35rem;
+ margin: 1.4rem 0;
+ }
+ .sim-header {
+ display: flex;
+ flex-wrap: wrap;
+ justify-content: space-between;
+ align-items: center;
+ gap: 0.5rem;
+ margin-bottom: 0.8rem;
+ padding-bottom: 0.5rem;
+ border-bottom: 1px solid #cbd5e1;
+ }
+ .sim-title {
+ font-weight: 700;
+ color: var(--primary);
+ font-size: 1.05rem;
+ }
+ .sim-badge {
+ background: #1e3a8a;
+ color: #fff;
+ font-size: 0.78rem;
+ font-weight: 700;
+ padding: 0.2rem 0.65rem;
+ border-radius: 999px;
+ }
+ .controls-grid {
+ display: grid;
+ grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+ gap: 0.9rem;
+ margin-bottom: 0.9rem;
+ }
+ .control-item {
+ background: #fff;
+ border: 1px solid #cbd5e1;
+ border-radius: 8px;
+ padding: 0.65rem 0.85rem;
+ }
+ .control-item label {
+ display: flex;
+ justify-content: space-between;
+ font-size: 0.88rem;
+ font-weight: 600;
+ color: var(--primary);
+ margin-bottom: 0.35rem;
+ }
+ .control-item input[type="range"] {
+ width: 100%;
+ accent-color: var(--secondary);
+ cursor: pointer;
+ }
+ .btn-row {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 0.5rem;
+ margin-bottom: 0.85rem;
+ }
+ .sim-btn {
+ background: #1e3a8a;
+ color: #ffffff;
+ border: none;
+ border-radius: 6px;
+ padding: 0.42rem 0.85rem;
+ font-size: 0.84rem;
+ font-weight: 600;
+ cursor: pointer;
+ }
+ .sim-btn:hover { background: #1d4ed8; }
+ .sim-btn.secondary-btn {
+ background: #e2e8f0;
+ color: #1e293b;
+ border: 1px solid #cbd5e1;
+ }
+ .sim-btn.secondary-btn:hover { background: #cbd5e1; }
+ .sim-readout {
+ background: #fff;
+ border: 1px solid #cbd5e1;
+ border-radius: 8px;
+ padding: 0.75rem 1rem;
+ margin-top: 0.85rem;
+ font-size: 0.92rem;
+ }
+ .app-anatomy {
+ background: var(--app-bg);
+ border: 1px solid #fde68a;
+ border-left: 5px solid var(--accent);
+ border-radius: 0 10px 10px 0;
+ padding: 1.1rem 1.3rem;
+ margin: 1.25rem 0;
+ }
+ .app-title {
+ font-weight: 700;
+ color: #92400e;
+ margin-bottom: 0.45rem;
+ font-size: 1.02rem;
+ }
+ pre {
+ background: var(--code-bg);
+ color: var(--code-text);
+ padding: 1rem 1.2rem;
+ border-radius: 10px;
+ overflow-x: auto;
+ font-size: 0.88rem;
+ line-height: 1.55;
+ }
+ code { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; }
+ table {
+ width: 100%;
+ border-collapse: collapse;
+ margin: 1rem 0;
+ font-size: 0.93rem;
+ }
+ th, td {
+ border: 1px solid var(--border);
+ padding: 0.62rem 0.78rem;
+ text-align: left;
+ vertical-align: top;
+ }
+ th {
+ background: #e2e8f0;
+ color: var(--primary);
+ font-weight: 700;
+ }
+ canvas {
+ max-width: 100%;
+ height: auto;
+ display: block;
+ margin: 0 auto;
+ }
+ .legend-row {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 1rem;
+ font-size: 0.86rem;
+ margin: 0.4rem 0 0.7rem;
+ justify-content: center;
+ }
+ .legend-item { display: inline-flex; align-items: center; gap: 0.35rem; }
+ .dot { width: 12px; height: 4px; display: inline-block; border-radius: 2px; }
+ figcaption {
+ margin-top: 0.65rem;
+ font-size: 0.9rem;
+ color: var(--muted);
+ text-align: left;
+ }
+ footer {
+ text-align: center;
+ color: var(--muted);
+ font-size: 0.9rem;
+ padding: 1.6rem 1rem;
+ border-top: 1px solid var(--border);
+ margin-top: 2rem;
+ }
+ @media print {
+ body { background: #fff; }
+ section, .sim-lab, .callout, .derivation-box, .figure-card { break-inside: avoid; box-shadow: none; }
+ .controls-grid, .btn-row { display: none; }
+ }
+ @media (max-width: 680px) {
+ nav.toc ul { columns: 1; }
+ section { padding: 1.3rem 1.1rem; }
+ h1 { font-size: 1.56rem; }
+ }
+ </style>
+</head>
+<body class="tex2jax_process">
+
+<header>
+ <div class="container">
+ <span class="badge">CHUYÊN ĐỀ MỞ RỘNG • M3: CƠ HỌC GIẢI TÍCH &amp; ĐỐI XỨNG</span>
+ <h1>Chuyên Đề M3: Cơ Học Giải Tích Nhập Môn — Nguyên Lý Hamilton, Lagrange &amp; Đối Xứng</h1>
+ <p class="subtitle">Nhìn lại toàn bộ cơ học Newton từ một nguyên lý cực trị duy nhất: hàm Lagrange $L = T - V$, tác dụng $S$, phương trình Euler–Lagrange, định lý Noether nối đối xứng với các định luật bảo toàn, và phòng thí nghiệm kiểm chứng trực tiếp nguyên lý tác dụng tối thiểu.</p>
+ </div>
+</header>
+
+<div class="container">
+
+ <nav class="toc">
+ <h2>Mục lục Chuyên đề M3</h2>
+ <ul>
+ <li><a href="#sec1">1. Vì Sao Cần Góc Nhìn Lagrange Thay Vì Chỉ Dùng $\vec{F} = m\vec{a}$?</a></li>
+ <li><a href="#sec2">2. Nguyên Lý Tác Dụng Tối Thiểu (Hamilton) &amp; Phương Trình Euler–Lagrange</a></li>
+ <li><a href="#sec3">3. Phòng Thí Nghiệm Tương Tác M3.1: Thử Nghiệm Các Quỹ Đạo &amp; Tác Dụng $S$</a></li>
+ <li><a href="#sec4">4. Định Lý Noether: Đối Xứng Sinh Ra Định Luật Bảo Toàn</a></li>
+ <li><a href="#sec5">5. Liên Kết 36 Chương &amp; Ví Dụ Mã Python Tính Tác Dụng $S$</a></li>
+ </ul>
+ </nav>
+
+ <!-- ==================== MỤC 1 ==================== -->
+ <section id="sec1">
+ <h2>1. Vì Sao Cần Góc Nhìn Lagrange Thay Vì Chỉ Dùng $\vec{F} = m\vec{a}$?</h2>
+
+ <div class="hook-box">
+ <div class="hook-title">Câu hỏi dẫn nhập</div>
+ <p>Với một vật trượt không ma sát trên mặt nêm di động hay con lắc đôi quay tự do trong mặt phẳng, dùng $\vec{F} = m\vec{a}$ buộc bạn phải vẽ mọi <em>lực liên kết</em> (phản lực pháp tuyến, lực căng dây) vốn luôn biến thiên theo vị trí và không ai muốn biết. <strong>Cơ học Lagrange bỏ qua hoàn toàn các lực liên kết đó</strong>, chỉ cần viết đúng hai đại lượng vô hướng quen thuộc là động năng $T$ và thế năng $V$.</p>
+ </div>
+
+ <div class="callout callout-discover">
+ <span class="callout-title">Khám phá: vì sao tự nhiên luôn chọn quỹ đạo làm $\delta S = 0$?</span>
+ <p>Trong cơ học cổ điển, điều kiện dừng bậc nhất của tác dụng $S$ tương đương toán học với $\vec{F} = m\vec{a}$; sang cơ học lượng tử, đây là hệ quả của giao thoa tăng cường giữa các đường đi gần quỹ đạo cổ điển trong tích phân đường Feynman.</p>
+ </div>
+
+ <p>Điểm đột phá của cơ học giải tích là chuyển từ ngôn ngữ <strong>vectơ lực</strong> sang ngôn ngữ <strong>năng lượng vô hướng</strong> và <strong>tọa độ suy rộng (generalized coordinates)</strong> $q_1, q_2, \dots, q_n$ (bất kỳ bộ biến nào mô tả đủ cấu hình của hệ, chẳng hạn góc $\theta$ của con lắc thay vì cặp $(x, y)$ bị ràng buộc $x^2 + y^2 = \ell^2$).</p>
+
+ <div class="callout callout-example">
+ <span class="callout-title">Ví dụ minh họa 1: Con lắc đơn trên mặt nêm trượt không ma sát</span>
+ <p><strong>Giả thiết:</strong> Một xe/nêm khối lượng $M$ trượt tự do trên mặt phẳng ngang không ma sát theo phương $x$, treo con lắc khối lượng $m$, chiều dài $\ell$ lệch góc $\theta$ so với phương thẳng đứng. Nếu dùng Newton, ta phải giải đồng thời phản lực mặt nêm và lực căng dây $\vec{T}$. Với Lagrange, hệ chỉ có hai tọa độ suy rộng $(x, \theta)$: động năng tổng cộng là $T = \frac{1}{2}M\dot{x}^2 + \frac{1}{2}m\left[(\dot{x} + \ell\dot{\theta}\cos\theta)^2 + (\ell\dot{\theta}\sin\theta)^2\right]$ và thế năng là $V = -mg\ell\cos\theta$ (chọn mốc tại điểm treo).</p>
+ </div>
+
+ <div class="figure-card">
+ <svg viewBox="0 0 720 260" role="img" aria-label="Sơ đồ tọa độ suy rộng và lực tác dụng lên con lắc đơn">
+ <defs>
+ <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+ <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f294a"/>
+ </marker>
+ <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+ <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+ </marker>
+ <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+ <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+ </marker>
+ </defs>
+ <!-- Pivot ceiling -->
+ <line x1="90" y1="36" x2="360" y2="36" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+ <!-- Vertical reference line -->
+ <line x1="230" y1="36" x2="230" y2="225" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,5"/>
+ <!-- Arc for theta -->
+ <path d="M 230 102 A 66 66 0 0 1 268 91" fill="none" stroke="#d97706" stroke-width="2"/>
+ <text x="255" y="83" fill="#b45309" font-size="14" font-weight="700">θ</text>
+ <!-- Pendulum rod -->
+ <line x1="230" y1="36" x2="345" y2="188" stroke="#0f294a" stroke-width="3"/>
+ <text x="298" y="106" fill="#0f294a" font-size="14" font-weight="700">ℓ</text>
+ <!-- Bob -->
+ <circle cx="345" cy="188" r="14" fill="#1d4ed8" stroke="#0f294a" stroke-width="2"/>
+ <!-- Gravity vector -->
+ <line x1="345" y1="188" x2="345" y2="246" stroke="#dc2626" stroke-width="2.5" marker-end="url(#arrow-red)"/>
+ <text x="354" y="242" fill="#dc2626" font-size="13" font-weight="700">m g⃗</text>
+ <!-- Tension vector -->
+ <line x1="345" y1="188" x2="294" y2="120" stroke="#0f766e" stroke-width="2.2" stroke-dasharray="4,3"/>
+ <text x="258" y="154" fill="#0f766e" font-size="13" font-weight="700">T⃗ (liên kết)</text>
+ <!-- Right panel: coordinate reduction note -->
+ <rect x="415" y="34" width="275" height="192" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+ <text x="434" y="64" fill="#0f294a" font-size="14" font-weight="700">Giảm bậc tự do nhờ liên kết</text>
+ <text x="434" y="94" fill="#334155" font-size="13">• Tọa độ Descartes: (x, y) + liên kết</text>
+ <text x="448" y="114" fill="#475569" font-size="12">x² + y² = ℓ² (phải khử T⃗)</text>
+ <text x="434" y="148" fill="#1d4ed8" font-size="13" font-weight="600">• Tọa độ suy rộng: q = θ</text>
+ <text x="448" y="168" fill="#475569" font-size="12">x = ℓ sin θ,  y = −ℓ cos θ</text>
+ <text x="434" y="202" fill="#166534" font-size="13" font-weight="600">• L = T − V → Euler–Lagrange</text>
+ </svg>
+ <figcaption><strong>Hình M3.0 (minh họa hình học):</strong> Con lắc đơn trong hệ tọa độ suy rộng $\theta$. <em>Đang thấy gì:</em> thay vì giải hai phương trình vectơ kèm lực căng $\vec{T}$, cấu hình chỉ cần một góc $\theta$. <em>Nên thử thay đổi gì:</em> tưởng tượng điểm treo di chuyển ngang theo $x(t)$ (như ví dụ mặt nêm/xe trượt). <em>Rút ra điều gì:</em> mọi liên kết hình học đều được nhúng thẳng vào động năng $T$ và thế năng $V$.</figcaption>
+ </div>
+ </section>
+
+ <!-- ==================== MỤC 2 ==================== -->
+ <section id="sec2">
+ <h2>2. Nguyên Lý Tác Dụng Tối Thiểu (Hamilton) &amp; Phương Trình Euler–Lagrange</h2>
+
+ <p>Định nghĩa <strong>hàm Lagrange (Lagrangian)</strong> của một hệ cơ học bảo toàn là hiệu giữa động năng $T$ và thế năng $V$, sau đó định nghĩa <strong>phiếm hàm tác dụng (action)</strong> $S$ dọc theo một quỹ đạo thử $q(t)$ đi từ điểm cố định $q(t_1) = q_1$ đến $q(t_2) = q_2$:</p>
+ $$L(q, \dot{q}, t) = T - V, \qquad S[q] = \int_{t_1}^{t_2} L\bigl(q(t), \dot{q}(t), t\bigr)\,dt$$
+
+ <div class="derivation-box">
+ <div class="derivation-title">Suy luận từng bước: Từ $\delta S = 0$ đến phương trình Euler–Lagrange</div>
+ <ol class="step-list">
+ <li><strong>Nguyên lý Hamilton:</strong> Trong vô số đường đi khả dĩ nối $(t_1, q_1)$ với $(t_2, q_2)$, quỹ đạo thực tế mà tự nhiên chọn làm cho tác dụng $S$ có <strong>giá trị dừng</strong> (thường là cực tiểu): biến phân bậc nhất $\delta S = 0$ với mọi biến phân nhỏ $\delta q(t)$ thỏa mãn $\delta q(t_1) = \delta q(t_2) = 0$.</li>
+ <li>Lấy biến phân dưới dấu tích phân:
+ $$\delta S = \int_{t_1}^{t_2} \left( \frac{\partial L}{\partial q}\delta q + \frac{\partial L}{\partial \dot{q}}\delta\dot{q} \right) dt = 0$$</li>
+ <li>Nhận xét $\delta\dot{q} = \frac{d}{dt}(\delta q)$ và thực hiện <strong>tích phân từng phần</strong> cho số hạng thứ hai:
+ $$\int_{t_1}^{t_2} \frac{\partial L}{\partial \dot{q}}\frac{d(\delta q)}{dt}\,dt = \left.\frac{\partial L}{\partial \dot{q}}\delta q\right|_{t_1}^{t_2} - \int_{t_1}^{t_2} \frac{d}{dt}\!\left(\frac{\partial L}{\partial \dot{q}}\right)\delta q\,dt$$
+ Vì hai đầu mút cố định ($\delta q(t_1) = \delta q(t_2) = 0$), số hạng biên triệt tiêu hoàn toàn.</li>
+ <li>Gom lại ta thu được:
+ $$\int_{t_1}^{t_2} \left[ \frac{\partial L}{\partial q} - \frac{d}{dt}\!\left(\frac{\partial L}{\partial \dot{q}}\right) \right] \delta q\,dt = 0$$
+ Vì $\delta q(t)$ tùy ý trên $(t_1, t_2)$, biểu thức trong ngoặc vuông phải bằng $0$ tại mọi thời điểm — đó chính là <strong>phương trình Euler–Lagrange</strong>:
+ $$\frac{d}{dt}\!\left(\frac{\partial L}{\partial \dot{q}_i}\right) - \frac{\partial L}{\partial q_i} = 0$$</li>
+ </ol>
+ </div>
+
+ <div class="callout callout-example">
+ <span class="callout-title">Ví dụ minh họa 2: Con lắc đơn bằng tọa độ suy rộng $\theta$</span>
+ <p><strong>Giả thiết:</strong> Chọn tọa độ suy rộng là góc lệch $\theta$ so với phương thẳng đứng. Ta có $T = \frac{1}{2}m\ell^2\dot{\theta}^2$ và $V = mg\ell(1 - \cos\theta)$, suy ra $L = \frac{1}{2}m\ell^2\dot{\theta}^2 - mg\ell(1 - \cos\theta)$. Áp dụng phương trình Euler–Lagrange thu ngay $\ddot{\theta} + \frac{g}{\ell}\sin\theta = 0$ mà không cần phân tích lực căng dây.</p>
+ </div>
+ </section>
+
+ <!-- ==================== MỤC 3 ==================== -->
+ <section id="sec3">
+ <h2>3. Phòng Thí Nghiệm Tương Tác M3.1: Thử Nghiệm Các Quỹ Đạo &amp; Tác Dụng $S$</h2>
+
+ <div class="sim-lab">
+ <div class="sim-header">
+ <span class="sim-title">Mô phỏng trực tiếp: Vật ném thẳng đứng trong trọng trường ($m = 1\text{ kg}, g = 9.8\text{ m/s}^2$, từ $y(0)=0$ đến $y(2)=0$)</span>
+ <span class="sim-badge">Tương tác trực tiếp</span>
+ </div>
+ <p style="font-size:0.9rem; margin-top:0;">Ta xét họ quỹ đạo thử $y(t) = \frac{1}{2}g t(T - t) + \alpha \sin\!\left(\frac{\pi t}{T}\right)$ nối cùng hai đầu mút $y(0) = y(2) = 0$. Kéo thanh trượt độ lệch <strong>$\alpha$</strong> để xem tác dụng $S = \int_0^2 \left(\frac{1}{2}m\dot{y}^2 - mgy\right)dt$ luôn <strong>đạt cực tiểu đúng tại $\alpha = 0$</strong> (quỹ đạo parabol thực tế của tự nhiên).</p>
+
+ <div class="btn-row">
+ <button class="sim-btn" onclick="setAlpha(0)">Đặt đúng quỹ đạo thực ($\alpha = 0$)</button>
+ <button class="sim-btn secondary-btn" onclick="setAlpha(2.0)">Lệch lên trên ($\alpha = +2.0$)</button>
+ <button class="sim-btn secondary-btn" onclick="setAlpha(-2.0)">Lệch xuống dưới ($\alpha = -2.0$)</button>
+ </div>
+
+ <div class="controls-grid">
+ <div class="control-item">
+ <label><span>Tham số biến phân $\alpha$ (m):</span> <span id="lbl-alpha">1.50</span></label>
+ <input type="range" id="sl-alpha" min="-4.0" max="4.0" step="0.1" value="1.5" oninput="runActionLab()">
+ </div>
+ </div>
+
+ <div class="legend-row">
+ <span class="legend-item"><span class="dot" style="background:#16a34a;"></span> Quỹ đạo thực ($\alpha = 0$)</span>
+ <span class="legend-item"><span class="dot" style="background:#1d4ed8;"></span> Quỹ đạo thử $y(t)$</span>
+ <span class="legend-item"><span class="dot" style="background:#d97706;"></span> Đồ thị tác dụng $S(\alpha)$</span>
+ </div>
+
+ <canvas id="action-canvas" width="760" height="260" style="background:#ffffff; border:1px solid #cbd5e1; border-radius:8px;"></canvas>
+ <div class="sim-readout" id="action-output">Đang tính toán tác dụng $S$...</div>
+ <figcaption><strong>Hình M3.1 (tương tác):</strong> Kiểm chứng nguyên lý tác dụng tối thiểu cho vật ném thẳng đứng. <em>Đang thấy gì:</em> mọi quỹ đạo thử lệch khỏi $\alpha = 0$ đều cho giá trị $S(\alpha)$ lớn hơn $S(0)$. <em>Hãy thử:</em> nhấn nút <em>Lệch lên trên</em> rồi kéo về $\alpha = 0$. <em>Rút ra điều gì:</em> quỹ đạo thực tế của tự nhiên nằm đúng tại đáy parabol của đồ thị $S(\alpha)$.</figcaption>
+ </div>
+ </section>
+
+ <!-- ==================== MỤC 4 ==================== -->
+ <section id="sec4">
+ <h2>4. Định Lý Noether: Đối Xứng Sinh Ra Định Luật Bảo Toàn</h2>
+
+ <p>Một trong những kết quả sâu sắc nhất của vật lý lý thuyết (Emmy Noether, 1918) khẳng định: <strong>mỗi phép đối xứng liên tục của hàm Lagrange (hay tác dụng $S$) đều tương ứng với đúng một đại lượng bảo toàn</strong>.</p>
+
+ <table>
+ <thead>
+ <tr>
+ <th>Phép đối xứng liên tục</th>
+ <th>Ý nghĩa vật lý</th>
+ <th>Đại lượng bảo toàn tương ứng</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td><strong>Tịnh tiến theo thời gian</strong> ($t \to t + \delta t$)</td>
+ <td>Các định luật vật lý không đổi theo thời gian ($\frac{\partial L}{\partial t} = 0$).</td>
+ <td><strong>Năng lượng toàn phần</strong> $E = \sum_i \dot{q}_i \frac{\partial L}{\partial \dot{q}_i} - L$</td>
+ </tr>
+ <tr>
+ <td><strong>Tịnh tiến trong không gian</strong> ($x \to x + \delta x$)</td>
+ <td>Không gian đồng nhất ($\frac{\partial L}{\partial x} = 0$, tọa độ tuần hoàn).</td>
+ <td><strong>Động lượng tuyến tính</strong> $p_x = \frac{\partial L}{\partial \dot{x}}$</td>
+ </tr>
+ <tr>
+ <td><strong>Quay trong không gian</strong> ($\theta \to \theta + \delta\theta$)</td>
+ <td>Không gian đẳng hướng ($\frac{\partial L}{\partial \theta} = 0$).</td>
+ <td><strong>Mômen động lượng</strong> $L_\theta = \frac{\partial L}{\partial \dot{\theta}}$</td>
+ </tr>
+ </tbody>
+ </table>
+
+ <div class="callout callout-example">
+ <span class="callout-title">Ví dụ minh họa 3: Hạt tự do trong thế năng xuyên tâm $V(r)$</span>
+ <p><strong>Giả thiết:</strong> Trong tọa độ cực $(r, \theta)$ của mặt phẳng, $L = \frac{1}{2}m(\dot{r}^2 + r^2\dot{\theta}^2) - V(r)$. Vì $\theta$ không xuất hiện tường minh trong $L$ ($\frac{\partial L}{\partial \theta} = 0$), đại lượng $p_\theta = \frac{\partial L}{\partial \dot{\theta}} = mr^2\dot{\theta}$ được bảo toàn — đó chính là định luật bảo toàn mômen động lượng (tương đương định luật II Kepler).</p>
+ </div>
+
+ <div class="app-anatomy">
+ <div class="app-title">Tại sao cơ học giải tích là cầu nối sang vật lý hiện đại?</div>
+ <p>Khi bước sang cơ học lượng tử, thuyết tương đối rộng hay vật lý hạt cơ bản (Mô hình Chuẩn), khái niệm "lực" không còn là ngôn ngữ trung tâm nữa — người ta viết trực tiếp <strong>hàm Lagrange (hoặc mật độ Lagrange $\mathcal{L}$)</strong> thỏa mãn các đối xứng của tự nhiên để suy ra toàn bộ phương trình chuyển động và các định luật bảo toàn.</p>
+ </div>
+
+ <div class="callout callout-deep">
+ <span class="callout-title">Nguyên lý hoạt động: Từ đối xứng chuẩn đến bảo toàn điện tích</span>
+ <p>Không chỉ trong cơ học, tính bất biến pha cục bộ $U(1)$ của mật độ Lagrange điện từ – lượng tử sinh ra trực tiếp định luật bảo toàn điện tích.</p>
+ </div>
+ </section>
+
+ <!-- ==================== MỤC 5 ==================== -->
+ <section id="sec5">
+ <h2>5. Liên Kết 36 Chương &amp; Ví Dụ Mã Python Tính Tác Dụng $S$</h2>
+
+ <p>Chuyên đề này soi sáng lại toàn bộ phần <em>Cơ học cổ điển, Năng lượng, Bảo toàn động lượng &amp; mômen động lượng</em> trong 36 chương chính, đồng thời sử dụng trực tiếp phép <strong>tích phân số Simpson / Hình thang</strong> từ Chuyên đề M1 để kiểm chứng nguyên lý tác dụng tối thiểu:</p>
+
+ <pre><code>import numpy as np
+
+m, g, T = 1.0, 9.8, 2.0
+t = np.linspace(0, T, 500)
+
+def action(alpha):
+ y = 0.5 * g * t * (T - t) + alpha * np.sin(np.pi * t / T)
+ v = 0.5 * g * (T - 2*t) + alpha * (np.pi / T) * np.cos(np.pi * t / T)
+ L = 0.5 * m * v**2 - m * g * y
+ return np.trapezoid(L, t)
+
+for a in [-2.0, -1.0, 0.0, 1.0, 2.0]:
+ print(f"alpha = {a:+.1f} m -> S = {action(a):.6f} J·s")</code></pre>
+ </section>
+
+</div>
+
+<footer>
+ Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Chuyên đề mở rộng M3 (Cơ học giải tích, Lagrange &amp; Đối xứng)
+</footer>
+
+<script>
+ function setAlpha(val) {
+ document.getElementById('sl-alpha').value = val;
+ runActionLab();
+ }
+
+ function computeAction(alpha) {
+ const m = 1.0, g = 9.8, T = 2.0, N = 300;
+ const dt = T / N;
+ let S = 0.0;
+ for (let i = 0; i <= N; i++) {
+ const t = i * dt;
+ const y = 0.5 * g * t * (T - t) + alpha * Math.sin(Math.PI * t / T);
+ const v = 0.5 * g * (T - 2 * t) + alpha * (Math.PI / T) * Math.cos(Math.PI * t / T);
+ const L = 0.5 * m * v * v - m * g * y;
+ const weight = (i === 0 || i === N) ? 0.5 : 1.0;
+ S += weight * L * dt;
+ }
+ return S;
+ }
+
+ function runActionLab() {
+ const alpha = parseFloat(document.getElementById('sl-alpha').value);
+ document.getElementById('lbl-alpha').textContent = alpha.toFixed(2);
+
+ const g = 9.8, T = 2.0;
+ const S_curr = computeAction(alpha);
+ const S_min = computeAction(0.0);
+
+ const canvas = document.getElementById('action-canvas');
+ const ctx = canvas.getContext('2d');
+ ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+ const lpX = 48, lpY = 26, lpW = 330, lpH = 195;
+ ctx.strokeStyle = '#cbd5e1';
+ ctx.strokeRect(lpX, lpY, lpW, lpH);
+
+ const maxY = 10.0, minY = -2.0;
+ const toTX = t => lpX + (t / T) * lpW;
+ const toTY = y => lpY + lpH - ((y - minY) / (maxY - minY)) * lpH;
+
+ ctx.strokeStyle = '#94a3b8';
+ ctx.setLineDash([4, 4]);
+ ctx.beginPath();
+ ctx.moveTo(lpX, toTY(0)); ctx.lineTo(lpX + lpW, toTY(0));
+ ctx.stroke();
+ ctx.setLineDash([]);
+
+ ctx.strokeStyle = '#16a34a';
+ ctx.lineWidth = 2.2;
+ ctx.beginPath();
+ for (let i = 0; i <= 100; i++) {
+ const t = (i / 100) * T;
+ const y = 0.5 * g * t * (T - t);
+ if (i === 0) ctx.moveTo(toTX(t), toTY(y));
+ else ctx.lineTo(toTX(t), toTY(y));
+ }
+ ctx.stroke();
+
+ ctx.strokeStyle = '#1d4ed8';
+ ctx.lineWidth = 2.2;
+ ctx.beginPath();
+ for (let i = 0; i <= 100; i++) {
+ const t = (i / 100) * T;
+ const y = 0.5 * g * t * (T - t) + alpha * Math.sin(Math.PI * t / T);
+ if (i === 0) ctx.moveTo(toTX(t), toTY(y));
+ else ctx.lineTo(toTX(t), toTY(y));
+ }
+ ctx.stroke();
+
+ ctx.fillStyle = '#0f172a';
+ ctx.font = 'bold 12px sans-serif';
+ ctx.fillText('Quỹ đạo y(t) theo thời gian', lpX + 75, 16);
+ ctx.font = '11px sans-serif';
+ ctx.fillText('t (s): 0 → 2', lpX + lpW / 2 - 28, lpY + lpH + 18);
+
+ const rpX = 430, rpY = 26, rpW = 305, rpH = 195;
+ ctx.strokeStyle = '#cbd5e1';
+ ctx.strokeRect(rpX, rpY, rpW, rpH);
+
+ const aMin = -4.0, aMax = 4.0;
+ const S_edge = computeAction(4.0);
+ const sLo = S_min - 4.0, sHi = S_edge + 4.0;
+ const toAX = a => rpX + ((a - aMin) / (aMax - aMin)) * rpW;
+ const toSY = s => rpY + rpH - ((s - sLo) / (sHi - sLo)) * rpH;
+
+ ctx.strokeStyle = '#d97706';
+ ctx.lineWidth = 2.2;
+ ctx.beginPath();
+ for (let i = 0; i <= 80; i++) {
+ const a = aMin + (i / 80) * (aMax - aMin);
+ const s = computeAction(a);
+ if (i === 0) ctx.moveTo(toAX(a), toSY(s));
+ else ctx.lineTo(toAX(a), toSY(s));
+ }
+ ctx.stroke();
+
+ ctx.fillStyle = '#16a34a';
+ ctx.beginPath();
+ ctx.arc(toAX(0), toSY(S_min), 4.5, 0, 2 * Math.PI);
+ ctx.fill();
+
+ ctx.fillStyle = '#1d4ed8';
+ ctx.beginPath();
+ ctx.arc(toAX(alpha), toSY(S_curr), 5.5, 0, 2 * Math.PI);
+ ctx.fill();
+
+ ctx.fillStyle = '#0f172a';
+ ctx.font = 'bold 12px sans-serif';
+ ctx.fillText('Tác dụng S(α) = ∫ L dt', rpX + 85, 16);
+ ctx.font = '11px sans-serif';
+ ctx.fillText('α (m): -4 → +4 (cực tiểu tại α = 0)', rpX + 62, rpY + rpH + 18);
+
+ const deltaS = S_curr - S_min;
+ document.getElementById('action-output').innerHTML =
+ `<strong>Tại α = ${alpha.toFixed(2)} m:</strong> ` +
+ `Tác dụng S = <strong style="color:#1d4ed8">${S_curr.toFixed(4)} J·s</strong> &nbsp;|&nbsp; ` +
+ `Cực tiểu S(0) = <strong style="color:#16a34a">${S_min.toFixed(4)} J·s</strong> &nbsp;|&nbsp; ` +
+ `Độ chênh lệch ΔS = S(α) − S(0) = <strong>+${deltaS.toFixed(4)} J·s</strong>.`;
+ }
+
+ window.addEventListener('DOMContentLoaded', runActionLab);
+</script>
+
+</body>
+</html>

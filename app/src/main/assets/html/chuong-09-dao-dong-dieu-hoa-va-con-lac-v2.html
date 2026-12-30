@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chương 09: Dao động Điều hòa &amp; Con lắc Vật lý | Giáo trình Vật lý Đại cương 36 Chương</title>
+  <meta name="claude:search" content="Chương 9 của giáo trình Vật lý đại cương bằng tiếng Việt: dao động điều hòa, vòng tròn tham chiếu, năng lượng dao động, con lắc lò xo, con lắc đơn và con lắc vật lý, dao động tắt dần, dao động cưỡng bức và cộng hưởng, phương pháp số Euler và RK4. Có mục lục, nhiều hình minh họa SVG, tám mô phỏng tương tác như vòng tròn tham chiếu, con lắc lò xo, con lắc đơn phi tuyến, đường cộng hưởng, so sánh phương pháp số, ví dụ có lời giải và nguyên lý hoạt động của đồng hồ thạch anh, hệ treo ô tô, khối giảm chấn tòa nhà. Giao diện sáng kiểu sách giáo khoa, công thức bằng MathJax.">
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlClass: 'tex2jax_ignore',
+        processHtmlClass: 'tex2jax_process'
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --primary: #1a365d;
+      --secondary: #2b6cb0;
+      --accent: #dd6b20;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --box-info: #ebf8ff;
+      --box-warn: #fffaf0;
+      --box-proof: #f0fdf4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.72;
+      color: var(--text);
+      background-color: var(--bg);
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2b6cb0);
+      color: #fff;
+      padding: 2.2rem 1.5rem;
+      border-bottom: 4px solid var(--accent);
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 1.2rem 1.2rem 3rem;
+    }
+    header .container { padding: 0; }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.6rem;
+    }
+    h1 {
+      margin: 0.2rem 0 0.6rem;
+      font-size: 1.92rem;
+      line-height: 1.3;
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 1.02rem;
+      opacity: 0.92;
+    }
+    nav.toc {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.4rem;
+      margin: 1.4rem 0 2rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    nav.toc h2 {
+      margin: 0 0 0.6rem;
+      font-size: 1.08rem;
+      color: var(--primary);
+      border: none;
+      padding: 0;
+    }
+    nav.toc ul {
+      margin: 0;
+      padding-left: 1.2rem;
+      columns: 2;
+      column-gap: 2rem;
+    }
+    nav.toc li { margin-bottom: 0.35rem; }
+    nav.toc a {
+      color: var(--secondary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav.toc a:hover { text-decoration: underline; }
+    section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.6rem 1.8rem;
+      margin-bottom: 1.6rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    h2 {
+      color: var(--primary);
+      font-size: 1.42rem;
+      margin-top: 0;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    h3 {
+      color: var(--secondary);
+      font-size: 1.16rem;
+      margin-top: 1.4rem;
+      margin-bottom: 0.5rem;
+    }
+    .formula-block {
+      background: #f1f5f9;
+      border-left: 4px solid var(--secondary);
+      padding: 0.85rem 1.1rem;
+      margin: 1rem 0;
+      border-radius: 0 8px 8px 0;
+      overflow-x: auto;
+    }
+    .callout {
+      padding: 1rem 1.2rem;
+      border-radius: 8px;
+      margin: 1.1rem 0;
+      border-left: 4px solid;
+    }
+    .callout-info {
+      background: var(--box-info);
+      border-color: #3182ce;
+    }
+    .callout-warn {
+      background: var(--box-warn);
+      border-color: var(--accent);
+    }
+    .callout-proof {
+      background: var(--box-proof);
+      border-color: #2f855a;
+    }
+    .callout-title {
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      display: block;
+      color: var(--primary);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.1rem 0;
+      font-size: 0.95rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.65rem 0.8rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #edf2f7;
+      color: var(--primary);
+      font-weight: 700;
+    }
+    tr:nth-child(even) td { background: #f8fafc; }
+    figure {
+      margin: 1.4rem 0;
+      padding: 1rem;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-align: center;
+    }
+    figcaption {
+      margin-top: 0.7rem;
+      font-size: 0.92rem;
+      color: var(--muted);
+      text-align: left;
+    }
+    svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 1.5rem 1rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+    @media (max-width: 680px) {
+      nav.toc ul { columns: 1; }
+      section { padding: 1.2rem 1.1rem; }
+      h1 { font-size: 1.55rem; }
+    }
+  '
+    :root { --box-deep: #faf5ff; --box-example: #fffbeb; --box-discover: #ecfeff; }
+    .callout-deep { background: var(--box-deep); border-color: #805ad5; }
+    .callout-example { background: var(--box-example); border-color: #d69e0e; }
+    .callout-discover { background: var(--box-discover); border-color: #0891b2; }
+    .callout-deep .callout-title { color: #553c9a; }
+    .callout-example .callout-title { color: #744210; }
+    .callout-discover .callout-title { color: #0e7490; }
+    .callout ol, .callout ul { margin: 0.4rem 0 0.4rem; padding-left: 1.3rem; }
+    .callout li { margin-bottom: 0.3rem; }
+    .callout p { margin: 0.5rem 0; }
+    .callout .formula-block { background: rgba(255,255,255,0.7); }
+    svg text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+    .sr-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+    figure { margin: 1.4rem 0; padding: 1rem; background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; text-align: center; }
+    figcaption { margin-top: 0.7rem; font-size: 0.92rem; color: var(--muted); text-align: left; }
+    svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+    figure.widget { background: #f0f9ff; border-color: #7dd3fc; }
+    .controls { display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; justify-content: center; align-items: center; margin: 0.8rem 0 0.4rem; font-size: 0.92rem; }
+    .controls label { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; justify-content: center; }
+    .controls input[type=range] { width: 170px; accent-color: #2b6cb0; }
+    .controls select { padding: 0.2rem 0.3rem; border: 1px solid var(--border); border-radius: 6px; }
+    .btn { padding: 0.35rem 0.9rem; border: 1px solid #2b6cb0; background: #2b6cb0; color: #fff; border-radius: 6px; cursor: pointer; font-size: 0.92rem; }
+    .btn:hover { background: #1e4e8c; }
+    .readout { background: #fff; border: 1px solid #bae6fd; border-radius: 8px; padding: 0.55rem 0.8rem; margin: 0.4rem auto; font-size: 0.93rem; text-align: left; line-height: 1.6; }
+    @media print { body { background: #fff; } section, figure, .callout, table { break-inside: avoid; box-shadow: none; } .controls { display: none; } }
+  </style>
+</head>
+<body class="tex2jax_process">
+
+<!-- Mũi tên dùng chung cho các hình SVG mới -->
+<svg class="sr-defs" aria-hidden="true" focusable="false">
+  <defs>
+    <marker id="m-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2b6cb0"/></marker>
+    <marker id="m-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2f855a"/></marker>
+    <marker id="m-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#dd6b20"/></marker>
+    <marker id="m-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/></marker>
+    <marker id="m-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#6b46c1"/></marker>
+    <marker id="m-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/></marker>
+    <marker id="m-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1a365d"/></marker>
+  </defs>
+</svg>
+
+<header>
+  <div class="container">
+    <span class="badge">PHẦN II: DAO ĐỘNG, SÓNG &amp; NHIỆT HỌC • CHƯƠNG 09</span>
+    <h1>Chương 09: Dao động Điều hòa &amp; Con lắc Vật lý</h1>
+    <p class="subtitle">Phương trình dao động điều hòa, lực hồi phục tuyến tính, năng lượng dao động, con lắc lò xo, con lắc đơn và con lắc vật lý, dao động tắt dần và cộng hưởng cơ học.</p>
+  </div>
+</header>
+
+<div class="container">
+
+  <nav class="toc">
+    <h2>Mục lục nội dung Chương 09</h2>
+    <ul>
+      <li><a href="#sec1">1. Phương trình Dao động Điều hòa &amp; Động học</a></li>
+      <li><a href="#sec2">2. Động lực học Dao động &amp; Năng lượng</a></li>
+      <li><a href="#sec3">3. Con lắc Lò xo (Hệ Khối lượng – Lò xo)</a></li>
+      <li><a href="#sec4">4. Con lắc Đơn &amp; Con lắc Vật lý</a></li>
+      <li><a href="#sec5">5. Dao động Tắt dần, Dao động Cưỡng bức &amp; Cộng hưởng</a></li>
+      <li><a href="#sec6">6. Ứng dụng Kỹ thuật &amp; Phương pháp Số</a></li>
+    </ul>
+  </nav>
+
+  <!-- MỤC 1 -->
+  <section id="sec1">
+    <h2>1. Phương trình Dao động Điều hòa &amp; Động học</h2>
+    <div class="callout callout-discover">
+      <span class="callout-title">Khám phá: bóng của một vật chuyển động tròn đều</span>
+      <p>Gắn một quả bóng lên mép đĩa quay đều rồi chiếu đèn từ bên cạnh: bóng của quả bóng trên tường dao động lên xuống đều đặn quanh một điểm giữa. Đó chính là mô hình sinh ra dao động điều hòa: <em>hình chiếu của chuyển động tròn đều lên một đường kính</em>. Nếu bán kính đĩa là $A$ và đĩa quay với tốc độ góc $\omega$, thì khi bóng đã quay được góc $\Phi=\omega t+\varphi_0$, tọa độ hình chiếu là $x=A\cos\Phi$.</p>
+      <p>Từ góc nhìn này, nhiều quan hệ trở nên hiển nhiên: biên độ $A$ là bán kính đĩa, tần số góc $\omega$ là tốc độ quay, chu kỳ $T$ là thời gian quay một vòng; vận tốc của bóng ở viền là $\omega A$ và chỉ có thành phần dọc đường kính mới là vận tốc của dao động, nên $v=-\omega A\sin\Phi$. Hãy kéo các thanh trượt ở mô phỏng cuối mục để thấy toàn bộ mối liên hệ này.</p>
+    </div>
+    <p><strong>Dao động điều hòa (Simple Harmonic Motion, SHM)</strong> là chuyển động tuần hoàn của một chất điểm dọc theo một đoạn thẳng quanh vị trí cân bằng sao cho li độ $x(t)$ là hàm sin hoặc cosin bậc nhất theo thời gian:</p>
+
+    <div class="formula-block">
+      $$x(t) = A\cos(\omega t + \varphi_0)$$
+    </div>
+
+    <ul>
+      <li><strong>Biên độ ($A \ge 0$):</strong> Độ dịch chuyển cực đại khỏi vị trí cân bằng ($x = 0$), đo bằng mét ($\text{m}$).</li>
+      <li><strong>Pha dao động ($\Phi(t) = \omega t + \varphi_0$) &amp; Pha ban đầu ($\varphi_0$):</strong> Xác định trạng thái chuyển động tại thời điểm $t$ và tại $t = 0$, đo bằng radian ($\text{rad}$).</li>
+      <li><strong>Tần số góc ($\omega$), Chu kỳ ($T$) &amp; Tần số ($f$):</strong>
+      $$\omega = \frac{2\pi}{T} = 2\pi f \quad (\text{đơn vị: rad/s}), \qquad T = \frac{1}{f} \quad (\text{s}), \qquad f = \frac{1}{T} \quad (\text{Hz})$$</li>
+    </ul>
+
+    <p>Lấy đạo hàm bậc nhất và bậc hai của $x(t)$ theo thời gian, ta được <strong>vận tốc tức thời $v(t)$</strong> và <strong>gia tốc tức thời $a(t)$</strong>:</p>
+
+    <div class="formula-block">
+      $$v(t) = \frac{dx}{dt} = -\omega A\sin(\omega t + \varphi_0), \qquad |v_{\max}| = \omega A$$
+      $$a(t) = \frac{dv}{dt} = -\omega^2 A\cos(\omega t + \varphi_0) = -\omega^2 x(t), \qquad |a_{\max}| = \omega^2 A$$
+    </div>
+    <p>Gia tốc $a(t)$ luôn tỉ lệ thuận với li độ $x(t)$ và ngược dấu (luôn hướng về vị trí cân bằng). Vận tốc sớm pha $\frac{\pi}{2}$ so với li độ, còn gia tốc ngược pha ($\Delta\Phi = \pi$) với li độ.</p>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">Phân tích sâu: vận tốc, gia tốc từ vòng tròn tham chiếu và cách tìm $A$, $\varphi_0$</span>
+      <ol>
+        <li><strong>Từ vòng tròn tham chiếu:</strong> vận tốc dài của điểm ở viền là $\omega A$, hướng tiếp tuyến (vuông góc bán kính, tức "nhanh pha" $\tfrac\pi2$); gia tốc hướng tâm là $\omega^2A$ hướng về tâm. Chiếu hai vectơ này lên trục $x$ cho đúng $v=-\omega A\sin\Phi$ và $a=-\omega^2A\cos\Phi=-\omega^2x$ như khi đạo hàm (Chương 01, mục chuyển động tròn).</li>
+        <li><strong>Quan hệ pha:</strong> khi li độ ở biên ($x=\pm A$) thì $v=0$ và $|a|$ cực đại; khi qua vị trí cân bằng thì $|v|$ cực đại và $a=0$. Do đó vận tốc "sớm pha" $\tfrac\pi2$ so với li độ, gia tốc ngược pha với li độ.</li>
+        <li><strong>Xác định $A$ và $\varphi_0$ từ điều kiện đầu:</strong> từ $x_0=A\cos\varphi_0$ và $v_0=-\omega A\sin\varphi_0$ suy ra $A=\sqrt{x_0^2+\left(\dfrac{v_0}{\omega}\right)^2}$ và $\tan\varphi_0=-\dfrac{v_0}{\omega x_0}$ (chọn góc đúng góc phần tư nhờ dấu của $\cos$, $\sin$). Ví dụ $\omega=4\text{ rad/s}$, $x_0=3\text{ cm}$, $v_0=+16\text{ cm/s}$: $A=\sqrt{9+16}=5\text{ cm}$, $\cos\varphi_0=0.6$, $\sin\varphi_0=-0.8$ nên $\varphi_0\approx-53.1^\circ$.</li>
+        <li><strong>Hai tham số tự do:</strong> phương trình bậc hai theo thời gian cần hai điều kiện đầu, tương ứng cặp ($A$, $\varphi_0$) hoặc ($x_0$, $v_0$). Còn $\omega$ không phải điều kiện đầu mà do hệ vật lý quyết định (mục 2 và 3).</li>
+        <li><strong>Vì sao dao động điều hòa xuất hiện khắp nơi:</strong> như Chương 04 đã chỉ ra, bên cạnh mọi vị trí cân bằng bền, thế năng xấp xỉ parabol, lực hồi phục xấp xỉ tuyến tính, nên mọi dao động nhỏ đều xấp xỉ điều hòa (con lắc, dây đàn, dao động phân tử, mạch điện LC...).</li>
+      </ol>
+    </div>
+
+    <figure class="widget" id="o1">
+      <svg viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vòng tròn tham chiếu và đồ thị li độ, vận tốc, gia tốc theo thời gian">
+        <text x="14" y="18" font-size="13" font-weight="bold" fill="#1a365d">A. Vòng tròn tham chiếu</text>
+        <text x="300" y="18" font-size="13" font-weight="bold" fill="#1a365d">B. Đồ thị theo thời gian (cửa sổ 6 s)</text>
+        <circle id="o1circ" cx="130" cy="150" r="90" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="5,4"/>
+        <line x1="130" y1="50" x2="130" y2="250" stroke="#cbd5e1" stroke-width="1.2"/><line x1="30" y1="150" x2="240" y2="150" stroke="#cbd5e1" stroke-width="1.2"/>
+        <line id="o1rad" x1="130" y1="150" x2="130" y2="150" stroke="#1d4ed8" stroke-width="3"/>
+        <line id="o1proj" x1="0" y1="0" x2="0" y2="0" stroke="#dd6b20" stroke-width="2" stroke-dasharray="4,3"/>
+        <circle id="o1pt" r="7" fill="#fb923c" stroke="#9a3412" stroke-width="2"/>
+        <circle id="o1x" cx="130" r="6" fill="#2f855a" stroke="#14532d" stroke-width="1.6"/>
+        <text x="112" y="270" font-size="11" fill="#475569">x trên trục dọc</text>
+        <line x1="300" y1="50" x2="300" y2="250" stroke="#1e293b" stroke-width="1.4"/><line x1="300" y1="150" x2="650" y2="150" stroke="#1e293b" stroke-width="1.4" marker-end="url(#m-dark)"/>
+        <text x="620" y="168" font-size="11" fill="#475569">t (s)</text><text x="288" y="44" font-size="11" fill="#475569" text-anchor="end">x</text>
+        <g font-size="10" fill="#475569" text-anchor="middle"><text x="300" y="164">0</text><text x="415" y="164">2</text><text x="530" y="164">4</text><text x="645" y="164">6</text></g>
+        <path id="o1cx" d="" fill="none" stroke="#2b6cb0" stroke-width="3"/>
+        <path id="o1cv" d="" fill="none" stroke="#2f855a" stroke-width="1.8" stroke-dasharray="6,3"/>
+        <path id="o1ca" d="" fill="none" stroke="#b91c1c" stroke-width="1.8" stroke-dasharray="2,3"/>
+        <line id="o1cur" x1="300" y1="44" x2="300" y2="256" stroke="#94a3b8" stroke-dasharray="4,3"/>
+        <circle id="o1gp" r="5.5" fill="#1a365d"/>
+        <text x="305" y="278" font-size="11" font-weight="bold" fill="#2b6cb0">━ x(t) (theo cm)</text><text x="410" y="278" font-size="11" font-weight="bold" fill="#22543d">╌ v/(ωA)</text><text x="490" y="278" font-size="11" font-weight="bold" fill="#991b1b">┄ a/(ω²A)</text>
+        <text x="570" y="278" font-size="10" fill="#475569">(v, a chuẩn hóa)</text>
+      </svg>
+      <div class="controls">
+        <label>Biên độ A = <output id="o1Ao">6</output> cm <input type="range" id="o1A" min="1" max="10" step="0.5" value="6"></label>
+        <label>Tần số góc ω = <output id="o1wo">3</output> rad/s <input type="range" id="o1w" min="1" max="12" step="0.5" value="3"></label>
+        <label>Pha ban đầu φ₀ = <output id="o1po">0</output>° <input type="range" id="o1p" min="-180" max="180" step="5" value="0"></label>
+        <label>Thời điểm t = <output id="o1to">1.0</output> s <input type="range" id="o1t" min="0" max="6" step="0.05" value="1"></label>
+      </div>
+      <div class="readout" id="o1out"></div>
+      <figcaption><strong>Hình 9.1 (tương tác):</strong> Điểm cam quay đều trên vòng tròn bán kính $A$; hình chiếu (chấm xanh lá) lên trục dọc chính là li độ $x$, và đồ thị bên phải vẽ li độ theo thời gian. <em>Hãy thử:</em> (a) đổi $\varphi_0$ và quan sát đồ thị dịch ngang; (b) tăng $\omega$ để chu kỳ giảm ($T=2\pi/\omega$); (c) kéo $t$ đến khi $x$ ở biên và kiểm tra $v=0$, $|a|$ cực đại.</figcaption>
+    </figure>
+  </section>
+
+  <!-- MỤC 2 -->
+  <section id="sec2">
+    <h2>2. Động lực học Dao động &amp; Năng lượng</h2>
+    <div class="callout callout-discover">
+      <span class="callout-title">Khám phá: lực nào tạo ra dao động điều hòa?</span>
+      <p>Hãy quay phim chậm một vật dao động và đọc gia tốc tại các li độ khác nhau. Bạn sẽ thấy: gia tốc luôn hướng về vị trí cân bằng; càng ở xa vị trí cân bằng thì gia tốc càng lớn; và quan trọng nhất, tỉ số $a/x$ luôn bằng một hằng số âm, $-\omega^2$. Nhân với $m$ ta được hợp lực $F=ma=-m\omega^2x$: một lực hồi phục <em>tỉ lệ với li độ</em> và ngược dấu.</p>
+      <p>Đó là lực đàn hồi của lò xo, và cũng là dạng lực mà Chương 04 đã tìm thấy khi khai triển thế năng gần một cân bằng bền: $F\approx-U''(x_0)(x-x_0)$. Phương trình $\ddot x+\omega^2x=0$ là <em>định nghĩa</em> của dao động điều hòa theo động lực học: mọi hệ có lực hồi phục tuyến tính đều dao động điều hòa, với $\omega^2=k_{\text{eff}}/m$.</p>
+    </div>
+    <p>Theo Định luật II Newton ($F_x = m a_x$), để vật khối lượng $m$ thực hiện dao động điều hòa với tần số góc $\omega$, hợp lực dọc theo trục $Ox$ phải có dạng <strong>lực hồi phục tuyến tính (Linear Restoring Force)</strong>:</p>
+
+    <div class="formula-block">
+      $$F_x = -m\omega^2 x = -k_{\text{eff}} x \quad \Longleftrightarrow \quad \frac{d^2 x}{dt^2} + \omega^2 x = 0$$
+    </div>
+
+    <p>Vì lực hồi phục tuyến tính là lực bảo toàn, <strong>thế năng đàn hồi / thế năng hồi phục</strong> chọn mốc $U(0) = 0$ tại vị trí cân bằng là $U(t) = \frac{1}{2}m\omega^2 x^2(t)$, và <strong>động năng</strong> là $K(t) = \frac{1}{2}mv^2(t)$. Tổng <strong>cơ năng toàn phần ($E = K + U$)</strong> được bảo toàn:</p>
+
+    <div class="formula-block">
+      $$K(t) = \frac{1}{2}m\omega^2 A^2 \sin^2(\omega t + \varphi_0), \qquad U(t) = \frac{1}{2}m\omega^2 A^2 \cos^2(\omega t + \varphi_0)$$
+      $$E = K + U = \frac{1}{2}m\omega^2 A^2 = \text{const}$$
+    </div>
+
+    <div class="callout callout-info">
+      <span class="callout-title">Liên hệ Tốc độ theo Li độ $x$</span>
+      Từ $E = \frac{1}{2}mv^2 + \frac{1}{2}m\omega^2 x^2 = \frac{1}{2}m\omega^2 A^2$, ta rút ra biểu thức tốc độ theo vị trí:
+      $$|v(x)| = \omega\sqrt{A^2 - x^2}$$
+      Tốc độ đạt cực đại ($v_{\max} = \omega A$) khi đi qua vị trí cân bằng ($x = 0$) và bằng không tại hai biên ($x = \pm A$).
+    </div>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">Phân tích sâu: năng lượng trong dao động điều hòa</span>
+      <ul>
+        <li><strong>Động năng và thế năng đổi chỗ với tần số gấp đôi:</strong> $\sin^2\Phi=\tfrac12(1-\cos2\Phi)$ và $\cos^2\Phi=\tfrac12(1+\cos2\Phi)$, nên $K$ và $U$ dao động quanh giá trị trung bình $\tfrac14m\omega^2A^2=\tfrac E2$ với chu kỳ $T/2$ và ngược pha nhau. Giá trị trung bình theo thời gian của cả hai đều bằng $E/2$.</li>
+        <li><strong>Hai vị trí quan trọng:</strong> $K=U$ khi $x=\pm\dfrac{A}{\sqrt2}\approx\pm0.707A$ (tức là $\Phi=\pm\tfrac\pi4,\pm\tfrac{3\pi}{4}$); khi $|x|<A/\sqrt2$ thì $K>U$. Vật dành phần lớn thời gian ở gần biên (nơi chạy chậm), tương tự như phân bố ở Chương 04.</li>
+        <li><strong>Đường tròn trong mặt phẳng pha:</strong> đặt $y=v/\omega$ thì $x^2+y^2=A^2$: quỹ đạo của $(x,v/\omega)$ là đường tròn bán kính $A$. Mỗi dao động điều hòa tương ứng một điểm chạy đều trên đường tròn đó, giống hệt vòng tròn tham chiếu. Biên độ lớn hơn nghĩa là đường tròn lớn hơn và năng lượng $E\propto A^2$ lớn hơn.</li>
+        <li><strong>Năng lượng không phụ thuộc pha ban đầu:</strong> $E=\tfrac12m\omega^2A^2$ chỉ phụ thuộc $A$ và $\omega$; còn $\varphi_0$ chỉ quyết định bạn bắt đầu quan sát từ điểm nào trên chu trình.</li>
+      </ul>
+    </div>
+
+    <figure class="widget" id="o2">
+      <svg viewBox="0 0 680 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Động năng, thế năng và cơ năng theo thời gian; đường tròn pha">
+        <text x="14" y="18" font-size="13" font-weight="bold" fill="#1a365d">A. K(t), U(t), E (hai chu kỳ)</text>
+        <text x="420" y="18" font-size="13" font-weight="bold" fill="#1a365d">B. Mặt phẳng pha (x, v/ω)</text>
+        <line x1="392" y1="26" x2="392" y2="270" stroke="#cbd5e1" stroke-dasharray="4,4"/>
+        <line x1="50" y1="240" x2="50" y2="34" stroke="#1e293b" stroke-width="1.4"/><line x1="50" y1="240" x2="370" y2="240" stroke="#1e293b" stroke-width="1.4" marker-end="url(#m-dark)"/>
+        <text x="352" y="258" font-size="11" fill="#475569">t / T</text>
+        <g font-size="10" fill="#475569" text-anchor="middle"><text x="50" y="254">0</text><text x="210" y="254">1</text><text x="370" y="254">2</text></g>
+        <line id="o2E" x1="50" y1="60" x2="370" y2="60" stroke="#dd6b20" stroke-width="2" stroke-dasharray="6,4"/><text x="334" y="54" font-size="11" font-weight="bold" fill="#c05621">E</text>
+        <path id="o2K" d="" fill="none" stroke="#2f855a" stroke-width="3"/><path id="o2U" d="" fill="none" stroke="#2b6cb0" stroke-width="3"/>
+        <line id="o2cur" x1="50" y1="34" x2="50" y2="240" stroke="#94a3b8" stroke-dasharray="4,3"/>
+        <circle id="o2pk" r="5" fill="#14532d"/><circle id="o2pu" r="5" fill="#1e3a8a"/>
+        <text x="60" y="276" font-size="11" font-weight="bold" fill="#22543d">━ K</text><text x="100" y="276" font-size="11" font-weight="bold" fill="#2b6cb0">━ U</text>
+        <circle id="o2ph" cx="520" cy="150" r="90" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
+        <line x1="420" y1="150" x2="620" y2="150" stroke="#cbd5e1"/><line x1="520" y1="50" x2="520" y2="250" stroke="#cbd5e1"/>
+        <line id="o2rad" x1="520" y1="150" x2="520" y2="150" stroke="#1d4ed8" stroke-width="3"/><circle id="o2pp" r="7" fill="#fb923c" stroke="#9a3412" stroke-width="2"/>
+        <text x="600" y="168" font-size="11" fill="#475569">x</text><text x="526" y="48" font-size="11" fill="#475569">v/ω</text>
+        <text id="o2tt" x="420" y="272" font-size="11" fill="#475569"></text>
+      </svg>
+      <div class="controls">
+        <label>Khối lượng m = <output id="o2mo">0.5</output> kg <input type="range" id="o2m" min="0.1" max="2" step="0.1" value="0.5"></label>
+        <label>ω = <output id="o2wo">6</output> rad/s <input type="range" id="o2w" min="2" max="12" step="0.5" value="6"></label>
+        <label>Biên độ A = <output id="o2Ao">5</output> cm <input type="range" id="o2A" min="1" max="10" step="0.5" value="5"></label>
+        <label>Thời điểm = <output id="o2to">0.15</output> T <input type="range" id="o2t" min="0" max="200" step="1" value="15"></label>
+      </div>
+      <div class="readout" id="o2out"></div>
+      <figcaption><strong>Hình 9.2 (tương tác):</strong> $K$ (xanh lá) và $U$ (xanh dương) đổi chỗ cho nhau với chu kỳ $T/2$ nhưng tổng luôn bằng $E$ (đường cam nét đứt). Ở mặt phẳng pha, điểm cam chạy đều trên đường tròn bán kính $A$. <em>Hãy thử:</em> tăng $A$ gấp đôi và kiểm tra $E$ tăng bốn lần; đổi $m$ và $\omega$ để thấy $E=\tfrac12m\omega^2A^2$; kéo thời điểm tới nơi hai đường cắt nhau, ở đó $K=U$ và $|x|=A/\sqrt2$.</figcaption>
+    </figure>
+  </section>
+
+  <!-- MỤC 3 -->
+  <section id="sec3">
+    <h2>3. Con lắc Lò xo (Hệ Khối lượng – Lò xo)</h2>
+    <div class="callout callout-discover">
+      <span class="callout-title">Khám phá: treo thêm quả cân thì chu kỳ thay đổi thế nào?</span>
+      <p>Thí nghiệm nổi tiếng nhất của phòng thực hành: treo các quả cân khác nhau vào cùng một lò xo ($k=20\text{ N/m}$), kéo xuống rồi thả và bấm giờ nhiều chu kỳ. Với $m=0.1,\;0.2,\;0.4\text{ kg}$ ta đo được $T\approx0.44,\;0.63,\;0.89\text{ s}$. Gấp đôi khối lượng không làm $T$ gấp đôi mà chỉ nhân với $\approx1.41=\sqrt2$: $T\propto\sqrt m$, hay $T^2\propto m$ (đồ thị $T^2$ theo $m$ là đường thẳng qua gốc). Thay lò xo cứng gấp đôi thì $T$ giảm $\sqrt2$ lần. Hai quan sát này khớp công thức $T=2\pi\sqrt{m/k}$.</p>
+      <p>Hai điều thú vị khác: kéo ít hay nhiều ($A$ nhỏ hay lớn) thì $T$ gần như không đổi (tính đẳng thời); và treo thẳng đứng thay vì nằm ngang cũng không đổi $T$, chỉ làm vị trí cân bằng dời xuống. Hãy kiểm tra bằng mô phỏng bên dưới.</p>
+    </div>
+    <p>Xét một vật khối lượng $m$ gắn vào lò xo nhẹ có độ cứng $k$ dao động không ma sát trên mặt phẳng nằm ngang (hoặc thẳng đứng quanh vị trí cân bằng tĩnh có độ giãn $\Delta l_0 = mg/k$). Lực đàn hồi hồi phục là $F_x = -kx$, so sánh với $F_x = -m\omega^2 x$ ta thu được:</p>
+
+    <div class="formula-block">
+      $$\omega = \sqrt{\frac{k}{m}}, \qquad T = 2\pi\sqrt{\frac{m}{k}}, \qquad f = \frac{1}{2\pi}\sqrt{\frac{k}{m}}$$
+    </div>
+    <p>Chu kỳ của con lắc lò xo tỉ lệ thuận với căn bậc hai của khối lượng $m$ và tỉ lệ nghịch với căn bậc hai của độ cứng $k$; chu kỳ này <strong>không phụ thuộc</strong> vào biên độ $A$ và gia tốc trọng trường $g$ (trong môi trường không trọng lực, con lắc lò xo vẫn dao động điều hòa với cùng chu kỳ $T = 2\pi\sqrt{m/k}$).</p>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">Phân tích sâu: vì sao $T$ không phụ thuộc $A$ và $g$, và ghép lò xo</span>
+      <ul>
+        <li><strong>Đẳng thời:</strong> lực hồi phục $-kx$ tăng tỉ lệ với li độ. Kéo xa hơn thì lực lớn hơn, nên vật chạy nhanh hơn đúng đủ để đi hết quãng đường dài hơn trong cùng một thời gian. Tính chất này chỉ đúng với lực tuyến tính (con lắc đơn góc lớn không còn đẳng thời).</li>
+        <li><strong>Lò xo thẳng đứng:</strong> ở vị trí cân bằng tĩnh lò xo dãn $\Delta l_0=mg/k$. Gọi $x$ là li độ so với vị trí này (hướng xuống): $m\ddot x=mg-k(\Delta l_0+x)=-kx$. Trọng lực chỉ làm dịch vị trí cân bằng, không đổi $\omega$.</li>
+        <li><strong>Từ độ giãn tĩnh suy ra $T$:</strong> vì $\Delta l_0=mg/k$ nên $\dfrac mk=\dfrac{\Delta l_0}g$ và $T=2\pi\sqrt{\Delta l_0/g}$. Đo độ giãn tĩnh của lò xo treo vật là biết chu kỳ: ví dụ $\Delta l_0=10\text{ cm}$ cho $T=2\pi\sqrt{0.10/9.8}\approx0.63\text{ s}$.</li>
+        <li><strong>Hai lò xo song song:</strong> cùng độ giãn $x$, lực cộng: $F=-(k_1+k_2)x$ nên $k_{\text{eq}}=k_1+k_2$. <strong>Nối tiếp:</strong> cùng lực $F$, độ giãn cộng: $x=F\left(\dfrac1{k_1}+\dfrac1{k_2}\right)$ nên $\dfrac1{k_{\text{eq}}}=\dfrac1{k_1}+\dfrac1{k_2}$. Với hai lò xo $100\text{ N/m}$: song song cho $200\text{ N/m}$, nối tiếp cho $50\text{ N/m}$; chu kỳ khác nhau $\sqrt{200/50}=2$ lần.</li>
+        <li><strong>Lò xo có khối lượng:</strong> khi khối lượng $m_s$ của lò xo không quá nhỏ so với $m$, có thể hiệu chỉnh gần đúng bằng cách thay $m$ bởi $m+\tfrac13m_s$ (vì các vòng gần điểm treo gần như đứng yên).</li>
+      </ul>
+    </div>
+
+    <figure>
+      <svg viewBox="0 0 680 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hai lò xo mắc song song và nối tiếp với vật">
+        <text x="12" y="20" font-size="13" font-weight="bold" fill="#1a365d">A. Song song: k_eq = k₁ + k₂</text>
+        <text x="372" y="20" font-size="13" font-weight="bold" fill="#1a365d">B. Nối tiếp: 1/k_eq = 1/k₁ + 1/k₂</text>
+        <line x1="352" y1="28" x2="352" y2="212" stroke="#cbd5e1" stroke-dasharray="4,4"/>
+        <line x1="30" y1="50" x2="30" y2="170" stroke="#475569" stroke-width="6"/>
+        <path d="M 30 80 H 50 L 60 68 L 80 92 L 100 68 L 120 92 L 140 68 L 160 92 L 170 80 H 190" fill="none" stroke="#475569" stroke-width="2.4"/>
+        <path d="M 30 140 H 50 L 60 128 L 80 152 L 100 128 L 120 152 L 140 128 L 160 152 L 170 140 H 190" fill="none" stroke="#475569" stroke-width="2.4"/>
+        <line x1="190" y1="80" x2="190" y2="140" stroke="#475569" stroke-width="2.4"/>
+        <rect x="190" y="82" width="46" height="56" fill="#bfdbfe" stroke="#1e3a8a" stroke-width="2.4"/><text x="203" y="115" font-size="13" font-weight="bold" fill="#1a365d">m</text>
+        <text x="80" y="62" font-size="12" font-weight="bold" fill="#1a365d">k₁</text><text x="80" y="170" font-size="12" font-weight="bold" fill="#1a365d">k₂</text>
+        <line x1="250" y1="110" x2="310" y2="110" stroke="#dd6b20" stroke-width="3" marker-end="url(#m-orange)"/><text x="252" y="102" font-size="12" font-weight="bold" fill="#c05621">x</text>
+        <text x="30" y="198" font-size="12" fill="#1e293b">cùng độ giãn x: lực cộng ⇒ cứng hơn</text>
+        <line x1="390" y1="50" x2="390" y2="170" stroke="#475569" stroke-width="6"/>
+        <path d="M 390 110 H 400 L 408 98 L 424 122 L 440 98 L 456 122 L 472 98 L 480 110 H 490" fill="none" stroke="#475569" stroke-width="2.4"/>
+        <path d="M 490 110 H 500 L 508 98 L 524 122 L 540 98 L 556 122 L 572 98 L 580 110 H 590" fill="none" stroke="#475569" stroke-width="2.4"/>
+        <rect x="590" y="82" width="46" height="56" fill="#bfdbfe" stroke="#1e3a8a" stroke-width="2.4"/><text x="603" y="115" font-size="13" font-weight="bold" fill="#1a365d">m</text>
+        <text x="434" y="92" font-size="12" font-weight="bold" fill="#1a365d">k₁</text><text x="534" y="92" font-size="12" font-weight="bold" fill="#1a365d">k₂</text>
+        <text x="390" y="198" font-size="12" fill="#1e293b">cùng lực F: độ giãn cộng ⇒ mềm hơn</text>
+      </svg>
+      <figcaption><strong>Hình 9.3:</strong> Ghép lò xo. Mắc song song thì cứng hơn (độ cứng cộng), mắc nối tiếp thì mềm hơn (nghịch đảo độ cứng cộng). Chu kỳ của con lắc lò xo tương ứng giảm hoặc tăng theo $T=2\pi\sqrt{m/k_{\text{eq}}}$.</figcaption>
+    </figure>
+
+    <figure class="widget" id="o3">
+      <svg viewBox="0 0 680 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Phòng thí nghiệm ảo con lắc lò xo và đồ thị T bình phương theo m">
+        <text x="14" y="18" font-size="13" font-weight="bold" fill="#1a365d">A. Con lắc lò xo (đang dao động)</text>
+        <text x="392" y="18" font-size="13" font-weight="bold" fill="#1a365d">B. T² theo m (với k hiện tại)</text>
+        <line x1="368" y1="26" x2="368" y2="282" stroke="#cbd5e1" stroke-dasharray="4,4"/>
+        <line id="o3ceil" x1="0" y1="0" x2="0" y2="0" stroke="#475569" stroke-width="6"/>
+        <path id="o3spr" d="" fill="none" stroke="#475569" stroke-width="2.4"/>
+        <rect id="o3blk" x="0" y="0" width="40" height="40" fill="#bfdbfe" stroke="#1e3a8a" stroke-width="2.4"/>
+        <line id="o3eq" x1="0" y1="0" x2="0" y2="0" stroke="#94a3b8" stroke-dasharray="4,3"/>
+        <text id="o3tx" x="14" y="272" font-size="12" fill="#1e293b"></text>
+        <line x1="410" y1="250" x2="410" y2="40" stroke="#1e293b" stroke-width="1.6" marker-end="url(#m-dark)"/><line x1="410" y1="250" x2="650" y2="250" stroke="#1e293b" stroke-width="1.6" marker-end="url(#m-dark)"/>
+        <text x="380" y="46" font-size="11" fill="#475569">T² (s²)</text><text x="610" y="268" font-size="11" fill="#475569">m (kg)</text>
+        <text id="o3ym" x="404" y="58" font-size="11" fill="#475569" text-anchor="end"></text>
+        <text x="410" y="264" font-size="10" fill="#475569" text-anchor="middle">0</text><text x="640" y="264" font-size="10" fill="#475569" text-anchor="middle">2</text>
+        <line id="o3ln" x1="410" y1="250" x2="640" y2="60" stroke="#2b6cb0" stroke-width="3"/><circle id="o3pt" r="6" fill="#b91c1c"/>
+      </svg>
+      <div class="controls">
+        <button type="button" id="o3run" class="btn">Chạy</button>
+        <label>Cách đặt: <select id="o3md"><option value="h">nằm ngang</option><option value="v">treo thẳng đứng</option></select></label>
+        <label>m = <output id="o3mo">0.5</output> kg <input type="range" id="o3m" min="0.1" max="2" step="0.1" value="0.5"></label>
+        <label>k = <output id="o3ko">50</output> N/m <input type="range" id="o3k" min="10" max="200" step="5" value="50"></label>
+        <label>Biên độ A = <output id="o3Ao">6</output> cm <input type="range" id="o3A" min="2" max="14" step="1" value="6"></label>
+      </div>
+      <div class="readout" id="o3out"></div>
+      <figcaption><strong>Hình 9.4 (tương tác):</strong> Bấm "Chạy" để xem con lắc dao động theo thời gian thật. Đồ thị bên phải là $T^2=4\pi^2m/k$ (đường thẳng qua gốc, điểm đỏ là $m$ hiện tại). <em>Hãy thử:</em> (a) gấp đôi $m$ và kiểm tra $T$ tăng $\sqrt2$ lần; (b) đổi $A$ và kiểm tra $T$ không đổi; (c) chuyển sang treo thẳng đứng để thấy vị trí cân bằng tụt xuống $\Delta l_0=mg/k$ mà $T$ không đổi.</figcaption>
+    </figure>
+  </section>
+
+  <!-- MỤC 4 -->
+  <section id="sec4">
+    <h2>4. Con lắc Đơn &amp; Con lắc Vật lý</h2>
+    <div class="callout callout-discover">
+      <span class="callout-title">Khám phá: chiếc đèn chùm của Galileo và con lắc "không quan tâm" khối lượng</span>
+      <p>Truyền thuyết kể rằng Galileo, ngồi trong nhà thờ ở Pisa, bấm giờ bằng nhịp mạch và nhận ra đèn chùm đung đưa có chu kỳ như nhau dù biên độ lớn hay nhỏ. Ta làm lại thí nghiệm hiện đại: buộc các quả nặng $50\text{ g}$, $200\text{ g}$ và $1\text{ kg}$ vào cùng sợi dây dài $1\text{ m}$ và thả từ góc nhỏ: cả ba đều có $T\approx2.0\text{ s}$. Đổi chiều dài: $\ell=0.25,\;1,\;4\text{ m}$ cho $T\approx1.0,\;2.0,\;4.0\text{ s}$: chiều dài gấp $4$ thì chu kỳ gấp $2$, tức $T\propto\sqrt\ell$.</p>
+      <p>Vì sao khối lượng không xuất hiện? Thành phần trọng lực kéo vật về cân bằng là $mg\sin\theta$ tỉ lệ với $m$, còn quán tính chống lại gia tốc cũng tỉ lệ với $m$: hai thứ triệt tiêu (chính là lý do mọi vật rơi cùng gia tốc ở Chương 07). Chỉ còn $g$ và $\ell$ để lập thành thang thời gian duy nhất $\sqrt{\ell/g}$. Trên Mặt Trăng ($g=1.62\text{ m/s}^2$) cùng con lắc chậm hơn $\sqrt{9.81/1.62}\approx2.46$ lần.</p>
+    </div>
+    <p><strong>Con lắc đơn:</strong> Gồm chất điểm khối lượng $m$ treo trên sợi dây nhẹ, không dãn chiều dài $\ell$ dao động trong mặt phẳng thẳng đứng. Khi dây lệch góc $\theta$ so với phương thẳng đứng, thành phần tiếp tuyến của trọng lực đóng vai trò lực hồi phục: $F_\theta = -mg\sin\theta$. Với <strong>góc lệch nhỏ ($|\theta| \ll 1\text{ rad}$, $\sin\theta \approx \theta$)</strong>, ta có $m\ell\frac{d^2\theta}{dt^2} \approx -mg\theta$:</p>
+
+    <div class="formula-block">
+      $$\frac{d^2\theta}{dt^2} + \frac{g}{\ell}\theta = 0 \implies \omega = \sqrt{\frac{g}{\ell}}, \qquad T = 2\pi\sqrt{\frac{\ell}{g}}$$
+    </div>
+
+    <figure>
+      <svg viewBox="0 0 640 215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Con lắc đơn và con lắc vật lý quay quanh trục cố định đi qua điểm O cách khối tâm khoảng cách d">
+        <defs>
+          <marker id="osc-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#dd6b20"/>
+          </marker>
+        </defs>
+        <!-- Left: Simple pendulum -->
+        <rect x="135" y="18" width="90" height="9" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+        <circle cx="180" cy="27" r="4.5" fill="#1e3a8a"/>
+        <line x1="180" y1="27" x2="180" y2="178" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4,4"/>
+        <!-- Angle theta = 26 deg: dx = 140*sin(26) = 61.4, dy = 140*cos(26) = 125.8 -->
+        <line x1="180" y1="27" x2="241.4" y2="152.8" stroke="#1e3a8a" stroke-width="2.2"/>
+        <circle cx="241.4" cy="152.8" r="10" fill="#2b6cb0" stroke="#1e3a8a" stroke-width="1.8"/>
+        <path d="M 180 77 A 50 50 0 0 0 201.9 72.1" fill="none" stroke="#2f855a" stroke-width="1.6"/>
+        <text x="193" y="92" font-size="12.5" font-weight="bold" fill="#22543d">θ</text>
+        <text x="148" y="198" font-size="13" font-weight="bold" fill="#1a365d">Con lắc đơn (ℓ)</text>
+
+        <!-- Right: Physical pendulum -->
+        <rect x="415" y="18" width="90" height="9" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+        <circle cx="460" cy="27" r="5" fill="#1e3a8a"/>
+        <text x="442" y="42" font-size="13" font-weight="bold" fill="#1a365d">O</text>
+        <line x1="460" y1="27" x2="460" y2="178" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4,4"/>
+        <!-- Tilted rigid body around O by 24 deg -->
+        <!-- Center of mass CM at distance d = 82px: x = 460 + 82*sin(24) = 493.4, y = 27 + 82*cos(24) = 101.9 -->
+        <!-- Tip at 140px: x = 460 + 140*sin(24) = 516.9, y = 27 + 140*cos(24) = 154.9 -->
+        <path d="M 454 32 C 446 85, 488 156, 522 152 C 534 148, 492 75, 466 28 Z" fill="rgba(147, 197, 253, 0.45)" stroke="#1e3a8a" stroke-width="2"/>
+        <circle cx="493.4" cy="101.9" r="5" fill="#dd6b20"/>
+        <text x="504" y="106" font-size="12.5" font-weight="bold" fill="#c05621">CM (d)</text>
+        <line x1="493.4" y1="101.9" x2="493.4" y2="142" stroke="#dd6b20" stroke-width="2" marker-end="url(#osc-arr)"/>
+        <text x="410" y="198" font-size="13" font-weight="bold" fill="#1a365d">Con lắc vật lý (I_O, d)</text>
+      </svg>
+      <figcaption><strong>Hình 9.5:</strong> Con lắc đơn chiều dài $\ell$ (trái) và con lắc vật lý bất kỳ quay quanh trục cố định qua $O$ với mômen quán tính $I_O$, khối lượng $M$, khoảng cách từ $O$ đến khối tâm $\text{CM}$ là $d$ (phải).</figcaption>
+    </figure>
+
+    <p><strong>Con lắc vật lý (Physical Pendulum):</strong> Một vật rắn khối lượng $M$ có mômen quán tính $I_O$ đối với trục quay nằm ngang cố định qua điểm $O$, cách khối tâm $\text{CM}$ một khoảng $d$. Khi lệch góc nhỏ $\theta$, phương trình quay quanh $O$ là $I_O\frac{d^2\theta}{dt^2} = -Mgd\sin\theta \approx -Mgd\theta$, cho ta chu kỳ dao động nhỏ:</p>
+
+    <div class="formula-block">
+      $$\omega = \sqrt{\frac{Mgd}{I_O}}, \qquad T = 2\pi\sqrt{\frac{I_O}{Mgd}}$$
+    </div>
+    <p>Chiều dài tương đương của con lắc đơn có cùng chu kỳ với con lắc vật lý là $\ell_{\text{eq}} = \frac{I_O}{Md}$.</p>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">Phân tích sâu: giới hạn góc nhỏ và con lắc vật lý</span>
+      <ol>
+        <li><strong>Xấp xỉ góc nhỏ:</strong> phương trình chính xác $\ddot\theta=-\dfrac g\ell\sin\theta$ không có nghiệm sơ cấp. Dùng $\sin\theta\approx\theta-\dfrac{\theta^3}{6}$, với $\theta=0.1\text{ rad}$ ($5.7^\circ$) sai số tương đối chỉ $0.17\%$, ta thu được $\ddot\theta=-\omega_0^2\theta$ với $\omega_0=\sqrt{g/\ell}$.</li>
+        <li><strong>Chu kỳ chính xác:</strong> $T=\dfrac{T_0}{\text{AGM}\left(1,\cos\frac{\theta_0}{2}\right)}$ với $T_0=2\pi\sqrt{\ell/g}$ và AGM là trung bình số học–hình học; khai triển $T\approx T_0\left(1+\dfrac{\theta_0^2}{16}+\dfrac{11\theta_0^4}{3072}+\cdots\right)$. Các giá trị chính xác của tỉ số $T/T_0$: $10^\circ$: $1.0019$; $30^\circ$: $1.0174$; $60^\circ$: $1.0732$; $90^\circ$: $1.1803$; $120^\circ$: $1.3170$ (xem Hình 9.6). Vì vậy đồng hồ quả lắc chỉ chính xác khi biên độ nhỏ và ổn định.</li>
+        <li><strong>Con lắc vật lý:</strong> vật rắn bất kỳ quay quanh trục $O$ cố định, khối tâm cách trục $d$, mômen quán tính $I_O$. Phương trình quay của Chương 06: $I_O\ddot\theta=-Mgd\sin\theta$. Với góc nhỏ $\omega=\sqrt{\dfrac{Mgd}{I_O}}$, chu kỳ $T=2\pi\sqrt{\dfrac{I_O}{Mgd}}$ (con lắc đơn là trường hợp $I_O=M\ell^2$, $d=\ell$).</li>
+        <li><strong>Chiều dài con lắc đơn tương đương:</strong> $\ell_{\text{eq}}=\dfrac{I_O}{Md}$. Với thanh đồng chất dài $L$ treo ở đầu: $I_O=\tfrac13ML^2$, $d=\tfrac L2$ nên $\ell_{\text{eq}}=\tfrac23L$ và $T=2\pi\sqrt{\dfrac{2L}{3g}}$; $L=1\text{ m}$ cho $T\approx1.64\text{ s}$.</li>
+        <li><strong>Vị trí treo cho chu kỳ nhỏ nhất:</strong> dùng định lý Steiner $I_O=I_{\text{cm}}+Md^2$, $T$ nhỏ nhất khi $d=\sqrt{I_{\text{cm}}/M}$ (bán kính quán tính). Với thanh: $d=L/\sqrt{12}\approx0.289L$ (xem mô phỏng).</li>
+        <li><strong>Con lắc thuận nghịch Kater:</strong> hai điểm treo ở hai phía khối tâm, cách nhau $\ell_{\text{eq}}$, cho cùng chu kỳ. Khi chỉnh sao cho hai chu kỳ bằng nhau, $g=\dfrac{4\pi^2\ell_{\text{eq}}}{T^2}$ với $\ell_{\text{eq}}$ là khoảng cách giữa hai dao điểm đo được trực tiếp: phương pháp đo $g$ chính xác từ năm 1818.</li>
+      </ol>
+    </div>
+
+    <figure>
+      <svg viewBox="0 0 680 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tỉ số chu kỳ con lắc đơn theo biên độ góc">
+      <line x1="80" y1="224" x2="80" y2="30" stroke="#1e293b" stroke-width="1.6" marker-end="url(#m-dark)"/><line x1="80" y1="224" x2="640" y2="224" stroke="#1e293b" stroke-width="1.6" marker-end="url(#m-dark)"/>
+      <text x="40" y="34" font-size="12" fill="#1e293b">T/T₀</text><text x="560" y="246" font-size="12" fill="#1e293b">biên độ θ₀ (độ)</text>
+      <line x1="80.0" y1="220" x2="80.0" y2="228" stroke="#1e293b"/><text x="80.0" y="242" font-size="11" fill="#475569" text-anchor="middle">0</text>
+      <line x1="215.0" y1="220" x2="215.0" y2="228" stroke="#1e293b"/><text x="215.0" y="242" font-size="11" fill="#475569" text-anchor="middle">30</text>
+      <line x1="350.0" y1="220" x2="350.0" y2="228" stroke="#1e293b"/><text x="350.0" y="242" font-size="11" fill="#475569" text-anchor="middle">60</text>
+      <line x1="485.0" y1="220" x2="485.0" y2="228" stroke="#1e293b"/><text x="485.0" y="242" font-size="11" fill="#475569" text-anchor="middle">90</text>
+      <line x1="620.0" y1="220" x2="620.0" y2="228" stroke="#1e293b"/><text x="620.0" y="242" font-size="11" fill="#475569" text-anchor="middle">120</text>
+      <line x1="76" y1="220.0" x2="84" y2="220.0" stroke="#1e293b"/><text x="70" y="224.0" font-size="11" fill="#475569" text-anchor="end">1.0</text><line x1="84" y1="220.0" x2="640" y2="220.0" stroke="#e2e8f0"/>
+      <line x1="76" y1="171.4" x2="84" y2="171.4" stroke="#1e293b"/><text x="70" y="175.4" font-size="11" fill="#475569" text-anchor="end">1.1</text><line x1="84" y1="171.4" x2="640" y2="171.4" stroke="#e2e8f0"/>
+      <line x1="76" y1="122.9" x2="84" y2="122.9" stroke="#1e293b"/><text x="70" y="126.9" font-size="11" fill="#475569" text-anchor="end">1.2</text><line x1="84" y1="122.9" x2="640" y2="122.9" stroke="#e2e8f0"/>
+      <line x1="76" y1="74.3" x2="84" y2="74.3" stroke="#1e293b"/><text x="70" y="78.3" font-size="11" fill="#475569" text-anchor="end">1.3</text><line x1="84" y1="74.3" x2="640" y2="74.3" stroke="#e2e8f0"/>
+      <path d="M80.0 220.0 L84.5 220.0 L89.0 220.0 L93.5 219.9 L98.0 219.9 L102.5 219.8 L107.0 219.7 L111.5 219.5 L116.0 219.4 L120.5 219.3 L125.0 219.1 L129.5 218.9 L134.0 218.7 L138.5 218.4 L143.0 218.2 L147.5 217.9 L152.0 217.6 L156.5 217.3 L161.0 217.0 L165.5 216.7 L170.0 216.3 L174.5 215.9 L179.0 215.5 L183.5 215.1 L188.0 214.7 L192.5 214.2 L197.0 213.7 L201.5 213.3 L206.0 212.8 L210.5 212.2 L215.0 211.7 L219.5 211.1 L224.0 210.5 L228.5 209.9 L233.0 209.3 L237.5 208.7 L242.0 208.0 L246.5 207.3 L251.0 206.6 L255.5 205.9 L260.0 205.2 L264.5 204.5 L269.0 203.7 L273.5 202.9 L278.0 202.1 L282.5 201.3 L287.0 200.4 L291.5 199.6 L296.0 198.7 L300.5 197.8 L305.0 196.9 L309.5 195.9 L314.0 195.0 L318.5 194.0 L323.0 193.0 L327.5 192.0 L332.0 191.0 L336.5 190.0 L341.0 188.9 L345.5 187.8 L350.0 186.7 L354.5 185.6 L359.0 184.5 L363.5 183.3 L368.0 182.1 L372.5 180.9 L377.0 179.7 L381.5 178.5 L386.0 177.2 L390.5 176.0 L395.0 174.7 L399.5 173.4 L404.0 172.1 L408.5 170.7 L413.0 169.4 L417.5 168.0 L422.0 166.6 L426.5 165.2 L431.0 163.7 L435.5 162.3 L440.0 160.8 L444.5 159.3 L449.0 157.8 L453.5 156.3 L458.0 154.8 L462.5 153.2 L467.0 151.6 L471.5 150.0 L476.0 148.4 L480.5 146.8 L485.0 145.1 L489.5 143.4 L494.0 141.7 L498.5 140.0 L503.0 138.3 L507.5 136.5 L512.0 134.8 L516.5 133.0 L521.0 131.2 L525.5 129.4 L530.0 127.5 L534.5 125.7 L539.0 123.8 L543.5 121.9 L548.0 120.0 L552.5 118.0 L557.0 116.1 L561.5 114.1 L566.0 112.1 L570.5 110.1 L575.0 108.1 L579.5 106.1 L584.0 104.0 L588.5 101.9 L593.0 99.8 L597.5 97.7 L602.0 95.6 L606.5 93.4 L611.0 91.2 L615.5 89.0 L620.0 86.8" fill="none" stroke="#dd6b20" stroke-width="2.4" stroke-dasharray="6,4"/><path d="M80.0 220.0 L84.5 220.0 L89.0 220.0 L93.5 219.9 L98.0 219.9 L102.5 219.8 L107.0 219.7 L111.5 219.5 L116.0 219.4 L120.5 219.2 L125.0 219.1 L129.5 218.9 L134.0 218.7 L138.5 218.4 L143.0 218.2 L147.5 217.9 L152.0 217.6 L156.5 217.3 L161.0 217.0 L165.5 216.6 L170.0 216.3 L174.5 215.9 L179.0 215.5 L183.5 215.1 L188.0 214.6 L192.5 214.2 L197.0 213.7 L201.5 213.2 L206.0 212.6 L210.5 212.1 L215.0 211.5 L219.5 211.0 L224.0 210.4 L228.5 209.7 L233.0 209.1 L237.5 208.4 L242.0 207.7 L246.5 207.0 L251.0 206.3 L255.5 205.5 L260.0 204.8 L264.5 204.0 L269.0 203.2 L273.5 202.3 L278.0 201.5 L282.5 200.6 L287.0 199.7 L291.5 198.7 L296.0 197.8 L300.5 196.8 L305.0 195.8 L309.5 194.8 L314.0 193.7 L318.5 192.7 L323.0 191.6 L327.5 190.5 L332.0 189.3 L336.5 188.1 L341.0 186.9 L345.5 185.7 L350.0 184.5 L354.5 183.2 L359.0 181.9 L363.5 180.5 L368.0 179.2 L372.5 177.8 L377.0 176.4 L381.5 174.9 L386.0 173.4 L390.5 171.9 L395.0 170.4 L399.5 168.8 L404.0 167.2 L408.5 165.6 L413.0 163.9 L417.5 162.2 L422.0 160.5 L426.5 158.7 L431.0 156.9 L435.5 155.1 L440.0 153.2 L444.5 151.3 L449.0 149.4 L453.5 147.4 L458.0 145.4 L462.5 143.3 L467.0 141.2 L471.5 139.1 L476.0 136.9 L480.5 134.7 L485.0 132.4 L489.5 130.1 L494.0 127.7 L498.5 125.3 L503.0 122.9 L507.5 120.4 L512.0 117.9 L516.5 115.3 L521.0 112.6 L525.5 109.9 L530.0 107.2 L534.5 104.4 L539.0 101.5 L543.5 98.6 L548.0 95.7 L552.5 92.6 L557.0 89.6 L561.5 86.4 L566.0 83.2 L570.5 79.9 L575.0 76.5 L579.5 73.1 L584.0 69.6 L588.5 66.1 L593.0 62.4 L597.5 58.7 L602.0 54.9 L606.5 51.0 L611.0 47.1 L615.5 43.0 L620.0 38.9" fill="none" stroke="#1d4ed8" stroke-width="3.4"/>
+      <line x1="80" y1="220.0" x2="640" y2="220.0" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="3,4"/>
+      <circle cx="215.0" cy="211.5" r="4.5" fill="#1d4ed8"/><text x="211.0" y="201.5" font-size="11" font-weight="bold" fill="#1e3a8a" text-anchor="end">1.017</text>
+      <circle cx="350.0" cy="184.5" r="4.5" fill="#1d4ed8"/><text x="346.0" y="174.5" font-size="11" font-weight="bold" fill="#1e3a8a" text-anchor="end">1.073</text>
+      <circle cx="485.0" cy="132.4" r="4.5" fill="#1d4ed8"/><text x="481.0" y="122.4" font-size="11" font-weight="bold" fill="#1e3a8a" text-anchor="end">1.180</text>
+      <circle cx="620.0" cy="38.9" r="4.5" fill="#1d4ed8"/><text x="616.0" y="28.9" font-size="11" font-weight="bold" fill="#1e3a8a" text-anchor="end">1.373</text>
+      <text x="360" y="200" font-size="12" font-weight="bold" fill="#1d4ed8">chính xác (AGM)</text><text x="360" y="216" font-size="12" font-weight="bold" fill="#c05621">xấp xỉ 1 + θ₀²/16</text><text x="100" y="60" font-size="12" fill="#475569">đường nét chấm: T = T₀ (xấp xỉ góc nhỏ)</text>
+      </svg>
+      <figcaption><strong>Hình 9.6:</strong> Chu kỳ con lắc đơn theo biên độ góc, so với giá trị góc nhỏ $T_0$. Đường cong chính xác (xanh) vượt xa đường nằm ngang $T=T_0$ khi $\theta_0$ lớn; xấp xỉ $1+\theta_0^2/16$ (cam nét đứt) còn tốt đến khoảng $60^\circ$.</figcaption>
+    </figure>
+
+    <figure class="widget" id="o4">
+      <svg viewBox="0 0 680 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hai con lắc: nghiệm thật và xấp xỉ điều hòa chạy song song, lệch pha dần khi biên độ lớn">
+        <text x="40" y="20" font-size="13" font-weight="bold" fill="#1a365d">Con lắc thật (phi tuyến, sin θ)</text>
+        <text x="380" y="20" font-size="13" font-weight="bold" fill="#1a365d">Xấp xỉ điều hòa (θ₀ cos ω₀t)</text>
+        <line x1="120" y1="40" x2="240" y2="40" stroke="#64748b" stroke-width="5"/><line x1="460" y1="40" x2="580" y2="40" stroke="#64748b" stroke-width="5"/>
+        <line id="o4rA" x1="180" y1="40" x2="180" y2="210" stroke="#6b46c1" stroke-width="2.2"/><circle id="o4bA" cx="180" cy="210" r="14" fill="#fb923c" stroke="#9a3412" stroke-width="2.4"/>
+        <line id="o4rB" x1="520" y1="40" x2="520" y2="210" stroke="#6b46c1" stroke-width="2.2"/><circle id="o4bB" cx="520" cy="210" r="14" fill="#93c5fd" stroke="#1e3a8a" stroke-width="2.4"/>
+        <line x1="180" y1="40" x2="180" y2="230" stroke="#e2e8f0" stroke-dasharray="4,3"/><line x1="520" y1="40" x2="520" y2="230" stroke="#e2e8f0" stroke-dasharray="4,3"/>
+        <text id="o4tA" x="40" y="260" font-size="12" fill="#1e293b"></text><text id="o4tB" x="380" y="260" font-size="12" fill="#1e293b"></text>
+        <text id="o4tt" x="40" y="280" font-size="12" font-weight="bold" fill="#1a365d"></text>
+      </svg>
+      <div class="controls">
+        <button type="button" id="o4run" class="btn">Chạy</button>
+        <button type="button" id="o4reset" class="btn">Đặt lại</button>
+        <label>Thiên thể: <select id="o4g"><option value="9.81">Trái Đất (9.81)</option><option value="1.62">Mặt Trăng (1.62)</option><option value="3.71">Sao Hỏa (3.71)</option><option value="24.79">Sao Mộc (24.79)</option></select></label>
+        <label>Chiều dài ℓ = <output id="o4lo">1.0</output> m <input type="range" id="o4l" min="0.2" max="2" step="0.1" value="1"></label>
+        <label>Biên độ θ₀ = <output id="o4tho">60</output>° <input type="range" id="o4th" min="5" max="120" step="5" value="60"></label>
+      </div>
+      <div class="readout" id="o4out"></div>
+      <figcaption><strong>Hình 9.7 (tương tác):</strong> Hai con lắc xuất phát cùng lúc từ cùng một góc: bên trái giải đúng phương trình $\ddot\theta=-\frac g\ell\sin\theta$ (tích phân số RK4), bên phải theo xấp xỉ điều hòa. Với biên độ nhỏ hai con lắc đồng bộ; với $60^\circ$ con lắc thật chậm hơn $7.3\%$ và sau vài chu kỳ lệch rõ rệt. <em>Hãy thử:</em> (a) đặt $\theta_0=10^\circ$ và để chạy lâu; (b) tăng lên $120^\circ$; (c) đổi sang Mặt Trăng để thấy chu kỳ dài ra theo $1/\sqrt g$.</figcaption>
+    </figure>
+
+    <figure class="widget" id="o5">
+      <svg viewBox="0 0 680 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Chu kỳ của thanh đồng chất theo vị trí điểm treo">
+        <text x="14" y="18" font-size="13" font-weight="bold" fill="#1a365d">A. Thanh đồng chất (nhìn thẳng đứng)</text>
+        <text x="392" y="18" font-size="13" font-weight="bold" fill="#1a365d">B. T theo khoảng cách d từ khối tâm</text>
+        <line x1="368" y1="26" x2="368" y2="262" stroke="#cbd5e1" stroke-dasharray="4,4"/>
+        <line id="o5rod" x1="130" y1="62" x2="130" y2="238" stroke="#a16207" stroke-width="12" stroke-linecap="round"/>
+        <circle id="o5cm" cx="130" cy="150" r="6" fill="#b91c1c"/><text x="144" y="154" font-size="11" fill="#b91c1c">khối tâm</text>
+        <circle id="o5piv" cx="130" cy="100" r="8" fill="#1a365d" stroke="#ffffff" stroke-width="2"/><text x="146" y="92" font-size="11" font-weight="bold" fill="#1a365d">điểm treo</text>
+        <line x1="400" y1="236" x2="400" y2="40" stroke="#1e293b" stroke-width="1.6" marker-end="url(#m-dark)"/><line x1="400" y1="236" x2="650" y2="236" stroke="#1e293b" stroke-width="1.6" marker-end="url(#m-dark)"/>
+        <text x="376" y="46" font-size="11" fill="#475569">T (s)</text><text x="560" y="254" font-size="11" fill="#475569">d / L</text>
+        <g font-size="10" fill="#475569" text-anchor="middle"><text x="400" y="250">0.05</text><text x="640" y="250">0.5</text></g>
+        <text id="o5ymax" x="394" y="58" font-size="10" fill="#475569" text-anchor="end"></text><text id="o5ymin" x="394" y="232" font-size="10" fill="#475569" text-anchor="end"></text>
+        <path id="o5cv" d="" fill="none" stroke="#2b6cb0" stroke-width="3.2"/><circle id="o5pt" r="6.5" fill="#b91c1c"/>
+        <line id="o5mn" x1="0" y1="40" x2="0" y2="236" stroke="#2f855a" stroke-dasharray="4,3"/><text id="o5mnt" x="0" y="34" font-size="10" font-weight="bold" fill="#22543d" text-anchor="middle">d_opt ≈ 0.289L</text>
+      </svg>
+      <div class="controls">
+        <label>Chiều dài thanh L = <output id="o5Lo">1.0</output> m <input type="range" id="o5L" min="0.5" max="2" step="0.1" value="1"></label>
+        <label>Điểm treo cách khối tâm d = <output id="o5do">0.20</output>L <input type="range" id="o5d" min="5" max="50" step="1" value="20"></label>
+      </div>
+      <div class="readout" id="o5out"></div>
+      <figcaption><strong>Hình 9.8 (tương tác):</strong> Thanh đồng chất $I_{\text{cm}}=\tfrac1{12}ML^2$ treo tại điểm cách khối tâm $d$ có $T=2\pi\sqrt{\dfrac{L^2/12+d^2}{gd}}$. <em>Hãy thử:</em> kéo $d$ tìm điểm có $T$ nhỏ nhất (khoảng $0.289L$); treo ở đầu thanh ($d=0.5L$) để kiểm tra $T=2\pi\sqrt{2L/3g}$; để ý các điểm treo cách đều khối tâm hai phía của $d_{\text{opt}}$ cho cùng chu kỳ (nguyên lý con lắc Kater).</figcaption>
+    </figure>
+  </section>
+
+  <!-- MỤC 5 -->
+  <section id="sec5">
+    <h2>5. Dao động Tắt dần, Dao động Cưỡng bức &amp; Cộng hưởng</h2>
+    <div class="callout callout-discover">
+      <span class="callout-title">Khám phá: đẩy xích đu sao cho đúng nhịp, và chiếc ly bị hát vỡ</span>
+      <p>Đẩy một chiếc xích đu: nếu đẩy đúng lúc nó vừa quay đầu, mỗi cú đẩy cộng thêm năng lượng và biên độ tăng nhanh; nếu đẩy sai nhịp (lúc nó đang đi ngược lại), cú đẩy triệt tiêu cú trước và xích đu gần như không lên. Nhịp "đúng" đó chính là tần số riêng của xích đu. Cùng nguyên lý: giọng hát cao đúng tần số riêng của một chiếc ly thủy tinh có thể làm nó rung mạnh đến vỡ; đoàn người đi đều bước trên một cây cầu có tần số riêng gần bằng tần số bước chân từng gây các sự cố cầu, và cầu Millennium ở London (2000) dao động ngang khi người đi bộ vô tình đồng bộ bước chân, chỉ được khắc phục bằng cách lắp thêm các bộ giảm chấn.</p>
+      <p>Ngược lại, mọi hệ thực đều có ma sát nên biên độ tăng nhưng không vô hạn: ma sát và công suất cung cấp cân bằng nhau. Mục này tìm công thức định lượng, với một lưu ý về ký hiệu: <strong>$\Omega$</strong> là tần số ngoại lực, còn $\omega_d$ là tần số của dao động tắt dần tự do.</p>
+    </div>
+    <p>Trong thực tế, lực cản nhớt tỉ lệ thuận với vận tốc ($F_{\text{cản}} = -b v$, với $b$ là hệ số cản) làm tiêu hao dần cơ năng và giảm biên độ theo thời gian. Với lực cản nhỏ ($b < 2\sqrt{mk}$), phương trình vi phân $m\frac{d^2x}{dt^2} + b\frac{dx}{dt} + kx = 0$ có nghiệm <strong>dao động tắt dần yếu (underdamped)</strong>:</p>
+
+    <div class="formula-block">
+      $$x(t) = A_0 e^{-\gamma t}\cos(\omega_d t + \varphi_0), \qquad \gamma = \frac{b}{2m}, \qquad \omega_d = \sqrt{\omega_0^2 - \gamma^2}$$
+    </div>
+    <p>trong đó $\omega_0 = \sqrt{k/m}$ là tần số góc riêng. Nếu hệ chịu thêm ngoại lực tuần hoàn $F_{\text{ext}}(t) = F_0\cos(\Omega t)$, sau giai đoạn quá độ hệ sẽ thực hiện <strong>dao động cưỡng bức</strong> ổn định với tần số bằng đúng tần số ngoại lực $\Omega$. Biên độ dao động cưỡng bức đạt cực đại — gây ra hiện tượng <strong>cộng hưởng cơ học (Mechanical Resonance)</strong> — khi tần số ngoại lực tiệm cận tần số cộng hưởng $\Omega_r = \sqrt{\omega_0^2 - 2\gamma^2}$ (với lực cản nhỏ, $\Omega_r \approx \omega_0$).</p>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">Phân tích sâu: ba chế độ tắt dần, hệ số phẩm chất và đường cộng hưởng</span>
+      <ol>
+        <li><strong>Phương trình:</strong> $m\ddot x+b\dot x+kx=0$, chia $m$: $\ddot x+2\gamma\dot x+\omega_0^2x=0$ với $\gamma=\dfrac b{2m}$. Thế $x=e^{rt}$: $r^2+2\gamma r+\omega_0^2=0$, $r=-\gamma\pm\sqrt{\gamma^2-\omega_0^2}$.</li>
+        <li><strong>Ba chế độ:</strong> $\gamma<\omega_0$: tắt dần yếu, dao động với $\omega_d=\sqrt{\omega_0^2-\gamma^2}$ trong đường bao $e^{-\gamma t}$. $\gamma=\omega_0$ (tắt dần tới hạn): về cân bằng nhanh nhất mà không dao động, $x=(1+\gamma t)e^{-\gamma t}$. $\gamma>\omega_0$ (quá tắt): hai hằng số thời gian, về cân bằng chậm hơn tới hạn. Đại lượng không thứ nguyên $\zeta=\gamma/\omega_0$ gọi là <em>hệ số tắt dần</em>.</li>
+        <li><strong>Hệ số phẩm chất:</strong> $Q=\dfrac{\omega_0}{2\gamma}=\dfrac{1}{2\zeta}$. Năng lượng giảm theo $e^{-2\gamma t}$ nên trong một chu kỳ mất khoảng $\dfrac{2\pi}{Q}$ phần năng lượng; $Q$ cũng bằng số radian dao động trước khi năng lượng giảm $e$ lần. Tinh thể thạch anh có $Q\sim10^4$ đến $10^6$.</li>
+        <li><strong>Dao động cưỡng bức ổn định:</strong> $m\ddot x+b\dot x+kx=F_0\cos\Omega t$ có nghiệm riêng $x=A(\Omega)\cos(\Omega t-\delta)$ với
+          $$A(\Omega)=\frac{F_0/m}{\sqrt{(\omega_0^2-\Omega^2)^2+4\gamma^2\Omega^2}},\qquad\tan\delta=\frac{2\gamma\Omega}{\omega_0^2-\Omega^2}$$
+          Nghiệm tự do tắt dần theo $e^{-\gamma t}$ nên sau giai đoạn quá độ chỉ còn nghiệm này (tần số bằng tần số ngoại lực).</li>
+        <li><strong>Đỉnh cộng hưởng:</strong> $A$ cực đại tại $\Omega_r=\sqrt{\omega_0^2-2\gamma^2}$ (chỉ có đỉnh khi $\gamma<\omega_0/\sqrt2$), với $A_{\max}=\dfrac{F_0}{2m\gamma\sqrt{\omega_0^2-\gamma^2}}$. Khi lực cản nhỏ, $A_{\max}\approx Q\cdot\dfrac{F_0}{k}$: cộng hưởng khuếch đại độ dịch tĩnh $F_0/k$ lên $Q$ lần, và độ rộng đỉnh khoảng $2\gamma=\omega_0/Q$ (đỉnh càng hẹp nếu $Q$ càng cao).</li>
+        <li><strong>Pha:</strong> $\delta$ tăng từ $0$ (ngoại lực chậm, vật đi theo lực) qua $90^\circ$ tại $\Omega=\omega_0$ (ngoại lực cùng pha với vận tốc, công suất truyền lớn nhất) đến $180^\circ$ (ngoại lực nhanh, vật ngược pha với lực).</li>
+        <li><strong>Sự thật về vài ví dụ nổi tiếng:</strong> cầu Tacoma Narrows (1940) sụp đổ do <em>rung tự kích</em> khí đàn hồi (flutter), không phải cộng hưởng đơn thuần với một ngoại lực tuần hoàn; còn ví dụ cộng hưởng điển hình là cầu Millennium khi người đi bộ đồng bộ, hay mạch cộng hưởng LC dùng để dò đài trong radio.</li>
+      </ol>
+    </div>
+
+    <figure>
+      <svg viewBox="0 0 680 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dao động tắt dần với các hệ số tắt dần khác nhau">
+      <line x1="80" y1="24" x2="80" y2="226" stroke="#1e293b" stroke-width="1.5"/><line x1="80" y1="125" x2="650" y2="125" stroke="#1e293b" stroke-width="1.5" marker-end="url(#m-dark)"/>
+      <text x="630" y="142" font-size="11" fill="#475569">t / T₀</text><text x="74" y="34" font-size="11" fill="#475569" text-anchor="end">x/x₀</text>
+      <text x="215" y="140" font-size="10" fill="#475569" text-anchor="middle">1</text>
+      <text x="350" y="140" font-size="10" fill="#475569" text-anchor="middle">2</text>
+      <text x="485" y="140" font-size="10" fill="#475569" text-anchor="middle">3</text>
+      <text x="620" y="140" font-size="10" fill="#475569" text-anchor="middle">4</text>
+      <path d="M80.0 30.0 L81.8 30.3 L83.6 31.3 L85.4 32.9 L87.2 35.2 L89.0 38.0 L90.8 41.4 L92.6 45.3 L94.4 49.7 L96.2 54.5 L98.0 59.8 L99.8 65.4 L101.6 71.3 L103.4 77.6 L105.2 84.0 L107.0 90.6 L108.8 97.4 L110.6 104.2 L112.4 111.1 L114.2 117.9 L116.0 124.7 L117.8 131.4 L119.6 137.9 L121.4 144.2 L123.2 150.3 L125.0 156.1 L126.8 161.6 L128.6 166.7 L130.4 171.5 L132.2 175.8 L134.0 179.8 L135.8 183.3 L137.6 186.3 L139.4 188.9 L141.2 190.9 L143.0 192.5 L144.8 193.6 L146.6 194.2 L148.4 194.3 L150.2 193.9 L152.0 193.0 L153.8 191.7 L155.6 189.9 L157.4 187.7 L159.2 185.1 L161.0 182.2 L162.8 178.9 L164.6 175.2 L166.4 171.3 L168.2 167.1 L170.0 162.7 L171.8 158.2 L173.6 153.4 L175.4 148.6 L177.2 143.6 L179.0 138.6 L180.8 133.6 L182.6 128.6 L184.4 123.7 L186.2 118.9 L188.0 114.2 L189.8 109.6 L191.6 105.2 L193.4 101.1 L195.2 97.1 L197.0 93.5 L198.8 90.1 L200.6 87.0 L202.4 84.2 L204.2 81.8 L206.0 79.7 L207.8 77.9 L209.6 76.5 L211.4 75.5 L213.2 74.8 L215.0 74.5 L216.8 74.5 L218.6 74.9 L220.4 75.7 L222.2 76.7 L224.0 78.1 L225.8 79.8 L227.6 81.8 L229.4 84.0 L231.2 86.5 L233.0 89.2 L234.8 92.1 L236.6 95.2 L238.4 98.5 L240.2 101.9 L242.0 105.4 L243.8 108.9 L245.6 112.6 L247.4 116.2 L249.2 119.9 L251.0 123.5 L252.8 127.1 L254.6 130.5 L256.4 134.0 L258.2 137.2 L260.0 140.4 L261.8 143.4 L263.6 146.2 L265.4 148.8 L267.2 151.2 L269.0 153.4 L270.8 155.3 L272.6 157.0 L274.4 158.5 L276.2 159.7 L278.0 160.6 L279.8 161.3 L281.6 161.7 L283.4 161.8 L285.2 161.7 L287.0 161.4 L288.8 160.8 L290.6 159.9 L292.4 158.8 L294.2 157.5 L296.0 156.0 L297.8 154.3 L299.6 152.5 L301.4 150.4 L303.2 148.3 L305.0 146.0 L306.8 143.6 L308.6 141.1 L310.4 138.5 L312.2 135.9 L314.0 133.2 L315.8 130.6 L317.6 127.9 L319.4 125.3 L321.2 122.7 L323.0 120.2 L324.8 117.7 L326.6 115.4 L328.4 113.1 L330.2 111.0 L332.0 109.0 L333.8 107.1 L335.6 105.4 L337.4 103.9 L339.2 102.5 L341.0 101.3 L342.8 100.3 L344.6 99.5 L346.4 98.9 L348.2 98.4 L350.0 98.2 L351.8 98.1 L353.6 98.3 L355.4 98.6 L357.2 99.1 L359.0 99.8 L360.8 100.6 L362.6 101.6 L364.4 102.7 L366.2 104.0 L368.0 105.4 L369.8 106.9 L371.6 108.5 L373.4 110.2 L375.2 112.0 L377.0 113.9 L378.8 115.7 L380.6 117.7 L382.4 119.6 L384.2 121.5 L386.0 123.5 L387.8 125.4 L389.6 127.3 L391.4 129.1 L393.2 130.9 L395.0 132.6 L396.8 134.2 L398.6 135.7 L400.4 137.1 L402.2 138.5 L404.0 139.7 L405.8 140.7 L407.6 141.7 L409.4 142.5 L411.2 143.2 L413.0 143.8 L414.8 144.2 L416.6 144.4 L418.4 144.6 L420.2 144.6 L422.0 144.4 L423.8 144.2 L425.6 143.7 L427.4 143.2 L429.2 142.6 L431.0 141.8 L432.8 141.0 L434.6 140.0 L436.4 138.9 L438.2 137.8 L440.0 136.6 L441.8 135.4 L443.6 134.1 L445.4 132.7 L447.2 131.3 L449.0 129.9 L450.8 128.5 L452.6 127.1 L454.4 125.7 L456.2 124.3 L458.0 122.9 L459.8 121.6 L461.6 120.3 L463.4 119.1 L465.2 118.0 L467.0 116.9 L468.8 115.8 L470.6 114.9 L472.4 114.1 L474.2 113.3 L476.0 112.6 L477.8 112.1 L479.6 111.6 L481.4 111.2 L483.2 110.9 L485.0 110.8 L486.8 110.7 L488.6 110.7 L490.4 110.9 L492.2 111.1 L494.0 111.4 L495.8 111.9 L497.6 112.3 L499.4 112.9 L501.2 113.6 L503.0 114.3 L504.8 115.1 L506.6 115.9 L508.4 116.8 L510.2 117.7 L512.0 118.7 L513.8 119.7 L515.6 120.7 L517.4 121.7 L519.2 122.8 L521.0 123.8 L522.8 124.8 L524.6 125.8 L526.4 126.8 L528.2 127.8 L530.0 128.7 L531.8 129.6 L533.6 130.4 L535.4 131.2 L537.2 131.9 L539.0 132.6 L540.8 133.2 L542.6 133.7 L544.4 134.2 L546.2 134.6 L548.0 134.9 L549.8 135.1 L551.6 135.3 L553.4 135.4 L555.2 135.4 L557.0 135.4 L558.8 135.2 L560.6 135.1 L562.4 134.8 L564.2 134.5 L566.0 134.1 L567.8 133.7 L569.6 133.2 L571.4 132.6 L573.2 132.0 L575.0 131.4 L576.8 130.8 L578.6 130.1 L580.4 129.4 L582.2 128.6 L584.0 127.9 L585.8 127.1 L587.6 126.4 L589.4 125.6 L591.2 124.9 L593.0 124.2 L594.8 123.5 L596.6 122.8 L598.4 122.1 L600.2 121.5 L602.0 120.9 L603.8 120.3 L605.6 119.8 L607.4 119.3 L609.2 118.9 L611.0 118.5 L612.8 118.2 L614.6 118.0 L616.4 117.7 L618.2 117.6 L620.0 117.5" fill="none" stroke="#2b6cb0" stroke-width="3"/>
+      <path d="M80.0 30.0 L81.8 30.3 L83.6 31.3 L85.4 32.7 L87.2 34.7 L89.0 37.2 L90.8 40.0 L92.6 43.2 L94.4 46.7 L96.2 50.4 L98.0 54.3 L99.8 58.4 L101.6 62.6 L103.4 66.9 L105.2 71.2 L107.0 75.6 L108.8 79.9 L110.6 84.2 L112.4 88.4 L114.2 92.5 L116.0 96.5 L117.8 100.4 L119.6 104.1 L121.4 107.7 L123.2 111.1 L125.0 114.3 L126.8 117.4 L128.6 120.2 L130.4 122.9 L132.2 125.3 L134.0 127.6 L135.8 129.6 L137.6 131.5 L139.4 133.1 L141.2 134.6 L143.0 135.9 L144.8 137.0 L146.6 138.0 L148.4 138.7 L150.2 139.4 L152.0 139.8 L153.8 140.2 L155.6 140.4 L157.4 140.5 L159.2 140.5 L161.0 140.3 L162.8 140.1 L164.6 139.8 L166.4 139.4 L168.2 139.0 L170.0 138.5 L171.8 137.9 L173.6 137.4 L175.4 136.7 L177.2 136.1 L179.0 135.4 L180.8 134.7 L182.6 134.0 L184.4 133.3 L186.2 132.6 L188.0 131.9 L189.8 131.2 L191.6 130.5 L193.4 129.8 L195.2 129.2 L197.0 128.6 L198.8 128.0 L200.6 127.4 L202.4 126.9 L204.2 126.4 L206.0 125.9 L207.8 125.5 L209.6 125.1 L211.4 124.7 L213.2 124.3 L215.0 124.0 L216.8 123.8 L218.6 123.5 L220.4 123.3 L222.2 123.1 L224.0 122.9 L225.8 122.8 L227.6 122.7 L229.4 122.6 L231.2 122.5 L233.0 122.5 L234.8 122.5 L236.6 122.5 L238.4 122.5 L240.2 122.5 L242.0 122.6 L243.8 122.6 L245.6 122.7 L247.4 122.8 L249.2 122.9 L251.0 123.0 L252.8 123.1 L254.6 123.2 L256.4 123.3 L258.2 123.4 L260.0 123.5 L261.8 123.6 L263.6 123.7 L265.4 123.8 L267.2 124.0 L269.0 124.1 L270.8 124.2 L272.6 124.3 L274.4 124.4 L276.2 124.5 L278.0 124.6 L279.8 124.7 L281.6 124.7 L283.4 124.8 L285.2 124.9 L287.0 125.0 L288.8 125.0 L290.6 125.1 L292.4 125.1 L294.2 125.2 L296.0 125.2 L297.8 125.3 L299.6 125.3 L301.4 125.3 L303.2 125.4 L305.0 125.4 L306.8 125.4 L308.6 125.4 L310.4 125.4 L312.2 125.4 L314.0 125.4 L315.8 125.4 L317.6 125.4 L319.4 125.4 L321.2 125.4 L323.0 125.4 L324.8 125.4 L326.6 125.4 L328.4 125.3 L330.2 125.3 L332.0 125.3 L333.8 125.3 L335.6 125.3 L337.4 125.3 L339.2 125.2 L341.0 125.2 L342.8 125.2 L344.6 125.2 L346.4 125.2 L348.2 125.1 L350.0 125.1 L351.8 125.1 L353.6 125.1 L355.4 125.1 L357.2 125.1 L359.0 125.0 L360.8 125.0 L362.6 125.0 L364.4 125.0 L366.2 125.0 L368.0 125.0 L369.8 125.0 L371.6 125.0 L373.4 125.0 L375.2 125.0 L377.0 125.0 L378.8 124.9 L380.6 124.9 L382.4 124.9 L384.2 124.9 L386.0 124.9 L387.8 124.9 L389.6 124.9 L391.4 124.9 L393.2 124.9 L395.0 124.9 L396.8 124.9 L398.6 124.9 L400.4 124.9 L402.2 124.9 L404.0 124.9 L405.8 124.9 L407.6 124.9 L409.4 124.9 L411.2 125.0 L413.0 125.0 L414.8 125.0 L416.6 125.0 L418.4 125.0 L420.2 125.0 L422.0 125.0 L423.8 125.0 L425.6 125.0 L427.4 125.0 L429.2 125.0 L431.0 125.0 L432.8 125.0 L434.6 125.0 L436.4 125.0 L438.2 125.0 L440.0 125.0 L441.8 125.0 L443.6 125.0 L445.4 125.0 L447.2 125.0 L449.0 125.0 L450.8 125.0 L452.6 125.0 L454.4 125.0 L456.2 125.0 L458.0 125.0 L459.8 125.0 L461.6 125.0 L463.4 125.0 L465.2 125.0 L467.0 125.0 L468.8 125.0 L470.6 125.0 L472.4 125.0 L474.2 125.0 L476.0 125.0 L477.8 125.0 L479.6 125.0 L481.4 125.0 L483.2 125.0 L485.0 125.0 L486.8 125.0 L488.6 125.0 L490.4 125.0 L492.2 125.0 L494.0 125.0 L495.8 125.0 L497.6 125.0 L499.4 125.0 L501.2 125.0 L503.0 125.0 L504.8 125.0 L506.6 125.0 L508.4 125.0 L510.2 125.0 L512.0 125.0 L513.8 125.0 L515.6 125.0 L517.4 125.0 L519.2 125.0 L521.0 125.0 L522.8 125.0 L524.6 125.0 L526.4 125.0 L528.2 125.0 L530.0 125.0 L531.8 125.0 L533.6 125.0 L535.4 125.0 L537.2 125.0 L539.0 125.0 L540.8 125.0 L542.6 125.0 L544.4 125.0 L546.2 125.0 L548.0 125.0 L549.8 125.0 L551.6 125.0 L553.4 125.0 L555.2 125.0 L557.0 125.0 L558.8 125.0 L560.6 125.0 L562.4 125.0 L564.2 125.0 L566.0 125.0 L567.8 125.0 L569.6 125.0 L571.4 125.0 L573.2 125.0 L575.0 125.0 L576.8 125.0 L578.6 125.0 L580.4 125.0 L582.2 125.0 L584.0 125.0 L585.8 125.0 L587.6 125.0 L589.4 125.0 L591.2 125.0 L593.0 125.0 L594.8 125.0 L596.6 125.0 L598.4 125.0 L600.2 125.0 L602.0 125.0 L603.8 125.0 L605.6 125.0 L607.4 125.0 L609.2 125.0 L611.0 125.0 L612.8 125.0 L614.6 125.0 L616.4 125.0 L618.2 125.0 L620.0 125.0" fill="none" stroke="#2f855a" stroke-width="3"/>
+      <path d="M80.0 30.0 L81.8 30.3 L83.6 31.2 L85.4 32.5 L87.2 34.3 L89.0 36.3 L90.8 38.6 L92.6 41.2 L94.4 43.8 L96.2 46.6 L98.0 49.5 L99.8 52.4 L101.6 55.3 L103.4 58.2 L105.2 61.1 L107.0 64.0 L108.8 66.8 L110.6 69.6 L112.4 72.3 L114.2 74.9 L116.0 77.4 L117.8 79.9 L119.6 82.2 L121.4 84.5 L123.2 86.7 L125.0 88.8 L126.8 90.8 L128.6 92.7 L130.4 94.6 L132.2 96.3 L134.0 98.0 L135.8 99.5 L137.6 101.0 L139.4 102.5 L141.2 103.8 L143.0 105.1 L144.8 106.3 L146.6 107.4 L148.4 108.5 L150.2 109.6 L152.0 110.5 L153.8 111.4 L155.6 112.3 L157.4 113.1 L159.2 113.8 L161.0 114.6 L162.8 115.2 L164.6 115.9 L166.4 116.4 L168.2 117.0 L170.0 117.5 L171.8 118.0 L173.6 118.5 L175.4 118.9 L177.2 119.3 L179.0 119.7 L180.8 120.0 L182.6 120.4 L184.4 120.7 L186.2 121.0 L188.0 121.2 L189.8 121.5 L191.6 121.7 L193.4 122.0 L195.2 122.2 L197.0 122.4 L198.8 122.5 L200.6 122.7 L202.4 122.9 L204.2 123.0 L206.0 123.1 L207.8 123.3 L209.6 123.4 L211.4 123.5 L213.2 123.6 L215.0 123.7 L216.8 123.8 L218.6 123.9 L220.4 124.0 L222.2 124.0 L224.0 124.1 L225.8 124.2 L227.6 124.2 L229.4 124.3 L231.2 124.3 L233.0 124.4 L234.8 124.4 L236.6 124.5 L238.4 124.5 L240.2 124.5 L242.0 124.6 L243.8 124.6 L245.6 124.6 L247.4 124.7 L249.2 124.7 L251.0 124.7 L252.8 124.7 L254.6 124.7 L256.4 124.8 L258.2 124.8 L260.0 124.8 L261.8 124.8 L263.6 124.8 L265.4 124.8 L267.2 124.8 L269.0 124.9 L270.8 124.9 L272.6 124.9 L274.4 124.9 L276.2 124.9 L278.0 124.9 L279.8 124.9 L281.6 124.9 L283.4 124.9 L285.2 124.9 L287.0 124.9 L288.8 124.9 L290.6 124.9 L292.4 124.9 L294.2 125.0 L296.0 125.0 L297.8 125.0 L299.6 125.0 L301.4 125.0 L303.2 125.0 L305.0 125.0 L306.8 125.0 L308.6 125.0 L310.4 125.0 L312.2 125.0 L314.0 125.0 L315.8 125.0 L317.6 125.0 L319.4 125.0 L321.2 125.0 L323.0 125.0 L324.8 125.0 L326.6 125.0 L328.4 125.0 L330.2 125.0 L332.0 125.0 L333.8 125.0 L335.6 125.0 L337.4 125.0 L339.2 125.0 L341.0 125.0 L342.8 125.0 L344.6 125.0 L346.4 125.0 L348.2 125.0 L350.0 125.0 L351.8 125.0 L353.6 125.0 L355.4 125.0 L357.2 125.0 L359.0 125.0 L360.8 125.0 L362.6 125.0 L364.4 125.0 L366.2 125.0 L368.0 125.0 L369.8 125.0 L371.6 125.0 L373.4 125.0 L375.2 125.0 L377.0 125.0 L378.8 125.0 L380.6 125.0 L382.4 125.0 L384.2 125.0 L386.0 125.0 L387.8 125.0 L389.6 125.0 L391.4 125.0 L393.2 125.0 L395.0 125.0 L396.8 125.0 L398.6 125.0 L400.4 125.0 L402.2 125.0 L404.0 125.0 L405.8 125.0 L407.6 125.0 L409.4 125.0 L411.2 125.0 L413.0 125.0 L414.8 125.0 L416.6 125.0 L418.4 125.0 L420.2 125.0 L422.0 125.0 L423.8 125.0 L425.6 125.0 L427.4 125.0 L429.2 125.0 L431.0 125.0 L432.8 125.0 L434.6 125.0 L436.4 125.0 L438.2 125.0 L440.0 125.0 L441.8 125.0 L443.6 125.0 L445.4 125.0 L447.2 125.0 L449.0 125.0 L450.8 125.0 L452.6 125.0 L454.4 125.0 L456.2 125.0 L458.0 125.0 L459.8 125.0 L461.6 125.0 L463.4 125.0 L465.2 125.0 L467.0 125.0 L468.8 125.0 L470.6 125.0 L472.4 125.0 L474.2 125.0 L476.0 125.0 L477.8 125.0 L479.6 125.0 L481.4 125.0 L483.2 125.0 L485.0 125.0 L486.8 125.0 L488.6 125.0 L490.4 125.0 L492.2 125.0 L494.0 125.0 L495.8 125.0 L497.6 125.0 L499.4 125.0 L501.2 125.0 L503.0 125.0 L504.8 125.0 L506.6 125.0 L508.4 125.0 L510.2 125.0 L512.0 125.0 L513.8 125.0 L515.6 125.0 L517.4 125.0 L519.2 125.0 L521.0 125.0 L522.8 125.0 L524.6 125.0 L526.4 125.0 L528.2 125.0 L530.0 125.0 L531.8 125.0 L533.6 125.0 L535.4 125.0 L537.2 125.0 L539.0 125.0 L540.8 125.0 L542.6 125.0 L544.4 125.0 L546.2 125.0 L548.0 125.0 L549.8 125.0 L551.6 125.0 L553.4 125.0 L555.2 125.0 L557.0 125.0 L558.8 125.0 L560.6 125.0 L562.4 125.0 L564.2 125.0 L566.0 125.0 L567.8 125.0 L569.6 125.0 L571.4 125.0 L573.2 125.0 L575.0 125.0 L576.8 125.0 L578.6 125.0 L580.4 125.0 L582.2 125.0 L584.0 125.0 L585.8 125.0 L587.6 125.0 L589.4 125.0 L591.2 125.0 L593.0 125.0 L594.8 125.0 L596.6 125.0 L598.4 125.0 L600.2 125.0 L602.0 125.0 L603.8 125.0 L605.6 125.0 L607.4 125.0 L609.2 125.0 L611.0 125.0 L612.8 125.0 L614.6 125.0 L616.4 125.0 L618.2 125.0 L620.0 125.0" fill="none" stroke="#dd6b20" stroke-width="3"/>
+      <path d="M80.0 30.0 L81.8 30.3 L83.6 31.1 L85.4 32.2 L87.2 33.5 L89.0 35.1 L90.8 36.7 L92.6 38.4 L94.4 40.1 L96.2 41.8 L98.0 43.6 L99.8 45.3 L101.6 47.0 L103.4 48.7 L105.2 50.3 L107.0 52.0 L108.8 53.6 L110.6 55.2 L112.4 56.7 L114.2 58.2 L116.0 59.7 L117.8 61.1 L119.6 62.5 L121.4 63.9 L123.2 65.3 L125.0 66.6 L126.8 67.9 L128.6 69.2 L130.4 70.4 L132.2 71.6 L134.0 72.8 L135.8 74.0 L137.6 75.1 L139.4 76.2 L141.2 77.3 L143.0 78.3 L144.8 79.4 L146.6 80.4 L148.4 81.4 L150.2 82.4 L152.0 83.3 L153.8 84.2 L155.6 85.1 L157.4 86.0 L159.2 86.9 L161.0 87.7 L162.8 88.6 L164.6 89.4 L166.4 90.2 L168.2 90.9 L170.0 91.7 L171.8 92.4 L173.6 93.1 L175.4 93.9 L177.2 94.5 L179.0 95.2 L180.8 95.9 L182.6 96.5 L184.4 97.2 L186.2 97.8 L188.0 98.4 L189.8 99.0 L191.6 99.6 L193.4 100.1 L195.2 100.7 L197.0 101.2 L198.8 101.7 L200.6 102.3 L202.4 102.8 L204.2 103.3 L206.0 103.7 L207.8 104.2 L209.6 104.7 L211.4 105.1 L213.2 105.6 L215.0 106.0 L216.8 106.4 L218.6 106.8 L220.4 107.2 L222.2 107.6 L224.0 108.0 L225.8 108.4 L227.6 108.8 L229.4 109.1 L231.2 109.5 L233.0 109.8 L234.8 110.2 L236.6 110.5 L238.4 110.8 L240.2 111.1 L242.0 111.4 L243.8 111.7 L245.6 112.0 L247.4 112.3 L249.2 112.6 L251.0 112.9 L252.8 113.1 L254.6 113.4 L256.4 113.7 L258.2 113.9 L260.0 114.2 L261.8 114.4 L263.6 114.6 L265.4 114.9 L267.2 115.1 L269.0 115.3 L270.8 115.5 L272.6 115.7 L274.4 115.9 L276.2 116.1 L278.0 116.3 L279.8 116.5 L281.6 116.7 L283.4 116.9 L285.2 117.1 L287.0 117.3 L288.8 117.4 L290.6 117.6 L292.4 117.8 L294.2 117.9 L296.0 118.1 L297.8 118.2 L299.6 118.4 L301.4 118.5 L303.2 118.7 L305.0 118.8 L306.8 119.0 L308.6 119.1 L310.4 119.2 L312.2 119.3 L314.0 119.5 L315.8 119.6 L317.6 119.7 L319.4 119.8 L321.2 119.9 L323.0 120.1 L324.8 120.2 L326.6 120.3 L328.4 120.4 L330.2 120.5 L332.0 120.6 L333.8 120.7 L335.6 120.8 L337.4 120.9 L339.2 121.0 L341.0 121.1 L342.8 121.1 L344.6 121.2 L346.4 121.3 L348.2 121.4 L350.0 121.5 L351.8 121.5 L353.6 121.6 L355.4 121.7 L357.2 121.8 L359.0 121.8 L360.8 121.9 L362.6 122.0 L364.4 122.1 L366.2 122.1 L368.0 122.2 L369.8 122.2 L371.6 122.3 L373.4 122.4 L375.2 122.4 L377.0 122.5 L378.8 122.5 L380.6 122.6 L382.4 122.6 L384.2 122.7 L386.0 122.7 L387.8 122.8 L389.6 122.8 L391.4 122.9 L393.2 122.9 L395.0 123.0 L396.8 123.0 L398.6 123.1 L400.4 123.1 L402.2 123.2 L404.0 123.2 L405.8 123.2 L407.6 123.3 L409.4 123.3 L411.2 123.4 L413.0 123.4 L414.8 123.4 L416.6 123.5 L418.4 123.5 L420.2 123.5 L422.0 123.6 L423.8 123.6 L425.6 123.6 L427.4 123.7 L429.2 123.7 L431.0 123.7 L432.8 123.7 L434.6 123.8 L436.4 123.8 L438.2 123.8 L440.0 123.9 L441.8 123.9 L443.6 123.9 L445.4 123.9 L447.2 123.9 L449.0 124.0 L450.8 124.0 L452.6 124.0 L454.4 124.0 L456.2 124.1 L458.0 124.1 L459.8 124.1 L461.6 124.1 L463.4 124.1 L465.2 124.2 L467.0 124.2 L468.8 124.2 L470.6 124.2 L472.4 124.2 L474.2 124.2 L476.0 124.3 L477.8 124.3 L479.6 124.3 L481.4 124.3 L483.2 124.3 L485.0 124.3 L486.8 124.4 L488.6 124.4 L490.4 124.4 L492.2 124.4 L494.0 124.4 L495.8 124.4 L497.6 124.4 L499.4 124.5 L501.2 124.5 L503.0 124.5 L504.8 124.5 L506.6 124.5 L508.4 124.5 L510.2 124.5 L512.0 124.5 L513.8 124.5 L515.6 124.6 L517.4 124.6 L519.2 124.6 L521.0 124.6 L522.8 124.6 L524.6 124.6 L526.4 124.6 L528.2 124.6 L530.0 124.6 L531.8 124.6 L533.6 124.6 L535.4 124.7 L537.2 124.7 L539.0 124.7 L540.8 124.7 L542.6 124.7 L544.4 124.7 L546.2 124.7 L548.0 124.7 L549.8 124.7 L551.6 124.7 L553.4 124.7 L555.2 124.7 L557.0 124.7 L558.8 124.7 L560.6 124.7 L562.4 124.8 L564.2 124.8 L566.0 124.8 L567.8 124.8 L569.6 124.8 L571.4 124.8 L573.2 124.8 L575.0 124.8 L576.8 124.8 L578.6 124.8 L580.4 124.8 L582.2 124.8 L584.0 124.8 L585.8 124.8 L587.6 124.8 L589.4 124.8 L591.2 124.8 L593.0 124.8 L594.8 124.8 L596.6 124.8 L598.4 124.8 L600.2 124.8 L602.0 124.8 L603.8 124.9 L605.6 124.9 L607.4 124.9 L609.2 124.9 L611.0 124.9 L612.8 124.9 L614.6 124.9 L616.4 124.9 L618.2 124.9 L620.0 124.9" fill="none" stroke="#6b46c1" stroke-width="3"/>
+      <line x1="440" y1="30" x2="470" y2="30" stroke="#2b6cb0" stroke-width="3.4"/><text x="478" y="34" font-size="12" font-weight="bold" fill="#2b6cb0">ζ = 0.1 (tắt dần yếu)</text>
+      <line x1="440" y1="50" x2="470" y2="50" stroke="#2f855a" stroke-width="3.4"/><text x="478" y="54" font-size="12" font-weight="bold" fill="#2f855a">ζ = 0.5</text>
+      <line x1="440" y1="70" x2="470" y2="70" stroke="#dd6b20" stroke-width="3.4"/><text x="478" y="74" font-size="12" font-weight="bold" fill="#dd6b20">ζ = 1 (tới hạn)</text>
+      <line x1="440" y1="90" x2="470" y2="90" stroke="#6b46c1" stroke-width="3.4"/><text x="478" y="94" font-size="12" font-weight="bold" fill="#6b46c1">ζ = 2 (quá tắt)</text>
+      </svg>
+      <figcaption><strong>Hình 9.9:</strong> Vật được kéo ra rồi thả từ nghỉ, với các hệ số tắt dần $\zeta=\gamma/\omega_0$ khác nhau. $\zeta=0.1$: dao động tắt dần chậm; $\zeta=0.5$: vượt cân bằng khoảng một lần rồi về; $\zeta=1$ (tới hạn): về cân bằng nhanh nhất không dao động; $\zeta=2$ (quá tắt): về cân bằng chậm hơn.</figcaption>
+    </figure>
+
+    <figure class="widget" id="o6">
+      <svg viewBox="0 0 680 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dao động tắt dần theo hệ số tắt dần">
+        <line x1="80" y1="30" x2="80" y2="240" stroke="#1e293b" stroke-width="1.4"/><line x1="80" y1="135" x2="650" y2="135" stroke="#1e293b" stroke-width="1.4" marker-end="url(#m-dark)"/>
+        <text x="630" y="152" font-size="11" fill="#475569">t (s)</text><text x="70" y="36" font-size="11" fill="#475569" text-anchor="end">x/x₀</text>
+        <g font-size="10" fill="#475569" text-anchor="middle"><text x="175" y="150">1</text><text x="270" y="150">2</text><text x="365" y="150">3</text><text x="460" y="150">4</text><text x="555" y="150">5</text><text x="650" y="150">6</text></g>
+        <path id="o6e1" d="" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="6,4"/><path id="o6e2" d="" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="6,4"/>
+        <path id="o6cv" d="" fill="none" stroke="#2b6cb0" stroke-width="3.2"/>
+        <text id="o6st" x="96" y="256" font-size="14" font-weight="bold" fill="#1e293b"></text>
+        <text x="300" y="52" font-size="11" fill="#475569">chu kỳ riêng T₀ = 1 s (ω₀ = 2π rad/s); đường nét đứng: đường bao ±e^(−γt)</text>
+      </svg>
+      <div class="controls">
+        <label>Hệ số tắt dần ζ = γ/ω₀ = <output id="o6zo">0.1</output> <input type="range" id="o6z" min="0" max="2" step="0.05" value="0.1"></label>
+      </div>
+      <div class="readout" id="o6out"></div>
+      <figcaption><strong>Hình 9.10 (tương tác):</strong> Vật xuất phát từ $x=x_0$, $v=0$. <em>Hãy thử:</em> (a) $\zeta=0$: dao động điều hòa mãi mãi; (b) tăng $\zeta$ và đếm số lần cắt trục; (c) $\zeta=1$ để thấy chế độ tới hạn; (d) $\zeta>1$ để thấy vật về cân bằng chậm hơn tới hạn, dù "mạnh tay" hơn.</figcaption>
+    </figure>
+
+    <figure class="widget" id="o7">
+      <svg viewBox="0 0 680 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Đường cộng hưởng: hệ số khuếch đại biên độ theo tỉ số tần số">
+        <line x1="80" y1="236" x2="80" y2="30" stroke="#1e293b" stroke-width="1.6" marker-end="url(#m-dark)"/><line x1="80" y1="236" x2="650" y2="236" stroke="#1e293b" stroke-width="1.6" marker-end="url(#m-dark)"/>
+        <text x="30" y="36" font-size="11" fill="#475569">A / (F₀/k)</text><text x="560" y="254" font-size="11" fill="#475569">Ω / ω₀</text>
+        <g font-size="10" fill="#475569" text-anchor="middle"><text x="80" y="250">0</text><text x="365" y="250">1</text><text x="650" y="250">2</text></g>
+        <line x1="365" y1="236" x2="365" y2="30" stroke="#cbd5e1" stroke-dasharray="4,3"/>
+        <text id="o7ym" x="74" y="50" font-size="10" fill="#475569" text-anchor="end"></text>
+        <path id="o7cv" d="" fill="none" stroke="#2b6cb0" stroke-width="3.2"/><circle id="o7pt" r="6.5" fill="#b91c1c"/>
+        <text id="o7t1" x="400" y="58" font-size="13" font-weight="bold" fill="#1e293b"></text><text id="o7t2" x="400" y="80" font-size="12" fill="#1e293b"></text>
+      </svg>
+      <div class="controls">
+        <label>Hệ số tắt dần ζ = <output id="o7zo">0.10</output> <input type="range" id="o7z" min="0.02" max="1" step="0.01" value="0.1"></label>
+        <label>Tần số ngoại lực Ω/ω₀ = <output id="o7ro">0.80</output> <input type="range" id="o7r" min="0.1" max="2" step="0.01" value="0.8"></label>
+      </div>
+      <div class="readout" id="o7out"></div>
+      <figcaption><strong>Hình 9.11 (tương tác):</strong> Hệ số khuếch đại $M=\dfrac{A}{F_0/k}=\dfrac1{\sqrt{(1-r^2)^2+(2\zeta r)^2}}$ với $r=\Omega/\omega_0$. <em>Hãy thử:</em> (a) giảm $\zeta$ và thấy đỉnh cao, hẹp ở $r\approx1$; (b) đặt $r=1$ và kiểm tra $M=Q=1/2\zeta$; (c) tăng $\zeta$ để đỉnh biến mất ($\zeta>0.707$ không còn cực đại).</figcaption>
+    </figure>
+  </section>
+
+  <!-- MỤC 6 -->
+  <section id="sec6">
+    <h2>6. Ứng dụng Kỹ thuật &amp; Phương pháp Số</h2>
+    <p>Dao động điều hòa và các mô hình mở rộng của nó là nền tảng cho bộ tạo xung thạch anh (quartz oscillators) trong đồng hồ và vi mạch, cảm biến gia tốc vi cơ điện tử (MEMS), hệ thống giảm chấn – treo ô tô/công trình chống động đất, cũng như bài toán tích phân số bằng phương pháp Euler hoặc Runge – Kutta bậc 4 (RK4) khi xét dao động phi tuyến ($\sin\theta$ với góc lớn) hoặc lực cản phi tuyến.</p>
+
+    <h3>6.1. Nguyên lý hoạt động của một số ứng dụng</h3>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">(1) Đồng hồ thạch anh: dao động của tinh thể</span>
+      <p>Tinh thể thạch anh có <em>hiệu ứng áp điện</em>: biến dạng cơ học sinh điện áp và ngược lại. Cắt thành hình giống âm thoa nhỏ, nó là một bộ dao động cơ học có tần số riêng rất ổn định và hệ số phẩm chất $Q\sim10^4$ đến $10^6$. Mạch điện phản hồi cấp xung đúng pha để duy trì dao động và bù phần năng lượng mất đi (như người đẩy xích đu); tần số được định bằng cộng hưởng cơ học của tinh thể chứ không phải của mạch. Thạch anh trong đồng hồ có tần số $32\,768\text{ Hz}=2^{15}$ để chia $15$ lần cho $2$ là ra đúng $1\text{ Hz}$. Sai số $20\text{ ppm}$ ứng với $20\times10^{-6}\times86\,400\approx1.7\text{ s}$ mỗi ngày.</p>
+    </div>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">(2) Hệ treo ô tô: chọn hệ số tắt dần</span>
+      <p>Mỗi bánh xe có một lò xo (độ cứng $k$ đỡ khối lượng $m$ của thân xe, ví dụ $k=20\,000\text{ N/m}$ và $m=400\text{ kg}$ cho $f=\dfrac1{2\pi}\sqrt{k/m}\approx1.1\text{ Hz}$) cùng một giảm chấn nhớt $b$. Nếu $\zeta$ quá nhỏ thì xe nảy nhiều lần sau mỗi ổ gà; nếu quá lớn (quá tắt) thì giảm chấn quá cứng, truyền cú sốc thẳng vào xe. Hệ treo xe du lịch thường chọn $\zeta\approx0.2$ đến $0.4$; còn bộ đóng cửa tự động chọn gần tới hạn $\zeta\approx1$ để cửa đóng nhanh mà không bật lại.</p>
+    </div>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">(3) Giảm chấn khối lượng điều chỉnh cho tòa nhà chọc trời</span>
+      <p>Tòa nhà cao có tần số dao động riêng thấp (chu kỳ vài giây) nên gió mạnh dễ gây cộng hưởng. Người ta treo một khối nặng ở tầng cao và <em>điều chỉnh sao cho tần số riêng của nó bằng tần số riêng của tòa nhà</em>, kèm các giảm chấn nhớt. Khi tòa nhà lắc, khối nặng do quán tính dao động lệch pha khoảng $90^\circ$ (như ở mục 5, pha của một dao động cưỡng bức tại cộng hưởng), tạo lực ngược chiều chuyển động của tòa nhà và tiêu hao năng lượng qua giảm chấn. Tòa Taipei 101 có quả cầu thép $660$ tấn chính là một thiết bị như thế.</p>
+    </div>
+
+    <figure>
+      <svg viewBox="0 0 680 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Giảm chấn khối lượng điều chỉnh trong tòa nhà cao">
+        <rect x="120" y="60" width="90" height="170" fill="#e2e8f0" stroke="#475569" stroke-width="2.4"/>
+        <line x1="20" y1="230" x2="320" y2="230" stroke="#64748b" stroke-width="3"/>
+        <circle cx="165" cy="92" r="16" fill="#fde68a" stroke="#92400e" stroke-width="2.4"/>
+        <line x1="165" y1="70" x2="165" y2="76" stroke="#475569" stroke-width="2"/>
+        <text x="190" y="96" font-size="11" fill="#78350f">khối giảm chấn</text>
+        <line x1="190" y1="130" x2="256" y2="130" stroke="#2b6cb0" stroke-width="3.4" marker-end="url(#m-blue)"/><text x="196" y="122" font-size="12" font-weight="bold" fill="#2b6cb0">tòa nhà lắc sang phải</text>
+        <line x1="150" y1="168" x2="84" y2="168" stroke="#dd6b20" stroke-width="3.4" marker-end="url(#m-orange)"/><text x="40" y="190" font-size="12" font-weight="bold" fill="#c05621">khối nặng lệch sang trái</text>
+        <text x="350" y="60" font-size="13" font-weight="bold" fill="#1a365d">Nguyên lý khối giảm chấn điều chỉnh (TMD):</text>
+        <text x="350" y="90" font-size="13" fill="#1e293b">1. Chọn tần số riêng của TMD ≈ tần số riêng của tòa nhà</text>
+        <text x="350" y="114" font-size="13" fill="#1e293b">2. Lúc nhà lắc, TMD chuyển động ngược pha</text>
+        <text x="350" y="138" font-size="13" fill="#1e293b">3. Lực của lò xo/dây treo tác dụng lên nhà ngược chiều</text>
+        <text x="350" y="162" font-size="13" fill="#1e293b">   chuyển động của nhà ⇒ triệt dao động</text>
+        <text x="350" y="186" font-size="13" fill="#1e293b">4. Giảm chấn nhớt biến năng lượng dao động thành nhiệt</text>
+        <text x="350" y="220" font-size="12" fill="#475569">Khối lượng TMD chỉ bằng một phần nhỏ khối lượng tòa nhà.</text>
+      </svg>
+      <figcaption><strong>Hình 9.12:</strong> Sơ đồ nguyên lý khối giảm chấn điều chỉnh. Hệ gồm tòa nhà và khối giảm chấn tạo thành hai dao tử ghép nhau; điều chỉnh đúng tần số làm biên độ dao động của tòa nhà giảm đáng kể.</figcaption>
+    </figure>
+
+    <div class="callout callout-deep">
+      <span class="callout-title">(4) Phương pháp số: vì sao Euler "nổ" còn RK4 thì bền</span>
+      <p>Với dao động phi tuyến (như con lắc góc lớn) không có nghiệm giải tích, ta tích phân số. Phương pháp Euler tường minh cập nhật $x_{n+1}=x_n+v_n\Delta t$, $v_{n+1}=v_n-\omega^2x_n\Delta t$; một phép tính cho thấy năng lượng nhân thêm hệ số $(1+\omega^2\Delta t^2)$ mỗi bước, tức <em>luôn tăng</em>: với $\omega=2\pi$, $\Delta t=0.01\text{ s}$ sau $10$ chu kỳ năng lượng đã tăng khoảng $51$ lần. Euler nửa tường minh (dùng $v_{n+1}$ vừa tính để cập nhật $x$) giữ năng lượng dao động quanh giá trị đúng (không trôi), nên dùng tốt cho cơ học. Phương pháp Runge–Kutta bậc $4$ (RK4) có sai số mỗi bước nhỏ cỡ $\Delta t^5$ nên chính xác hơn nhiều và gần như bảo toàn năng lượng trong khoảng thời gian dài vừa phải.</p>
+    </div>
+
+    <figure class="widget" id="o8">
+      <svg viewBox="0 0 680 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="So sánh sự trôi năng lượng của ba phương pháp số khi tích phân dao động điều hòa">
+        <line x1="80" y1="232" x2="80" y2="30" stroke="#1e293b" stroke-width="1.6" marker-end="url(#m-dark)"/><line x1="80" y1="232" x2="650" y2="232" stroke="#1e293b" stroke-width="1.6" marker-end="url(#m-dark)"/>
+        <text x="20" y="36" font-size="11" fill="#475569">E/E₀</text><text x="590" y="250" font-size="11" fill="#475569">t (số chu kỳ)</text>
+        <g font-size="10" fill="#475569" text-anchor="end"><text x="74" y="236">0.1</text><text x="74" y="188">1</text><text x="74" y="140">10</text><text x="74" y="92">100</text><text x="74" y="44">1000</text></g>
+        <g stroke="#e2e8f0" stroke-width="1"><line x1="80" y1="184" x2="650" y2="184"/><line x1="80" y1="136" x2="650" y2="136"/><line x1="80" y1="88" x2="650" y2="88"/><line x1="80" y1="40" x2="650" y2="40"/></g>
+        <path id="o8eu" d="" fill="none" stroke="#b91c1c" stroke-width="2.8"/><path id="o8sy" d="" fill="none" stroke="#2f855a" stroke-width="2.8"/><path id="o8rk" d="" fill="none" stroke="#2b6cb0" stroke-width="2.8"/>
+        <text x="100" y="262" font-size="12" font-weight="bold" fill="#b91c1c">━ Euler tường minh</text><text x="260" y="262" font-size="12" font-weight="bold" fill="#22543d">━ Euler nửa tường minh</text><text x="460" y="262" font-size="12" font-weight="bold" fill="#2b6cb0">━ RK4</text>
+      </svg>
+      <div class="controls">
+        <label>Bước thời gian Δt = <output id="o8dto">0.010</output> s (chu kỳ T = 1 s) <input type="range" id="o8dt" min="0.002" max="0.05" step="0.002" value="0.01"></label>
+      </div>
+      <div class="readout" id="o8out"></div>
+      <figcaption><strong>Hình 9.13 (tương tác):</strong> Mô phỏng dao động điều hòa $\omega=2\pi\text{ rad/s}$ trong 10 chu kỳ bằng ba phương pháp (trục dọc theo thang logarit). <em>Hãy thử:</em> giảm $\Delta t$ để thấy đường đỏ vẫn tăng (chỉ chậm hơn); tăng $\Delta t$ đến khi đường đỏ vọt lên rất cao; để ý đường xanh lá dao động quanh $1$ và đường xanh dương gần như phẳng.</figcaption>
+    </figure>
+  </section>
+
+</div>
+
+<footer>
+  Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Phần II, Chương 09 • Tài liệu học tập &amp; tra cứu chuẩn hóa
+</footer>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  function setL(id,x1,y1,x2,y2){var e=$(id);e.setAttribute('x1',x1);e.setAttribute('y1',y1);e.setAttribute('x2',x2);e.setAttribute('y2',y2);}
+  function on(ids,fn){ids.forEach(function(i){$(i).addEventListener('input',fn);});fn();}
+  function d1(x){return (Math.round(x*10)/10).toFixed(1);}
+  function d2(x){return (Math.round(x*100)/100).toFixed(2);}
+  function d3(x){return (Math.round(x*1000)/1000).toFixed(3);}
+  var PI=Math.PI,raf=(typeof requestAnimationFrame==='function')?requestAnimationFrame:function(){};
+
+  /* O1: vòng tròn tham chiếu */
+  function o1(){
+    var A=+$('o1A').value,w=+$('o1w').value,ph=+$('o1p').value*PI/180,t=+$('o1t').value;
+    $('o1Ao').textContent=A;$('o1wo').textContent=w;$('o1po').textContent=+$('o1p').value;$('o1to').textContent=t.toFixed(2);
+    var rp=9*A,cx=130,cy=150,Ph=w*t+ph,px=cx+rp*Math.sin(Ph),py=cy-rp*Math.cos(Ph);
+    $('o1circ').setAttribute('r',rp);setL('o1rad',cx,cy,px,py);$('o1pt').setAttribute('cx',px);$('o1pt').setAttribute('cy',py);
+    $('o1x').setAttribute('cy',py);
+    var gx=300+t/6*350,gy=py;setL('o1proj',px,py,gx,gy);$('o1gp').setAttribute('cx',gx);$('o1gp').setAttribute('cy',gy);setL('o1cur',gx,44,gx,256);
+    var cxp='',cvp='',cap='';
+    for(var i=0;i<=300;i++){var tt=6*i/300,P=w*tt+ph,X=300+tt/6*350;
+      cxp+=(i?'L':'M')+X.toFixed(1)+' '+(150-9*A*Math.cos(P)).toFixed(1)+' ';
+      cvp+=(i?'L':'M')+X.toFixed(1)+' '+(150+90*Math.sin(P)).toFixed(1)+' ';
+      cap+=(i?'L':'M')+X.toFixed(1)+' '+(150+90*Math.cos(P)).toFixed(1)+' ';}
+    $('o1cx').setAttribute('d',cxp);$('o1cv').setAttribute('d',cvp);$('o1ca').setAttribute('d',cap);
+    var x=A*Math.cos(Ph),v=-w*A*Math.sin(Ph),a=-w*w*x;
+    $('o1out').innerHTML='x = A cos(ωt + φ₀) = <b>'+d2(x)+' cm</b>, v = −ωA sin(ωt + φ₀) = <b>'+d2(v)+' cm/s</b>, a = −ω²x = <b>'+d1(a)+' cm/s²</b><br>T = 2π/ω = '+d2(2*PI/w)+' s, f = '+d2(w/(2*PI))+' Hz &nbsp;|&nbsp; v<sub>max</sub> = ωA = '+d1(w*A)+' cm/s, a<sub>max</sub> = ω²A = '+d1(w*w*A)+' cm/s²';
+  }
+  on(['o1A','o1w','o1p','o1t'],o1);
+
+  /* O2: năng lượng và mặt phẳng pha */
+  function o2(){
+    var m=+$('o2m').value,w=+$('o2w').value,A=+$('o2A').value/100,fr=+$('o2t').value/100;
+    $('o2mo').textContent=m;$('o2wo').textContent=w;$('o2Ao').textContent=+$('o2A').value;$('o2to').textContent=fr.toFixed(2);
+    var E=0.5*m*w*w*A*A,kp='',up='';
+    for(var i=0;i<=200;i++){var tau=2*i/200,P=2*PI*tau,X=50+160*tau;
+      kp+=(i?'L':'M')+X.toFixed(1)+' '+(240-180*Math.pow(Math.sin(P),2)).toFixed(1)+' ';
+      up+=(i?'L':'M')+X.toFixed(1)+' '+(240-180*Math.pow(Math.cos(P),2)).toFixed(1)+' ';}
+    $('o2K').setAttribute('d',kp);$('o2U').setAttribute('d',up);setL('o2E',50,60,370,60);
+    var Ph=2*PI*fr,gx=50+160*fr;setL('o2cur',gx,34,gx,240);
+    $('o2pk').setAttribute('cx',gx);$('o2pk').setAttribute('cy',240-180*Math.pow(Math.sin(Ph),2));$('o2pu').setAttribute('cx',gx);$('o2pu').setAttribute('cy',240-180*Math.pow(Math.cos(Ph),2));
+    var px=520+90*Math.cos(Ph),py=150+90*Math.sin(Ph);$('o2pp').setAttribute('cx',px);$('o2pp').setAttribute('cy',py);setL('o2rad',520,150,px,py);
+    var x=A*Math.cos(Ph),v=-w*A*Math.sin(Ph),U=0.5*m*w*w*x*x,K=0.5*m*v*v;
+    $('o2tt').textContent='x = '+d2(x*100)+' cm, v/ω = '+d2(v/w*100)+' cm';
+    $('o2out').innerHTML='E = ½mω²A² = <b>'+d3(E)+' J</b> &nbsp;|&nbsp; K = '+d3(K)+' J ('+d1(100*K/E)+'%), U = '+d3(U)+' J ('+d1(100*U/E)+'%), K + U = '+d3(K+U)+' J<br>Trung bình theo thời gian: ⟨K⟩ = ⟨U⟩ = E/2 = '+d3(E/2)+' J; K = U khi |x| = A/√2 = '+d2(A*100/Math.sqrt(2))+' cm';
+  }
+  on(['o2m','o2w','o2A','o2t'],o2);
+
+  /* O3: con lắc lò xo hoạt họa */
+  var t3=0,run3=false,last3=null,g=9.81;
+  function spring(x0,y0,x1,y1,n){var dx=x1-x0,dy=y1-y0,L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L,nx=-uy,ny=ux,pad=Math.min(14,L/6),p='M '+x0+' '+y0;
+    var sx=x0+ux*pad,sy=y0+uy*pad;p+=' L '+sx.toFixed(1)+' '+sy.toFixed(1);var seg=(L-2*pad)/n;
+    for(var i=0;i<n;i++){var cx=sx+ux*seg*(i+0.5),cy=sy+uy*seg*(i+0.5),s=(i%2?-1:1)*10;p+=' L '+(cx+nx*s).toFixed(1)+' '+(cy+ny*s).toFixed(1);}
+    return p+' L '+(x1-ux*pad).toFixed(1)+' '+(y1-uy*pad).toFixed(1)+' L '+x1+' '+y1;}
+  function draw3(){
+    var m=+$('o3m').value,k=+$('o3k').value,A=+$('o3A').value,md=$('o3md').value,w=Math.sqrt(k/m),T=2*PI/w;
+    $('o3mo').textContent=m;$('o3ko').textContent=k;$('o3Ao').textContent=A;
+    var x=A*Math.cos(w*t3),sc=4,bl=$('o3blk'),note='';
+    if(md==='h'){
+      setL('o3ceil',30,56,30,164);var bx=150+sc*x;bl.setAttribute('x',bx);bl.setAttribute('y',90);$('o3spr').setAttribute('d',spring(30,110,bx,110,8));setL('o3eq',150,60,150,160);
+    }else{
+      setL('o3ceil',110,30,250,30);var dl=Math.min(120,sc*100*m*g/k),yc=30+110+dl,by=yc+sc*x;
+      bl.setAttribute('x',160);bl.setAttribute('y',by);$('o3spr').setAttribute('d',spring(180,30,180,by,8));setL('o3eq',120,yc,260,yc);
+      if(sc*100*m*g/k>120)note=' (độ giãn tĩnh vượt khung, vẽ thu nhỏ)';
+    }
+    var tm=4*PI*PI/k*2;$('o3ym').textContent=d2(tm);
+    setL('o3ln',410,250,640,250-190*(4*PI*PI*2/k)/tm);
+    var Tsq=4*PI*PI*m/k;$('o3pt').setAttribute('cx',410+230*m/2);$('o3pt').setAttribute('cy',250-190*Tsq/tm);
+    $('o3tx').textContent='x = '+d1(x)+' cm, t = '+d2(t3)+' s'+note;
+    var dl0=m*g/k*100;
+    $('o3out').innerHTML='ω = √(k/m) = '+d2(w)+' rad/s &nbsp;|&nbsp; T = 2π√(m/k) = <b>'+d3(T)+' s</b> (f = '+d2(1/T)+' Hz) &nbsp;|&nbsp; v<sub>max</sub> = ωA = '+d1(w*A)+' cm/s'+(md==='v'?'<br>Treo thẳng đứng: vị trí cân bằng tĩnh tụt xuống Δl₀ = mg/k = '+d1(dl0)+' cm, T không đổi':'<br>Gấp đôi m ⇒ T = '+d3(T*Math.SQRT2)+' s; gấp đôi k ⇒ T = '+d3(T/Math.SQRT2)+' s; đổi A không làm T đổi');
+  }
+  function loop3(ts){if(!run3)return;if(last3===null)last3=ts;var el=Math.min(0.05,(ts-last3)/1000);last3=ts;t3+=el;draw3();raf(loop3);}
+  $('o3run').addEventListener('click',function(){run3=!run3;$('o3run').textContent=run3?'Tạm dừng':'Chạy';if(run3){last3=null;raf(loop3);}});
+  $('o3md').addEventListener('input',draw3);$('o3md').addEventListener('change',draw3);
+  on(['o3m','o3k','o3A'],draw3);
+
+  /* O4: con lắc đơn thật so với điều hòa */
+  var th4=0,om4=0,t4=0,run4=false,last4=null;
+  function agm(a,b){for(var i=0;i<30;i++){var c=(a+b)/2;b=Math.sqrt(a*b);a=c;}return a;}
+  function acc4(th){return -(+$('o4g').value)/(+$('o4l').value)*Math.sin(th);}
+  function draw4(){
+    var l=+$('o4l').value,t0=+$('o4th').value,gv=+$('o4g').value,th0=t0*PI/180,w0=Math.sqrt(gv/l),T0=2*PI/w0,Te=T0/agm(1,Math.cos(th0/2));
+    var thS=th0*Math.cos(w0*t4),L=170;
+    $('o4bA').setAttribute('cx',180+L*Math.sin(th4));$('o4bA').setAttribute('cy',40+L*Math.cos(th4));setL('o4rA',180,40,180+L*Math.sin(th4),40+L*Math.cos(th4));
+    $('o4bB').setAttribute('cx',520+L*Math.sin(thS));$('o4bB').setAttribute('cy',40+L*Math.cos(thS));setL('o4rB',520,40,520+L*Math.sin(thS),40+L*Math.cos(thS));
+    $('o4tA').textContent='θ = '+d1(th4*180/PI)+'°';$('o4tB').textContent='θ = '+d1(thS*180/PI)+'°';
+    var ex=t4/Te;$('o4tt').textContent='t = '+d2(t4)+' s = '+d2(ex)+' chu kỳ thật ('+d2(t4/T0)+' chu kỳ điều hòa)';
+    $('o4out').innerHTML='T₀ = 2π√(ℓ/g) = '+d3(T0)+' s (xấp xỉ điều hòa) &nbsp;|&nbsp; T chính xác = T₀/AGM(1, cos(θ₀/2)) = <b>'+d3(Te)+' s</b> (chậm hơn <b>'+d2((Te/T0-1)*100)+'%</b>) &nbsp;|&nbsp; Khai triển: T/T₀ ≈ 1 + θ₀²/16 = '+d3(1+th0*th0/16);
+  }
+  function reset4(){th4=(+$('o4th').value)*PI/180;om4=0;t4=0;$('o4lo').textContent=(+$('o4l').value).toFixed(1);$('o4tho').textContent=+$('o4th').value;draw4();}
+  function step4(dt){var a=acc4(th4);var k1t=om4,k1o=a;
+    var k2t=om4+0.5*dt*k1o,k2o=acc4(th4+0.5*dt*k1t);var k3t=om4+0.5*dt*k2o,k3o=acc4(th4+0.5*dt*k2t);var k4t=om4+dt*k3o,k4o=acc4(th4+dt*k3t);
+    th4+=dt/6*(k1t+2*k2t+2*k3t+k4t);om4+=dt/6*(k1o+2*k2o+2*k3o+k4o);t4+=dt;}
+  function loop4(ts){if(!run4)return;if(last4===null)last4=ts;var el=Math.min(0.05,(ts-last4)/1000);last4=ts;var n=Math.max(1,Math.ceil(el/0.002));for(var i=0;i<n;i++)step4(el/n);draw4();raf(loop4);}
+  $('o4run').addEventListener('click',function(){run4=!run4;$('o4run').textContent=run4?'Tạm dừng':'Chạy';if(run4){last4=null;raf(loop4);}});
+  $('o4reset').addEventListener('click',function(){run4=false;$('o4run').textContent='Chạy';reset4();});
+  ['o4l','o4th'].forEach(function(id){$(id).addEventListener('input',function(){run4=false;$('o4run').textContent='Chạy';reset4();});});
+  $('o4g').addEventListener('input',function(){run4=false;$('o4run').textContent='Chạy';reset4();});$('o4g').addEventListener('change',function(){reset4();});
+  reset4();
+
+  /* O5: thanh đồng chất, điểm treo */
+  function o5(){
+    var L=+$('o5L').value,dr=+$('o5d').value/100,gv=9.81;
+    $('o5Lo').textContent=L.toFixed(1);$('o5do').textContent=dr.toFixed(2);
+    function T(f){return 2*PI*Math.sqrt((1/12+f*f)*L/(gv*f));}
+    var Tmin=T(1/Math.sqrt(12)),Tmax=T(0.05),y0=236,sc=190/(Tmax-Tmin*0.95),p='';
+    for(var i=0;i<=60;i++){var f=0.05+0.45*i/60;p+=(i?'L':'M')+(400+(f-0.05)/0.45*240).toFixed(1)+' '+(y0-(T(f)-Tmin*0.95)*sc).toFixed(1)+' ';}
+    $('o5cv').setAttribute('d',p);$('o5ymax').textContent=d2(Tmax);$('o5ymin').textContent=d2(Tmin*0.95);
+    var Td=T(dr);$('o5pt').setAttribute('cx',400+(dr-0.05)/0.45*240);$('o5pt').setAttribute('cy',y0-(Td-Tmin*0.95)*sc);
+    var xo=400+(1/Math.sqrt(12)-0.05)/0.45*240;setL('o5mn',xo,40,xo,236);$('o5mnt').setAttribute('x',xo);
+    $('o5piv').setAttribute('cy',150-176*dr);
+    var leq=(1/12+dr*dr)*L/dr,dp=leq-dr*L;
+    $('o5out').innerHTML='T = 2π√((L²/12 + d²)/(gd)) = <b>'+d3(Td)+' s</b> &nbsp;|&nbsp; Chiều dài con lắc đơn tương đương ℓ<sub>eq</sub> = I<sub>O</sub>/(Md) = '+d3(leq)+' m<br>Chu kỳ nhỏ nhất T<sub>min</sub> = '+d3(Tmin)+' s tại d = L/√12 = '+d3(L/Math.sqrt(12))+' m'+(dp>0&&dp<=L/2?' &nbsp;|&nbsp; Điểm treo liên hợp (cùng T) ở phía bên kia khối tâm cách '+d3(dp)+' m':' &nbsp;|&nbsp; Không có điểm liên hợp nằm trong thanh');
+  }
+  on(['o5L','o5d'],o5);
+
+  /* O6: tắt dần */
+  function o6(){
+    var z=+$('o6z').value,w0=2*PI;$('o6zo').textContent=z.toFixed(2);
+    var gm=z*w0,p='',e1='',e2='',reg;
+    function X(t){
+      if(z<1-1e-9){var wd=w0*Math.sqrt(1-z*z);return Math.exp(-gm*t)*(Math.cos(wd*t)+(gm/wd)*Math.sin(wd*t));}
+      if(z<=1+1e-9){return (1+gm*t)*Math.exp(-gm*t);}
+      var s=Math.sqrt(gm*gm-w0*w0),r1=-gm+s,r2=-gm-s;return (r2*Math.exp(r1*t)-r1*Math.exp(r2*t))/(r2-r1);}
+    for(var i=0;i<=300;i++){var t=6*i/300,xx=80+95*t;p+=(i?'L':'M')+xx.toFixed(1)+' '+(135-100*X(t)).toFixed(1)+' ';
+      if(z<1){var en=Math.exp(-gm*t);e1+=(i?'L':'M')+xx.toFixed(1)+' '+(135-100*en).toFixed(1)+' ';e2+=(i?'L':'M')+xx.toFixed(1)+' '+(135+100*en).toFixed(1)+' ';}}
+    $('o6cv').setAttribute('d',p);$('o6e1').setAttribute('d',e1);$('o6e2').setAttribute('d',e2);
+    reg=z<1e-9?'Không tắt dần: dao động điều hòa':(z<1?'Tắt dần yếu (có dao động)':(Math.abs(z-1)<1e-9?'Tắt dần TỚI HẠN':'QUÁ tắt (không dao động)'));
+    $('o6st').textContent=reg;
+    var info='γ = ζω₀ = '+d2(gm)+' s⁻¹, hằng số thời gian 1/γ = '+(gm>0?d2(1/gm):'∞')+' s';
+    if(z<1&&z>0){var wd=w0*Math.sqrt(1-z*z);info+=' &nbsp;|&nbsp; ω<sub>d</sub> = '+d2(wd)+' rad/s (T<sub>d</sub> = '+d3(2*PI/wd)+' s) &nbsp;|&nbsp; Q = 1/(2ζ) = '+d1(1/(2*z))+' &nbsp;|&nbsp; Biên độ sau mỗi chu kỳ còn '+d1(100*Math.exp(-2*PI*z/Math.sqrt(1-z*z)))+'%';}
+    else if(z>=1){info+=' &nbsp;|&nbsp; Không có dao động; thời gian để về còn 2%: x ≈ '+d2(function(){var t=0;while(t<20&&Math.abs(X(t))>0.02)t+=0.01;return t;}())+' s';}
+    $('o6out').innerHTML=info;
+  }
+  on(['o6z'],o6);
+
+  /* O7: đường cộng hưởng */
+  function o7(){
+    var z=+$('o7z').value,r=+$('o7r').value;$('o7zo').textContent=z.toFixed(2);$('o7ro').textContent=r.toFixed(2);
+    function M(q){return 1/Math.sqrt(Math.pow(1-q*q,2)+Math.pow(2*z*q,2));}
+    var pk=z<0.7071?1/(2*z*Math.sqrt(1-z*z)):1,ymax=Math.max(1.5,Math.min(30,pk*1.1)),p='';
+    for(var i=0;i<=200;i++){var q=2*i/200;p+=(i?'L':'M')+(80+285*q).toFixed(1)+' '+(236-Math.min(M(q),ymax)/ymax*200).toFixed(1)+' ';}
+    $('o7cv').setAttribute('d',p);$('o7ym').textContent=d1(ymax);
+    var Mq=M(r);$('o7pt').setAttribute('cx',80+285*r);$('o7pt').setAttribute('cy',236-Math.min(Mq,ymax)/ymax*200);
+    var dl=Math.atan2(2*z*r,1-r*r)*180/PI;
+    $('o7t1').textContent='M = '+d2(Mq)+',  δ = '+d1(dl)+'°';
+    $('o7t2').textContent=z<0.7071?'Đỉnh ở Ω/ω₀ = √(1 − 2ζ²) = '+d2(Math.sqrt(1-2*z*z))+', M_max = '+d2(pk):'ζ ≥ 0.707: không còn đỉnh cộng hưởng';
+    $('o7out').innerHTML='Q = 1/(2ζ) = <b>'+d1(1/(2*z))+'</b>; tại cộng hưởng chính xác (Ω = ω₀) M = Q &nbsp;|&nbsp; Độ trễ pha δ: 0° (Ω ≪ ω₀) → 90° (Ω = ω₀) → 180° (Ω ≫ ω₀) &nbsp;|&nbsp; Độ rộng đỉnh Δω ≈ ω₀/Q = '+d2(2*z)+'ω₀';
+  }
+  on(['o7z','o7r'],o7);
+
+  /* O8: phương pháp số */
+  function o8(){
+    var dt=+$('o8dt').value,w=2*PI;$('o8dto').textContent=dt.toFixed(3);
+    var N=Math.round(10/dt),stride=Math.max(1,Math.floor(N/300));
+    function En(x,v){return 0.5*v*v+0.5*w*w*x*x;}
+    var E0=En(1,0);
+    var xe=1,ve=0,xs=1,vs=0,xr=1,vr=0,pe='',ps='',pr='',last=[];
+    function py(E){var Lg=Math.log(E/E0)/Math.LN10;Lg=Math.max(-1,Math.min(3,Lg));return 232-(Lg+1)/4*192;}
+    function f(x,v){return [v,-w*w*x];}
+    for(var i=0;i<=N;i++){
+      if(i%stride===0||i===N){var X=(80+570*i/N).toFixed(1);pe+=(pe?'L':'M')+X+' '+py(En(xe,ve)).toFixed(1)+' ';ps+=(ps?'L':'M')+X+' '+py(En(xs,vs)).toFixed(1)+' ';pr+=(pr?'L':'M')+X+' '+py(En(xr,vr)).toFixed(1)+' ';}
+      if(i===N)break;
+      var nx=xe+ve*dt,nv=ve-w*w*xe*dt;xe=nx;ve=nv;
+      vs=vs-w*w*xs*dt;xs=xs+vs*dt;
+      var k1=f(xr,vr),k2=f(xr+0.5*dt*k1[0],vr+0.5*dt*k1[1]),k3=f(xr+0.5*dt*k2[0],vr+0.5*dt*k2[1]),k4=f(xr+dt*k3[0],vr+dt*k3[1]);
+      xr+=dt/6*(k1[0]+2*k2[0]+2*k3[0]+k4[0]);vr+=dt/6*(k1[1]+2*k2[1]+2*k3[1]+k4[1]);
+    }
+    $('o8eu').setAttribute('d',pe);$('o8sy').setAttribute('d',ps);$('o8rk').setAttribute('d',pr);
+    var tf=N*dt,ex=Math.cos(w*tf);
+    function fmt(E){return E>1e6?E.toExponential(2):d3(E);}
+    $('o8out').innerHTML='Sau '+d1(tf)+' s ('+Math.round(N)+' bước), E/E₀: Euler tường minh = <b>'+fmt(En(xe,ve)/E0)+'</b> (lý thuyết (1+ω²Δt²)^N = '+fmt(Math.pow(1+w*w*dt*dt,N))+'), Euler nửa tường minh = <b>'+d3(En(xs,vs)/E0)+'</b>, RK4 = <b>'+d3(En(xr,vr)/E0)+'</b><br>Sai số vị trí so với x = cos(ωt): Euler = '+fmt(Math.abs(xe-ex))+', nửa tường minh = '+d3(Math.abs(xs-ex))+', RK4 = '+Math.abs(xr-ex).toExponential(1);
+  }
+  on(['o8dt'],o8);
+})();
+</script>
+</body>
+</html>

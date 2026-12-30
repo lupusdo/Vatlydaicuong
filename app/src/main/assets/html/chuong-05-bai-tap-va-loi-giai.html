@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chương 05 (Phần 2): Bài tập &amp; Lời giải Chi tiết — Động lượng Tuyến tính, Xung lượng &amp; Va chạm</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlClass: 'tex2jax_ignore',
+        processHtmlClass: 'tex2jax_process'
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --primary: #1a365d;
+      --secondary: #2b6cb0;
+      --accent: #dd6b20;
+      --green: #2f855a;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --sol-bg: #f0fdf4;
+      --sol-border: #38a169;
+      --concept-bg: #ebf8ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.72;
+      color: var(--text);
+      background-color: var(--bg);
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2b6cb0);
+      color: #fff;
+      padding: 2.1rem 1.5rem;
+      border-bottom: 4px solid var(--accent);
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 1.2rem 1.2rem 3rem;
+    }
+    header .container { padding: 0; }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.6rem;
+    }
+    h1 {
+      margin: 0.2rem 0 0.6rem;
+      font-size: 1.9rem;
+      line-height: 1.3;
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 1.02rem;
+      opacity: 0.92;
+    }
+    nav.toc {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.4rem;
+      margin: 1.4rem 0 2rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    nav.toc h2 {
+      margin: 0 0 0.6rem;
+      font-size: 1.08rem;
+      color: var(--primary);
+      border: none;
+      padding: 0;
+    }
+    nav.toc ul {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+    nav.toc li { margin-bottom: 0.35rem; }
+    nav.toc a {
+      color: var(--secondary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav.toc a:hover { text-decoration: underline; }
+    section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.6rem 1.8rem;
+      margin-bottom: 1.6rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    h2 {
+      color: var(--primary);
+      font-size: 1.4rem;
+      margin-top: 0;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    .problem-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 1.25rem 1.4rem;
+      margin: 1.3rem 0;
+      background: #ffffff;
+    }
+    .problem-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.7rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+    .problem-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--primary);
+    }
+    .tag {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      background: var(--concept-bg);
+      color: var(--secondary);
+    }
+    .tag-adv {
+      background: #fffaf0;
+      color: #c05621;
+    }
+    details.solution {
+      margin-top: 0.9rem;
+      background: var(--sol-bg);
+      border-left: 4px solid var(--sol-border);
+      border-radius: 0 8px 8px 0;
+      padding: 0.85rem 1.15rem;
+    }
+    details.solution summary {
+      font-weight: 700;
+      color: #22543d;
+      cursor: pointer;
+      user-select: none;
+      padding: 0.2rem 0;
+    }
+    details.solution[open] summary {
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid #bbf7d0;
+    }
+    .formula-inline-box {
+      background: #ffffff;
+      border: 1px solid #bbf7d0;
+      border-radius: 6px;
+      padding: 0.65rem 0.95rem;
+      margin: 0.7rem 0;
+      overflow-x: auto;
+    }
+    figure {
+      margin: 1.2rem 0;
+      padding: 0.9rem;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-align: center;
+    }
+    figcaption {
+      margin-top: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: left;
+    }
+    svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 1.5rem 1rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+    @media (max-width: 680px) {
+      section { padding: 1.2rem 1.1rem; }
+      .problem-card { padding: 1rem 1.05rem; }
+      h1 { font-size: 1.52rem; }
+    }
+  </style>
+</head>
+<body class="tex2jax_process">
+
+<header>
+  <div class="container">
+    <span class="badge">PHẦN I: CƠ HỌC CỔ ĐIỂN &amp; VẬT RẮN • CHƯƠNG 05 (BÀI TẬP &amp; LỜI GIẢI)</span>
+    <h1>Bài tập &amp; Lời giải Chi tiết: Động lượng Tuyến tính, Xung lượng &amp; Va chạm</h1>
+    <p class="subtitle">Hệ thống câu hỏi định tính và 6 bài toán phân hóa từ cơ bản đến nâng cao về động lượng, xung lượng, bảo toàn động lượng, va chạm 1D/2D, con lắc đạn đạo và khối tâm.</p>
+  </div>
+</header>
+
+<div class="container">
+
+  <nav class="toc">
+    <h2>Mục lục Hệ thống Bài tập Chương 05</h2>
+    <ul>
+      <li><a href="#phan-a">Phần A: Câu hỏi Định tính &amp; Kiểm tra Bản chất Động lượng (4 câu)</a></li>
+      <li><a href="#phan-b">Phần B: Bài tập Cơ bản &amp; Trung bình (Bài 5.1 – 5.4)</a></li>
+      <li><a href="#phan-c">Phần C: Bài tập Nâng cao &amp; Tích hợp Giải tích (Bài 5.5 – 5.6)</a></li>
+    </ul>
+  </nav>
+
+  <!-- PHẦN A -->
+  <section id="phan-a">
+    <h2>Phần A: Câu hỏi Định tính &amp; Kiểm tra Bản chất Động lượng</h2>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 5.1: Hai vật có cùng động năng thì có cùng độ lớn động lượng không?</span>
+        <span class="tag">Động lượng &amp; Động năng</span>
+      </div>
+      <p>Một hòn bi nặng $m_1 = 2.0\text{ kg}$ chuyển động với tốc độ $v_1 = 4.0\text{ m/s}$ và một viên bi nhẹ $m_2 = 0.50\text{ kg}$ chuyển động với tốc độ $v_2 = 8.0\text{ m/s}$. Hai vật có cùng động năng không? Độ lớn động lượng của vật nào lớn hơn?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <ul>
+          <li><strong>Động năng: Bằng nhau ($K_1 = K_2 = 16\text{ J}$).</strong> Kiểm tra: $K_1 = \frac{1}{2}(2.0)(4.0)^2 = 16\text{ J}$ và $K_2 = \frac{1}{2}(0.50)(8.0)^2 = 16\text{ J}$.</li>
+          <li><strong>Độ lớn động lượng: Vật nặng có độ lớn động lượng lớn hơn.</strong> Vì $p = \sqrt{2mK}$, khi cùng động năng $K$, độ lớn động lượng tỉ lệ với $\sqrt{m}$: $p_1 = 2.0 \times 4.0 = 8.0\text{ kg}\cdot\text{m/s}$, còn $p_2 = 0.50 \times 8.0 = 4.0\text{ kg}\cdot\text{m/s}$ ($p_1 = 2p_2$).</li>
+        </ul>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 5.2: Vai trò của thời gian tiếp xúc trong xung lượng</span>
+        <span class="tag">Định lý Xung – Động lượng</span>
+      </div>
+      <p>Một quả bóng khối lượng $m$ bay tới đập vuông góc vào tường phẳng với tốc độ $v$ rồi bật ngược lại cũng với tốc độ $v$. Trong một thí nghiệm khác, một quả bóng tương tự được bắt gọn và giữ đứng yên bởi tay người trong khoảng thời gian dài hơn. Hãy so sánh độ lớn độ biến thiên động lượng $\Delta p$ trong hai trường hợp này.</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Kết luận: Độ biến thiên động lượng của quả bóng đập bật lại ($|\Delta p| = 2mv$) lớn gấp đôi so với quả bóng được bắt dừng lại ($|\Delta p| = mv$).</strong></p>
+        <p><strong>Giải thích:</strong> Chọn chiều dương theo hướng bóng bật ra: khi bật lại với tốc độ $v$, $\Delta p = mv - (-mv) = 2mv$; khi dừng lại hẳn, $\Delta p = 0 - (-mv) = mv$. Để hãm dừng quả bóng nhẹ nhàng hơn (lực trung bình $F_{\text{tb}} = |\Delta p|/\Delta t$ nhỏ hơn), người bắt bóng cần kéo dài khoảng thời gian $\Delta t$.</p>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 5.3: Bảo toàn động lượng khi một quả lựu đạn nổ trên không</span>
+        <span class="tag">Bảo toàn Động lượng &amp; Khối tâm</span>
+      </div>
+      <p>Một quả lựu đạn đang bay theo quỹ đạo parabol trên không thì phát nổ tách thành nhiều mảnh văng đi theo mọi hướng. Ngay trước và ngay sau khoảnh khắc nổ (bỏ qua lực cản không khí trong thời gian nổ cực ngắn), động lượng của hệ các mảnh có bảo toàn không? Khối tâm của hệ các mảnh tiếp tục chuyển động như thế nào?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <ul>
+          <li><strong>Trong khoảnh khắc nổ cực ngắn ($\Delta t \to 0$):</strong> Lực nổ là nội lực bên trong hệ, còn trọng lực chỉ gây xung lượng không đáng kể trong khoảng thời gian rất nhỏ $\Delta t$, nên <strong>động lượng toàn phần của hệ được bảo toàn</strong>.</li>
+          <li><strong>Sau khi nổ:</strong> Tổng ngoại lực tác dụng lên toàn hệ mảnh vỡ vẫn là trọng lực toàn phần $M\vec{g}$, nên theo $\sum \vec{F}_{\text{ext}} = M\vec{a}_{\text{cm}}$, <strong>khối tâm của hệ vẫn tiếp tục chuyển động theo đúng quỹ đạo parabol cũ</strong> như khi quả lựu đạn chưa nổ.</li>
+        </ul>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 5.4: Khối tâm có nhất thiết nằm trên vật rắn không?</span>
+        <span class="tag">Khối tâm</span>
+      </div>
+      <p>Khối tâm của một vật rắn hoặc một hệ vật có bắt buộc phải nằm bên trong phần vật chất của vật đó không? Hãy lấy ví dụ minh họa.</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Kết luận: Không bắt buộc.</strong> Theo định nghĩa $\vec{r}_{\text{cm}} = \frac{1}{M}\sum m_i\vec{r}_i$, khối tâm là trung bình gia quyền theo khối lượng của các phần tử, nên nó có thể nằm ở vùng không gian trống rỗng.</p>
+        <p><strong>Ví dụ:</strong> Khối tâm của một chiếc <strong>vành khuyên / chiếc nhẫn đồng chất</strong> hoặc một chiếc <strong>boomerang</strong> nằm ở phần không gian trống bên ngoài phần vật chất.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- PHẦN B -->
+  <section id="phan-b">
+    <h2>Phần B: Bài tập Cơ bản &amp; Trung bình</h2>
+
+    <!-- BÀI 5.1 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 5.1: Xung lượng của Lực Biến thiên theo Thời gian $F_x(t)$</span>
+        <span class="tag">Xung lượng &amp; Tích phân</span>
+      </div>
+      <p>Một chiếc xe trượt khối lượng $m = 2.50\text{ kg}$ ban đầu đứng yên trên mặt phẳng ngang không ma sát. Từ thời điểm $t = 0$, xe chịu lực đẩy theo phương ngang biến thiên theo thời gian: $F_x(t) = 6.0t - 1.5t^2$ (với $F_x$ tính bằng $\text{N}$ và $t$ tính bằng giây) trong khoảng thời gian từ $t = 0$ đến $t = 4.0\text{ s}$.</p>
+      <ol>
+        <li>Tính xung lượng $J_x$ của lực trong khoảng thời gian từ $t = 0$ đến $t = 4.0\text{ s}$.</li>
+        <li>Tính vận tốc $v_x$ của xe tại thời điểm $t = 4.0\text{ s}$.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 5.1</summary>
+        <p><strong>1. Xung lượng $J_x$:</strong></p>
+        <div class="formula-inline-box">
+          $$J_x = \int_{0}^{4.0} (6.0t - 1.5t^2)\,dt = \left[3.0t^2 - 0.5t^3\right]_{0}^{4.0} = 3.0(16.0) - 0.5(64.0) = 48.0 - 32.0 = 16.0\text{ N}\cdot\text{s}$$
+        </div>
+        <p><strong>2. Vận tốc tại $t = 4.0\text{ s}$:</strong></p>
+        <p>Vì xe ban đầu đứng yên ($p_{x,0} = 0$), theo Định lý Xung – Động lượng: $p_x(4.0) = J_x = 16.0\text{ kg}\cdot\text{m/s}$, suy ra:</p>
+        <p>$$v_x(4.0) = \frac{J_x}{m} = \frac{16.0}{2.50} = 6.40\text{ m/s}$$</p>
+      </details>
+    </div>
+
+    <!-- BÀI 5.2 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 5.2: Va chạm Đàn hồi Trực diện 1D</span>
+        <span class="tag">Va chạm Đàn hồi 1D</span>
+      </div>
+      <p>Hai quả cầu nhỏ chuyển động dọc theo cùng một đường thẳng nằm ngang nhẵn: quả cầu $1$ khối lượng $m_1 = 1.20\text{ kg}$ chạy sang phải với tốc độ $v_{1i} = 5.00\text{ m/s}$, còn quả cầu $2$ khối lượng $m_2 = 2.80\text{ kg}$ chạy sang trái với tốc độ $v_{2i} = 2.00\text{ m/s}$ (chọn chiều dương $+Ox$ sang phải, nên vận tốc ban đầu của quả cầu $2$ là $-2.00\text{ m/s}$). Giả sử hai quả cầu va chạm đàn hồi trực diện.</p>
+      <ol>
+        <li>Tính vận tốc $v_{1f}$ và $v_{2f}$ của hai quả cầu ngay sau va chạm.</li>
+        <li>Kiểm tra lại sự bảo toàn động lượng và động năng của hệ trước và sau va chạm.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 5.2</summary>
+        <p><strong>1. Vận tốc sau va chạm đàn hồi 1D:</strong></p>
+        <p>Tổng khối lượng $m_1 + m_2 = 4.00\text{ kg}$:</p>
+        <div class="formula-inline-box">
+          $$v_{1f} = \frac{1.20 - 2.80}{4.00}(5.00) + \frac{2(2.80)}{4.00}(-2.00) = (-0.40)(5.00) + (1.40)(-2.00) = -2.00 - 2.80 = -4.80\text{ m/s}$$
+          $$v_{2f} = \frac{2(1.20)}{4.00}(5.00) + \frac{2.80 - 1.20}{4.00}(-2.00) = (0.60)(5.00) + (0.40)(-2.00) = 3.00 - 0.80 = +2.20\text{ m/s}$$
+        </div>
+        <p>Vậy sau va chạm, quả cầu $1$ bật ngược sang trái với tốc độ $4.80\text{ m/s}$, còn quả cầu $2$ chuyển động sang phải với tốc độ $2.20\text{ m/s}$.</p>
+        <p><strong>2. Kiểm tra bảo toàn động lượng và động năng:</strong></p>
+        <ul>
+          <li>Động lượng đầu: $p_i = 1.20(5.00) + 2.80(-2.00) = 6.00 - 5.60 = +0.40\text{ kg}\cdot\text{m/s}$.<br>
+          Động lượng cuối: $p_f = 1.20(-4.80) + 2.80(2.20) = -5.76 + 6.16 = +0.40\text{ kg}\cdot\text{m/s}$ (bảo toàn).</li>
+          <li>Động năng đầu: $K_i = \frac{1}{2}(1.20)(5.00)^2 + \frac{1}{2}(2.80)(-2.00)^2 = 15.00 + 5.60 = 20.60\text{ J}$.<br>
+          Động năng cuối: $K_f = \frac{1}{2}(1.20)(-4.80)^2 + \frac{1}{2}(2.80)(2.20)^2 = 13.824 + 6.776 = 20.60\text{ J}$ (bảo toàn).</li>
+        </ul>
+      </details>
+    </div>
+
+    <!-- BÀI 5.3 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 5.3: Con lắc Đạn đạo (Ballistic Pendulum)</span>
+        <span class="tag">Va chạm Mềm &amp; Cơ năng</span>
+      </div>
+      <p>Một viên đạn khối lượng $m = 0.020\text{ kg}$ bay theo phương ngang với vận tốc $v_0$ găm chặt vào một khối gỗ khối lượng $M = 1.98\text{ kg}$ đang treo yên lặng ở đầu một sợi dây nhẹ không dãn dài $L = 1.00\text{ m}$. Sau va chạm, hệ (viên đạn + khối gỗ) dao động lên độ cao cực đại $h = 0.200\text{ m}$ so với vị trí cân bằng ban đầu. Lấy $g = 9.80\text{ m/s}^2$.</p>
+
+      <figure>
+        <svg viewBox="0 0 640 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ con lắc đạn đạo: viên đạn m bắn vào khối gỗ M nâng lên độ cao h">
+          <defs>
+            <marker id="bul-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#dd6b20"/>
+            </marker>
+          </defs>
+          <!-- Pivot at (230, 26) -->
+          <line x1="185" y1="26" x2="275" y2="26" stroke="#334155" stroke-width="3"/>
+          <circle cx="230" cy="26" r="4" fill="#1e293b"/>
+
+          <!-- Initial vertical pendulum (230, 26) to (230, 166) -->
+          <line x1="230" y1="26" x2="230" y2="166" stroke="#475569" stroke-width="1.8"/>
+          <rect x="206" y="166" width="48" height="34" rx="4" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/>
+          <text x="223" y="188" font-size="13" font-weight="bold" fill="#7c2d12">M</text>
+
+          <!-- Bullet approaching from left -->
+          <line x1="85" y1="183" x2="178" y2="183" stroke="#dd6b20" stroke-width="2.4" marker-end="url(#bul-arr)"/>
+          <text x="115" y="172" font-size="13" font-weight="bold" fill="#c05621">v₀</text>
+          <circle cx="190" cy="183" r="6" fill="#1e3a8a"/>
+          <text x="184" y="202" font-size="12" font-weight="bold" fill="#1a365d">m</text>
+
+          <!-- Swung position up-right (angle ~ 37 deg -> dx=84, dy=112 from (230,26) => (314, 138)) -->
+          <line x1="230" y1="26" x2="314" y2="138" stroke="#2b6cb0" stroke-width="1.8" stroke-dasharray="4,3"/>
+          <g transform="translate(314, 138) rotate(-37)">
+            <rect x="-24" y="0" width="48" height="34" rx="4" fill="#bfdbfe" stroke="#1e3a8a" stroke-width="2"/>
+            <text x="-12" y="22" font-size="12" font-weight="bold" fill="#1a365d">M+m</text>
+          </g>
+
+          <!-- Horizontal reference lines and height h -->
+          <line x1="230" y1="183" x2="420" y2="183" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>
+          <line x1="335" y1="155" x2="420" y2="155" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>
+          <line x1="405" y1="155" x2="405" y2="183" stroke="#2f855a" stroke-width="2"/>
+          <text x="412" y="174" font-size="13" font-weight="bold" fill="#22543d">h</text>
+        </svg>
+        <figcaption><strong>Hình 5.2:</strong> Hai giai đoạn của con lắc đạn đạo: (1) va chạm mềm hoàn toàn bảo toàn động lượng; (2) dao động nâng lên độ cao $h$ bảo toàn cơ năng.</figcaption>
+      </figure>
+
+      <ol>
+        <li>Tính vận tốc chung $V$ của hệ (viên đạn + khối gỗ) ngay sau va chạm.</li>
+        <li>Tính vận tốc ban đầu $v_0$ của viên đạn và tỉ lệ phần trăm động năng bị mất trong quá trình va chạm.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 5.3</summary>
+        <p><strong>1. Vận tốc chung $V$ ngay sau va chạm:</strong></p>
+        <p>Trong pha dao động đi lên sau va chạm, cơ năng bảo toàn: $\frac{1}{2}(M + m)V^2 = (M + m)gh$:</p>
+        <div class="formula-inline-box">
+          $$V = \sqrt{2gh} = \sqrt{2 \times 9.80 \times 0.200} = \sqrt{3.92} \approx 1.98\text{ m/s}$$
+        </div>
+        <p><strong>2. Vận tốc ban đầu $v_0$ và phần trăm động năng tiêu hao:</strong></p>
+        <p>Trong pha va chạm mềm cực ngắn, động lượng ngang bảo toàn: $m v_0 = (M + m)V$:</p>
+        <p>$$v_0 = \frac{M + m}{m}\,V = \frac{1.98 + 0.020}{0.020} \times 1.98 = 100 \times 1.98 = 198\text{ m/s}$$</p>
+        <p>Tỉ số động năng còn lại sau va chạm so với động năng ban đầu của viên đạn là:</p>
+        <p>$$\frac{K_{\text{sau}}}{K_{\text{đầu}}} = \frac{\frac{1}{2}(M+m)V^2}{\frac{1}{2}m v_0^2} = \frac{m}{M + m} = \frac{0.020}{2.00} = 0.01 \quad (1.0\%)$$</p>
+        <p>Do đó có tới $99.0\%$ động năng ban đầu đã chuyển hóa thành nhiệt, biến dạng và âm thanh trong quá trình va chạm mềm.</p>
+      </details>
+    </div>
+
+    <!-- BÀI 5.4 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 5.4: Tọa độ và Vận tốc Khối tâm của Hệ Hai Vật</span>
+        <span class="tag">Khối tâm</span>
+      </div>
+      <p>Tại thời điểm $t = 0$, chất điểm $m_1 = 3.0\text{ kg}$ nằm tại vị trí $\vec{r}_1 = (2.0\,\hat{i} - 1.0\,\hat{j})\text{ m}$ với vận tốc $\vec{v}_1 = (4.0\,\hat{i} + 2.0\,\hat{j})\text{ m/s}$, còn chất điểm $m_2 = 5.0\text{ kg}$ nằm tại $\vec{r}_2 = (-2.0\,\hat{i} + 3.0\,\hat{j})\text{ m}$ với vận tốc $\vec{v}_2 = (0\,\hat{i} - 2.0\,\hat{j})\text{ m/s}$.</p>
+      <ol>
+        <li>Xác định vectơ vị trí khối tâm $\vec{r}_{\text{cm}}$ và vectơ vận tốc khối tâm $\vec{v}_{\text{cm}}$ của hệ tại $t = 0$.</li>
+        <li>Tính động lượng toàn phần $\vec{P}_{\text{hệ}}$ của hệ theo hai cách: tổng $\vec{p}_1 + \vec{p}_2$ và tích $(m_1 + m_2)\vec{v}_{\text{cm}}$.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 5.4</summary>
+        <p>Tổng khối lượng $M = m_1 + m_2 = 8.0\text{ kg}$.</p>
+        <p><strong>1. Vị trí và vận tốc khối tâm:</strong></p>
+        <div class="formula-inline-box">
+          $$\vec{r}_{\text{cm}} = \frac{3.0(2.0\,\hat{i} - 1.0\,\hat{j}) + 5.0(-2.0\,\hat{i} + 3.0\,\hat{j})}{8.0} = \frac{-4.0\,\hat{i} + 12.0\,\hat{j}}{8.0} = (-0.50\,\hat{i} + 1.50\,\hat{j})\text{ m}$$
+          $$\vec{v}_{\text{cm}} = \frac{3.0(4.0\,\hat{i} + 2.0\,\hat{j}) + 5.0(0\,\hat{i} - 2.0\,\hat{j})}{8.0} = \frac{12.0\,\hat{i} - 4.0\,\hat{j}}{8.0} = (1.50\,\hat{i} - 0.50\,\hat{j})\text{ m/s}$$
+        </div>
+        <p><strong>2. Động lượng toàn phần của hệ:</strong></p>
+        <p>$$\vec{P}_{\text{hệ}} = M\vec{v}_{\text{cm}} = 8.0\,(1.50\,\hat{i} - 0.50\,\hat{j}) = (12.0\,\hat{i} - 4.0\,\hat{j})\text{ kg}\cdot\text{m/s}$$</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- PHẦN C -->
+  <section id="phan-c">
+    <h2>Phần C: Bài tập Nâng cao &amp; Tích hợp Giải tích</h2>
+
+    <!-- BÀI 5.5 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 5.5: Va chạm Đàn hồi Hai Chiều (2D) trong Mặt phẳng Ngang</span>
+        <span class="tag tag-adv">Nâng cao • Va chạm 2D</span>
+      </div>
+      <p>Một đĩa khúc côn cầu $1$ khối lượng $m_1 = 0.40\text{ kg}$ trượt trên mặt băng nhẵn theo chiều dương trục $Ox$ với tốc độ $v_{1i} = 6.0\text{ m/s}$, va chạm đàn hồi vào đĩa $2$ cùng khối lượng $m_2 = 0.40\text{ kg}$ đang đứng yên tại gốc tọa độ. Sau va chạm, đĩa $1$ bay lệch lên phía trên hợp với trục $+Ox$ một góc $\theta_1 = 30^\circ$ với tốc độ $v_{1f}$.</p>
+      <ol>
+        <li>Viết các phương trình bảo toàn động lượng theo $Ox, Oy$ và bảo toàn động năng cho hệ hai đĩa có khối lượng bằng nhau ($m_1 = m_2 = m$).</li>
+        <li>Tính tốc độ $v_{1f}$, tốc độ $v_{2f}$ của đĩa $2$ và góc $\theta_2$ lệch xuống dưới trục $+Ox$ của đĩa $2$.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 5.5</summary>
+        <p><strong>1. Hệ phương trình bảo toàn:</strong></p>
+        <p>Khử khối lượng $m$ chung của hai đĩa:</p>
+        <ul>
+          <li>Theo trục $Ox$: $v_{1i} = v_{1f}\cos 30^\circ + v_{2f}\cos\theta_2 \quad (1)$</li>
+          <li>Theo trục $Oy$: $0 = v_{1f}\sin 30^\circ - v_{2f}\sin\theta_2 \implies v_{2f}\sin\theta_2 = v_{1f}\sin 30^\circ \quad (2)$</li>
+          <li>Động năng (va chạm đàn hồi): $v_{1i}^2 = v_{1f}^2 + v_{2f}^2 \quad (3)$</li>
+        </ul>
+        <p><strong>2. Giải tìm $v_{1f}$, $v_{2f}$ và $\theta_2$:</strong></p>
+        <p>Chuyển $v_{1f}\cos 30^\circ$ sang vế trái của $(1)$, bình phương hai vế của $(1)$ và $(2)$ rồi cộng lại:</p>
+        <div class="formula-inline-box">
+          $$v_{2f}^2 = (v_{1i} - v_{1f}\cos 30^\circ)^2 + (v_{1f}\sin 30^\circ)^2 = v_{1i}^2 - 2 v_{1i} v_{1f}\cos 30^\circ + v_{1f}^2(\cos^2 30^\circ + \sin^2 30^\circ)$$
+        </div>
+        <p>So sánh với $(3)$ cho thấy $v_{2f}^2 = v_{1i}^2 - v_{1f}^2$, suy ra $2 v_{1i} v_{1f}\cos 30^\circ = 2 v_{1f}^2$ (với $v_{1f} \ne 0$):</p>
+        <p>$$v_{1f} = v_{1i}\cos 30^\circ = 6.0 \times \frac{\sqrt{3}}{2} \approx 5.20\text{ m/s}$$</p>
+        <p>Thay vào $(3)$: $v_{2f} = \sqrt{6.0^2 - (6.0\cos 30^\circ)^2} = v_{1i}\sin 30^\circ = 6.0 \times 0.50 = 3.00\text{ m/s}$.</p>
+        <p>Từ $(2)$: $\sin\theta_2 = \frac{v_{1f}\sin 30^\circ}{v_{2f}} = \frac{v_{1i}\cos 30^\circ \sin 30^\circ}{v_{1i}\sin 30^\circ} = \cos 30^\circ \implies \theta_2 = 60^\circ$ (lưu ý $\theta_1 + \theta_2 = 90^\circ$, đặc trưng của va chạm đàn hồi hai vật cùng khối lượng khi một vật ban đầu đứng yên).</p>
+      </details>
+    </div>
+
+    <!-- BÀI 5.6 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 5.6: Phương trình Chuyển động của Tên lửa (Rocket / Tsiolkovsky)</span>
+        <span class="tag tag-adv">Nâng cao • Khối lượng biến thiên</span>
+      </div>
+      <p>Một tên lửa khối lượng ban đầu $M_0$ (bao gồm thân tên lửa và nhiên liệu) đang chuyển động thẳng đều trong không gian sâu (không có trọng lực và lực cản) với vận tốc $v_0$. Tên lửa bắt đầu phụt khí nhiên liệu ra phía sau với vận tốc tương đối không đổi $u_{\text{rel}}$ so với tên lửa.</p>
+      <ol>
+        <li>Bằng cách xét động lượng của hệ trong khoảng thời gian vô cùng bé $dt$ khi khối lượng giảm một lượng dương $dm$, thiết lập phương trình vi phân liên hệ giữa $dv$ và $dm$.</li>
+        <li>Lấy tích phân để thu được <strong>công thức Tsiolkovsky</strong> cho vận tốc $v(m)$ khi khối lượng tên lửa còn lại là $m$.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 5.6</summary>
+        <p><strong>1. Thiết lập phương trình vi phân:</strong></p>
+        <p>Chọn chiều dương $+Ox$ theo chiều bay của tên lửa. Ở thời điểm $t$, tên lửa có khối lượng $m$ và vận tốc $v$, động lượng là $m v$. Trong khoảng thời gian $dt$, tên lửa phụt ra lượng khí có khối lượng dương $dm$ về phía sau với vận tốc tuyệt đối $(v - u_{\text{rel}})$, còn phần tên lửa còn lại có khối lượng $(m - dm)$ tăng vận tốc lên $(v + dv)$.</p>
+        <p>Vì không có ngoại lực, động lượng của toàn hệ (tên lửa + khí phụt ra) bảo toàn:</p>
+        <div class="formula-inline-box">
+          $$m v = (m - dm)(v + dv) + dm\,(v - u_{\text{rel}})$$
+          $$m v = m v + m\,dv - v\,dm - dm\,dv + v\,dm - u_{\text{rel}}\,dm$$
+        </div>
+        <p>Bỏ qua tích vi phân bậc hai $dm\,dv$, ta được phương trình lực đẩy phản lực:</p>
+        <p>$$m\,dv = u_{\text{rel}}\,dm \implies dv = u_{\text{rel}}\frac{dm}{m}$$</p>
+        <p><strong>2. Công thức Tsiolkovsky:</strong></p>
+        <p>Lấy tích phân từ trạng thái đầu $(M_0, v_0)$ đến trạng thái khi khối lượng còn $m$ và vận tốc là $v$:</p>
+        <div class="formula-inline-box">
+          $$\int_{v_0}^{v} dv' = u_{\text{rel}} \int_{M_0}^{m} \frac{dm'}{m'} \implies v - v_0 = u_{\text{rel}}\ln\left(\frac{m}{M_0}\right) \implies v(m) = v_0 + u_{\text{rel}}\ln\left(\frac{M_0}{m}\right)$$
+        </div>
+      </details>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Phần I, Chương 05 (Bài tập &amp; Lời giải)
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chương 36 (Phần 2): Bài tập Tổng hợp &amp; Lời giải Chi tiết — Toàn tập Vật lý Đại cương</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlClass: 'tex2jax_ignore',
+        processHtmlClass: 'tex2jax_process'
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --primary: #1a365d;
+      --secondary: #2b6cb0;
+      --accent: #dd6b20;
+      --green: #2f855a;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --sol-bg: #f0fdf4;
+      --sol-border: #38a169;
+      --concept-bg: #ebf8ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.72;
+      color: var(--text);
+      background-color: var(--bg);
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2b6cb0);
+      color: #fff;
+      padding: 2.1rem 1.5rem;
+      border-bottom: 4px solid var(--accent);
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 1.2rem 1.2rem 3rem;
+    }
+    header .container { padding: 0; }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.6rem;
+    }
+    h1 {
+      margin: 0.2rem 0 0.6rem;
+      font-size: 1.9rem;
+      line-height: 1.3;
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 1.02rem;
+      opacity: 0.92;
+    }
+    nav.toc {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.4rem;
+      margin: 1.4rem 0 2rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    nav.toc h2 {
+      margin: 0 0 0.6rem;
+      font-size: 1.08rem;
+      color: var(--primary);
+      border: none;
+      padding: 0;
+    }
+    nav.toc ul {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+    nav.toc li { margin-bottom: 0.35rem; }
+    nav.toc a {
+      color: var(--secondary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav.toc a:hover { text-decoration: underline; }
+    section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.6rem 1.8rem;
+      margin-bottom: 1.6rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    h2 {
+      color: var(--primary);
+      font-size: 1.4rem;
+      margin-top: 0;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    .problem-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 1.25rem 1.4rem;
+      margin: 1.3rem 0;
+      background: #ffffff;
+    }
+    .problem-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.7rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+    .problem-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--primary);
+    }
+    .tag {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      background: var(--concept-bg);
+      color: var(--secondary);
+    }
+    .tag-adv {
+      background: #fffaf0;
+      color: #c05621;
+    }
+    details.solution {
+      margin-top: 0.9rem;
+      background: var(--sol-bg);
+      border-left: 4px solid var(--sol-border);
+      border-radius: 0 8px 8px 0;
+      padding: 0.85rem 1.15rem;
+    }
+    details.solution summary {
+      font-weight: 700;
+      color: #22543d;
+      cursor: pointer;
+      user-select: none;
+      padding: 0.2rem 0;
+    }
+    details.solution[open] summary {
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid #bbf7d0;
+    }
+    .formula-inline-box {
+      background: #ffffff;
+      border: 1px solid #bbf7d0;
+      border-radius: 6px;
+      padding: 0.65rem 0.95rem;
+      margin: 0.7rem 0;
+      overflow-x: auto;
+    }
+    figure {
+      margin: 1.2rem 0;
+      padding: 0.9rem;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-align: center;
+    }
+    figcaption {
+      margin-top: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: left;
+    }
+    svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 1.5rem 1rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+    @media (max-width: 680px) {
+      section { padding: 1.2rem 1.1rem; }
+      .problem-card { padding: 1rem 1.05rem; }
+      h1 { font-size: 1.52rem; }
+    }
+  </style>
+</head>
+<body class="tex2jax_process">
+
+<header>
+  <div class="container">
+    <span class="badge">PHẦN IV: QUANG HỌC &amp; VẬT LÝ HIỆN ĐẠI • CHƯƠNG 36 (BÀI TẬP TỔNG HỢP &amp; LỜI GIẢI)</span>
+    <h1>Bài tập Tổng hợp &amp; Lời giải Chi tiết: Thống Nhất Vật Lý Đại Cương</h1>
+    <p class="subtitle">Hệ thống câu hỏi tư duy tổng hợp và 6 bài toán liên chuyên đề xuyên suốt 36 chương: định lý Noether và các định luật bảo toàn, phân tích thứ nguyên &amp; giới hạn hiệu lực giữa cơ học cổ điển – tương đối – lượng tử, va chạm tương đối tính tạo cặp hạt, bức xạ nhiệt lỗ đen Hawking, mô phỏng số dao động tắt dần phi tuyến và thang Planck ở biên giới hấp dẫn lượng tử.</p>
+  </div>
+</header>
+
+<div class="container">
+
+  <nav class="toc">
+    <h2>Mục lục Hệ thống Bài tập Tổng kết Chương 36</h2>
+    <ul>
+      <li><a href="#phan-a">Phần A: Câu hỏi Tổng hợp Phương pháp luận &amp; Biên giới Tri thức (4 câu)</a></li>
+      <li><a href="#phan-b">Phần B: Bài tập Liên chuyên đề Cơ bản &amp; Trung bình (Bài 36.1 – 36.4)</a></li>
+      <li><a href="#phan-c">Phần C: Bài tập Nâng cao Tổng hợp Nhiều Lĩnh Vực (Bài 36.5 – 36.6)</a></li>
+    </ul>
+  </nav>
+
+  <!-- PHẦN A -->
+  <section id="phan-a">
+    <h2>Phần A: Câu hỏi Tổng hợp Phương pháp luận &amp; Biên giới Tri thức</h2>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 36.1: Định Lý Noether — Vì Sao Định Luật Bảo Toàn Gắn Với Tính Đối Xứng?</span>
+        <span class="tag">Nguyên lý đối xứng &amp; Bảo toàn</span>
+      </div>
+      <p>Trong một thí nghiệm va chạm hai viên bi trên mặt bàn ngang nhẵn hoàn toàn (không ma sát), động lượng toàn phần được bảo toàn nhưng nếu mặt bàn nghiêng một góc $\alpha \neq 0$, động lượng dọc theo phương nghiêng không còn bảo toàn nữa. Hãy giải thích sự khác biệt này dưới góc độ tính đối xứng tịnh tiến không gian của định lý Noether.</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Đáp án: Trên mặt bàn ngang nhẵn, thế năng hấp dẫn không đổi khi dịch chuyển hệ theo phương ngang (hệ bất biến dưới phép tịnh tiến ngang) nên thành phần động lượng ngang bảo toàn; trên mặt bàn nghiêng, thế năng $U(x) = mgx\sin\alpha$ thay đổi theo tọa độ $x$ làm phá vỡ đối xứng tịnh tiến dọc theo mặt phẳng nghiêng, dẫn đến xuất hiện ngoại lực $F_x = -\partial U/\partial x = -mg\sin\alpha$ làm biến thiên động lượng.</strong></p>
+        <p><strong>Giải thích:</strong> Định lý Emmy Noether (1918) khẳng định mỗi đối xứng liên tục của tác dụng vật lý tương ứng với một đại lượng bảo toàn: đối xứng tịnh tiến thời gian $\leftrightarrow$ bảo toàn năng lượng; đối xứng tịnh tiến không gian $\leftrightarrow$ bảo toàn động lượng; đối xứng quay không gian $\leftrightarrow$ bảo toàn mômen động lượng; đối xứng pha lượng tử $U(1)$ $\leftrightarrow$ bảo toàn điện tích.</p>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 36.2: Bản Đồ Giới Hạn Hiệu Lực — Khi Nào Cần Rời Bỏ Cơ Học Newton?</span>
+        <span class="tag">Giới hạn áp dụng mô hình</span>
+      </div>
+      <p>Cho ba hệ vật lý sau: (a) Tàu vũ trụ bay tới Sao Hỏa với tốc độ $30\text{ km/s}$; (b) Chùm electron trong ống gia tốc đạt động năng $2.0\text{ MeV}$; (c) Electron chuyển động trong nguyên tử hydro ở quỹ đạo cơ bản Bohr ($r_1 = 0.529\text{ \AA}$, $v_1 \approx 2.19 \times 10^6\text{ m/s}$). Hãy xác định mỗi trường hợp thuộc vùng hiệu lực của lý thuyết nào (Cơ học Newton, Thuyết tương đối hẹp, Cơ học lượng tử, hay Trường lượng tử tương đối tính) dựa trên hai tỉ số không thứ nguyên $v/c$ và $\lambda_{\text{dB}}/L$.</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Đáp án:</strong></p>
+        <ul>
+          <li><strong>(a) Tàu vũ trụ ($v/c = 10^{-4} \ll 1$, $\lambda_{\text{dB}}/L \sim 10^{-42} \ll 1$):</strong> Thuộc vùng <strong>Cơ học Newton cổ điển</strong> (chỉ cần hiệu chỉnh tương đối rộng cực nhỏ cho đồng hồ GPS).</li>
+          <li><strong>(b) Electron $2.0\text{ MeV}$ ($E_k \approx 4 m_e c^2 \implies v \approx 0.979c$, kích thước ống gia tốc vĩ mô):</strong> Thuộc vùng <strong>Động lực học Tương đối hẹp</strong> (nếu xét va chạm sinh hạt thì cần <em>Lý thuyết trường lượng tử tương đối tính</em>).</li>
+          <li><strong>(c) Electron trong nguyên tử hydro ($v_1/c = \alpha \approx 1/137 \ll 1$, nhưng $\lambda_{\text{dB}} = 2\pi r_1 \sim L$):</strong> Thuộc vùng <strong>Cơ học lượng tử phi tương đối tính</strong> (phương trình Schrödinger; hiệu chỉnh tương đối tính bậc cao mới cho cấu trúc tinh tế).</li>
+        </ul>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 36.3: Mũi Tên Thời Gian Nhiệt Động Lực Học Trong Vũ Trụ Giãn Nở</span>
+        <span class="tag">Nhiệt động lực &amp; Vũ trụ học</span>
+      </div>
+      <p>Các phương trình cơ bản của cơ học Newton, điện từ học Maxwell và phương trình Schrödinger đều bất biến khi đảo ngược chiều thời gian ($t \to -t$). Vậy tại sao trong thực tế cốc cà phê nóng luôn nguội đi chứ không tự nóng lên từ phòng lạnh, và vũ trụ có một "mũi tên thời gian" rõ rệt từ quá khứ tới tương lai?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Đáp án: Tính bất thuận nghịch vĩ mô bắt nguồn từ Nguyên lý II Nhiệt động lực học ($dS \ge 0$) kết hợp với điều kiện biên đặc biệt của vũ trụ sơ khai có entropy cực thấp lúc Big Bang.</strong></p>
+        <p><strong>Giải thích:</strong> Ở cấp độ vi mô, số trạng thái vi mô $W$ ứng với phân bố năng lượng đồng đều (cân bằng nhiệt) lớn hơn áp đảo so với trạng thái năng lượng tập trung ở một chỗ ($S = k_B \ln W$). Khi hệ tiến hóa từ trạng thái có $W$ nhỏ sang trạng thái có $W$ cực đại, xác suất để hệ tự quay lại trạng thái trật tự ban đầu nhỏ đến mức bằng không trong suốt tuổi thọ vũ trụ.</p>
+      </details>
+    </div>
+
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Câu 36.4: Tại Sao Cần Thuyết Hấp Dẫn Lượng Tử Ở Tâm Lỗ Đen Và Thời Điểm Big Bang?</span>
+        <span class="tag">Biên giới nghiên cứu đương đại</span>
+      </div>
+      <p>Thuyết tương đối rộng của Einstein mô tả cực kỳ chính xác lực hấp dẫn ở quy mô sao, thiên hà và vũ trụ, trong khi Mô hình Chuẩn lượng tử mô tả hoàn hảo ba lực còn lại. Vì sao hai lý thuyết này xung đột khi nghiên cứu điểm kỳ dị ở tâm lỗ đen hoặc kỷ nguyên Planck ngay sau Big Bang?</p>
+      <details class="solution">
+        <summary>Xem lời giải &amp; phân tích bản chất</summary>
+        <p><strong>Đáp án: Ở quy mô chiều dài Planck ($l_P \sim 1.6 \times 10^{-35}\text{ m}$) và mật độ năng lượng Planck ($\rho_P \sim 10^{96}\text{ kg/m}^3$), thăng giáng lượng tử của năng lượng – động lượng lớn đến mức làm cong và xé rách chính cấu trúc không – thời gian liên tục trơn nhẵn của thuyết tương đối rộng, khiến phương trình Einstein cho kết quả vô hạn (không tái chuẩn hóa được).</strong></p>
+        <p><strong>Giải thích:</strong> Trong thuyết tương đối rộng, không – thời gian là một thực thể hình học cổ điển xác định (không có nguyên lý bất định cho metric $g_{\mu\nu}$), còn trong cơ học lượng tử mọi trường đều phải thăng giáng lượng tử. Các hướng tiếp cận như Lý thuyết Dây (String Theory) và Hấp dẫn Lượng tử Vòng (Loop Quantum Gravity) đang nỗ lực lượng tử hóa chính hình học không – thời gian.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- PHẦN B -->
+  <section id="phan-b">
+    <h2>Phần B: Bài tập Liên chuyên đề Cơ bản &amp; Trung bình</h2>
+
+    <!-- BÀI 36.1 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 36.1: Phân Tích Thứ Nguyên Xây Dựng Hệ Đơn Vị Tự Nhiên Planck</span>
+        <span class="tag">Thứ nguyên &amp; Hằng số cơ bản</span>
+      </div>
+      <p>Ba hằng số cơ bản đại diện cho ba trụ cột của vật lý hiện đại là tốc độ ánh sáng trong chân không $c$ (thuyết tương đối), hằng số Planck rút gọn $\hbar = h/(2\pi)$ (cơ học lượng tử) và hằng số hấp dẫn Newton $G$ (lực hấp dẫn). Cho thứ nguyên SI của chúng:
+      $$[c] = \text{L}\cdot\text{T}^{-1}, \qquad [\hbar] = \text{M}\cdot\text{L}^2\cdot\text{T}^{-1}, \qquad [G] = \text{M}^{-1}\cdot\text{L}^3\cdot\text{T}^{-2}$$
+      Sử dụng phương pháp phân tích thứ nguyên ($l_P = c^\alpha \hbar^\beta G^\gamma$, $t_P = l_P/c$, $m_P = c^a \hbar^b G^d$):</p>
+      <ol>
+        <li>Tìm các số mũ $(\alpha, \beta, \gamma)$ và $(a, b, d)$ để thiết lập biểu thức giải tích của <strong>chiều dài Planck $l_P$</strong>, <strong>thời gian Planck $t_P$</strong> và <strong>khối lượng Planck $m_P$</strong>.</li>
+        <li>Tính giá trị số của $l_P$, $t_P$ và $m_P$ (lấy $c = 2.998 \times 10^8\text{ m/s}$, $\hbar = 1.055 \times 10^{-34}\text{ J}\cdot\text{s}$, $G = 6.674 \times 10^{-11}\text{ N}\cdot\text{m}^2/\text{kg}^2$).</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 36.1</summary>
+        <p><strong>1. Thiết lập biểu thức bằng cân bằng thứ nguyên:</strong></p>
+        <p>Với $l_P = c^\alpha \hbar^\beta G^\gamma$ có thứ nguyên $\text{M}^0 \text{L}^1 \text{T}^0$:</p>
+        <div class="formula-inline-box">
+          $$\text{M}^{\beta - \gamma} \text{L}^{\alpha + 2\beta + 3\gamma} \text{T}^{-\alpha - \beta - 2\gamma} = \text{M}^0 \text{L}^1 \text{T}^0 \implies \begin{cases} \beta - \gamma = 0 \implies \beta = \gamma \\ \alpha + 2\beta + 3\gamma = 1 \\ -\alpha - \beta - 2\gamma = 0 \implies \alpha = -3\gamma \end{cases}$$
+          $$\implies -3\gamma + 5\gamma = 1 \implies \gamma = \beta = \frac{1}{2},\ \alpha = -\frac{3}{2} \implies l_P = \sqrt{\frac{\hbar G}{c^3}}, \qquad t_P = \frac{l_P}{c} = \sqrt{\frac{\hbar G}{c^5}}$$
+        </div>
+        <p>Tương tự với $m_P = c^a \hbar^b G^d$ có thứ nguyên $\text{M}^1 \text{L}^0 \text{T}^0$:</p>
+        <div class="formula-inline-box">
+          $$\begin{cases} b - d = 1 \\ a + 2b + 3d = 0 \\ -a - b - 2d = 0 \end{cases} \implies b = \frac{1}{2},\ d = -\frac{1}{2},\ a = \frac{1}{2} \implies m_P = \sqrt{\frac{\hbar c}{G}}$$
+        </div>
+        <p><strong>2. Giá trị số các đại lượng Planck:</strong></p>
+        <div class="formula-inline-box">
+          $$l_P = \sqrt{\frac{(1.055 \times 10^{-34})(6.674 \times 10^{-11})}{(2.998 \times 10^8)^3}} = 1.616 \times 10^{-35}\text{ m}$$
+          $$t_P = \frac{1.616 \times 10^{-35}\text{ m}}{2.998 \times 10^8\text{ m/s}} = 5.391 \times 10^{-44}\text{ s}$$
+          $$m_P = \sqrt{\frac{(1.055 \times 10^{-34})(2.998 \times 10^8)}{6.674 \times 10^{-11}}} = 2.177 \times 10^{-8}\text{ kg}\ (\approx 21.8\ \mu\text{g} \leftrightarrow 1.22 \times 10^{19}\text{ GeV}/c^2)$$
+        </div>
+      </details>
+    </div>
+
+    <!-- BÀI 36.2 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 36.2: Liên Kết Cơ – Nhiệt – Điện – Quang: Hiệu Suất Chuyển Hóa Năng Lượng Toàn Chu Trình</span>
+        <span class="tag">Bảo toàn năng lượng &amp; Nhiệt động lực học</span>
+      </div>
+      <p>Một nhà máy điện mặt trời tập trung (CSP) sử dụng hệ gương parabol hứng bức xạ Mặt Trời có cường độ trung bình $I = 850\text{ W/m}^2$ trên tổng diện tích thu $A = 2.0 \times 10^4\text{ m}^2$ với hệ số hấp thụ quang – nhiệt $\eta_{\text{opt}} = 0.82$. Nhiệt lượng thu được vận hành một động cơ nhiệt làm việc giữa nguồn nóng $T_H = 820\text{ K}$ và nguồn lạnh $T_C = 310\text{ K}$ với hiệu suất thực tế bằng $65\%$ hiệu suất Carnot lý tưởng, sau đó chạy máy phát điện hiệu suất $\eta_{\text{gen}} = 0.94$.</p>
+      <ol>
+        <li>Tính công suất nhiệt $P_H$ đưa vào nguồn nóng của động cơ nhiệt (theo $\text{MW}$).</li>
+        <li>Tính hiệu suất nhiệt động lực học thực tế $\eta_{\text{th}}$ của động cơ nhiệt và công suất điện phát ra $P_{\text{điện}}$ (theo $\text{MW}$).</li>
+        <li>Tính tốc độ thải nhiệt $P_C$ ra môi trường (nguồn lạnh) theo $\text{MW}$.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 36.2</summary>
+        <p><strong>1. Công suất nhiệt $P_H$:</strong></p>
+        <div class="formula-inline-box">
+          $$P_H = \eta_{\text{opt}} I A = 0.82 \times (850\text{ W/m}^2) \times (2.0 \times 10^4\text{ m}^2) = 1.394 \times 10^7\text{ W} = 13.94\text{ MW}$$
+        </div>
+        <p><strong>2. Hiệu suất nhiệt động lực học thực tế và công suất điện:</strong></p>
+        <div class="formula-inline-box">
+          $$\eta_{\text{Carnot}} = 1 - \frac{T_C}{T_H} = 1 - \frac{310}{820} = 0.6220\ (62.2\%)$$
+          $$\eta_{\text{th}} = 0.65\,\eta_{\text{Carnot}} = 0.65 \times 0.6220 = 0.4043\ (40.43\%)$$
+          $$P_{\text{điện}} = \eta_{\text{gen}} \eta_{\text{th}} P_H = 0.94 \times 0.4043 \times 13.94\text{ MW} = 5.30\text{ MW}$$
+        </div>
+        <p><strong>3. Tốc độ thải nhiệt $P_C$ ra nguồn lạnh:</strong></p>
+        <div class="formula-inline-box">
+          $$P_C = (1 - \eta_{\text{th}}) P_H = (1 - 0.4043) \times 13.94\text{ MW} = 8.30\text{ MW}$$
+        </div>
+      </details>
+    </div>
+
+    <!-- BÀI 36.3 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 36.3: Giao Thoa Khe Kép Với Electron Tương Đối Tính (Sóng – Hạt &amp; Tương Đối Hẹp)</span>
+        <span class="tag">Lượng tử &amp; Tương đối hẹp</span>
+      </div>
+      <p>Trong một thí nghiệm giao thoa điện tử, chùm electron được gia tốc qua hiệu điện thế $U = 100\text{ kV}$ ($1.00 \times 10^5\text{ V}$) rồi chiếu vuông góc vào hai khe hẹp cách nhau $d = 2.0\ \mu\text{m}$. Màn quan sát đặt cách hai khe một khoảng $D = 1.5\text{ m}$. Cho $m_e c^2 = 0.511\text{ MeV} = 8.187 \times 10^{-14}\text{ J}$, $h = 6.626 \times 10^{-34}\text{ J}\cdot\text{s}$ và $c = 2.998 \times 10^8\text{ m/s}$.</p>
+      <ol>
+        <li>Tính động năng $K = eU$ (theo $\text{MeV}$) và động lượng tương đối tính $p = \frac{1}{c}\sqrt{K(K + 2m_e c^2)}$ của electron.</li>
+        <li>Tính bước sóng de Broglie $\lambda = h/p$ của electron và khoảng vân giao thoa $i = \frac{\lambda D}{d}$ trên màn quan sát.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 36.3</summary>
+        <p><strong>1. Động năng và động lượng tương đối tính:</strong></p>
+        <div class="formula-inline-box">
+          $$K = eU = 100\text{ keV} = 0.100\text{ MeV}$$
+          $$pc = \sqrt{K(K + 2m_e c^2)} = \sqrt{0.100 \times (0.100 + 2 \times 0.511)} = \sqrt{0.1122} = 0.3350\text{ MeV}$$
+          $$p = \frac{0.3350 \times 1.602 \times 10^{-13}\text{ J}}{2.998 \times 10^8\text{ m/s}} = 1.790 \times 10^{-22}\text{ kg}\cdot\text{m/s}$$
+        </div>
+        <p><strong>2. Bước sóng de Broglie và khoảng vân giao thoa:</strong></p>
+        <div class="formula-inline-box">
+          $$\lambda = \frac{h}{p} = \frac{6.626 \times 10^{-34}\text{ J}\cdot\text{s}}{1.790 \times 10^{-22}\text{ kg}\cdot\text{m/s}} = 3.702 \times 10^{-12}\text{ m} = 3.70\text{ pm}$$
+          $$i = \frac{\lambda D}{d} = \frac{(3.702 \times 10^{-12}\text{ m})(1.5\text{ m})}{2.0 \times 10^{-6}\text{ m}} = 2.78 \times 10^{-6}\text{ m} = 2.78\ \mu\text{m}$$
+        </div>
+      </details>
+    </div>
+
+    <!-- BÀI 36.4 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 36.4: Nhiệt Độ Hawking &amp; Sự Bốc Hơi Của Lỗ Đen — Giao Điểm Của 4 Trụ Cột Vật Lý</span>
+        <span class="tag">Hấp dẫn – Lượng tử – Nhiệt động lực</span>
+      </div>
+      <p>Năm 1974, Stephen Hawking chứng minh rằng khi kết hợp thuyết tương đối rộng, cơ học lượng tử và nhiệt động lực học, một lỗ đen khối lượng $M$ phát ra bức xạ nhiệt vật đen với nhiệt độ Hawking:
+      $$T_H = \frac{\hbar c^3}{8\pi G M k_B}$$
+      Cho khối lượng Mặt Trời $M_\odot = 1.989 \times 10^{30}\text{ kg}$, $k_B = 1.381 \times 10^{-23}\text{ J/K}$, $\hbar = 1.055 \times 10^{-34}\text{ J}\cdot\text{s}$, $c = 2.998 \times 10^8\text{ m/s}$, $G = 6.674 \times 10^{-11}\text{ N}\cdot\text{m}^2/\text{kg}^2$.</p>
+      <ol>
+        <li>Tính nhiệt độ Hawking $T_H$ của một lỗ đen khối lượng sao $M = 10\,M_\odot$ và so sánh với nhiệt độ bức xạ phông vi ba vũ trụ hiện tại ($T_{\text{CMB}} = 2.725\text{ K}$) để kết luận lỗ đen này hiện đang hấp thụ hay bốc hơi ròng.</li>
+        <li>Tính khối lượng $M^*$ của một lỗ đen nguyên thủy có nhiệt độ Hawking đúng bằng $T_{\text{CMB}} = 2.725\text{ K}$ và bán kính Schwarzschild $R_S = \frac{2GM^*}{c^2}$ tương ứng của nó.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 36.4</summary>
+        <p><strong>1. Nhiệt độ Hawking của lỗ đen $M = 10\,M_\odot$:</strong></p>
+        <div class="formula-inline-box">
+          $$T_H = \frac{(1.055 \times 10^{-34})(2.998 \times 10^8)^3}{8\pi (6.674 \times 10^{-11})(1.989 \times 10^{31})(1.381 \times 10^{-23})} = 6.17 \times 10^{-9}\text{ K}\ (6.17\text{ nK})$$
+        </div>
+        <p>Vì $T_H = 6.17\text{ nK} \ll T_{\text{CMB}} = 2.725\text{ K}$, lỗ đen hấp thụ bức xạ CMB nhanh hơn nhiều so với tốc độ phát bức xạ Hawking nên khối lượng của nó vẫn đang tăng lên chứ chưa bốc hơi ròng.</p>
+        <p><strong>2. Khối lượng $M^*$ và bán kính Schwarzschild $R_S$ khi $T_H = 2.725\text{ K}$:</strong></p>
+        <div class="formula-inline-box">
+          $$M^* = \frac{\hbar c^3}{8\pi G k_B T_{\text{CMB}}} = \frac{1.227 \times 10^{23}\text{ kg}\cdot\text{K}}{2.725\text{ K}} = 4.50 \times 10^{22}\text{ kg}\ (\approx 0.61\text{ lần khối lượng Mặt Trăng})$$
+          $$R_S = \frac{2GM^*}{c^2} = \frac{2(6.674 \times 10^{-11})(4.50 \times 10^{22})}{(2.998 \times 10^8)^2} = 6.68 \times 10^{-5}\text{ m} = 66.8\ \mu\text{m}$$
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- PHẦN C -->
+  <section id="phan-c">
+    <h2>Phần C: Bài tập Nâng cao Tổng hợp Nhiều Lĩnh Vực</h2>
+
+    <!-- BÀI 36.5 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 36.5: Năng Lượng Ngưỡng Tạo Cặp Proton – Phản Proton Trong Máy Gia Tốc Va Chạm &amp; Bia Cố Định</span>
+        <span class="tag tag-adv">Nâng cao • Bất biến Lorentz &amp; Vật lý hạt</span>
+      </div>
+      <p>Để tạo ra phản proton ($\bar{p}$) trong phòng thí nghiệm (thí nghiệm Bevatron năm 1955 đoạt giải Nobel), người ta bắn một chùm proton năng lượng cao vào một bia hydro (proton đứng yên) theo phản ứng:
+      $$p + p \to p + p + p + \bar{p}$$
+      Trong hệ quy chiếu tâm khối (hệ va chạm đối đầu của hai chùm proton ngược chiều), trạng thái ngưỡng ứng với cả $4$ hạt sau va chạm đều đứng yên nên tổng năng lượng nghỉ tối thiểu là $4 m_p c^2$. Sử dụng tính bất biến của bình phương bốn-vectơ năng lượng – động lượng $E^2 - (pc)^2 = \text{bất biến}$, với $m_p c^2 = 938.3\text{ MeV}$:</p>
+
+      <figure>
+        <svg viewBox="0 0 580 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="So sánh thí nghiệm bia cố định và máy gia tốc va chạm đối đầu tạo cặp proton phản proton">
+          <!-- Left: Fixed target -->
+          <rect x="18" y="14" width="262" height="112" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+          <text x="149" y="34" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e3a8a">1. Bia Cố Định (Lab Frame)</text>
+          <circle cx="58" cy="68" r="9" fill="#2b6cb0"/>
+          <text x="58" y="71" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#fff">p</text>
+          <line x1="72" y1="68" x2="128" y2="68" stroke="#dd6b20" stroke-width="2.4"/>
+          <polygon points="134,68 125,64 125,72" fill="#dd6b20"/>
+          <circle cx="152" cy="68" r="9" fill="#475569"/>
+          <text x="152" y="71" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#fff">p</text>
+          <text x="152" y="88" text-anchor="middle" font-size="8" fill="#475569">đứng yên</text>
+          <text x="149" y="110" text-anchor="middle" font-size="9" font-weight="bold" fill="#c05621">Động năng ngưỡng: K_th = 6 m_p c²</text>
+
+          <!-- Right: Collider (CM frame) -->
+          <rect x="300" y="14" width="262" height="112" rx="8" fill="#f0fdf4" stroke="#bbf7d0"/>
+          <text x="431" y="34" text-anchor="middle" font-size="10" font-weight="bold" fill="#22543d">2. Va Chạm Đối Đầu (CM Frame)</text>
+          <circle cx="348" cy="68" r="9" fill="#2b6cb0"/>
+          <text x="348" y="71" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#fff">p</text>
+          <line x1="362" y1="68" x2="412" y2="68" stroke="#2f855a" stroke-width="2.4"/>
+          <polygon points="418,68 409,64 409,72" fill="#2f855a"/>
+
+          <circle cx="514" cy="68" r="9" fill="#2b6cb0"/>
+          <text x="514" y="71" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#fff">p</text>
+          <line x1="500" y1="68" x2="450" y2="68" stroke="#2f855a" stroke-width="2.4"/>
+          <polygon points="444,68 453,64 453,72" fill="#2f855a"/>
+          <text x="431" y="110" text-anchor="middle" font-size="9" font-weight="bold" fill="#22543d">Động năng mỗi chùm: K_CM = m_p c²</text>
+        </svg>
+        <figcaption><strong>Hình 36.5:</strong> So sánh hiệu quả năng lượng giữa thí nghiệm bia cố định ($K_{\text{th}} = 6\,m_p c^2 \approx 5.63\text{ GeV}$) và máy gia tốc va chạm đối đầu ($K_{\text{CM}} = m_p c^2 \approx 0.938\text{ GeV}$ mỗi chùm) nhờ tính bất biến Lorentz.</figcaption>
+      </figure>
+
+      <ol>
+        <li>Chứng minh rằng trong phòng thí nghiệm (bia proton đứng yên), động năng ngưỡng tối thiểu của proton tới là $K_{\text{th}} = 6\,m_p c^2$ và tính giá trị này theo $\text{GeV}$.</li>
+        <li>Nếu dùng máy gia tốc va chạm đối đầu hai chùm proton có động năng bằng nhau, tính động năng tối thiểu của mỗi chùm và giải thích tại sao các máy gia tốc hiện đại (như LHC) đều dùng thiết kế va chạm đối đầu.</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 36.5</summary>
+        <p><strong>1. Chứng minh $K_{\text{th}} = 6\,m_p c^2$ trong hệ bia cố định:</strong></p>
+        <p>Trong hệ phòng thí nghiệm (Lab), proton tới có năng lượng toàn phần $E_1 = K_{\text{th}} + m_p c^2$ và động lượng $p_1$, còn proton bia đứng yên có $E_2 = m_p c^2, p_2 = 0$. Bất biến Lorentz bình phương năng lượng tâm khối $s = E_{\text{CM}}^2$ cho:</p>
+        <div class="formula-inline-box">
+          $$(E_1 + E_2)^2 - (p_1 c)^2 = E_{\text{CM,th}}^2 = (4 m_p c^2)^2 = 16 (m_p c^2)^2$$
+          $$\text{Khai triển vế trái với } E_1^2 - (p_1 c)^2 = (m_p c^2)^2\text{ và } E_2 = m_p c^2:$$
+          $$E_1^2 - (p_1 c)^2 + 2 E_1 E_2 + E_2^2 = (m_p c^2)^2 + 2(K_{\text{th}} + m_p c^2)(m_p c^2) + (m_p c^2)^2 = 16 (m_p c^2)^2$$
+          $$\implies 4(m_p c^2)^2 + 2 K_{\text{th}} m_p c^2 = 16 (m_p c^2)^2 \implies K_{\text{th}} = 6\,m_p c^2 = 6 \times 938.3\text{ MeV} = 5.63\text{ GeV}$$
+        </div>
+        <p><strong>2. Máy gia tốc va chạm đối đầu:</strong></p>
+        <div class="formula-inline-box">
+          $$2(K_{\text{CM}} + m_p c^2) = 4 m_p c^2 \implies K_{\text{CM}} = m_p c^2 = 938.3\text{ MeV} = 0.938\text{ GeV}\ (\text{mỗi chùm})$$
+        </div>
+        <p>Trong thí nghiệm bia cố định, phần lớn động năng chùm tia phải tiêu tốn cho chuyển động tịnh tiến chung của toàn bộ khối tâm sau va chạm ($4\,m_p c^2$ trong tổng số $6\,m_p c^2$ động năng bị "lãng phí"), trong khi ở máy va chạm đối đầu tổng động lượng bằng $0$ nên $100\%$ động năng của hai chùm đều dùng để tạo hạt mới.</p>
+      </details>
+    </div>
+
+    <!-- BÀI 36.6 -->
+    <div class="problem-card">
+      <div class="problem-header">
+        <span class="problem-title">Bài 36.6: Phương Pháp Số Euler–Cromer Cho Dao Động Con Lắc Đơn Biên Độ Lớn Có Lực Cản</span>
+        <span class="tag tag-adv">Nâng cao • Mô hình hóa số &amp; Giải tích</span>
+      </div>
+      <p>Khi góc lệch $\theta$ của con lắc đơn chiều dài $L = 1.00\text{ m}$ không còn nhỏ ($\sin\theta \not\approx \theta$) và có lực cản tỉ lệ với vận tốc góc, phương trình vi phân chuyển động là:
+      $$\frac{d^2\theta}{dt^2} + 2\beta\frac{d\theta}{dt} + \omega_0^2\sin\theta = 0, \qquad \omega_0 = \sqrt{\frac{g}{L}}$$
+      Cho $g = 9.80\text{ m/s}^2$, hệ số tắt dần $\beta = 0.20\text{ s}^{-1}$, bước thời gian $\Delta t = 0.05\text{ s}$ và điều kiện đầu tại $t_0 = 0$: $\theta_0 = 1.00\text{ rad}$ ($\approx 57.3^\circ$), $\omega_0^{\text{đầu}} = \dot{\theta}_0 = 0\text{ rad/s}$.</p>
+      <ol>
+        <li>Viết cặp công thức lặp theo sơ đồ <strong>Euler–Cromer</strong> (cập nhật vận tốc góc $\omega_{n+1}$ trước, sau đó dùng $\omega_{n+1}$ để cập nhật góc $\theta_{n+1}$) để giải bài toán trên máy tính.</li>
+        <li>Thực hiện bằng tay hai bước lặp đầu tiên ($n = 0 \to t_1 = 0.05\text{ s}$ và $n = 1 \to t_2 = 0.10\text{ s}$) để tìm $\theta_1, \omega_1$ và $\theta_2, \omega_2$ (làm tròn $4$ chữ số thập phân).</li>
+      </ol>
+      <details class="solution">
+        <summary>Xem lời giải chi tiết Bài 36.6</summary>
+        <p><strong>1. Hệ phương trình bậc nhất và sơ đồ lặp Euler–Cromer:</strong></p>
+        <p>Đặt $\omega = d\theta/dt$ và $\omega_0^2 = g/L = 9.80\text{ s}^{-2}$. Gia tốc góc tại bước $n$ là $\alpha_n = -\omega_0^2\sin\theta_n - 2\beta\omega_n$. Sơ đồ Euler–Cromer (bảo toàn năng lượng trung bình tốt hơn hẳn Euler tường minh) có dạng:</p>
+        <div class="formula-inline-box">
+          $$\omega_{n+1} = \omega_n + \left(-\omega_0^2\sin\theta_n - 2\beta\omega_n\right)\Delta t$$
+          $$\theta_{n+1} = \theta_n + \omega_{n+1}\,\Delta t$$
+        </div>
+        <p><strong>2. Tính toán hai bước lặp đầu tiên ($\Delta t = 0.05\text{ s}$, $\omega_0^2 = 9.80$, $2\beta = 0.40$):</strong></p>
+        <div class="formula-inline-box">
+          $$\textbf{Bước } n = 0 \to t_1 = 0.05\text{ s}\ (\theta_0 = 1.0000\text{ rad},\ \omega_0 = 0,\ \sin(1.0000) = 0.8415):$$
+          $$\omega_1 = 0 + \left(-9.80 \times 0.8415 - 0.40 \times 0\right)(0.05) = -8.2467 \times 0.05 = -0.4123\text{ rad/s}$$
+          $$\theta_1 = 1.0000 + (-0.4123)(0.05) = 0.9794\text{ rad}$$
+          <br>
+          $$\textbf{Bước } n = 1 \to t_2 = 0.10\text{ s}\ (\theta_1 = 0.9794\text{ rad},\ \omega_1 = -0.4123\text{ rad/s},\ \sin(0.9794) = 0.8302):$$
+          $$\omega_2 = -0.4123 + \left(-9.80 \times 0.8302 - 0.40 \times (-0.4123)\right)(0.05) = -0.4123 + (-8.1360 + 0.1649)(0.05) = -0.8109\text{ rad/s}$$
+          $$\theta_2 = 0.9794 + (-0.8109)(0.05) = 0.9389\text{ rad}$$
+        </div>
+      </details>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  Giáo trình Vật lý Đại cương Toàn tập (36 Chương) — Phần IV, Chương 36 (Bài tập Tổng hợp &amp; Lời giải) • Hoàn tất trọn bộ 36 chương
+</footer>
+
+</body>
+</html>
