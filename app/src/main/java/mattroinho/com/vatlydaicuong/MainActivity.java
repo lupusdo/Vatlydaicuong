@@ -395,13 +395,13 @@ public class MainActivity extends AppCompatActivity {
         list.add(new MainChapter("BÀI TẬP PHẦN IV", R.drawable.baitap, subList4a));
 
         List<SubChapter> subList5 = new ArrayList<>();
-        subList5.add(new SubChapter("Phụ lục tổng hợp ký hiệu hằng số và công thức 36 chương", R.drawable.chuong00, "html/phu-luc-tong-hop-ky-hieu-hang-so-va-cong-thuc-36-chuong.html"));
+        subList5.add(new SubChapter("Phụ lục tổng hợp ký hiệu hằng số và công thức 36 chương", R.drawable.chuongpl, "html/phu-luc-tong-hop-ky-hieu-hang-so-va-cong-thuc-36-chuong.html"));
         subList5.add(new SubChapter("Chuyên Đề M1: Phương Pháp Số Trong Vật Lý — RK4, Tích Phân Số & Sai Số Rời Rạc", R.drawable.chuongm1, "html/chuyen-de-m1-phuong-phap-so-trong-vat-ly-v5.html"));
         subList5.add(new SubChapter("Chuyên Đề M2: Động Lực Học Phi Tuyến, Dao Động Hỗn Loạn & Không Gian Pha", R.drawable.chuongm2, "html/chuyen-de-m2-dong-luc-hoc-phi-tuyen-va-hon-loan-v5.html"));
         subList5.add(new SubChapter("Chuyên Đề M3: Cơ Học Giải Tích Nhập Môn — Nguyên Lý Hamilton, Lagrange & Đối Xứng", R.drawable.chuongm3, "html/chuyen-de-m3-co-hoc-giai-tich-va-doi-xung-v6.html"));
         subList5.add(new SubChapter("Chuyên Đề M4: Vật Lý Chất Rắn, Vùng Năng Lượng & Bán Dẫn", R.drawable.chuongm4, "html/chuyen-de-m4-vat-ly-chat-ran-va-ban-dan-v5.html"));
         subList5.add(new SubChapter("Chuyên Đề M5: Thông Tin Lượng Tử, Qubit & Mặt Cầu Bloch", R.drawable.chuongm5, "html/chuyen-de-m5-luong-tu-va-thong-tin-luong-tu-v5.html"));
-        subList5.add(new SubChapter("Chuyên Đề M5: Từ Tính Vật Liệu, Siêu Dẫn & Cảm Biến Lượng Tử", R.drawable.chuongm5, "html/chuyen-de-m5-tu-tinh-sieu-dan-va-cam-bien-luong-tu-v5.html"));
+        subList5.add(new SubChapter("Chuyên Đề M5: Từ Tính Vật Liệu, Siêu Dẫn & Cảm Biến Lượng Tử", R.drawable.chuongm5b, "html/chuyen-de-m5-tu-tinh-sieu-dan-va-cam-bien-luong-tu-v5.html"));
         subList5.add(new SubChapter("Chuyên Đề M6: Quang Tử Học, Laser & Sợi Quang", R.drawable.chuongm6, "html/chuyen-de-m6-quang-tu-hoc-laser-va-soi-quang-v5.html"));
         subList5.add(new SubChapter("Chuyên Đề M7: Thuyết Tương Đối Rộng Nhập Môn, Sóng Hấp Dẫn & Vũ Trụ Học", R.drawable.chuongm7, "html/chuyen-de-m7-thuyet-tuong-doi-rong-v6.html"));
         subList5.add(new SubChapter("Chuyên Đề M8: Vật Lý Hạt Cơ Bản, Mô Hình Chuẩn & Vật Lý Năng Lượng Cao", R.drawable.chuongm8, "html/chuyen-de-m8-vat-ly-hat-co-ban-v6.html"));

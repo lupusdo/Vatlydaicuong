@@ -16,9 +16,9 @@
 
     <com.google.android.material.imageview.ShapeableImageView
         android:id="@+id/imgSubChapterIcon"
-        android:layout_width="56dp"
-        android:layout_height="56dp"
-        android:scaleType="centerCrop"
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:scaleType="fitCenter"
         android:contentDescription="@null"
         app:shapeAppearanceOverlay="@style/ShapeAppearance.App.Rounded12dp"
         android:src="@drawable/chuong1" />
